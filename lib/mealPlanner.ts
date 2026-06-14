@@ -1,0 +1,48 @@
+import AsyncStorage from '@react-native-async-storage/async-storage'
+
+// A week of planned foods per child: day index (0=Mon … 6=Sun) → food names.
+export type WeekPlan = Record<number, string[]>
+
+export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+function key(childId: string): string {
+  return `kidnutri_plan_${childId}`
+}
+
+export async function getPlan(childId: string): Promise<WeekPlan> {
+  const raw = await AsyncStorage.getItem(key(childId))
+  if (!raw) return {}
+  try {
+    const parsed = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    return {}
+  }
+}
+
+export async function toggleFood(
+  childId: string,
+  day: number,
+  food: string
+): Promise<WeekPlan> {
+  const plan = await getPlan(childId)
+  const list = plan[day] ?? []
+  plan[day] = list.includes(food)
+    ? list.filter((f) => f !== food)
+    : [...list, food]
+  await AsyncStorage.setItem(key(childId), JSON.stringify(plan))
+  return plan
+}
+
+export async function clearPlan(childId: string): Promise<void> {
+  await AsyncStorage.removeItem(key(childId))
+}
+
+// Pure: a de-duplicated, sorted shopping list across the whole week.
+export function buildShoppingList(plan: WeekPlan): string[] {
+  const set = new Set<string>()
+  for (const day of Object.keys(plan)) {
+    for (const food of plan[Number(day)] ?? []) set.add(food)
+  }
+  return [...set].sort((a, b) => a.localeCompare(b))
+}

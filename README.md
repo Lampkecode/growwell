@@ -12,7 +12,11 @@ Built with **React Native (Expo)** and **TypeScript**.
   added sugars, and sodium
 - 🎯 Tailored to age, sex, and activity level; protein scaled to body weight
 - ↔️ Compare profiles side by side; weights shown in your preferred unit
+- 🍽️ **Food logging & daily progress** — log foods (USDA data) and watch progress bars fill toward each target
 - 📈 **Growth tracking** — log weight/height over time with a trend chart and history
+- 📊 **Growth percentiles** — weight/height/BMI-for-age vs CDC growth charts, with weight-status category
+- 🗓️ **Weekly meal planner** with an auto shopping list · 🔔 optional **reminders**
+- 💾 **Backup & restore** to a file
 - 📏 Optional height with **BMI** display
 - 🍎 Age-appropriate **suggested foods** (nutrient-tagged, allergy-filtered) and a **sample day** of meals
 - 💧 **Daily hydration tracker** toward the water target

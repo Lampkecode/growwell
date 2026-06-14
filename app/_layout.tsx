@@ -149,6 +149,15 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="planner/[id]"
+          options={{
+            headerShown: true,
+            title: 'Weekly Planner',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
           name="log-measurement/[id]"
           options={{
             headerShown: true,

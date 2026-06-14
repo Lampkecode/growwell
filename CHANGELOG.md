@@ -4,6 +4,17 @@ All notable changes to KidNutri. Dates are approximate; see git history for deta
 
 ## Unreleased
 
+### Added (feature wave 2)
+- **Food logging & daily progress** — log foods and track progress bars toward
+  the day's targets. Food data generated from USDA FoodData Central
+  (`scripts/build-food-db.mjs`).
+- **Growth percentiles** — weight-for-age, height-for-age, and BMI-for-age with
+  CDC weight-status category, generated from CDC LMS data
+  (`scripts/build-growth-data.mjs`).
+- **Reminders** — optional daily water/vitamin-D and monthly weigh-in notifications.
+- **Backup & restore** — export/import all data to a JSON file.
+- **Weekly meal planner** with an auto-deduplicated shopping list.
+
 ### Added
 - **Profiles**: optional height with BMI display; per-child allergies.
 - **Growth tracking**: dated weight/height history, trend chart, log/remove measurements.

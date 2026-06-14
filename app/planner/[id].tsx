@@ -1,0 +1,192 @@
+import { useCallback, useMemo, useState } from 'react'
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+import { useFocusEffect, useLocalSearchParams } from 'expo-router'
+import { Ionicons } from '@expo/vector-icons'
+import { getChildById } from '../../lib/storage'
+import { getFoodGuide } from '../../lib/foods'
+import { Child } from '../../types'
+import {
+  DAYS,
+  WeekPlan,
+  getPlan,
+  toggleFood,
+  buildShoppingList,
+} from '../../lib/mealPlanner'
+import { colors, shadow } from '../../lib/theme'
+
+export default function PlannerScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>()
+  const [child, setChild] = useState<Child | null>(null)
+  const [plan, setPlan] = useState<WeekPlan>({})
+  const [day, setDay] = useState(0)
+  const [checked, setChecked] = useState<Record<string, boolean>>({})
+  const [loading, setLoading] = useState(true)
+
+  useFocusEffect(
+    useCallback(() => {
+      Promise.all([getChildById(id), getPlan(id)]).then(([c, p]) => {
+        setChild(c)
+        setPlan(p)
+        setLoading(false)
+      })
+    }, [id])
+  )
+
+  const foods = useMemo(
+    () => (child ? getFoodGuide(child.birth_date, child.allergens).foods : []),
+    [child]
+  )
+  const shopping = useMemo(() => buildShoppingList(plan), [plan])
+
+  async function onToggle(food: string) {
+    setPlan(await toggleFood(id, day, food))
+  }
+
+  if (loading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    )
+  }
+
+  if (!child) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.muted}>Profile not found.</Text>
+      </View>
+    )
+  }
+
+  const daySel = plan[day] ?? []
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.dayRow}>
+        {DAYS.map((d, i) => (
+          <Pressable
+            key={d}
+            style={[styles.dayTab, i === day && styles.dayTabActive]}
+            onPress={() => setDay(i)}
+          >
+            <Text style={[styles.dayText, i === day && styles.dayTextActive]}>{d}</Text>
+            {(plan[i]?.length ?? 0) > 0 && <View style={styles.dot} />}
+          </Pressable>
+        ))}
+      </View>
+
+      {foods.length === 0 ? (
+        <View style={styles.card}>
+          <Text style={styles.muted}>No foods to plan at this age yet.</Text>
+        </View>
+      ) : (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Tap foods for {DAYS[day]}</Text>
+          <View style={styles.chips}>
+            {foods.map((f) => {
+              const on = daySel.includes(f.name)
+              return (
+                <Pressable
+                  key={f.name}
+                  style={[styles.chip, on && styles.chipOn]}
+                  onPress={() => onToggle(f.name)}
+                >
+                  <Text style={[styles.chipText, on && styles.chipTextOn]}>
+                    {f.emoji} {f.name}
+                  </Text>
+                </Pressable>
+              )
+            })}
+          </View>
+        </View>
+      )}
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Shopping list</Text>
+        {shopping.length === 0 ? (
+          <Text style={styles.muted}>Pick foods across the week to build a list.</Text>
+        ) : (
+          shopping.map((item, i) => (
+            <Pressable
+              key={item}
+              style={[styles.shopRow, i === shopping.length - 1 && styles.shopRowLast]}
+              onPress={() => setChecked((c) => ({ ...c, [item]: !c[item] }))}
+            >
+              <Ionicons
+                name={checked[item] ? 'checkbox' : 'square-outline'}
+                size={20}
+                color={checked[item] ? colors.primary : colors.textFaint}
+              />
+              <Text style={[styles.shopText, checked[item] && styles.shopTextDone]}>{item}</Text>
+            </Pressable>
+          ))
+        )}
+      </View>
+    </ScrollView>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.bg },
+  content: { padding: 20, paddingBottom: 48 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
+  muted: { fontSize: 14, color: colors.textMuted },
+  dayRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 16 },
+  dayTab: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 10,
+    marginHorizontal: 2,
+    borderRadius: 10,
+    backgroundColor: colors.surface,
+  },
+  dayTabActive: { backgroundColor: colors.primary },
+  dayText: { fontSize: 13, fontWeight: '700', color: colors.textMuted },
+  dayTextActive: { color: '#FFFFFF' },
+  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.accent, marginTop: 3 },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+    ...shadow,
+  },
+  cardTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 12,
+  },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chip: {
+    backgroundColor: colors.surface,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  chipText: { fontSize: 13, fontWeight: '600', color: colors.textMuted },
+  chipTextOn: { color: '#FFFFFF' },
+  shopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F4F2',
+  },
+  shopRowLast: { borderBottomWidth: 0 },
+  shopText: { fontSize: 15, color: colors.text },
+  shopTextDone: { textDecorationLine: 'line-through', color: colors.textFaint },
+})

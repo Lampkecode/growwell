@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { useLocalSearchParams } from 'expo-router'
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { useLocalSearchParams, useRouter } from 'expo-router'
+import { Ionicons } from '@expo/vector-icons'
 import { getChildById } from '../../lib/storage'
 import { getMealPlan } from '../../lib/meals'
 import { MealPlan } from '../../data/mealPlans'
@@ -8,6 +9,7 @@ import { colors, shadow } from '../../lib/theme'
 
 export default function MealPlanScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
+  const router = useRouter()
   const [name, setName] = useState('')
   const [plan, setPlan] = useState<MealPlan | null>(null)
   const [loading, setLoading] = useState(true)
@@ -42,6 +44,11 @@ export default function MealPlanScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>{plan.intro}</Text>
 
+      <Pressable style={styles.planBtn} onPress={() => router.push(`/planner/${id}`)}>
+        <Ionicons name="calendar-outline" size={18} color="#FFFFFF" />
+        <Text style={styles.planBtnText}>Plan the week &amp; make a shopping list</Text>
+      </Pressable>
+
       {plan.meals.map((meal) => (
         <View key={meal.name} style={styles.card}>
           <View style={styles.cardHead}>
@@ -75,7 +82,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   muted: { fontSize: 16, color: colors.textMuted },
-  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 18 },
+  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 14 },
+  planBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
+    paddingVertical: 14,
+    marginBottom: 18,
+  },
+  planBtnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
