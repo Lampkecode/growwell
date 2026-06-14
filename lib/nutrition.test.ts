@@ -89,6 +89,23 @@ describe('getNutritionNeeds — 3-month-old infant, 6 kg', () => {
   })
 })
 
+describe('age band boundaries', () => {
+  it('clamps ages over 18 to the oldest band', () => {
+    const n = getNutritionNeeds('2005-06-10', 70, 'male', 'moderate') // ~21 years
+    expect(n.ageGroup).toBe('14–18 years')
+  })
+
+  it('places a child exactly at a band edge in the higher band', () => {
+    const n = getNutritionNeeds('2022-06-10', 16, 'female', 'moderate') // 48 months
+    expect(n.ageGroup).toBe('4–8 years')
+  })
+
+  it('uses the 4–6 month energy deposition for a 5-month-old', () => {
+    const n = getNutritionNeeds('2026-01-10', 7, 'male', 'moderate') // 5 months
+    expect(n.calories).toBe(579) // 89×7 − 100 + 56
+  })
+})
+
 describe('sex and activity differences', () => {
   it('gives teen boys less iron than teen girls', () => {
     const boy = getNutritionNeeds('2010-06-10', 60, 'male', 'moderate')

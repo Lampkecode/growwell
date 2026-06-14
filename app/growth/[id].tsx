@@ -96,13 +96,20 @@ export default function GrowthScreen() {
         <Text style={styles.logBtnText}>Log a measurement</Text>
       </Pressable>
 
-      {child.measurements.length > 1 && (
+      {child.measurements.length > 1 ? (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Weight over time</Text>
           <GrowthChart measurements={child.measurements} weightUnit={weightUnit} />
           <Text style={styles.trend}>
             {gain >= 0 ? '+' : ''}
             {gain} {gainUnit} since first recorded
+          </Text>
+        </View>
+      ) : (
+        <View style={styles.emptyCard}>
+          <Text style={styles.emptyText}>
+            Log another measurement on a later date to see {child.name}'s growth
+            trend here.
           </Text>
         </View>
       )}
@@ -167,6 +174,13 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   cardTitle: { fontSize: 13, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 },
+  emptyCard: {
+    backgroundColor: colors.primarySofter,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+  },
+  emptyText: { fontSize: 14, color: colors.text, lineHeight: 20 },
   trend: { fontSize: 13, color: colors.textMuted, marginTop: 8 },
   row: {
     flexDirection: 'row',
