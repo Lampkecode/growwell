@@ -24,6 +24,7 @@ import {
   MIN_WEIGHT_KG,
   MAX_WEIGHT_KG,
 } from '../lib/utils'
+import { showToast } from '../lib/toast'
 import Segmented from '../components/Segmented'
 import ChipToggleGroup from '../components/ChipToggleGroup'
 import DoneAccessory, { INPUT_ACCESSORY_ID } from '../components/DoneAccessory'
@@ -128,7 +129,7 @@ export default function AddChildScreen() {
     }
     const weightKg = unit === 'lbs' ? lbsToKg(rawWeight) : rawWeight
     if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
-      setError('That weight looks off — please double-check it.')
+      setError(`Weight should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
       return
     }
 
@@ -141,14 +142,15 @@ export default function AddChildScreen() {
       }
       height_cm = heightUnit === 'in' ? inchesToCm(rawHeight) : Math.round(rawHeight * 10) / 10
       if (height_cm < 30 || height_cm > 220) {
-        setError('That height looks off — please double-check it.')
+        setError('Height should be between 30–220 cm.')
         return
       }
     }
 
     setLoading(true)
+    const trimmedName = name.trim()
     await addChild({
-      name: name.trim(),
+      name: trimmedName,
       birth_date: dateToString(date),
       weight_kg: weightKg,
       height_cm,
@@ -158,6 +160,7 @@ export default function AddChildScreen() {
       photoUri,
     })
     setLoading(false)
+    showToast(`Saved ${trimmedName}`)
     router.back()
   }
 

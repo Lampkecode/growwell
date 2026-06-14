@@ -1,4 +1,5 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Image, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import { Child } from '../types'
 import { ageInMonths } from '../lib/nutrition'
 import { avatarColors, colors, shadow } from '../lib/theme'
@@ -20,10 +21,11 @@ interface Props {
   child: Child
   onPress: () => void
   onLongPress?: () => void
+  onMenu?: () => void
   weightUnit?: WeightUnit
 }
 
-export default function ChildCard({ child, onPress, onLongPress, weightUnit = 'kg' }: Props) {
+export default function ChildCard({ child, onPress, onLongPress, onMenu, weightUnit = 'kg' }: Props) {
   const sexLabel = child.sex === 'male' ? 'Boy' : 'Girl'
   const av = avatarColors(child.name)
 
@@ -39,9 +41,9 @@ export default function ChildCard({ child, onPress, onLongPress, weightUnit = 'k
       accessibilityHint="Opens daily nutrition targets. Long-press for options."
     >
       {child.photoUri ? (
-        <Image source={{ uri: child.photoUri }} style={styles.avatarPhoto} />
+        <Image source={{ uri: child.photoUri }} style={[styles.avatarPhoto, { borderColor: av.fg }]} />
       ) : (
-        <View style={[styles.avatar, { backgroundColor: av.bg }]}>
+        <View style={[styles.avatar, { backgroundColor: av.bg, borderColor: av.fg }]}>
           <Text style={[styles.avatarText, { color: av.fg }]}>
             {child.name.charAt(0).toUpperCase()}
           </Text>
@@ -55,7 +57,19 @@ export default function ChildCard({ child, onPress, onLongPress, weightUnit = 'k
           <Chip label={sexLabel} />
         </View>
       </View>
-      <Text style={styles.arrow}>›</Text>
+      {onMenu ? (
+        <Pressable
+          onPress={onMenu}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={`Options for ${child.name}`}
+          style={styles.menuBtn}
+        >
+          <Ionicons name="ellipsis-vertical" size={20} color={colors.textMuted} />
+        </Pressable>
+      ) : (
+        <Text style={styles.arrow}>›</Text>
+      )}
     </TouchableOpacity>
   )
 }
@@ -71,19 +85,21 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   avatar: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
+    borderWidth: 2,
   },
   avatarPhoto: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     marginRight: 14,
+    borderWidth: 2,
   },
   avatarText: {
     fontSize: 22,
@@ -94,8 +110,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    fontSize: 17,
-    fontWeight: '600',
+    fontSize: 18,
+    fontWeight: '700',
     color: colors.text,
     marginBottom: 7,
   },
@@ -108,5 +124,9 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: colors.accent,
     marginLeft: 8,
+  },
+  menuBtn: {
+    marginLeft: 8,
+    padding: 4,
   },
 })

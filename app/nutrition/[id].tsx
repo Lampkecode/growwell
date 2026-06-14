@@ -32,7 +32,6 @@ import FoodSuggestions from '../../components/FoodSuggestions'
 import WaterTracker from '../../components/WaterTracker'
 import NutrientProgress from '../../components/NutrientProgress'
 import Collapsible from '../../components/Collapsible'
-import Chip from '../../components/Chip'
 import { getIntake, addIntakeEntry } from '../../lib/intake'
 import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
 import { getCalorieProjection } from '../../lib/calorieProjection'
@@ -69,6 +68,14 @@ function QuickAction({ icon, label, onPress }: { icon: IconName; label: string; 
       <Ionicons name={icon} size={22} color={colors.primary} />
       <Text style={styles.qaLabel}>{label}</Text>
     </Pressable>
+  )
+}
+
+function HeroPill({ label, color }: { label: string; color: string }) {
+  return (
+    <View style={styles.heroPill}>
+      <Text style={[styles.heroPillText, { color }]}>{label}</Text>
+    </View>
   )
 }
 
@@ -164,25 +171,27 @@ export default function NutritionScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Identity */}
-      <View style={styles.childHeader}>
+      {/* Identity hero */}
+      <View style={[styles.heroCard, { backgroundColor: avatarColors(child.name).bg }]}>
         {child.photoUri ? (
-          <Image source={{ uri: child.photoUri }} style={styles.avatarPhoto} />
+          <Image source={{ uri: child.photoUri }} style={styles.heroAvatarPhoto} />
         ) : (
-          <View style={[styles.avatar, { backgroundColor: avatarColors(child.name).bg }]}>
-            <Text style={[styles.avatarText, { color: avatarColors(child.name).fg }]}>
+          <View style={[styles.heroAvatar, { backgroundColor: avatarColors(child.name).fg + '22' }]}>
+            <Text style={[styles.heroAvatarText, { color: avatarColors(child.name).fg }]}>
               {child.name.charAt(0).toUpperCase()}
             </Text>
           </View>
         )}
-        <View style={styles.headerInfo}>
-          <Text style={styles.childName}>{child.name}</Text>
-          <Text style={styles.childAge}>{formatAge(child.birth_date)}</Text>
-          <View style={styles.chips}>
-            <Chip label={formatWeight(child.weight_kg, weightUnit)} />
-            {child.height_cm != null && <Chip label={formatHeight(child.height_cm, heightUnit)} />}
-            <Chip label={child.sex === 'male' ? 'Boy' : 'Girl'} />
-          </View>
+        <Text style={[styles.heroName, { color: avatarColors(child.name).fg }]}>{child.name}</Text>
+        <Text style={[styles.heroAge, { color: avatarColors(child.name).fg }]}>
+          {formatAge(child.birth_date)}
+        </Text>
+        <View style={styles.heroPills}>
+          <HeroPill label={formatWeight(child.weight_kg, weightUnit)} color={avatarColors(child.name).fg} />
+          {child.height_cm != null && (
+            <HeroPill label={formatHeight(child.height_cm, heightUnit)} color={avatarColors(child.name).fg} />
+          )}
+          <HeroPill label={child.sex === 'male' ? 'Boy' : 'Girl'} color={avatarColors(child.name).fg} />
         </View>
       </View>
 
@@ -347,29 +356,48 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   notFound: { fontSize: 16, color: colors.textMuted },
-  childHeader: {
-    flexDirection: 'row',
+  heroCard: {
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: 20,
+    padding: 20,
     marginBottom: 14,
     ...shadow,
   },
-  avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+  heroAvatar: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    borderWidth: 3,
+    borderColor: '#FFFFFF',
+    ...shadow,
   },
-  avatarText: { fontSize: 24, fontWeight: '800' },
-  avatarPhoto: { width: 56, height: 56, borderRadius: 28, marginRight: 14 },
-  headerInfo: { flex: 1 },
-  childName: { fontSize: 21, fontWeight: '700', color: colors.text, marginBottom: 2 },
-  childAge: { fontSize: 14, color: colors.textMuted, marginBottom: 8 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  heroAvatarPhoto: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    borderWidth: 3,
+    borderColor: '#FFFFFF',
+    ...shadow,
+  },
+  heroAvatarText: { fontSize: 34, fontWeight: '800' },
+  heroName: { fontSize: 26, fontWeight: '800', marginTop: 12 },
+  heroAge: { fontSize: 14, fontWeight: '600', opacity: 0.75, marginTop: 2 },
+  heroPills: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 12,
+  },
+  heroPill: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  heroPillText: { fontSize: 13, fontWeight: '700' },
   quickRow: { flexDirection: 'row', gap: 10, marginBottom: 16 },
   qaTile: {
     flex: 1,

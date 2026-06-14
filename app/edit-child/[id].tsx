@@ -29,6 +29,7 @@ import {
   MAX_WEIGHT_KG,
 } from '../../lib/utils'
 import { getSettings } from '../../lib/settings'
+import { showToast } from '../../lib/toast'
 import { colors } from '../../lib/theme'
 import Segmented from '../../components/Segmented'
 import ChipToggleGroup from '../../components/ChipToggleGroup'
@@ -140,7 +141,7 @@ export default function EditChildScreen() {
     }
     const weightKg = unit === 'lbs' ? lbsToKg(rawWeight) : rawWeight
     if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
-      setError('That weight looks off — please double-check it.')
+      setError(`Weight should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
       return
     }
 
@@ -153,14 +154,15 @@ export default function EditChildScreen() {
       }
       height_cm = heightUnit === 'in' ? inchesToCm(rawHeight) : Math.round(rawHeight * 10) / 10
       if (height_cm < 30 || height_cm > 220) {
-        setError('That height looks off — please double-check it.')
+        setError('Height should be between 30–220 cm.')
         return
       }
     }
 
     setSaving(true)
+    const trimmedName = name.trim()
     await updateChild(id, {
-      name: name.trim(),
+      name: trimmedName,
       birth_date: dateToString(date),
       weight_kg: weightKg,
       height_cm,
@@ -169,6 +171,7 @@ export default function EditChildScreen() {
       allergens,
     })
     setSaving(false)
+    showToast(`Saved ${trimmedName}`)
     router.back()
   }
 

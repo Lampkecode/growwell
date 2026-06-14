@@ -16,14 +16,20 @@ import {
   removeIntakeEntry,
   IntakeEntry,
 } from '../../lib/intake'
+import { getRecentFoods, pushRecentFood } from '../../lib/recentFoods'
 import { colors, shadow } from '../../lib/theme'
 
 export default function LogFoodScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const [entries, setEntries] = useState<IntakeEntry[]>([])
+  const [recent, setRecent] = useState<string[]>([])
   const [query, setQuery] = useState('')
 
-  const load = useCallback(() => getIntake(id).then(setEntries), [id])
+  const load = useCallback(async () => {
+    const [e, r] = await Promise.all([getIntake(id), getRecentFoods(id)])
+    setEntries(e)
+    setRecent(r)
+  }, [id])
   useFocusEffect(
     useCallback(() => {
       load()
@@ -36,8 +42,16 @@ export default function LogFoodScreen() {
     return q ? FOODS.filter((f) => f.name.toLowerCase().includes(q)) : FOODS
   }, [query])
 
+  // Recent foods the parent hasn't already logged today — the quick-add list.
+  const loggedIds = useMemo(() => new Set(entries.map((e) => e.foodId)), [entries])
+  const quickAdd = useMemo(
+    () => recent.filter((fid) => !loggedIds.has(fid) && foodsById.has(fid)),
+    [recent, loggedIds, foodsById]
+  )
+
   async function change(foodId: string, delta: number) {
     await addIntakeEntry(id, foodId, delta)
+    if (delta > 0) await pushRecentFood(id, foodId)
     await load()
   }
   async function remove(foodId: string) {
@@ -77,6 +91,45 @@ export default function LogFoodScreen() {
                   </Pressable>
                   <Pressable style={styles.stepBtn} onPress={() => remove(e.foodId)}>
                     <Ionicons name="trash-outline" size={16} color={colors.danger} />
+                  </Pressable>
+                </View>
+              </View>
+            )
+          })}
+        </View>
+      )}
+
+      {quickAdd.length > 0 && (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Quick add</Text>
+          {quickAdd.map((foodId, i) => {
+            const food = foodsById.get(foodId)
+            if (!food) return null
+            return (
+              <View
+                key={foodId}
+                style={[styles.loggedRow, i === quickAdd.length - 1 && styles.rowLast]}
+              >
+                <View style={styles.loggedInfo}>
+                  <Text style={styles.foodName}>{food.name}</Text>
+                  <Text style={styles.foodServing}>{food.serving}</Text>
+                </View>
+                <View style={styles.stepper}>
+                  <Pressable
+                    style={styles.portionBtn}
+                    onPress={() => change(foodId, 0.5)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add half a serving of ${food.name}`}
+                  >
+                    <Text style={styles.portionText}>½</Text>
+                  </Pressable>
+                  <Pressable
+                    style={styles.portionBtn}
+                    onPress={() => change(foodId, 1)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add one serving of ${food.name}`}
+                  >
+                    <Text style={styles.portionText}>＋1</Text>
                   </Pressable>
                 </View>
               </View>
@@ -171,6 +224,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySofter,
   },
   stepText: { fontSize: 18, fontWeight: '700', color: colors.primary },
+  portionBtn: {
+    height: 34,
+    minWidth: 40,
+    paddingHorizontal: 10,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.primarySofter,
+  },
+  portionText: { fontSize: 15, fontWeight: '700', color: colors.primary },
   search: {
     backgroundColor: colors.surface,
     borderRadius: 12,

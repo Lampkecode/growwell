@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar'
 import { Ionicons } from '@expo/vector-icons'
 import * as Notifications from 'expo-notifications'
 import { colors } from '../lib/theme'
+import Toast from '../components/Toast'
 
 // Show reminders even while the app is foregrounded.
 Notifications.setNotificationHandler({
@@ -181,6 +182,7 @@ export default function RootLayout() {
           }}
         />
       </Stack>
+      <Toast />
     </>
   )
 }

@@ -21,9 +21,24 @@ import {
   MAX_WEIGHT_KG,
 } from '../../lib/utils'
 import DoneAccessory, { INPUT_ACCESSORY_ID } from '../../components/DoneAccessory'
+import { showToast } from '../../lib/toast'
 import { colors } from '../../lib/theme'
 
 type WeightUnit = 'kg' | 'lbs'
+
+function sameDay(a: Date, b: Date): boolean {
+  return dateToString(a) === dateToString(b)
+}
+
+function startOfToday(): Date {
+  return new Date()
+}
+
+function startOfYesterday(): Date {
+  const d = new Date()
+  d.setDate(d.getDate() - 1)
+  return d
+}
 
 export default function LogMeasurementScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -59,7 +74,7 @@ export default function LogMeasurementScreen() {
     }
     const weightKg = unit === 'lbs' ? lbsToKg(rawWeight) : rawWeight
     if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
-      setError('That weight looks off — please double-check it.')
+      setError(`Weight should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
       return
     }
 
@@ -72,7 +87,7 @@ export default function LogMeasurementScreen() {
       }
       height_cm = heightUnit === 'in' ? inchesToCm(rawHeight) : Math.round(rawHeight * 10) / 10
       if (height_cm < 30 || height_cm > 220) {
-        setError('That height looks off — please double-check it.')
+        setError('Height should be between 30–220 cm.')
         return
       }
     }
@@ -84,6 +99,7 @@ export default function LogMeasurementScreen() {
       height_cm,
     })
     setSaving(false)
+    showToast('Measurement saved')
     router.back()
   }
 
@@ -100,6 +116,35 @@ export default function LogMeasurementScreen() {
         {error && <Text style={styles.error}>{error}</Text>}
 
         <Text style={styles.label}>Date</Text>
+        <View style={styles.quickDates}>
+          <Pressable
+            style={[styles.quickChip, sameDay(date, startOfToday()) && styles.quickChipOn]}
+            onPress={() => setDate(startOfToday())}
+            accessibilityRole="button"
+            accessibilityLabel="Set date to today"
+          >
+            <Text
+              style={[styles.quickChipText, sameDay(date, startOfToday()) && styles.quickChipTextOn]}
+            >
+              Today
+            </Text>
+          </Pressable>
+          <Pressable
+            style={[styles.quickChip, sameDay(date, startOfYesterday()) && styles.quickChipOn]}
+            onPress={() => setDate(startOfYesterday())}
+            accessibilityRole="button"
+            accessibilityLabel="Set date to yesterday"
+          >
+            <Text
+              style={[
+                styles.quickChipText,
+                sameDay(date, startOfYesterday()) && styles.quickChipTextOn,
+              ]}
+            >
+              Yesterday
+            </Text>
+          </Pressable>
+        </View>
         <Pressable style={styles.dateButton} onPress={() => setShowPicker(true)}>
           <Text style={styles.dateButtonText}>
             {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -194,6 +239,18 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   label: { fontSize: 14, fontWeight: '600', color: colors.primary, marginBottom: 6, marginTop: 4 },
+  quickDates: { flexDirection: 'row', gap: 8, marginBottom: 10 },
+  quickChip: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+  },
+  quickChipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  quickChipText: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
+  quickChipTextOn: { color: '#FFFFFF' },
   dateButton: {
     backgroundColor: colors.surface,
     borderRadius: 12,

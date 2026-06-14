@@ -16,6 +16,7 @@ import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings
 import { Child } from '../types'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
+import Segmented from '../components/Segmented'
 import { colors, shadow } from '../lib/theme'
 
 function greeting(): string {
@@ -72,6 +73,11 @@ export default function HomeScreen() {
     await load()
   }
 
+  async function changeSort(value: SortBy) {
+    setSortBy(value)
+    await updateSettings({ sortBy: value })
+  }
+
   function onCardLongPress(child: Child) {
     Alert.alert(child.name, 'What would you like to do?', [
       { text: 'Edit profile', onPress: () => router.push(`/edit-child/${child.id}`) },
@@ -116,6 +122,7 @@ export default function HomeScreen() {
             weightUnit={weightUnit}
             onPress={() => router.push(`/nutrition/${item.id}`)}
             onLongPress={() => onCardLongPress(item)}
+            onMenu={() => onCardLongPress(item)}
           />
         )}
         contentContainerStyle={styles.list}
@@ -140,13 +147,24 @@ export default function HomeScreen() {
             {hasChildren && (
               <View style={styles.header}>
                 <Text style={styles.headerTitle}>{greeting()}</Text>
-                <Text style={styles.headerHint}>
-                  Tap a child for today's view · long-press for quick options.
-                </Text>
+                <Text style={styles.headerHint}>Tap a child for today's view.</Text>
                 {children.length >= 2 && (
-                  <Pressable style={styles.compareBtn} onPress={() => router.push('/compare')}>
-                    <Text style={styles.compareBtnText}>⇄ Compare profiles</Text>
-                  </Pressable>
+                  <>
+                    <View style={styles.sortRow}>
+                      <Segmented<SortBy>
+                        value={sortBy}
+                        onChange={changeSort}
+                        options={[
+                          { label: 'Recent', value: 'recent' },
+                          { label: 'Name', value: 'name' },
+                          { label: 'Age', value: 'age' },
+                        ]}
+                      />
+                    </View>
+                    <Pressable style={styles.compareBtn} onPress={() => router.push('/compare')}>
+                      <Text style={styles.compareBtnText}>⇄ Compare profiles</Text>
+                    </Pressable>
+                  </>
                 )}
               </View>
             )}
@@ -221,6 +239,10 @@ const styles = StyleSheet.create({
   header: {
     marginBottom: 4,
     paddingBottom: 12,
+  },
+  sortRow: {
+    marginTop: 14,
+    marginBottom: -8,
   },
   compareBtn: {
     alignSelf: 'flex-start',
