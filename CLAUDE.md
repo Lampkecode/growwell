@@ -73,6 +73,10 @@ Nutrition values come from **National Academies DRI**, **NIH ODS**, **Dietary Gu
 - Push to main directly (no PRs; user reviews via GitHub).
 - Don't amend published commits; create new ones.
 
+## Claude Code Settings
+
+- **Autocompact at 60%** — Conversation compacts when token usage reaches 60% to keep context clean and agile.
+
 ---
 
 See `AGENTS.md` for a broader technical overview.
