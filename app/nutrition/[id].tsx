@@ -127,6 +127,11 @@ export default function NutritionScreen() {
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} />
       </View>
 
+      <Pressable style={styles.editBtn} onPress={() => router.push(`/growth/${id}`)}>
+        <Ionicons name="trending-up-outline" size={18} color={colors.primary} />
+        <Text style={styles.editBtnText}>Growth &amp; history</Text>
+      </Pressable>
+
       <Pressable style={styles.editBtn} onPress={() => router.push(`/edit-child/${id}`)}>
         <Ionicons name="create-outline" size={18} color={colors.primary} />
         <Text style={styles.editBtnText}>Edit profile</Text>

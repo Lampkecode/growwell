@@ -96,6 +96,29 @@ export default function RootLayout() {
             ...baseHeader,
           }}
         />
+        <Stack.Screen
+          name="growth/[id]"
+          options={{
+            headerShown: true,
+            title: 'Growth & History',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
+          name="log-measurement/[id]"
+          options={{
+            headerShown: true,
+            presentation: 'modal',
+            title: 'Log Measurement',
+            ...baseHeader,
+            headerLeft: () => (
+              <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button">
+                <Text style={{ color: colors.primary, fontSize: 16, fontWeight: '600' }}>Cancel</Text>
+              </Pressable>
+            ),
+          }}
+        />
       </Stack>
     </>
   )

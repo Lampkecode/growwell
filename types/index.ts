@@ -13,6 +13,12 @@ export type Allergen =
   | 'soy'
   | 'sesame'
 
+export interface Measurement {
+  date: string // YYYY-MM-DD
+  weight_kg: number
+  height_cm?: number
+}
+
 export interface Child {
   id: string
   parent_id: string
@@ -23,6 +29,7 @@ export interface Child {
   sex: Sex
   activity_level: ActivityLevel
   allergens: Allergen[]
+  measurements: Measurement[]
   created_at: string
 }
 

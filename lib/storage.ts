@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { Child } from '../types'
+import { Child, Measurement } from '../types'
+import { dateToString } from './utils'
 
 const KEY = 'kidnutri_children'
 
@@ -20,6 +21,7 @@ function normalize(c: Partial<Child>): Child {
     sex: 'male',
     activity_level: 'moderate',
     allergens: [],
+    measurements: [],
     ...c,
   } as Child
 }
@@ -35,6 +37,13 @@ export async function addChild(data: ChildInput): Promise<Child> {
     ...data,
     id: Date.now().toString(),
     parent_id: 'local',
+    measurements: [
+      {
+        date: dateToString(new Date()),
+        weight_kg: data.weight_kg,
+        height_cm: data.height_cm,
+      },
+    ],
     created_at: new Date().toISOString(),
   }
   await AsyncStorage.setItem(KEY, JSON.stringify([child, ...children]))
@@ -64,4 +73,24 @@ export async function deleteChild(id: string): Promise<void> {
 
 export async function clearAllChildren(): Promise<void> {
   await AsyncStorage.removeItem(KEY)
+}
+
+// Append a dated measurement and update the child's current weight/height to
+// the most recent reading.
+export async function addMeasurement(id: string, m: Measurement): Promise<void> {
+  const children = await getChildren()
+  const next = children.map((c) => {
+    if (c.id !== id) return c
+    const measurements = [...c.measurements, m].sort((a, b) =>
+      a.date.localeCompare(b.date)
+    )
+    const latest = measurements[measurements.length - 1]
+    return {
+      ...c,
+      measurements,
+      weight_kg: latest.weight_kg,
+      height_cm: latest.height_cm ?? c.height_cm,
+    }
+  })
+  await AsyncStorage.setItem(KEY, JSON.stringify(next))
 }
