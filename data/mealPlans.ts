@@ -11,6 +11,7 @@ export interface MealPlan {
   minMonths: number
   maxMonths: number
   intro: string
+  portions: string
   meals: Meal[]
 }
 
@@ -19,6 +20,7 @@ export const MEAL_PLANS: MealPlan[] = [
     minMonths: 0,
     maxMonths: 6,
     intro: 'At this age, all nutrition comes from milk — there is no daily menu yet.',
+    portions: 'Feed on demand — let your baby decide how much milk they need.',
     meals: [
       {
         emoji: '🍼',
@@ -31,6 +33,7 @@ export const MEAL_PLANS: MealPlan[] = [
     minMonths: 7,
     maxMonths: 12,
     intro: 'Soft first foods alongside usual milk feeds. No honey, no added salt or sugar.',
+    portions: 'Start with 1–2 teaspoons and build up gradually as appetite grows.',
     meals: [
       { emoji: '🌅', name: 'Breakfast', idea: 'Iron-fortified baby cereal mixed with milk, plus a little mashed banana.' },
       { emoji: '🍽️', name: 'Lunch', idea: 'Soft-cooked, mashed vegetables with pureed beans or chicken.' },
@@ -42,6 +45,7 @@ export const MEAL_PLANS: MealPlan[] = [
     minMonths: 13,
     maxMonths: 47,
     intro: 'Three small meals and two snacks, cut into soft, choking-safe pieces.',
+    portions: 'A toddler portion is about the size of their own fist — offer a little, then more if still hungry.',
     meals: [
       { emoji: '🌅', name: 'Breakfast', idea: 'Wholegrain toast with thin nut or seed butter, soft fruit, and milk.' },
       { emoji: '🍽️', name: 'Lunch', idea: 'Soft chicken or beans with cooked vegetables and rice.' },
@@ -53,6 +57,7 @@ export const MEAL_PLANS: MealPlan[] = [
     minMonths: 48,
     maxMonths: 107,
     intro: 'Balanced plates: about half fruit and veg, plus wholegrains, protein, and dairy.',
+    portions: "Use the child's hand as a guide: a palm of protein, a fist of vegetables, a cupped hand of carbs.",
     meals: [
       { emoji: '🌅', name: 'Breakfast', idea: 'Porridge or wholegrain cereal with milk and berries.' },
       { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain sandwich with chicken, egg, or beans, veg sticks, and fruit.' },
@@ -64,6 +69,7 @@ export const MEAL_PLANS: MealPlan[] = [
     minMonths: 108,
     maxMonths: 167,
     intro: 'Bigger portions to fuel a growth spurt — prioritise calcium, vitamin D, and iron.',
+    portions: 'Base meals on the plate model: half vegetables and fruit, a quarter protein, a quarter wholegrains.',
     meals: [
       { emoji: '🌅', name: 'Breakfast', idea: 'Oats or eggs on wholegrain toast, milk, and fruit.' },
       { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain wrap with chicken or beans, salad, cheese, and fruit.' },
@@ -75,6 +81,7 @@ export const MEAL_PLANS: MealPlan[] = [
     minMonths: 168,
     maxMonths: 228,
     intro: 'High energy and nutrient needs — choose nutrient-dense foods over sugary drinks and fast food.',
+    portions: 'Teen appetites are large during growth — keep portions generous but nutrient-dense; the plate model still applies.',
     meals: [
       { emoji: '🌅', name: 'Breakfast', idea: 'Eggs or overnight oats with milk, nuts, and fruit.' },
       { emoji: '🍽️', name: 'Lunch', idea: 'Grain bowl with chicken, beans, or tofu, leafy greens, and dressing.' },

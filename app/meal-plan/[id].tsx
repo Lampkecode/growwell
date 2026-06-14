@@ -52,6 +52,11 @@ export default function MealPlanScreen() {
         </View>
       ))}
 
+      <View style={styles.portions}>
+        <Text style={styles.portionsTitle}>🍽️ Portion guide</Text>
+        <Text style={styles.portionsText}>{plan.portions}</Text>
+      </View>
+
       <Text style={styles.disclaimer}>
         Example ideas for {name} — adapt portions and foods to appetite, culture,
         and any allergies. Speak with your paediatrician about specific concerns.
@@ -82,6 +87,15 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 22 },
   mealName: { fontSize: 16, fontWeight: '700', color: colors.text },
   idea: { fontSize: 15, color: colors.textMuted, lineHeight: 22 },
+  portions: {
+    backgroundColor: colors.primarySofter,
+    borderRadius: 16,
+    padding: 18,
+    marginTop: 2,
+    marginBottom: 14,
+  },
+  portionsTitle: { fontSize: 15, fontWeight: '700', color: colors.primary, marginBottom: 6 },
+  portionsText: { fontSize: 14, color: colors.text, lineHeight: 21 },
   disclaimer: {
     fontSize: 12,
     color: colors.textFaint,
