@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'react'
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { useLocalSearchParams } from 'expo-router'
+import { getChildById } from '../../lib/storage'
+import { getMealPlan } from '../../lib/meals'
+import { MealPlan } from '../../data/mealPlans'
+import { colors, shadow } from '../../lib/theme'
+
+export default function MealPlanScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>()
+  const [name, setName] = useState('')
+  const [plan, setPlan] = useState<MealPlan | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    getChildById(id).then((c) => {
+      if (c) {
+        setName(c.name)
+        setPlan(getMealPlan(c.birth_date))
+      }
+      setLoading(false)
+    })
+  }, [id])
+
+  if (loading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    )
+  }
+
+  if (!plan) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.muted}>Profile not found.</Text>
+      </View>
+    )
+  }
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={styles.intro}>{plan.intro}</Text>
+
+      {plan.meals.map((meal) => (
+        <View key={meal.name} style={styles.card}>
+          <View style={styles.cardHead}>
+            <Text style={styles.emoji}>{meal.emoji}</Text>
+            <Text style={styles.mealName}>{meal.name}</Text>
+          </View>
+          <Text style={styles.idea}>{meal.idea}</Text>
+        </View>
+      ))}
+
+      <Text style={styles.disclaimer}>
+        Example ideas for {name} — adapt portions and foods to appetite, culture,
+        and any allergies. Speak with your paediatrician about specific concerns.
+      </Text>
+    </ScrollView>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.bg },
+  content: { padding: 20, paddingBottom: 48 },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.bg,
+  },
+  muted: { fontSize: 16, color: colors.textMuted },
+  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 18 },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 14,
+    ...shadow,
+  },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
+  emoji: { fontSize: 22 },
+  mealName: { fontSize: 16, fontWeight: '700', color: colors.text },
+  idea: { fontSize: 15, color: colors.textMuted, lineHeight: 22 },
+  disclaimer: {
+    fontSize: 12,
+    color: colors.textFaint,
+    lineHeight: 17,
+    fontStyle: 'italic',
+    marginTop: 6,
+  },
+})

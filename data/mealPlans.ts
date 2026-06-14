@@ -1,0 +1,85 @@
+// Example daily menus by age band — illustrative, not prescriptive. Portion
+// sizes and exact foods should be adapted to the child's appetite, culture, and
+// any allergies. Aligned with general NHS / Dietary Guidelines meal patterns.
+export interface Meal {
+  emoji: string
+  name: string
+  idea: string
+}
+
+export interface MealPlan {
+  minMonths: number
+  maxMonths: number
+  intro: string
+  meals: Meal[]
+}
+
+export const MEAL_PLANS: MealPlan[] = [
+  {
+    minMonths: 0,
+    maxMonths: 6,
+    intro: 'At this age, all nutrition comes from milk — there is no daily menu yet.',
+    meals: [
+      {
+        emoji: '🍼',
+        name: 'Milk feeds',
+        idea: 'Breast milk or formula on demand, day and night. No solids, water, or other drinks.',
+      },
+    ],
+  },
+  {
+    minMonths: 7,
+    maxMonths: 12,
+    intro: 'Soft first foods alongside usual milk feeds. No honey, no added salt or sugar.',
+    meals: [
+      { emoji: '🌅', name: 'Breakfast', idea: 'Iron-fortified baby cereal mixed with milk, plus a little mashed banana.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Soft-cooked, mashed vegetables with pureed beans or chicken.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Well-cooked soft pasta or rice with mashed veg and a little grated cheese.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Mashed avocado or full-fat plain yoghurt. Plus milk feeds through the day.' },
+    ],
+  },
+  {
+    minMonths: 13,
+    maxMonths: 47,
+    intro: 'Three small meals and two snacks, cut into soft, choking-safe pieces.',
+    meals: [
+      { emoji: '🌅', name: 'Breakfast', idea: 'Wholegrain toast with thin nut or seed butter, soft fruit, and milk.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Soft chicken or beans with cooked vegetables and rice.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Flaked fish or lentils with mashed potato and soft greens.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Plain yoghurt, cheese cubes, or soft fruit pieces.' },
+    ],
+  },
+  {
+    minMonths: 48,
+    maxMonths: 107,
+    intro: 'Balanced plates: about half fruit and veg, plus wholegrains, protein, and dairy.',
+    meals: [
+      { emoji: '🌅', name: 'Breakfast', idea: 'Porridge or wholegrain cereal with milk and berries.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain sandwich with chicken, egg, or beans, veg sticks, and fruit.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Fish, lean meat, or tofu with potatoes or rice and two vegetables.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Fruit, yoghurt, or a small handful of nuts and seeds.' },
+    ],
+  },
+  {
+    minMonths: 108,
+    maxMonths: 167,
+    intro: 'Bigger portions to fuel a growth spurt — prioritise calcium, vitamin D, and iron.',
+    meals: [
+      { emoji: '🌅', name: 'Breakfast', idea: 'Oats or eggs on wholegrain toast, milk, and fruit.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain wrap with chicken or beans, salad, cheese, and fruit.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Oily fish or lean meat/lentils with wholegrains and plenty of vegetables.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Yoghurt, fruit, wholegrain crackers with cheese, or nuts.' },
+    ],
+  },
+  {
+    minMonths: 168,
+    maxMonths: 228,
+    intro: 'High energy and nutrient needs — choose nutrient-dense foods over sugary drinks and fast food.',
+    meals: [
+      { emoji: '🌅', name: 'Breakfast', idea: 'Eggs or overnight oats with milk, nuts, and fruit.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Grain bowl with chicken, beans, or tofu, leafy greens, and dressing.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Oily fish (twice a week) or lean meat/legumes with wholegrains and vegetables.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Greek yoghurt, fruit, nut butter on wholegrain toast, or trail mix.' },
+    ],
+  },
+]

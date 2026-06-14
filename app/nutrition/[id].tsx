@@ -127,6 +127,11 @@ export default function NutritionScreen() {
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} />
       </View>
 
+      <Pressable style={styles.mealBtn} onPress={() => router.push(`/meal-plan/${id}`)}>
+        <Ionicons name="restaurant-outline" size={18} color="#FFFFFF" />
+        <Text style={styles.mealBtnText}>See a sample day of meals</Text>
+      </Pressable>
+
       <Pressable style={styles.editBtn} onPress={() => router.push(`/growth/${id}`)}>
         <Ionicons name="trending-up-outline" size={18} color={colors.primary} />
         <Text style={styles.editBtnText}>Growth &amp; history</Text>
@@ -252,6 +257,21 @@ const styles = StyleSheet.create({
   },
   foodSection: {
     marginTop: 24,
+  },
+  mealBtn: {
+    marginTop: 20,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.accent,
+    borderRadius: 14,
+    paddingVertical: 14,
+  },
+  mealBtnText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
   },
   editBtn: {
     marginTop: 20,
