@@ -6,14 +6,15 @@ Built with **React Native (Expo)** and **TypeScript**.
 
 ## Features
 
-- 👶 Add, edit, and remove multiple child profiles
+- 👶 Add, edit, and remove multiple child profiles (long-press a card for quick actions)
 - 📊 Daily targets for calories, protein, fat, carbs, fiber, water, calcium,
   iron, vitamin D, plus daily limits for saturated fat, added sugars, and sodium
 - 🎯 Tailored to age, sex, and activity level; protein scaled to body weight
+- 🍎 Age-appropriate **suggested foods**, nutrient-tagged and filtered by the child's allergies
 - 💡 Tap any nutrient to learn what it does and its best food sources
 - ℹ️ Built-in **About & Sources** screen explaining how every target is derived
-- 📅 Native date picker · ⚖️ weight in kg or lbs
-- 💾 Profiles saved locally on the device (no account required)
+- 📅 Native date picker · ⚖️ weight in kg or lbs · 🎨 colour-coded profiles
+- 💾 Profiles saved locally on the device (no account required); try **Add example profiles** to explore instantly
 
 ## Nutrition data sources
 
@@ -63,25 +64,31 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 ```
 app/                     Expo Router screens (file-based routing)
-  (tabs)/
-    index.tsx            Home — list of child profiles
-    add-child.tsx        Add child form
+  index.tsx              Home — list of child profiles (hub + FAB)
+  add-child.tsx          Add child form (modal)
   edit-child/[id].tsx    Edit child form
-  nutrition/[id].tsx     Nutrition results for a child
+  nutrition/[id].tsx     Nutrition results + suggested foods
   about.tsx              About & data sources
 components/
-  ChildCard.tsx          Child list item
+  ChildCard.tsx          Child list item (colour-coded avatar)
   NutritionPanel.tsx     Grouped daily targets + tap-to-learn modal
-  Segmented.tsx          Reusable segmented selector
+  FoodSuggestions.tsx    Age-appropriate, allergy-filtered foods
+  Segmented.tsx          Reusable single-select selector
+  ChipToggleGroup.tsx    Reusable multi-select chips (allergies)
   Chip.tsx               Small pill label
+  Fab.tsx                Floating action button
 data/
   guidelines.ts          DRI nutrient tables + calorie lookup tables
   nutrientInfo.ts        Plain-language nutrient explanations
+  foodSuggestions.ts     Age-banded foods, nutrient + allergen tagged
+  allergens.ts           Allergen option list
 lib/
   nutrition.ts           getNutritionNeeds() calculator
+  foods.ts               getFoodGuide() (age + allergy filtering)
   storage.ts             Local persistence (AsyncStorage)
-  utils.ts               Shared helpers (unit/date conversion)
-  theme.ts               Shared colour & shadow tokens
+  sampleData.ts          Example profiles for first-run/testing
+  utils.ts               Shared helpers (unit/date/age)
+  theme.ts               Colour, shadow & avatar tokens
   supabase.ts            Supabase client (future cloud sync)
 types/index.ts           Shared TypeScript types
 ```
