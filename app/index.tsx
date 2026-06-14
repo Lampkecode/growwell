@@ -8,7 +8,9 @@ import {
 } from 'react-native'
 import { useCallback, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
+import { Pressable } from 'react-native'
 import { getChildren } from '../lib/storage'
+import { addSampleChildren } from '../lib/sampleData'
 import { Child } from '../types'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
@@ -35,6 +37,11 @@ export default function HomeScreen() {
     setRefreshing(true)
     await load()
     setRefreshing(false)
+  }
+
+  async function loadSamples() {
+    await addSampleChildren()
+    await load()
   }
 
   if (loading) {
@@ -77,6 +84,9 @@ export default function HomeScreen() {
               Tap <Text style={styles.emptyBold}>＋ Add child</Text> to create your first profile and
               get personalised nutrition guidance.
             </Text>
+            <Pressable style={styles.sampleBtn} onPress={loadSamples}>
+              <Text style={styles.sampleBtnText}>Add example profiles</Text>
+            </Pressable>
           </View>
         }
       />
@@ -143,4 +153,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.primary,
   },
+  sampleBtn: {
+    marginTop: 24,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+  },
+  sampleBtnText: {
+    color: colors.primary,
+    fontSize: 15,
+    fontWeight: '700',
+  },
 })
+

@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
+import { Ionicons } from '@expo/vector-icons'
 import { useEffect, useState } from 'react'
 import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
@@ -113,10 +114,12 @@ export default function NutritionScreen() {
       </View>
 
       <Pressable style={styles.editBtn} onPress={() => router.push(`/edit-child/${id}`)}>
+        <Ionicons name="create-outline" size={18} color={colors.primary} />
         <Text style={styles.editBtnText}>Edit profile</Text>
       </Pressable>
 
       <Pressable style={styles.deleteBtn} onPress={handleDelete}>
+        <Ionicons name="trash-outline" size={16} color={colors.danger} />
         <Text style={styles.deleteBtnText}>Remove child profile</Text>
       </Pressable>
     </ScrollView>
@@ -220,12 +223,15 @@ const styles = StyleSheet.create({
   },
   editBtn: {
     marginTop: 20,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
     backgroundColor: colors.surface,
     borderRadius: 14,
     borderWidth: 1,
     borderColor: colors.border,
     paddingVertical: 14,
-    alignItems: 'center',
   },
   editBtnText: {
     color: colors.primary,
@@ -234,7 +240,10 @@ const styles = StyleSheet.create({
   },
   deleteBtn: {
     marginTop: 12,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
+    gap: 6,
     paddingVertical: 10,
   },
   deleteBtnText: {
