@@ -1,7 +1,10 @@
-import { Tabs } from 'expo-router'
+import { Tabs, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
+import { Pressable } from 'react-native'
 
 export default function TabsLayout() {
+  const router = useRouter()
+
   return (
     <Tabs
       screenOptions={{
@@ -23,6 +26,17 @@ export default function TabsLayout() {
           tabBarLabel: 'Home',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home-outline" size={size} color={color} />
+          ),
+          headerRight: () => (
+            <Pressable
+              onPress={() => router.push('/about')}
+              hitSlop={12}
+              style={{ marginRight: 16 }}
+              accessibilityRole="button"
+              accessibilityLabel="About and sources"
+            >
+              <Ionicons name="information-circle-outline" size={24} color="#2D6A4F" />
+            </Pressable>
           ),
         }}
       />
