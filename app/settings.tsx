@@ -3,19 +3,27 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import Segmented from '../components/Segmented'
-import { getSettings, updateSettings, WeightUnit, SortBy } from '../lib/settings'
+import {
+  getSettings,
+  updateSettings,
+  WeightUnit,
+  HeightUnit,
+  SortBy,
+} from '../lib/settings'
 import { clearAllChildren } from '../lib/storage'
 import { colors, shadow } from '../lib/theme'
 
 export default function SettingsScreen() {
   const router = useRouter()
   const [unit, setUnit] = useState<WeightUnit>('kg')
+  const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
 
   useFocusEffect(
     useCallback(() => {
       getSettings().then((s) => {
         setUnit(s.weightUnit)
+        setHeightUnit(s.heightUnit)
         setSortBy(s.sortBy)
       })
     }, [])
@@ -24,6 +32,11 @@ export default function SettingsScreen() {
   async function changeUnit(next: WeightUnit) {
     setUnit(next)
     await updateSettings({ weightUnit: next })
+  }
+
+  async function changeHeightUnit(next: HeightUnit) {
+    setHeightUnit(next)
+    await updateSettings({ heightUnit: next })
   }
 
   async function changeSort(next: SortBy) {
@@ -58,8 +71,21 @@ export default function SettingsScreen() {
           value={unit}
           onChange={changeUnit}
           options={[
-            { label: 'Kilograms (kg)', value: 'kg' },
             { label: 'Pounds (lbs)', value: 'lbs' },
+            { label: 'Kilograms (kg)', value: 'kg' },
+          ]}
+        />
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Default height unit</Text>
+        <Text style={styles.cardHint}>Used as the starting unit when adding a child.</Text>
+        <Segmented<HeightUnit>
+          value={heightUnit}
+          onChange={changeHeightUnit}
+          options={[
+            { label: 'Inches (in)', value: 'in' },
+            { label: 'Centimetres (cm)', value: 'cm' },
           ]}
         />
       </View>

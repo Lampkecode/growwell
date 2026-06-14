@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   KeyboardAvoidingView,
   Platform,
@@ -12,6 +12,7 @@ import {
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { addMeasurement } from '../../lib/storage'
+import { getSettings } from '../../lib/settings'
 import {
   lbsToKg,
   inchesToCm,
@@ -19,6 +20,7 @@ import {
   MIN_WEIGHT_KG,
   MAX_WEIGHT_KG,
 } from '../../lib/utils'
+import DoneAccessory, { INPUT_ACCESSORY_ID } from '../../components/DoneAccessory'
 import { colors } from '../../lib/theme'
 
 type WeightUnit = 'kg' | 'lbs'
@@ -35,6 +37,13 @@ export default function LogMeasurementScreen() {
   const [heightUnit, setHeightUnit] = useState<'cm' | 'in'>('cm')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    getSettings().then((s) => {
+      setUnit(s.weightUnit)
+      setHeightUnit(s.heightUnit)
+    })
+  }, [])
 
   function onDateChange(_event: DateTimePickerEvent, selected?: Date) {
     if (Platform.OS === 'android') setShowPicker(false)
@@ -120,6 +129,7 @@ export default function LogMeasurementScreen() {
             value={weightInput}
             onChangeText={setWeightInput}
             keyboardType="decimal-pad"
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
           />
           <View style={styles.unitToggle}>
             {(['kg', 'lbs'] as WeightUnit[]).map((u) => (
@@ -143,6 +153,7 @@ export default function LogMeasurementScreen() {
             value={heightInput}
             onChangeText={setHeightInput}
             keyboardType="decimal-pad"
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
           />
           <View style={styles.unitToggle}>
             {(['cm', 'in'] as const).map((u) => (
@@ -165,6 +176,7 @@ export default function LogMeasurementScreen() {
           <Text style={styles.buttonText}>{saving ? 'Saving…' : 'Save measurement'}</Text>
         </Pressable>
       </ScrollView>
+      <DoneAccessory />
     </KeyboardAvoidingView>
   )
 }

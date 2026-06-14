@@ -13,8 +13,8 @@ import { Ionicons } from '@expo/vector-icons'
 import { useEffect, useState } from 'react'
 import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
-import { bmi, formatWeight } from '../../lib/utils'
-import { getSettings, WeightUnit } from '../../lib/settings'
+import { bmi, formatWeight, formatHeight } from '../../lib/utils'
+import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import { getTip } from '../../lib/tips'
 import { getFocus } from '../../lib/focus'
 import { buildSummary } from '../../lib/summary'
@@ -48,6 +48,7 @@ export default function NutritionScreen() {
   const [needs, setNeeds] = useState<NutritionNeeds | null>(null)
   const [tip, setTip] = useState('')
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
+  const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -59,7 +60,10 @@ export default function NutritionScreen() {
       }
       setLoading(false)
     })
-    getSettings().then((s) => setWeightUnit(s.weightUnit))
+    getSettings().then((s) => {
+      setWeightUnit(s.weightUnit)
+      setHeightUnit(s.heightUnit)
+    })
   }, [id])
 
   async function handleShare() {
@@ -114,10 +118,21 @@ export default function NutritionScreen() {
           <Text style={styles.childAge}>{formatAge(child.birth_date)}</Text>
           <View style={styles.chips}>
             <Chip label={formatWeight(child.weight_kg, weightUnit)} />
-            {child.height_cm != null && <Chip label={`${child.height_cm} cm`} />}
+            {child.height_cm != null && (
+              <Chip label={formatHeight(child.height_cm, heightUnit)} />
+            )}
             <Chip label={child.sex === 'male' ? 'Boy' : 'Girl'} />
             <Chip label={ACTIVITY_LABEL[child.activity_level]} />
           </View>
+          {(() => {
+            const metric: string[] = []
+            if (weightUnit === 'lbs') metric.push(`${child.weight_kg} kg`)
+            if (heightUnit === 'in' && child.height_cm != null)
+              metric.push(`${child.height_cm} cm`)
+            return metric.length > 0 ? (
+              <Text style={styles.metric}>{metric.join(' · ')}</Text>
+            ) : null
+          })()}
         </View>
       </View>
 
@@ -285,6 +300,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
+  },
+  metric: {
+    fontSize: 12,
+    color: colors.textFaint,
+    marginTop: 6,
   },
   bmiCard: {
     flexDirection: 'row',

@@ -16,13 +16,17 @@ import { getChildById, updateChild } from '../../lib/storage'
 import {
   lbsToKg,
   inchesToCm,
+  kgToLbs,
+  cmToInches,
   dateToString,
   describeAge,
   MIN_WEIGHT_KG,
   MAX_WEIGHT_KG,
 } from '../../lib/utils'
+import { getSettings } from '../../lib/settings'
 import Segmented from '../../components/Segmented'
 import ChipToggleGroup from '../../components/ChipToggleGroup'
+import DoneAccessory, { INPUT_ACCESSORY_ID } from '../../components/DoneAccessory'
 import { ALLERGEN_OPTIONS } from '../../data/allergens'
 import { ActivityLevel, Allergen, Sex } from '../../types'
 
@@ -54,15 +58,28 @@ export default function EditChildScreen() {
   const [allergens, setAllergens] = useState<Allergen[]>([])
 
   useEffect(() => {
-    getChildById(id).then((child) => {
+    Promise.all([getChildById(id), getSettings()]).then(([child, s]) => {
       if (child) {
         setName(child.name)
         setDate(new Date(`${child.birth_date}T00:00:00`))
-        setWeightInput(String(child.weight_kg))
-        if (child.height_cm != null) setHeightInput(String(child.height_cm))
         setSex(child.sex)
         setActivity(child.activity_level)
         setAllergens(child.allergens)
+        // Show the stored kg/cm values in the parent's preferred units.
+        setUnit(s.weightUnit)
+        setWeightInput(
+          s.weightUnit === 'lbs'
+            ? String(kgToLbs(child.weight_kg))
+            : String(child.weight_kg)
+        )
+        setHeightUnit(s.heightUnit)
+        if (child.height_cm != null) {
+          setHeightInput(
+            s.heightUnit === 'in'
+              ? String(cmToInches(child.height_cm))
+              : String(child.height_cm)
+          )
+        }
       }
       setLoading(false)
     })
@@ -152,6 +169,7 @@ export default function EditChildScreen() {
           value={name}
           onChangeText={setName}
           autoCapitalize="words"
+          inputAccessoryViewID={INPUT_ACCESSORY_ID}
         />
 
         <Text style={styles.label}>Date of birth</Text>
@@ -207,6 +225,7 @@ export default function EditChildScreen() {
             value={weightInput}
             onChangeText={setWeightInput}
             keyboardType="decimal-pad"
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
           />
           <View style={styles.unitToggle}>
             {(['kg', 'lbs'] as WeightUnit[]).map((u) => (
@@ -230,6 +249,7 @@ export default function EditChildScreen() {
             value={heightInput}
             onChangeText={setHeightInput}
             keyboardType="decimal-pad"
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
           />
           <View style={styles.unitToggle}>
             {(['cm', 'in'] as const).map((u) => (
@@ -262,6 +282,7 @@ export default function EditChildScreen() {
           <Text style={styles.buttonText}>{saving ? 'Saving…' : 'Save changes'}</Text>
         </Pressable>
       </ScrollView>
+      <DoneAccessory />
     </KeyboardAvoidingView>
   )
 }

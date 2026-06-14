@@ -23,6 +23,7 @@ import {
 } from '../lib/utils'
 import Segmented from '../components/Segmented'
 import ChipToggleGroup from '../components/ChipToggleGroup'
+import DoneAccessory, { INPUT_ACCESSORY_ID } from '../components/DoneAccessory'
 import { ALLERGEN_OPTIONS } from '../data/allergens'
 import { ActivityLevel, Allergen, Sex } from '../types'
 import { colors } from '../lib/theme'
@@ -59,10 +60,13 @@ export default function AddChildScreen() {
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
 
-  // Start from the parent's preferred unit.
+  // Start from the parent's preferred units.
   useFocusEffect(
     useCallback(() => {
-      getSettings().then((s) => setUnit(s.weightUnit))
+      getSettings().then((s) => {
+        setUnit(s.weightUnit)
+        setHeightUnit(s.heightUnit)
+      })
     }, [])
   )
 
@@ -153,6 +157,7 @@ export default function AddChildScreen() {
           value={name}
           onChangeText={setName}
           autoCapitalize="words"
+          inputAccessoryViewID={INPUT_ACCESSORY_ID}
         />
 
         <Text style={styles.label}>Date of birth</Text>
@@ -210,6 +215,7 @@ export default function AddChildScreen() {
             value={weightInput}
             onChangeText={setWeightInput}
             keyboardType="decimal-pad"
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
           />
           <View style={styles.unitToggle}>
             {(['kg', 'lbs'] as WeightUnit[]).map((u) => (
@@ -233,6 +239,7 @@ export default function AddChildScreen() {
             value={heightInput}
             onChangeText={setHeightInput}
             keyboardType="decimal-pad"
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
           />
           <View style={styles.unitToggle}>
             {(['cm', 'in'] as const).map((u) => (
@@ -265,6 +272,7 @@ export default function AddChildScreen() {
           <Text style={styles.buttonText}>{loading ? 'Saving…' : 'Save child profile'}</Text>
         </Pressable>
       </ScrollView>
+      <DoneAccessory />
     </KeyboardAvoidingView>
   )
 }

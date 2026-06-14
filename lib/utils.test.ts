@@ -2,10 +2,12 @@ import {
   lbsToKg,
   kgToLbs,
   inchesToCm,
+  cmToInches,
   bmi,
   describeAge,
   dateToString,
   formatWeight,
+  formatHeight,
 } from './utils'
 
 describe('unit conversions', () => {
@@ -19,9 +21,17 @@ describe('unit conversions', () => {
   it('converts inches to centimetres', () => {
     expect(inchesToCm(10)).toBe(25.4)
   })
+  it('converts centimetres to inches', () => {
+    expect(cmToInches(2.54)).toBe(1)
+    expect(cmToInches(94)).toBe(37)
+  })
   it('formats weight in the preferred unit', () => {
     expect(formatWeight(10, 'kg')).toBe('10 kg')
     expect(formatWeight(10, 'lbs')).toBe('22 lbs')
+  })
+  it('formats height in the preferred unit', () => {
+    expect(formatHeight(94, 'cm')).toBe('94 cm')
+    expect(formatHeight(94, 'in')).toBe('37 in')
   })
 })
 
