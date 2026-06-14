@@ -6,10 +6,12 @@ parents. Ordered roughly by value-to-effort.
 ## ✅ Shipped
 - **Height + BMI** display (the *value*; percentile classification still pending — see below).
 - **Growth tracking over time** — dated measurement history with a trend chart.
-- **Food & meal suggestions per age** — nutrient-tagged, allergy-filtered foods plus a sample-day menu.
-- **Age-appropriate tips** and a **Settings** screen (units, data management).
+- **Food & meal suggestions per age** — nutrient-tagged, allergy-filtered foods, sample-day menu + portion guide.
+- **Expanded targets** — water, vitamin A/C, zinc, potassium, and daily limits.
+- **Nutrient focus**, age-appropriate **tips**, **hydration tracker**, **compare profiles**, **share summary**.
+- **Settings** (units, sorting, data management), first-run **welcome**, unit-aware display.
 
-## High value
+## High value (need verified source data — do NOT hand-type)
 
 ### 1. BMI-for-age / weight-for-age **percentiles**
 We show the BMI value; the missing piece is the clinical classification.
@@ -17,12 +19,16 @@ We show the BMI value; the missing piece is the clinical classification.
 - Classify BMI against **CDC BMI-for-age percentiles** (underweight `<5th`,
   healthy `5th–85th`, overweight `85th–95th`, obese `≥95th`); for under-2s use
   **WHO weight-for-length**.
-- ⚠️ Accuracy note: this requires the official **LMS reference tables** (CDC
-  for 2–20 yr, WHO for 0–5 yr). These must be imported from the source data,
-  **not hand-typed**, to stay accurate. Plan: bundle the CDC/WHO LMS CSVs and
-  compute z-scores/percentiles with the standard LMS formula.
+- ⚠️ Requires the official **LMS reference tables** (CDC 2–20 yr, WHO 0–5 yr),
+  imported from source CSVs, with z-scores via the standard LMS formula.
 - Plot measurements on the official **growth curves**, not just the bar trend.
 - Present sensitively (avoid alarming language; always defer to a clinician).
+
+### 2. Food-group servings (MyPlate / Dietary Guidelines pattern)
+- Show daily amounts per group (veg, fruit, grains, protein, dairy, oils) for
+  the child's calorie level — a practical complement to the nutrient targets.
+- ⚠️ Use the Dietary Guidelines **Healthy U.S.-Style Pattern** table (Appendix 3)
+  keyed by calorie level; import it rather than transcribing by hand.
 
 ## Medium value
 
