@@ -11,6 +11,7 @@ import {
   SortBy,
 } from '../lib/settings'
 import { clearAllChildren } from '../lib/storage'
+import { exportData, importData } from '../lib/backup'
 import { colors, shadow } from '../lib/theme'
 
 export default function SettingsScreen() {
@@ -42,6 +43,38 @@ export default function SettingsScreen() {
   async function changeSort(next: SortBy) {
     setSortBy(next)
     await updateSettings({ sortBy: next })
+  }
+
+  async function handleBackup() {
+    try {
+      await exportData()
+    } catch {
+      Alert.alert('Backup failed', 'Sorry, the backup could not be created.')
+    }
+  }
+
+  function handleRestore() {
+    Alert.alert(
+      'Restore from file',
+      'This replaces all current profiles with the contents of the backup file. Continue?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Choose file',
+          onPress: async () => {
+            try {
+              const count = await importData()
+              if (count >= 0) {
+                Alert.alert('Restored', `${count} profile${count === 1 ? '' : 's'} restored.`)
+                router.replace('/')
+              }
+            } catch {
+              Alert.alert('Restore failed', "That file isn't a valid KidNutri backup.")
+            }
+          },
+        },
+      ]
+    )
   }
 
   function confirmClear() {
@@ -104,6 +137,19 @@ export default function SettingsScreen() {
         />
       </View>
 
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Data</Text>
+        <Text style={styles.cardHint}>Save a backup file or restore from one.</Text>
+        <Pressable style={styles.dataRow} onPress={handleBackup}>
+          <Ionicons name="cloud-upload-outline" size={20} color={colors.primary} />
+          <Text style={styles.dataText}>Back up data</Text>
+        </Pressable>
+        <Pressable style={[styles.dataRow, styles.dataRowLast]} onPress={handleRestore}>
+          <Ionicons name="cloud-download-outline" size={20} color={colors.primary} />
+          <Text style={styles.dataText}>Restore from file</Text>
+        </Pressable>
+      </View>
+
       <Pressable style={styles.linkRow} onPress={() => router.push('/about')}>
         <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
         <Text style={styles.linkText}>About & data sources</Text>
@@ -143,6 +189,16 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   linkText: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
+  dataRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F4F2',
+  },
+  dataRowLast: { borderBottomWidth: 0, paddingBottom: 2 },
+  dataText: { fontSize: 15, fontWeight: '600', color: colors.text },
   dangerRow: {
     flexDirection: 'row',
     alignItems: 'center',

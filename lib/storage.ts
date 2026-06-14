@@ -16,7 +16,7 @@ type ChildInput = Pick<
 >
 
 // Backfill fields added in later versions so older saved profiles still load.
-function normalize(c: Partial<Child>): Child {
+export function normalizeChild(c: Partial<Child>): Child {
   return {
     sex: 'male',
     activity_level: 'moderate',
@@ -31,10 +31,15 @@ export async function getChildren(): Promise<Child[]> {
   if (!raw) return []
   try {
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? (parsed as Partial<Child>[]).map(normalize) : []
+    return Array.isArray(parsed) ? (parsed as Partial<Child>[]).map(normalizeChild) : []
   } catch {
     return []
   }
+}
+
+// Replace every stored profile (used when restoring a backup).
+export async function replaceAllChildren(children: Partial<Child>[]): Promise<void> {
+  await AsyncStorage.setItem(KEY, JSON.stringify(children.map(normalizeChild)))
 }
 
 export async function addChild(data: ChildInput): Promise<Child> {
