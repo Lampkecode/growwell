@@ -44,6 +44,10 @@ describe('getNutritionNeeds — 5-year-old boy, 18 kg, moderately active', () =>
     expect(n.calcium).toBe(1000)
     expect(n.iron).toBe(10)
     expect(n.vitaminD).toBe(600)
+    expect(n.vitaminA).toBe(400)
+    expect(n.vitaminC).toBe(25)
+    expect(n.zinc).toBe(5)
+    expect(n.potassium).toBe(2300)
     expect(n.fiber).toBe(25)
     expect(n.water).toBeCloseTo(1.7)
     expect(n.sodiumLimit).toBe(1500)
@@ -58,6 +62,8 @@ describe('getNutritionNeeds — 15-year-old girl, 55 kg, active', () => {
     expect(n.calories).toBe(2400)
     expect(n.protein).toBe(47) // 0.85 × 55
     expect(n.iron).toBe(15) // higher for menstruating teens
+    expect(n.vitaminC).toBe(65) // 75 for boys
+    expect(n.zinc).toBe(9) // 11 for boys
     expect(n.fiber).toBe(26)
     expect(n.water).toBeCloseTo(2.3)
     expect(n.sodiumLimit).toBe(2300)

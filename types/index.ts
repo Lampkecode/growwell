@@ -48,6 +48,10 @@ export interface NutritionNeeds {
   calcium: number // mg/day
   iron: number // mg/day
   vitaminD: number // IU/day
+  vitaminA: number // mcg RAE/day
+  vitaminC: number // mg/day
+  zinc: number // mg/day
+  potassium: number // mg/day
   // Daily limits (upper guidance)
   saturatedFatMax: number | null // g/day; null under age 2
   addedSugarMax: number | null // g/day; null under age 2 (avoid entirely)

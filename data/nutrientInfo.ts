@@ -50,6 +50,26 @@ export const NUTRIENT_INFO: Record<string, NutrientInfo> = {
     body: 'Helps the body absorb calcium for bone health and supports immunity. It is made by the skin in sunlight, so many children need a supplement — especially in winter.',
     sources: 'Oily fish, eggs, fortified foods.',
   },
+  'Vitamin A': {
+    title: 'Vitamin A',
+    body: 'Supports vision, growth, healthy skin, and the immune system.',
+    sources: 'Carrots, sweet potato, spinach, eggs, dairy.',
+  },
+  'Vitamin C': {
+    title: 'Vitamin C',
+    body: 'Supports the immune system, helps wounds heal, and boosts iron absorption from plant foods.',
+    sources: 'Citrus fruit, berries, peppers, broccoli, tomatoes.',
+  },
+  Zinc: {
+    title: 'Zinc',
+    body: 'Important for growth, immune function, and wound healing.',
+    sources: 'Meat, beans, nuts, seeds, wholegrains, dairy.',
+  },
+  Potassium: {
+    title: 'Potassium',
+    body: 'Helps regulate fluids and blood pressure and supports muscle and nerve function.',
+    sources: 'Bananas, potatoes, beans, leafy greens, yoghurt.',
+  },
   'Saturated fat': {
     title: 'Saturated fat',
     body: 'Eating too much over time can raise cholesterol. Aim to keep it below about 10% of daily calories for children aged 2 and over.',

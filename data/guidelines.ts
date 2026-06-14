@@ -2,6 +2,7 @@
 //   - https://www.ncbi.nlm.nih.gov/books/NBK545442/
 //   - https://ods.od.nih.gov/HealthInformation/nutrientrecommendations.aspx
 // Sodium limits: NASEM 2019 Chronic Disease Risk Reduction Intake (CDRR).
+// Potassium: NASEM 2019 Adequate Intake.
 // Saturated fat & added sugar limits: Dietary Guidelines for Americans 2020–2025
 //   (< 10% of total calories for ages 2+).
 // Calorie values: Dietary Guidelines for Americans 2020–2025, Estimated Energy
@@ -35,6 +36,10 @@ export interface AgeGroupGuideline {
   calcium: number // mg/day
   iron: MaybeBySex // mg/day
   vitaminD: number // IU/day
+  vitaminA: MaybeBySex // mcg RAE/day
+  vitaminC: MaybeBySex // mg/day
+  zinc: MaybeBySex // mg/day
+  potassium: MaybeBySex // mg/day
   sodiumLimit: number | null // mg/day (CDRR); null for infants < 1 yr
 }
 
@@ -51,6 +56,10 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     calcium: 200,
     iron: 0.27,
     vitaminD: 400,
+    vitaminA: 400,
+    vitaminC: 40,
+    zinc: 2,
+    potassium: 400,
     sodiumLimit: null,
   },
   {
@@ -65,6 +74,10 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     calcium: 260,
     iron: 11,
     vitaminD: 400,
+    vitaminA: 500,
+    vitaminC: 50,
+    zinc: 3,
+    potassium: 860,
     sodiumLimit: null,
   },
   {
@@ -79,6 +92,10 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     calcium: 700,
     iron: 7,
     vitaminD: 600,
+    vitaminA: 300,
+    vitaminC: 15,
+    zinc: 3,
+    potassium: 2000,
     sodiumLimit: 1200,
   },
   {
@@ -93,6 +110,10 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     calcium: 1000,
     iron: 10,
     vitaminD: 600,
+    vitaminA: 400,
+    vitaminC: 25,
+    zinc: 5,
+    potassium: 2300,
     sodiumLimit: 1500,
   },
   {
@@ -107,6 +128,10 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     calcium: 1300,
     iron: 8,
     vitaminD: 600,
+    vitaminA: 600,
+    vitaminC: 45,
+    zinc: 8,
+    potassium: { male: 2500, female: 2300 },
     sodiumLimit: 1800,
   },
   {
@@ -121,6 +146,10 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     calcium: 1300,
     iron: { male: 11, female: 15 },
     vitaminD: 600,
+    vitaminA: { male: 900, female: 700 },
+    vitaminC: { male: 75, female: 65 },
+    zinc: { male: 11, female: 9 },
+    potassium: { male: 3000, female: 2300 },
     sodiumLimit: 2300,
   },
 ]

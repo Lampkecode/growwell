@@ -45,6 +45,10 @@ function buildSections(n: NutritionNeeds): Section[] {
     { icon: '🦴', label: 'Calcium', value: String(n.calcium), unit: 'mg/day' },
     { icon: '🩸', label: 'Iron', value: String(n.iron), unit: 'mg/day' },
     { icon: '☀️', label: 'Vitamin D', value: String(n.vitaminD), unit: 'IU/day' },
+    { icon: '🥕', label: 'Vitamin A', value: String(n.vitaminA), unit: 'µg/day' },
+    { icon: '🍊', label: 'Vitamin C', value: String(n.vitaminC), unit: 'mg/day' },
+    { icon: '🥗', label: 'Zinc', value: String(n.zinc), unit: 'mg/day' },
+    { icon: '🍌', label: 'Potassium', value: String(n.potassium), unit: 'mg/day' },
   ]
 
   const limits: Row[] = [
