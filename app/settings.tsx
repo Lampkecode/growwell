@@ -1,5 +1,15 @@
 import { useCallback, useState } from 'react'
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import {
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from 'react-native'
+import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import Segmented from '../components/Segmented'
@@ -9,16 +19,43 @@ import {
   WeightUnit,
   HeightUnit,
   SortBy,
+  ReminderSettings,
 } from '../lib/settings'
+import { syncReminders } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
 import { exportData, importData } from '../lib/backup'
 import { colors, shadow } from '../lib/theme'
+
+const DEFAULT_REMINDERS: ReminderSettings = {
+  water: false,
+  waterTime: '10:00',
+  vitaminD: false,
+  vitaminDTime: '09:00',
+  weighIn: false,
+}
+
+function timeToDate(hhmm: string): Date {
+  const [h, m] = hhmm.split(':').map(Number)
+  const d = new Date()
+  d.setHours(h || 0, m || 0, 0, 0)
+  return d
+}
+
+function dateToTime(d: Date): string {
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+function displayTime(hhmm: string): string {
+  return timeToDate(hhmm).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+}
 
 export default function SettingsScreen() {
   const router = useRouter()
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
+  const [reminders, setReminders] = useState<ReminderSettings>(DEFAULT_REMINDERS)
+  const [picker, setPicker] = useState<'water' | 'vitaminD' | null>(null)
 
   useFocusEffect(
     useCallback(() => {
@@ -26,9 +63,36 @@ export default function SettingsScreen() {
         setUnit(s.weightUnit)
         setHeightUnit(s.heightUnit)
         setSortBy(s.sortBy)
+        setReminders(s.reminders)
       })
     }, [])
   )
+
+  async function applyReminders(next: ReminderSettings) {
+    setReminders(next)
+    await updateSettings({ reminders: next })
+    const ok = await syncReminders(next)
+    if (!ok) {
+      Alert.alert(
+        'Notifications off',
+        'Enable notifications for KidNutri in your device settings to receive reminders.'
+      )
+    }
+  }
+
+  function onTimeChange(which: 'water' | 'vitaminD') {
+    return (_e: DateTimePickerEvent, selected?: Date) => {
+      if (Platform.OS === 'android') setPicker(null)
+      if (selected) {
+        const time = dateToTime(selected)
+        applyReminders(
+          which === 'water'
+            ? { ...reminders, waterTime: time }
+            : { ...reminders, vitaminDTime: time }
+        )
+      }
+    }
+  }
 
   async function changeUnit(next: WeightUnit) {
     setUnit(next)
@@ -138,6 +202,68 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.card}>
+        <Text style={styles.cardTitle}>Reminders</Text>
+        <Text style={styles.cardHint}>Optional notifications. A development build may be needed for full reliability.</Text>
+
+        <View style={styles.remRow}>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Water reminder</Text>
+            {reminders.water && (
+              <Pressable onPress={() => setPicker('water')}>
+                <Text style={styles.remTime}>{displayTime(reminders.waterTime)}</Text>
+              </Pressable>
+            )}
+          </View>
+          <Switch
+            value={reminders.water}
+            onValueChange={(v) => applyReminders({ ...reminders, water: v })}
+            trackColor={{ true: colors.accent }}
+          />
+        </View>
+
+        <View style={styles.remRow}>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Vitamin D reminder</Text>
+            {reminders.vitaminD && (
+              <Pressable onPress={() => setPicker('vitaminD')}>
+                <Text style={styles.remTime}>{displayTime(reminders.vitaminDTime)}</Text>
+              </Pressable>
+            )}
+          </View>
+          <Switch
+            value={reminders.vitaminD}
+            onValueChange={(v) => applyReminders({ ...reminders, vitaminD: v })}
+            trackColor={{ true: colors.accent }}
+          />
+        </View>
+
+        <View style={[styles.remRow, styles.remRowLast]}>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Monthly weigh-in</Text>
+          </View>
+          <Switch
+            value={reminders.weighIn}
+            onValueChange={(v) => applyReminders({ ...reminders, weighIn: v })}
+            trackColor={{ true: colors.accent }}
+          />
+        </View>
+
+        {picker && (
+          <DateTimePicker
+            value={timeToDate(picker === 'water' ? reminders.waterTime : reminders.vitaminDTime)}
+            mode="time"
+            display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+            onChange={onTimeChange(picker)}
+          />
+        )}
+        {Platform.OS === 'ios' && picker && (
+          <Pressable style={styles.doneBtn} onPress={() => setPicker(null)}>
+            <Text style={styles.doneBtnText}>Done</Text>
+          </Pressable>
+        )}
+      </View>
+
+      <View style={styles.card}>
         <Text style={styles.cardTitle}>Data</Text>
         <Text style={styles.cardHint}>Save a backup file or restore from one.</Text>
         <Pressable style={styles.dataRow} onPress={handleBackup}>
@@ -199,6 +325,20 @@ const styles = StyleSheet.create({
   },
   dataRowLast: { borderBottomWidth: 0, paddingBottom: 2 },
   dataText: { fontSize: 15, fontWeight: '600', color: colors.text },
+  remRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F4F2',
+  },
+  remRowLast: { borderBottomWidth: 0 },
+  remLabelWrap: { flex: 1 },
+  remLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
+  remTime: { fontSize: 13, color: colors.primary, fontWeight: '600', marginTop: 2 },
+  doneBtn: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 4, marginTop: 4 },
+  doneBtnText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
   dangerRow: {
     flexDirection: 'row',
     alignItems: 'center',

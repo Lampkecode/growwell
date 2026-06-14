@@ -2,7 +2,18 @@ import { Stack, useRouter } from 'expo-router'
 import { Pressable, Text, View } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { Ionicons } from '@expo/vector-icons'
+import * as Notifications from 'expo-notifications'
 import { colors } from '../lib/theme'
+
+// Show reminders even while the app is foregrounded.
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+})
 
 const baseHeader = {
   headerStyle: { backgroundColor: colors.bg },

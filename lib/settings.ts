@@ -4,11 +4,20 @@ export type WeightUnit = 'kg' | 'lbs'
 export type HeightUnit = 'cm' | 'in'
 export type SortBy = 'recent' | 'name' | 'age'
 
+export interface ReminderSettings {
+  water: boolean
+  waterTime: string // 'HH:MM'
+  vitaminD: boolean
+  vitaminDTime: string // 'HH:MM'
+  weighIn: boolean
+}
+
 export interface Settings {
   weightUnit: WeightUnit
   heightUnit: HeightUnit
   sortBy: SortBy
   seenWelcome: boolean
+  reminders: ReminderSettings
 }
 
 const KEY = 'kidnutri_settings'
@@ -17,13 +26,25 @@ const DEFAULTS: Settings = {
   heightUnit: 'in',
   sortBy: 'recent',
   seenWelcome: false,
+  reminders: {
+    water: false,
+    waterTime: '10:00',
+    vitaminD: false,
+    vitaminDTime: '09:00',
+    weighIn: false,
+  },
 }
 
 export async function getSettings(): Promise<Settings> {
   const raw = await AsyncStorage.getItem(KEY)
   if (!raw) return DEFAULTS
   try {
-    return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Settings>) }
+    const parsed = JSON.parse(raw) as Partial<Settings>
+    return {
+      ...DEFAULTS,
+      ...parsed,
+      reminders: { ...DEFAULTS.reminders, ...(parsed.reminders ?? {}) },
+    }
   } catch {
     return DEFAULTS
   }

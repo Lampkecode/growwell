@@ -14,6 +14,13 @@ const settings: Settings = {
   heightUnit: 'in',
   sortBy: 'recent',
   seenWelcome: true,
+  reminders: {
+    water: false,
+    waterTime: '10:00',
+    vitaminD: false,
+    vitaminDTime: '09:00',
+    weighIn: false,
+  },
 }
 
 const child: Child = {
