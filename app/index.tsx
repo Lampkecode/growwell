@@ -135,6 +135,11 @@ export default function HomeScreen() {
                 <Text style={styles.headerHint}>
                   Tap a child for their targets · long-press for quick options.
                 </Text>
+                {children.length >= 2 && (
+                  <Pressable style={styles.compareBtn} onPress={() => router.push('/compare')}>
+                    <Text style={styles.compareBtnText}>⇄ Compare profiles</Text>
+                  </Pressable>
+                )}
               </View>
             )}
           </View>
@@ -208,6 +213,21 @@ const styles = StyleSheet.create({
   header: {
     marginBottom: 4,
     paddingBottom: 12,
+  },
+  compareBtn: {
+    alignSelf: 'flex-start',
+    marginTop: 12,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+  },
+  compareBtnText: {
+    color: colors.primary,
+    fontSize: 14,
+    fontWeight: '700',
   },
   headerTitle: {
     fontSize: 22,

@@ -115,6 +115,15 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="compare"
+          options={{
+            headerShown: true,
+            title: 'Compare Profiles',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
           name="log-measurement/[id]"
           options={{
             headerShown: true,
