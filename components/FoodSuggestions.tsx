@@ -12,14 +12,15 @@ function allergenLabel(a: Allergen): string {
 interface Props {
   birthDate: string
   allergens: Allergen[]
+  hideHeading?: boolean
 }
 
-export default function FoodSuggestions({ birthDate, allergens }: Props) {
+export default function FoodSuggestions({ birthDate, allergens, hideHeading }: Props) {
   const guide = getFoodGuide(birthDate, allergens)
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.heading}>Suggested foods</Text>
+      {!hideHeading && <Text style={styles.heading}>Suggested foods</Text>}
 
       {allergens.length > 0 && (
         <View style={styles.allergyRow}>

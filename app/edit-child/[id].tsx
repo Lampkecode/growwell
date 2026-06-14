@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -10,9 +11,10 @@ import {
   View,
 } from 'react-native'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
+import { Ionicons } from '@expo/vector-icons'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
-import { getChildById, updateChild } from '../../lib/storage'
+import { getChildById, updateChild, deleteChild } from '../../lib/storage'
 import {
   lbsToKg,
   inchesToCm,
@@ -143,6 +145,20 @@ export default function EditChildScreen() {
     })
     setSaving(false)
     router.back()
+  }
+
+  function confirmRemove() {
+    Alert.alert('Remove profile', `Permanently remove ${name || 'this child'}?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: async () => {
+          await deleteChild(id)
+          router.replace('/')
+        },
+      },
+    ])
   }
 
   if (loading) {
@@ -281,6 +297,11 @@ export default function EditChildScreen() {
         >
           <Text style={styles.buttonText}>{saving ? 'Saving…' : 'Save changes'}</Text>
         </Pressable>
+
+        <Pressable style={styles.removeBtn} onPress={confirmRemove}>
+          <Ionicons name="trash-outline" size={16} color="#D64045" />
+          <Text style={styles.removeText}>Remove profile</Text>
+        </Pressable>
       </ScrollView>
       <DoneAccessory />
     </KeyboardAvoidingView>
@@ -300,6 +321,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   label: { fontSize: 14, fontWeight: '600', color: '#2D6A4F', marginBottom: 6, marginTop: 4 },
+  removeBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 14,
+    marginTop: 14,
+  },
+  removeText: { color: '#D64045', fontSize: 14, fontWeight: '600' },
   help: { fontSize: 13, color: '#5A7368', marginTop: -12, marginBottom: 20 },
   subHelp: { fontSize: 13, color: '#5A7368', marginBottom: 10 },
   input: {
