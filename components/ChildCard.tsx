@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { Child } from '../types'
 import { ageInMonths } from '../lib/nutrition'
-import { colors, shadow } from '../lib/theme'
+import { avatarColors, colors, shadow } from '../lib/theme'
 import Chip from './Chip'
 
 function formatAge(birthDate: string): string {
@@ -21,11 +21,14 @@ interface Props {
 
 export default function ChildCard({ child, onPress }: Props) {
   const sexLabel = child.sex === 'male' ? 'Boy' : 'Girl'
+  const av = avatarColors(child.name)
 
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
-      <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{child.name.charAt(0).toUpperCase()}</Text>
+      <View style={[styles.avatar, { backgroundColor: av.bg }]}>
+        <Text style={[styles.avatarText, { color: av.fg }]}>
+          {child.name.charAt(0).toUpperCase()}
+        </Text>
       </View>
       <View style={styles.info}>
         <Text style={styles.name}>{child.name}</Text>

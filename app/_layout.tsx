@@ -1,42 +1,83 @@
-import { Stack } from 'expo-router'
+import { Stack, useRouter } from 'expo-router'
+import { Pressable, Text } from 'react-native'
+import { StatusBar } from 'expo-status-bar'
+import { Ionicons } from '@expo/vector-icons'
+import { colors } from '../lib/theme'
+
+const baseHeader = {
+  headerStyle: { backgroundColor: colors.bg },
+  headerTintColor: colors.primary,
+  headerTitleStyle: { fontWeight: '700' as const },
+  headerShadowVisible: false,
+}
 
 export default function RootLayout() {
+  const router = useRouter()
+
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen
-        name="nutrition/[id]"
-        options={{
-          headerShown: true,
-          title: 'Nutrition Guide',
-          headerBackTitle: 'Home',
-          headerStyle: { backgroundColor: '#F4FAF6' },
-          headerTintColor: '#2D6A4F',
-          headerTitleStyle: { fontWeight: '700' },
-        }}
-      />
-      <Stack.Screen
-        name="edit-child/[id]"
-        options={{
-          headerShown: true,
-          title: 'Edit Profile',
-          headerBackTitle: 'Back',
-          headerStyle: { backgroundColor: '#F4FAF6' },
-          headerTintColor: '#2D6A4F',
-          headerTitleStyle: { fontWeight: '700' },
-        }}
-      />
-      <Stack.Screen
-        name="about"
-        options={{
-          headerShown: true,
-          title: 'About & Sources',
-          headerBackTitle: 'Back',
-          headerStyle: { backgroundColor: '#F4FAF6' },
-          headerTintColor: '#2D6A4F',
-          headerTitleStyle: { fontWeight: '700' },
-        }}
-      />
-    </Stack>
+    <>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen
+          name="index"
+          options={{
+            headerShown: true,
+            title: 'KidNutri',
+            ...baseHeader,
+            headerRight: () => (
+              <Pressable
+                onPress={() => router.push('/about')}
+                hitSlop={12}
+                accessibilityRole="button"
+                accessibilityLabel="About and sources"
+              >
+                <Ionicons name="information-circle-outline" size={24} color={colors.primary} />
+              </Pressable>
+            ),
+          }}
+        />
+        <Stack.Screen
+          name="add-child"
+          options={{
+            headerShown: true,
+            presentation: 'modal',
+            title: 'Add Child',
+            ...baseHeader,
+            headerLeft: () => (
+              <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button">
+                <Text style={{ color: colors.primary, fontSize: 16, fontWeight: '600' }}>Cancel</Text>
+              </Pressable>
+            ),
+          }}
+        />
+        <Stack.Screen
+          name="nutrition/[id]"
+          options={{
+            headerShown: true,
+            title: 'Nutrition Guide',
+            headerBackTitle: 'Home',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
+          name="edit-child/[id]"
+          options={{
+            headerShown: true,
+            title: 'Edit Profile',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
+          name="about"
+          options={{
+            headerShown: true,
+            title: 'About & Sources',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+      </Stack>
+    </>
   )
 }

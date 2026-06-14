@@ -11,18 +11,19 @@ import {
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import { addChild } from '../../lib/storage'
+import { addChild } from '../lib/storage'
 import {
   lbsToKg,
   dateToString,
   describeAge,
   MIN_WEIGHT_KG,
   MAX_WEIGHT_KG,
-} from '../../lib/utils'
-import Segmented from '../../components/Segmented'
-import ChipToggleGroup from '../../components/ChipToggleGroup'
-import { ALLERGEN_OPTIONS } from '../../data/allergens'
-import { ActivityLevel, Allergen, Sex } from '../../types'
+} from '../lib/utils'
+import Segmented from '../components/Segmented'
+import ChipToggleGroup from '../components/ChipToggleGroup'
+import { ALLERGEN_OPTIONS } from '../data/allergens'
+import { ActivityLevel, Allergen, Sex } from '../types'
+import { colors } from '../lib/theme'
 
 type WeightUnit = 'kg' | 'lbs'
 
@@ -103,15 +104,7 @@ export default function AddChildScreen() {
       allergens,
     })
     setLoading(false)
-
-    setName('')
-    setDate(defaultBirthDate())
-    setDateChosen(false)
-    setWeightInput('')
-    setSex('male')
-    setActivity('moderate')
-    setAllergens([])
-    router.replace('/(tabs)')
+    router.back()
   }
 
   return (
@@ -130,7 +123,7 @@ export default function AddChildScreen() {
         <TextInput
           style={styles.input}
           placeholder="e.g. Emma"
-          placeholderTextColor="#A0B5AC"
+          placeholderTextColor={colors.placeholder}
           value={name}
           onChangeText={setName}
           autoCapitalize="words"
@@ -187,7 +180,7 @@ export default function AddChildScreen() {
           <TextInput
             style={[styles.input, styles.weightInput]}
             placeholder={unit === 'kg' ? 'e.g. 12.5' : 'e.g. 27.6'}
-            placeholderTextColor="#A0B5AC"
+            placeholderTextColor={colors.placeholder}
             value={weightInput}
             onChangeText={setWeightInput}
             keyboardType="decimal-pad"
@@ -228,61 +221,61 @@ export default function AddChildScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4FAF6' },
+  container: { flex: 1, backgroundColor: colors.bg },
   inner: { padding: 24, paddingBottom: 48 },
-  lead: { fontSize: 15, color: '#5A7368', lineHeight: 22, marginBottom: 24 },
+  lead: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 24 },
   error: {
-    backgroundColor: '#FDE8E8',
-    color: '#D64045',
+    backgroundColor: colors.dangerSoft,
+    color: colors.danger,
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
     fontSize: 14,
   },
-  label: { fontSize: 14, fontWeight: '600', color: '#2D6A4F', marginBottom: 6, marginTop: 4 },
-  help: { fontSize: 13, color: '#5A7368', marginTop: -12, marginBottom: 20 },
-  subHelp: { fontSize: 13, color: '#5A7368', marginBottom: 10 },
+  label: { fontSize: 14, fontWeight: '600', color: colors.primary, marginBottom: 6, marginTop: 4 },
+  help: { fontSize: 13, color: colors.textMuted, marginTop: -12, marginBottom: 20 },
+  subHelp: { fontSize: 13, color: colors.textMuted, marginBottom: 10 },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: '#1B2A24',
+    color: colors.text,
     marginBottom: 20,
   },
   dateButton: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginBottom: 8,
   },
-  dateButtonText: { fontSize: 16, color: '#1B2A24' },
-  datePlaceholder: { fontSize: 16, color: '#A0B5AC' },
-  ageHint: { fontSize: 13, color: '#2D6A4F', fontWeight: '600', marginBottom: 12 },
+  dateButtonText: { fontSize: 16, color: colors.text },
+  datePlaceholder: { fontSize: 16, color: colors.placeholder },
+  ageHint: { fontSize: 13, color: colors.primary, fontWeight: '600', marginBottom: 12 },
   doneBtn: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 4, marginBottom: 12 },
-  doneBtnText: { color: '#2D6A4F', fontWeight: '700', fontSize: 15 },
+  doneBtnText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
   weightRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20 },
   weightInput: { flex: 1, marginBottom: 0 },
   unitToggle: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   unitBtn: { paddingHorizontal: 16, paddingVertical: 14 },
-  unitBtnActive: { backgroundColor: '#2D6A4F' },
-  unitText: { fontSize: 15, fontWeight: '600', color: '#5A7368' },
+  unitBtnActive: { backgroundColor: colors.primary },
+  unitText: { fontSize: 15, fontWeight: '600', color: colors.textMuted },
   unitTextActive: { color: '#FFFFFF' },
   button: {
-    backgroundColor: '#2D6A4F',
+    backgroundColor: colors.primary,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',

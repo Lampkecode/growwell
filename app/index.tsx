@@ -8,10 +8,11 @@ import {
 } from 'react-native'
 import { useCallback, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
-import { getChildren } from '../../lib/storage'
-import { Child } from '../../types'
-import ChildCard from '../../components/ChildCard'
-import { colors } from '../../lib/theme'
+import { getChildren } from '../lib/storage'
+import { Child } from '../types'
+import ChildCard from '../components/ChildCard'
+import Fab from '../components/Fab'
+import { colors } from '../lib/theme'
 
 export default function HomeScreen() {
   const [children, setChildren] = useState<Child[]>([])
@@ -62,9 +63,9 @@ export default function HomeScreen() {
           hasChildren ? (
             <View style={styles.header}>
               <Text style={styles.headerTitle}>
-                {children.length} {children.length === 1 ? 'child' : 'children'}
+                {children.length} {children.length === 1 ? 'profile' : 'profiles'}
               </Text>
-              <Text style={styles.headerHint}>Tap a profile to see daily nutrition targets.</Text>
+              <Text style={styles.headerHint}>Tap a child to see their daily nutrition targets.</Text>
             </View>
           ) : null
         }
@@ -73,12 +74,13 @@ export default function HomeScreen() {
             <Text style={styles.emptyEmoji}>👶</Text>
             <Text style={styles.emptyTitle}>No children yet</Text>
             <Text style={styles.emptyText}>
-              Tap the <Text style={styles.emptyBold}>Add</Text> tab below to create your first child
-              profile and get personalised nutrition guidance.
+              Tap <Text style={styles.emptyBold}>＋ Add child</Text> to create your first profile and
+              get personalised nutrition guidance.
             </Text>
           </View>
         }
       />
+      <Fab label="Add child" onPress={() => router.push('/add-child')} />
     </View>
   )
 }
@@ -96,7 +98,7 @@ const styles = StyleSheet.create({
   },
   list: {
     padding: 20,
-    paddingBottom: 40,
+    paddingBottom: 110,
     flexGrow: 1,
   },
   header: {
@@ -118,6 +120,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingTop: 60,
+    paddingBottom: 80,
   },
   emptyEmoji: {
     fontSize: 64,

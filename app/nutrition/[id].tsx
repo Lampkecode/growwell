@@ -15,7 +15,7 @@ import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
 import Chip from '../../components/Chip'
-import { colors, shadow } from '../../lib/theme'
+import { avatarColors, colors, shadow } from '../../lib/theme'
 
 function formatAge(birthDate: string): string {
   const months = ageInMonths(birthDate)
@@ -83,8 +83,10 @@ export default function NutritionScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.childHeader}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{child.name.charAt(0).toUpperCase()}</Text>
+        <View style={[styles.avatar, { backgroundColor: avatarColors(child.name).bg }]}>
+          <Text style={[styles.avatarText, { color: avatarColors(child.name).fg }]}>
+            {child.name.charAt(0).toUpperCase()}
+          </Text>
         </View>
         <View style={styles.headerInfo}>
           <Text style={styles.childName}>{child.name}</Text>
@@ -95,6 +97,12 @@ export default function NutritionScreen() {
             <Chip label={ACTIVITY_LABEL[child.activity_level]} />
           </View>
         </View>
+      </View>
+
+      <View style={styles.hero}>
+        <Text style={styles.heroValue}>{needs.calories.toLocaleString()}</Text>
+        <Text style={styles.heroUnit}>kcal / day</Text>
+        <Text style={styles.heroCaption}>Estimated daily energy need</Text>
       </View>
 
       <Text style={styles.sectionTitle}>Daily Nutrition Targets</Text>
@@ -175,6 +183,31 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
+  },
+  hero: {
+    backgroundColor: colors.primary,
+    borderRadius: 18,
+    paddingVertical: 22,
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  heroValue: {
+    fontSize: 44,
+    fontWeight: '800',
+    color: '#FFFFFF',
+    lineHeight: 48,
+  },
+  heroUnit: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: colors.primarySoft,
+    marginTop: 2,
+  },
+  heroCaption: {
+    fontSize: 13,
+    color: colors.primarySofter,
+    marginTop: 8,
+    opacity: 0.85,
   },
   sectionTitle: {
     fontSize: 17,
