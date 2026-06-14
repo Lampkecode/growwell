@@ -1,6 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { useState } from 'react'
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native'
 import { NutritionNeeds } from '../types'
 import { colors, shadow } from '../lib/theme'
+import { NUTRIENT_INFO } from '../data/nutrientInfo'
 
 interface Row {
   icon: string
@@ -59,14 +61,7 @@ function buildSections(n: NutritionNeeds): Section[] {
       unit: n.addedSugarMax != null ? 'g/day' : 'under age 2',
     },
     ...(n.sodiumLimit != null
-      ? [
-          {
-            icon: '🧂',
-            label: 'Sodium',
-            value: `< ${n.sodiumLimit}`,
-            unit: 'mg/day',
-          },
-        ]
+      ? [{ icon: '🧂', label: 'Sodium', value: `< ${n.sodiumLimit}`, unit: 'mg/day' }]
       : []),
   ]
 
@@ -83,6 +78,8 @@ interface Props {
 
 export default function NutritionPanel({ needs }: Props) {
   const sections = buildSections(needs)
+  const [selected, setSelected] = useState<string | null>(null)
+  const info = selected ? NUTRIENT_INFO[selected] : null
 
   return (
     <View>
@@ -94,9 +91,12 @@ export default function NutritionPanel({ needs }: Props) {
         <View key={section.title} style={styles.card}>
           <Text style={styles.sectionTitle}>{section.title}</Text>
           {section.rows.map((row, i) => (
-            <View
+            <Pressable
               key={row.label}
               style={[styles.row, i === section.rows.length - 1 && styles.rowLast]}
+              onPress={() => NUTRIENT_INFO[row.label] && setSelected(row.label)}
+              accessibilityRole="button"
+              accessibilityLabel={`${row.label}: ${row.value} ${row.unit}. Tap to learn more.`}
             >
               <Text style={styles.icon}>{row.icon}</Text>
               <View style={styles.rowLeft}>
@@ -107,16 +107,45 @@ export default function NutritionPanel({ needs }: Props) {
                 <Text style={styles.value}>{row.value}</Text>
                 {!!row.unit && <Text style={styles.unit}>{row.unit}</Text>}
               </View>
-            </View>
+              <Text style={styles.infoMark}>ⓘ</Text>
+            </Pressable>
           ))}
         </View>
       ))}
 
       <Text style={styles.disclaimer}>
-        Based on the National Academies Dietary Reference Intakes and the
-        Dietary Guidelines for Americans. These are general estimates — always
-        consult a paediatrician for personalised advice.
+        Tap any nutrient to learn what it does. Based on the National Academies
+        Dietary Reference Intakes and the Dietary Guidelines for Americans —
+        general estimates only. Always consult a paediatrician for personalised
+        advice.
       </Text>
+
+      <Modal
+        visible={info != null}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setSelected(null)}
+      >
+        <Pressable style={styles.backdrop} onPress={() => setSelected(null)}>
+          <Pressable style={styles.sheet} onPress={() => {}}>
+            {info && (
+              <>
+                <Text style={styles.sheetTitle}>{info.title}</Text>
+                <Text style={styles.sheetBody}>{info.body}</Text>
+                {info.sources && (
+                  <View style={styles.sourcesBox}>
+                    <Text style={styles.sourcesLabel}>Good sources</Text>
+                    <Text style={styles.sourcesText}>{info.sources}</Text>
+                  </View>
+                )}
+                <Pressable style={styles.closeBtn} onPress={() => setSelected(null)}>
+                  <Text style={styles.closeBtnText}>Got it</Text>
+                </Pressable>
+              </>
+            )}
+          </Pressable>
+        </Pressable>
+      </Modal>
     </View>
   )
 }
@@ -130,11 +159,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     marginBottom: 14,
   },
-  badgeText: {
-    color: colors.primary,
-    fontSize: 13,
-    fontWeight: '600',
-  },
+  badgeText: { color: colors.primary, fontSize: 13, fontWeight: '600' },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
@@ -157,40 +182,15 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#F0F4F2',
   },
-  rowLast: {
-    borderBottomWidth: 0,
-    paddingBottom: 2,
-  },
-  icon: {
-    fontSize: 20,
-    width: 30,
-  },
-  rowLeft: {
-    flex: 1,
-  },
-  label: {
-    fontSize: 15,
-    color: colors.text,
-    fontWeight: '500',
-  },
-  note: {
-    fontSize: 12,
-    color: colors.textMuted,
-    marginTop: 1,
-  },
-  rowRight: {
-    alignItems: 'flex-end',
-  },
-  value: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: colors.primary,
-  },
-  unit: {
-    fontSize: 12,
-    color: colors.textMuted,
-    marginTop: 1,
-  },
+  rowLast: { borderBottomWidth: 0, paddingBottom: 2 },
+  icon: { fontSize: 20, width: 30 },
+  rowLeft: { flex: 1 },
+  label: { fontSize: 15, color: colors.text, fontWeight: '500' },
+  note: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
+  rowRight: { alignItems: 'flex-end' },
+  value: { fontSize: 16, fontWeight: '700', color: colors.primary },
+  unit: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
+  infoMark: { fontSize: 13, color: colors.placeholder, marginLeft: 10 },
   disclaimer: {
     marginTop: 2,
     fontSize: 12,
@@ -198,4 +198,50 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     fontStyle: 'italic',
   },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(27, 42, 36, 0.45)',
+    justifyContent: 'flex-end',
+  },
+  sheet: {
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+    padding: 24,
+    paddingBottom: 34,
+  },
+  sheetTitle: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: colors.text,
+    marginBottom: 10,
+  },
+  sheetBody: {
+    fontSize: 15,
+    color: colors.textMuted,
+    lineHeight: 22,
+  },
+  sourcesBox: {
+    backgroundColor: colors.primarySofter,
+    borderRadius: 12,
+    padding: 14,
+    marginTop: 16,
+  },
+  sourcesLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.primary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 4,
+  },
+  sourcesText: { fontSize: 14, color: colors.text, lineHeight: 20 },
+  closeBtn: {
+    backgroundColor: colors.primary,
+    borderRadius: 14,
+    paddingVertical: 15,
+    alignItems: 'center',
+    marginTop: 22,
+  },
+  closeBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
 })
