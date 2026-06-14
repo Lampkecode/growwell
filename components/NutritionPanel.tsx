@@ -37,7 +37,7 @@ function buildSections(n: NutritionNeeds): Section[] {
       label: 'Water',
       value: n.water.toFixed(1),
       unit: 'L/day',
-      note: 'total, incl. from food',
+      note: `≈ ${Math.round(n.water / 0.236)} cups · incl. from food`,
     },
   ]
 

@@ -31,6 +31,9 @@ export default function ChildCard({ child, onPress, onLongPress }: Props) {
       onLongPress={onLongPress}
       delayLongPress={250}
       activeOpacity={0.85}
+      accessibilityRole="button"
+      accessibilityLabel={`${child.name}, ${formatAge(child.birth_date)}, ${child.weight_kg} kilograms, ${sexLabel}`}
+      accessibilityHint="Opens daily nutrition targets. Long-press for options."
     >
       <View style={[styles.avatar, { backgroundColor: av.bg }]}>
         <Text style={[styles.avatarText, { color: av.fg }]}>
