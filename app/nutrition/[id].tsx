@@ -19,6 +19,7 @@ import { buildSummary } from '../../lib/summary'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
+import WaterTracker from '../../components/WaterTracker'
 import Chip from '../../components/Chip'
 import { avatarColors, colors, shadow } from '../../lib/theme'
 
@@ -139,6 +140,13 @@ export default function NutritionScreen() {
           <Text style={styles.tipIcon}>💡</Text>
           <Text style={styles.tipText}>{tip}</Text>
         </View>
+      )}
+
+      {ageInMonths(child.birth_date) >= 12 && (
+        <WaterTracker
+          childId={child.id}
+          targetCups={Math.round(needs.water / 0.236)}
+        />
       )}
 
       <Text style={styles.sectionTitle}>Daily Nutrition Targets</Text>
