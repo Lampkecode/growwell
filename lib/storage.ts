@@ -5,7 +5,13 @@ const KEY = 'kidnutri_children'
 
 type ChildInput = Pick<
   Child,
-  'name' | 'birth_date' | 'weight_kg' | 'sex' | 'activity_level' | 'allergens'
+  | 'name'
+  | 'birth_date'
+  | 'weight_kg'
+  | 'height_cm'
+  | 'sex'
+  | 'activity_level'
+  | 'allergens'
 >
 
 // Backfill fields added in later versions so older saved profiles still load.

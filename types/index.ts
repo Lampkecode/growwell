@@ -19,6 +19,7 @@ export interface Child {
   name: string
   birth_date: string
   weight_kg: number
+  height_cm?: number
   sex: Sex
   activity_level: ActivityLevel
   allergens: Allergen[]

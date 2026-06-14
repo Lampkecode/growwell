@@ -2,6 +2,16 @@ export function lbsToKg(lbs: number): number {
   return Math.round(lbs * 0.45359237 * 100) / 100
 }
 
+export function inchesToCm(inches: number): number {
+  return Math.round(inches * 2.54 * 10) / 10
+}
+
+// Body Mass Index (kg/m²), rounded to one decimal.
+export function bmi(weightKg: number, heightCm: number): number {
+  const m = heightCm / 100
+  return Math.round((weightKg / (m * m)) * 10) / 10
+}
+
 export function dateToString(date: Date): string {
   const y = date.getFullYear()
   const m = String(date.getMonth() + 1).padStart(2, '0')

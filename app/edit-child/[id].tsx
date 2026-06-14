@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react'
 import { getChildById, updateChild } from '../../lib/storage'
 import {
   lbsToKg,
+  inchesToCm,
   dateToString,
   describeAge,
   MIN_WEIGHT_KG,
@@ -46,6 +47,8 @@ export default function EditChildScreen() {
   const [showPicker, setShowPicker] = useState(false)
   const [weightInput, setWeightInput] = useState('')
   const [unit, setUnit] = useState<WeightUnit>('kg')
+  const [heightInput, setHeightInput] = useState('')
+  const [heightUnit, setHeightUnit] = useState<'cm' | 'in'>('cm')
   const [sex, setSex] = useState<Sex>('male')
   const [activity, setActivity] = useState<ActivityLevel>('moderate')
   const [allergens, setAllergens] = useState<Allergen[]>([])
@@ -56,6 +59,7 @@ export default function EditChildScreen() {
         setName(child.name)
         setDate(new Date(`${child.birth_date}T00:00:00`))
         setWeightInput(String(child.weight_kg))
+        if (child.height_cm != null) setHeightInput(String(child.height_cm))
         setSex(child.sex)
         setActivity(child.activity_level)
         setAllergens(child.allergens)
@@ -96,11 +100,26 @@ export default function EditChildScreen() {
       return
     }
 
+    let height_cm: number | undefined
+    if (heightInput.trim()) {
+      const rawHeight = parseFloat(heightInput)
+      if (isNaN(rawHeight) || rawHeight <= 0) {
+        setError('Please enter a valid height, or leave it blank.')
+        return
+      }
+      height_cm = heightUnit === 'in' ? inchesToCm(rawHeight) : Math.round(rawHeight * 10) / 10
+      if (height_cm < 30 || height_cm > 220) {
+        setError('That height looks off — please double-check it.')
+        return
+      }
+    }
+
     setSaving(true)
     await updateChild(id, {
       name: name.trim(),
       birth_date: dateToString(date),
       weight_kg: weightKg,
+      height_cm,
       sex,
       activity_level: activity,
       allergens,
@@ -197,6 +216,29 @@ export default function EditChildScreen() {
                 onPress={() => setUnit(u)}
               >
                 <Text style={[styles.unitText, unit === u && styles.unitTextActive]}>{u}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+
+        <Text style={styles.label}>Height (optional)</Text>
+        <View style={styles.weightRow}>
+          <TextInput
+            style={[styles.input, styles.weightInput]}
+            placeholder={heightUnit === 'cm' ? 'e.g. 95' : 'e.g. 37'}
+            placeholderTextColor="#A0B5AC"
+            value={heightInput}
+            onChangeText={setHeightInput}
+            keyboardType="decimal-pad"
+          />
+          <View style={styles.unitToggle}>
+            {(['cm', 'in'] as const).map((u) => (
+              <Pressable
+                key={u}
+                style={[styles.unitBtn, heightUnit === u && styles.unitBtnActive]}
+                onPress={() => setHeightUnit(u)}
+              >
+                <Text style={[styles.unitText, heightUnit === u && styles.unitTextActive]}>{u}</Text>
               </Pressable>
             ))}
           </View>

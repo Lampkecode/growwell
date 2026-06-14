@@ -12,6 +12,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useEffect, useState } from 'react'
 import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
+import { bmi } from '../../lib/utils'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
@@ -94,11 +95,24 @@ export default function NutritionScreen() {
           <Text style={styles.childAge}>{formatAge(child.birth_date)}</Text>
           <View style={styles.chips}>
             <Chip label={`${child.weight_kg} kg`} />
+            {child.height_cm != null && <Chip label={`${child.height_cm} cm`} />}
             <Chip label={child.sex === 'male' ? 'Boy' : 'Girl'} />
             <Chip label={ACTIVITY_LABEL[child.activity_level]} />
           </View>
         </View>
       </View>
+
+      {child.height_cm != null && (
+        <View style={styles.bmiCard}>
+          <View>
+            <Text style={styles.bmiLabel}>Body Mass Index</Text>
+            <Text style={styles.bmiNote}>
+              For children, a doctor reads BMI against age &amp; sex growth charts.
+            </Text>
+          </View>
+          <Text style={styles.bmiValue}>{bmi(child.weight_kg, child.height_cm)}</Text>
+        </View>
+      )}
 
       <View style={styles.hero}>
         <Text style={styles.heroValue}>{needs.calories.toLocaleString()}</Text>
@@ -187,6 +201,19 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 6,
   },
+  bmiCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 20,
+    ...shadow,
+  },
+  bmiLabel: { fontSize: 15, fontWeight: '700', color: colors.text },
+  bmiNote: { fontSize: 12, color: colors.textMuted, marginTop: 2, maxWidth: 220 },
+  bmiValue: { fontSize: 30, fontWeight: '800', color: colors.primary },
   hero: {
     backgroundColor: colors.primary,
     borderRadius: 18,
