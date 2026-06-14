@@ -1,6 +1,8 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { Child } from '../types'
 import { ageInMonths } from '../lib/nutrition'
+import { colors, shadow } from '../lib/theme'
+import Chip from './Chip'
 
 function formatAge(birthDate: string): string {
   const months = ageInMonths(birthDate)
@@ -18,6 +20,8 @@ interface Props {
 }
 
 export default function ChildCard({ child, onPress }: Props) {
+  const sexLabel = child.sex === 'male' ? 'Boy' : 'Girl'
+
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
       <View style={styles.avatar}>
@@ -25,8 +29,11 @@ export default function ChildCard({ child, onPress }: Props) {
       </View>
       <View style={styles.info}>
         <Text style={styles.name}>{child.name}</Text>
-        <Text style={styles.detail}>{formatAge(child.birth_date)}</Text>
-        <Text style={styles.detail}>{child.weight_kg} kg</Text>
+        <View style={styles.chips}>
+          <Chip label={formatAge(child.birth_date)} />
+          <Chip label={`${child.weight_kg} kg`} />
+          <Chip label={sexLabel} />
+        </View>
       </View>
       <Text style={styles.arrow}>›</Text>
     </TouchableOpacity>
@@ -37,21 +44,17 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
+    ...shadow,
   },
   avatar: {
     width: 52,
     height: 52,
     borderRadius: 26,
-    backgroundColor: '#D8F3DC',
+    backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
@@ -59,7 +62,7 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#2D6A4F',
+    color: colors.primary,
   },
   info: {
     flex: 1,
@@ -67,17 +70,17 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 17,
     fontWeight: '600',
-    color: '#1B2A24',
-    marginBottom: 2,
+    color: colors.text,
+    marginBottom: 7,
   },
-  detail: {
-    fontSize: 14,
-    color: '#5A7368',
-    lineHeight: 20,
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
   },
   arrow: {
     fontSize: 24,
-    color: '#52B788',
+    color: colors.accent,
     marginLeft: 8,
   },
 })

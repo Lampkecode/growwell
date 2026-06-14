@@ -1,6 +1,7 @@
 import {
   ActivityIndicator,
   FlatList,
+  RefreshControl,
   StyleSheet,
   Text,
   View,
@@ -10,28 +11,40 @@ import { useFocusEffect, useRouter } from 'expo-router'
 import { getChildren } from '../../lib/storage'
 import { Child } from '../../types'
 import ChildCard from '../../components/ChildCard'
+import { colors } from '../../lib/theme'
 
 export default function HomeScreen() {
   const [children, setChildren] = useState<Child[]>([])
   const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
   const router = useRouter()
+
+  const load = useCallback(async () => {
+    const data = await getChildren()
+    setChildren(data)
+  }, [])
 
   useFocusEffect(
     useCallback(() => {
-      getChildren().then((data) => {
-        setChildren(data)
-        setLoading(false)
-      })
-    }, [])
+      load().then(() => setLoading(false))
+    }, [load])
   )
+
+  async function onRefresh() {
+    setRefreshing(true)
+    await load()
+    setRefreshing(false)
+  }
 
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#2D6A4F" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     )
   }
+
+  const hasChildren = children.length > 0
 
   return (
     <View style={styles.container}>
@@ -39,18 +52,29 @@ export default function HomeScreen() {
         data={children}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <ChildCard
-            child={item}
-            onPress={() => router.push(`/nutrition/${item.id}`)}
-          />
+          <ChildCard child={item} onPress={() => router.push(`/nutrition/${item.id}`)} />
         )}
         contentContainerStyle={styles.list}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />
+        }
+        ListHeaderComponent={
+          hasChildren ? (
+            <View style={styles.header}>
+              <Text style={styles.headerTitle}>
+                {children.length} {children.length === 1 ? 'child' : 'children'}
+              </Text>
+              <Text style={styles.headerHint}>Tap a profile to see daily nutrition targets.</Text>
+            </View>
+          ) : null
+        }
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyEmoji}>👶</Text>
             <Text style={styles.emptyTitle}>No children yet</Text>
             <Text style={styles.emptyText}>
-              Tap the Add tab below to add your first child profile.
+              Tap the <Text style={styles.emptyBold}>Add</Text> tab below to create your first child
+              profile and get personalised nutrition guidance.
             </Text>
           </View>
         }
@@ -62,21 +86,38 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4FAF6',
+    backgroundColor: colors.bg,
   },
   center: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F4FAF6',
+    backgroundColor: colors.bg,
   },
   list: {
     padding: 20,
     paddingBottom: 40,
+    flexGrow: 1,
+  },
+  header: {
+    marginBottom: 4,
+    paddingBottom: 12,
+  },
+  headerTitle: {
+    fontSize: 22,
+    fontWeight: '800',
+    color: colors.text,
+    marginBottom: 2,
+  },
+  headerHint: {
+    fontSize: 14,
+    color: colors.textMuted,
   },
   empty: {
+    flex: 1,
     alignItems: 'center',
-    paddingTop: 80,
+    justifyContent: 'center',
+    paddingTop: 60,
   },
   emptyEmoji: {
     fontSize: 64,
@@ -85,14 +126,18 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#1B2A24',
+    color: colors.text,
     marginBottom: 8,
   },
   emptyText: {
     fontSize: 15,
-    color: '#5A7368',
+    color: colors.textMuted,
     textAlign: 'center',
     lineHeight: 22,
     paddingHorizontal: 24,
+  },
+  emptyBold: {
+    fontWeight: '700',
+    color: colors.primary,
   },
 })

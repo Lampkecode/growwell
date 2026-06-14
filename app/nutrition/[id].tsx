@@ -13,6 +13,8 @@ import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
+import Chip from '../../components/Chip'
+import { colors, shadow } from '../../lib/theme'
 
 function formatAge(birthDate: string): string {
   const months = ageInMonths(birthDate)
@@ -23,6 +25,12 @@ function formatAge(birthDate: string): string {
   if (rem === 0) return `${years} year${years !== 1 ? 's' : ''} old`
   return `${years}y ${rem}m old`
 }
+
+const ACTIVITY_LABEL = {
+  sedentary: 'Sedentary',
+  moderate: 'Moderately active',
+  active: 'Active',
+} as const
 
 export default function NutritionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -42,27 +50,23 @@ export default function NutritionScreen() {
   }, [id])
 
   async function handleDelete() {
-    Alert.alert(
-      'Remove child',
-      `Are you sure you want to remove ${child?.name}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Remove',
-          style: 'destructive',
-          onPress: async () => {
-            await deleteChild(id)
-            router.back()
-          },
+    Alert.alert('Remove child', `Are you sure you want to remove ${child?.name}?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: async () => {
+          await deleteChild(id)
+          router.back()
         },
-      ]
-    )
+      },
+    ])
   }
 
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#2D6A4F" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     )
   }
@@ -81,10 +85,14 @@ export default function NutritionScreen() {
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>{child.name.charAt(0).toUpperCase()}</Text>
         </View>
-        <View>
+        <View style={styles.headerInfo}>
           <Text style={styles.childName}>{child.name}</Text>
-          <Text style={styles.childDetail}>{formatAge(child.birth_date)}</Text>
-          <Text style={styles.childDetail}>{child.weight_kg} kg</Text>
+          <Text style={styles.childAge}>{formatAge(child.birth_date)}</Text>
+          <View style={styles.chips}>
+            <Chip label={`${child.weight_kg} kg`} />
+            <Chip label={child.sex === 'male' ? 'Boy' : 'Girl'} />
+            <Chip label={ACTIVITY_LABEL[child.activity_level]} />
+          </View>
         </View>
       </View>
 
@@ -105,7 +113,7 @@ export default function NutritionScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4FAF6',
+    backgroundColor: colors.bg,
   },
   content: {
     padding: 20,
@@ -115,30 +123,26 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F4FAF6',
+    backgroundColor: colors.bg,
   },
   notFound: {
     fontSize: 16,
-    color: '#5A7368',
+    color: colors.textMuted,
   },
   childHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 16,
     marginBottom: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
+    ...shadow,
   },
   avatar: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#D8F3DC',
+    backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 16,
@@ -146,36 +150,44 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: 26,
     fontWeight: '800',
-    color: '#2D6A4F',
+    color: colors.primary,
+  },
+  headerInfo: {
+    flex: 1,
   },
   childName: {
     fontSize: 22,
     fontWeight: '700',
-    color: '#1B2A24',
+    color: colors.text,
     marginBottom: 2,
   },
-  childDetail: {
+  childAge: {
     fontSize: 14,
-    color: '#5A7368',
-    lineHeight: 20,
+    color: colors.textMuted,
+    marginBottom: 8,
+  },
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
   },
   sectionTitle: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#1B2A24',
+    color: colors.text,
     marginBottom: 12,
   },
   editBtn: {
-    marginTop: 32,
-    backgroundColor: '#FFFFFF',
+    marginTop: 20,
+    backgroundColor: colors.surface,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     paddingVertical: 14,
     alignItems: 'center',
   },
   editBtnText: {
-    color: '#2D6A4F',
+    color: colors.primary,
     fontSize: 15,
     fontWeight: '700',
   },
@@ -185,7 +197,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   deleteBtnText: {
-    color: '#D64045',
+    color: colors.danger,
     fontSize: 14,
     fontWeight: '600',
   },
