@@ -56,6 +56,7 @@ export default function AddChildScreen() {
   const [sex, setSex] = useState<Sex>('male')
   const [activity, setActivity] = useState<ActivityLevel>('moderate')
   const [allergens, setAllergens] = useState<Allergen[]>([])
+  const [showMore, setShowMore] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
@@ -230,39 +231,49 @@ export default function AddChildScreen() {
           </View>
         </View>
 
-        <Text style={styles.label}>Height (optional)</Text>
-        <View style={styles.weightRow}>
-          <TextInput
-            style={[styles.input, styles.weightInput]}
-            placeholder={heightUnit === 'cm' ? 'e.g. 95' : 'e.g. 37'}
-            placeholderTextColor={colors.placeholder}
-            value={heightInput}
-            onChangeText={setHeightInput}
-            keyboardType="decimal-pad"
-            inputAccessoryViewID={INPUT_ACCESSORY_ID}
-          />
-          <View style={styles.unitToggle}>
-            {(['cm', 'in'] as const).map((u) => (
-              <Pressable
-                key={u}
-                style={[styles.unitBtn, heightUnit === u && styles.unitBtnActive]}
-                onPress={() => setHeightUnit(u)}
-              >
-                <Text style={[styles.unitText, heightUnit === u && styles.unitTextActive]}>{u}</Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
+        {!showMore && (
+          <Pressable style={styles.moreToggle} onPress={() => setShowMore(true)}>
+            <Text style={styles.moreToggleText}>＋ Add height &amp; allergies (optional)</Text>
+          </Pressable>
+        )}
 
-        <Text style={styles.label}>Allergies (optional)</Text>
-        <Text style={styles.subHelp}>
-          Foods containing these are hidden from suggestions.
-        </Text>
-        <ChipToggleGroup<Allergen>
-          options={ALLERGEN_OPTIONS}
-          selected={allergens}
-          onToggle={toggleAllergen}
-        />
+        {showMore && (
+          <>
+            <Text style={styles.label}>Height (optional)</Text>
+            <View style={styles.weightRow}>
+              <TextInput
+                style={[styles.input, styles.weightInput]}
+                placeholder={heightUnit === 'cm' ? 'e.g. 95' : 'e.g. 37'}
+                placeholderTextColor={colors.placeholder}
+                value={heightInput}
+                onChangeText={setHeightInput}
+                keyboardType="decimal-pad"
+                inputAccessoryViewID={INPUT_ACCESSORY_ID}
+              />
+              <View style={styles.unitToggle}>
+                {(['cm', 'in'] as const).map((u) => (
+                  <Pressable
+                    key={u}
+                    style={[styles.unitBtn, heightUnit === u && styles.unitBtnActive]}
+                    onPress={() => setHeightUnit(u)}
+                  >
+                    <Text style={[styles.unitText, heightUnit === u && styles.unitTextActive]}>{u}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+
+            <Text style={styles.label}>Allergies (optional)</Text>
+            <Text style={styles.subHelp}>
+              Foods containing these are hidden from suggestions.
+            </Text>
+            <ChipToggleGroup<Allergen>
+              options={ALLERGEN_OPTIONS}
+              selected={allergens}
+              onToggle={toggleAllergen}
+            />
+          </>
+        )}
 
         <Pressable
           style={[styles.button, loading && styles.buttonDisabled]}
@@ -281,6 +292,12 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   inner: { padding: 24, paddingBottom: 48 },
   lead: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 24 },
+  moreToggle: {
+    alignSelf: 'flex-start',
+    paddingVertical: 10,
+    marginBottom: 14,
+  },
+  moreToggleText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
   error: {
     backgroundColor: colors.dangerSoft,
     color: colors.danger,

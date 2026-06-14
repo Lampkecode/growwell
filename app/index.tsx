@@ -18,6 +18,13 @@ import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
 import { colors, shadow } from '../lib/theme'
 
+function greeting(): string {
+  const h = new Date().getHours()
+  if (h < 12) return 'Good morning 👋'
+  if (h < 18) return 'Good afternoon 👋'
+  return 'Good evening 👋'
+}
+
 export default function HomeScreen() {
   const [children, setChildren] = useState<Child[]>([])
   const [loading, setLoading] = useState(true)
@@ -132,11 +139,9 @@ export default function HomeScreen() {
             )}
             {hasChildren && (
               <View style={styles.header}>
-                <Text style={styles.headerTitle}>
-                  {children.length} {children.length === 1 ? 'profile' : 'profiles'}
-                </Text>
+                <Text style={styles.headerTitle}>{greeting()}</Text>
                 <Text style={styles.headerHint}>
-                  Tap a child for their targets · long-press for quick options.
+                  Tap a child for today's view · long-press for quick options.
                 </Text>
                 {children.length >= 2 && (
                   <Pressable style={styles.compareBtn} onPress={() => router.push('/compare')}>
