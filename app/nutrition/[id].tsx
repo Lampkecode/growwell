@@ -13,6 +13,7 @@ import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
+import FoodSuggestions from '../../components/FoodSuggestions'
 import Chip from '../../components/Chip'
 import { colors, shadow } from '../../lib/theme'
 
@@ -99,6 +100,10 @@ export default function NutritionScreen() {
       <Text style={styles.sectionTitle}>Daily Nutrition Targets</Text>
       <NutritionPanel needs={needs} />
 
+      <View style={styles.foodSection}>
+        <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} />
+      </View>
+
       <Pressable style={styles.editBtn} onPress={() => router.push(`/edit-child/${id}`)}>
         <Text style={styles.editBtnText}>Edit profile</Text>
       </Pressable>
@@ -176,6 +181,9 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.text,
     marginBottom: 12,
+  },
+  foodSection: {
+    marginTop: 24,
   },
   editBtn: {
     marginTop: 20,

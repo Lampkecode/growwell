@@ -5,7 +5,7 @@ const KEY = 'kidnutri_children'
 
 type ChildInput = Pick<
   Child,
-  'name' | 'birth_date' | 'weight_kg' | 'sex' | 'activity_level'
+  'name' | 'birth_date' | 'weight_kg' | 'sex' | 'activity_level' | 'allergens'
 >
 
 // Backfill fields added in later versions so older saved profiles still load.
@@ -13,6 +13,7 @@ function normalize(c: Partial<Child>): Child {
   return {
     sex: 'male',
     activity_level: 'moderate',
+    allergens: [],
     ...c,
   } as Child
 }

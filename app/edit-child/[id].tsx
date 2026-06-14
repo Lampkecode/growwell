@@ -21,7 +21,9 @@ import {
   MAX_WEIGHT_KG,
 } from '../../lib/utils'
 import Segmented from '../../components/Segmented'
-import { ActivityLevel, Sex } from '../../types'
+import ChipToggleGroup from '../../components/ChipToggleGroup'
+import { ALLERGEN_OPTIONS } from '../../data/allergens'
+import { ActivityLevel, Allergen, Sex } from '../../types'
 
 type WeightUnit = 'kg' | 'lbs'
 
@@ -46,6 +48,7 @@ export default function EditChildScreen() {
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [sex, setSex] = useState<Sex>('male')
   const [activity, setActivity] = useState<ActivityLevel>('moderate')
+  const [allergens, setAllergens] = useState<Allergen[]>([])
 
   useEffect(() => {
     getChildById(id).then((child) => {
@@ -55,10 +58,17 @@ export default function EditChildScreen() {
         setWeightInput(String(child.weight_kg))
         setSex(child.sex)
         setActivity(child.activity_level)
+        setAllergens(child.allergens)
       }
       setLoading(false)
     })
   }, [id])
+
+  function toggleAllergen(value: Allergen) {
+    setAllergens((prev) =>
+      prev.includes(value) ? prev.filter((a) => a !== value) : [...prev, value]
+    )
+  }
 
   function onDateChange(_event: DateTimePickerEvent, selected?: Date) {
     if (Platform.OS === 'android') setShowPicker(false)
@@ -93,6 +103,7 @@ export default function EditChildScreen() {
       weight_kg: weightKg,
       sex,
       activity_level: activity,
+      allergens,
     })
     setSaving(false)
     router.back()
@@ -191,6 +202,16 @@ export default function EditChildScreen() {
           </View>
         </View>
 
+        <Text style={styles.label}>Allergies (optional)</Text>
+        <Text style={styles.subHelp}>
+          Foods containing these are hidden from suggestions.
+        </Text>
+        <ChipToggleGroup<Allergen>
+          options={ALLERGEN_OPTIONS}
+          selected={allergens}
+          onToggle={toggleAllergen}
+        />
+
         <Pressable
           style={[styles.button, saving && styles.buttonDisabled]}
           onPress={handleSave}
@@ -217,6 +238,7 @@ const styles = StyleSheet.create({
   },
   label: { fontSize: 14, fontWeight: '600', color: '#2D6A4F', marginBottom: 6, marginTop: 4 },
   help: { fontSize: 13, color: '#5A7368', marginTop: -12, marginBottom: 20 },
+  subHelp: { fontSize: 13, color: '#5A7368', marginBottom: 10 },
   input: {
     backgroundColor: '#FFFFFF',
     borderRadius: 12,

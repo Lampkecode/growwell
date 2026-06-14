@@ -1,6 +1,18 @@
 export type Sex = 'male' | 'female'
 export type ActivityLevel = 'sedentary' | 'moderate' | 'active'
 
+// FDA major food allergens.
+export type Allergen =
+  | 'milk'
+  | 'eggs'
+  | 'peanuts'
+  | 'tree_nuts'
+  | 'fish'
+  | 'shellfish'
+  | 'wheat'
+  | 'soy'
+  | 'sesame'
+
 export interface Child {
   id: string
   parent_id: string
@@ -9,6 +21,7 @@ export interface Child {
   weight_kg: number
   sex: Sex
   activity_level: ActivityLevel
+  allergens: Allergen[]
   created_at: string
 }
 
