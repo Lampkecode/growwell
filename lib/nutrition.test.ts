@@ -1,0 +1,99 @@
+import { getNutritionNeeds, ageInMonths } from './nutrition'
+
+// Freeze "today" so age-derived calculations are deterministic.
+beforeAll(() => {
+  jest.useFakeTimers()
+  jest.setSystemTime(new Date('2026-06-15T12:00:00'))
+})
+
+afterAll(() => {
+  jest.useRealTimers()
+})
+
+describe('ageInMonths', () => {
+  it('computes whole months from a birth date', () => {
+    expect(ageInMonths('2021-06-10')).toBe(60)
+    expect(ageInMonths('2026-03-10')).toBe(3)
+  })
+})
+
+describe('getNutritionNeeds — 5-year-old boy, 18 kg, moderately active', () => {
+  const n = getNutritionNeeds('2021-06-10', 18, 'male', 'moderate')
+
+  it('places the child in the right age group', () => {
+    expect(n.ageGroup).toBe('4–8 years')
+    expect(n.isUnderTwo).toBe(false)
+  })
+
+  it('reads calories from the DGA table (male age 5, moderate)', () => {
+    expect(n.calories).toBe(1400)
+  })
+
+  it('scales protein to body weight (0.95 g/kg × 18)', () => {
+    expect(n.protein).toBe(17)
+  })
+
+  it('derives fat range and daily limits from calories', () => {
+    expect(n.fatMin).toBe(39)
+    expect(n.fatMax).toBe(54)
+    expect(n.saturatedFatMax).toBe(16)
+    expect(n.addedSugarMax).toBe(35)
+  })
+
+  it('uses the correct micronutrients and sodium limit', () => {
+    expect(n.calcium).toBe(1000)
+    expect(n.iron).toBe(10)
+    expect(n.vitaminD).toBe(600)
+    expect(n.fiber).toBe(25)
+    expect(n.water).toBeCloseTo(1.7)
+    expect(n.sodiumLimit).toBe(1500)
+  })
+})
+
+describe('getNutritionNeeds — 15-year-old girl, 55 kg, active', () => {
+  const n = getNutritionNeeds('2011-06-10', 55, 'female', 'active')
+
+  it('uses female teen values', () => {
+    expect(n.ageGroup).toBe('14–18 years')
+    expect(n.calories).toBe(2400)
+    expect(n.protein).toBe(47) // 0.85 × 55
+    expect(n.iron).toBe(15) // higher for menstruating teens
+    expect(n.fiber).toBe(26)
+    expect(n.water).toBeCloseTo(2.3)
+    expect(n.sodiumLimit).toBe(2300)
+  })
+})
+
+describe('getNutritionNeeds — 3-month-old infant, 6 kg', () => {
+  const n = getNutritionNeeds('2026-03-10', 6, 'male', 'moderate')
+
+  it('uses the infant energy equation and AI fat in grams', () => {
+    expect(n.ageGroup).toBe('0–6 months')
+    expect(n.isUnderTwo).toBe(true)
+    expect(n.calories).toBe(609) // 89×6 − 100 + 175
+    expect(n.fatMin).toBe(31)
+    expect(n.fatMax).toBe(31)
+  })
+
+  it('omits limits and fiber that do not apply to infants', () => {
+    expect(n.fiber).toBeNull()
+    expect(n.saturatedFatMax).toBeNull()
+    expect(n.addedSugarMax).toBeNull()
+    expect(n.sodiumLimit).toBeNull()
+  })
+})
+
+describe('sex and activity differences', () => {
+  it('gives teen boys less iron than teen girls', () => {
+    const boy = getNutritionNeeds('2010-06-10', 60, 'male', 'moderate')
+    const girl = getNutritionNeeds('2010-06-10', 60, 'female', 'moderate')
+    expect(boy.iron).toBe(11)
+    expect(girl.iron).toBe(15)
+  })
+
+  it('increases calories with activity level', () => {
+    const sedentary = getNutritionNeeds('2016-06-10', 30, 'male', 'sedentary')
+    const active = getNutritionNeeds('2016-06-10', 30, 'male', 'active')
+    expect(active.calories).toBeGreaterThan(sedentary.calories)
+  })
+})
