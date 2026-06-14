@@ -2,6 +2,8 @@
 
 KidNutri is a React Native + Expo app that gives parents accurate daily nutrition targets and food guidance for their children based on age, sex, weight, activity level, and allergies.
 
+**📝 Living Document**: This guide evolves as the project grows. Claude should update it freely whenever patterns change, new conventions emerge, or guidance becomes stale.
+
 ## Stack & Commands
 
 **Tech**: React Native + Expo SDK 54 + TypeScript + Expo Router + AsyncStorage (local-only, no backend).
