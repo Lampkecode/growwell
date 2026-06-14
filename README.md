@@ -13,8 +13,10 @@ Built with **React Native (Expo)** and **TypeScript**.
 - 📈 **Growth tracking** — log weight/height over time with a trend chart and history
 - 📏 Optional height with **BMI** display
 - 🍎 Age-appropriate **suggested foods** (nutrient-tagged, allergy-filtered) and a **sample day** of meals
+- 💧 **Daily hydration tracker** toward the water target
+- 🔗 **Share summary** of targets (e.g. to a paediatrician)
 - 💡 Tap any nutrient to learn what it does; age-specific parenting **tips**
-- ⚙️ **Settings** (default units, data management) · ℹ️ **About & Sources** screen
+- ⚙️ **Settings** — default units, profile sorting, data management · ℹ️ **About & Sources**
 - 📅 Native date picker · ⚖️ kg/lbs · 📐 cm/in · 🎨 colour-coded profiles
 - 💾 Saved locally (no account); try **Add example profiles** to explore instantly
 
@@ -80,6 +82,7 @@ components/
   NutritionPanel.tsx       Grouped daily targets + tap-to-learn modal
   FoodSuggestions.tsx      Age-appropriate, allergy-filtered foods
   GrowthChart.tsx          View-based weight trend chart
+  WaterTracker.tsx         Daily cups-of-water tally
   Segmented.tsx            Single-select selector
   ChipToggleGroup.tsx      Multi-select chips (allergies)
   Chip.tsx / Fab.tsx       Pill label / floating action button
@@ -95,6 +98,8 @@ lib/
   foods.ts / meals.ts / tips.ts   Age-band content selectors
   storage.ts               Local persistence (AsyncStorage)
   settings.ts              Persisted preferences
+  water.ts                 Per-day hydration counts
+  summary.ts               Plain-text share summary builder
   sampleData.ts            Example profiles for first-run/testing
   utils.ts                 Shared helpers (unit/date/age/BMI)
   theme.ts                 Colour, shadow & avatar tokens
