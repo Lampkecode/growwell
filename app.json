@@ -8,9 +8,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lampkecode.kidnutri"
     },
     "android": {
+      "package": "com.lampkecode.kidnutri",
       "adaptiveIcon": {
         "backgroundColor": "#D8F3DC",
         "foregroundImage": "./assets/android-icon-foreground.png",

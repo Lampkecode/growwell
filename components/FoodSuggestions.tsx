@@ -1,8 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { Allergen } from '../types'
 import { getFoodGuide } from '../lib/foods'
+import { ALLERGEN_OPTIONS } from '../data/allergens'
 import { colors, shadow } from '../lib/theme'
 import Chip from './Chip'
+
+function allergenLabel(a: Allergen): string {
+  return ALLERGEN_OPTIONS.find((o) => o.value === a)?.label ?? a
+}
 
 interface Props {
   birthDate: string
@@ -15,6 +20,15 @@ export default function FoodSuggestions({ birthDate, allergens }: Props) {
   return (
     <View style={styles.wrap}>
       <Text style={styles.heading}>Suggested foods</Text>
+
+      {allergens.length > 0 && (
+        <View style={styles.allergyRow}>
+          <Text style={styles.allergyLabel}>Avoiding:</Text>
+          {allergens.map((a) => (
+            <Chip key={a} label={allergenLabel(a)} />
+          ))}
+        </View>
+      )}
 
       {guide.milkPrimary && (
         <View style={styles.milkCard}>
@@ -80,6 +94,14 @@ const styles = StyleSheet.create({
     color: colors.text,
     marginBottom: 12,
   },
+  allergyRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 14,
+  },
+  allergyLabel: { fontSize: 13, color: colors.textMuted, fontWeight: '600' },
   milkCard: {
     backgroundColor: colors.surface,
     borderRadius: 16,
