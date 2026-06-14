@@ -12,7 +12,7 @@ import { useCallback, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { getChildren, deleteChild } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
-import { getSettings, updateSettings, SortBy } from '../lib/settings'
+import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings'
 import { Child } from '../types'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
@@ -24,6 +24,7 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false)
   const [showWelcome, setShowWelcome] = useState(false)
   const [sortBy, setSortBy] = useState<SortBy>('recent')
+  const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const router = useRouter()
 
   const load = useCallback(async () => {
@@ -37,6 +38,7 @@ export default function HomeScreen() {
       getSettings().then((s) => {
         setShowWelcome(!s.seenWelcome)
         setSortBy(s.sortBy)
+        setWeightUnit(s.weightUnit)
       })
     }, [load])
   )
@@ -104,6 +106,7 @@ export default function HomeScreen() {
         renderItem={({ item }) => (
           <ChildCard
             child={item}
+            weightUnit={weightUnit}
             onPress={() => router.push(`/nutrition/${item.id}`)}
             onLongPress={() => onCardLongPress(item)}
           />

@@ -2,6 +2,8 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { Child } from '../types'
 import { ageInMonths } from '../lib/nutrition'
 import { avatarColors, colors, shadow } from '../lib/theme'
+import { formatWeight } from '../lib/utils'
+import { WeightUnit } from '../lib/settings'
 import Chip from './Chip'
 
 function formatAge(birthDate: string): string {
@@ -18,9 +20,10 @@ interface Props {
   child: Child
   onPress: () => void
   onLongPress?: () => void
+  weightUnit?: WeightUnit
 }
 
-export default function ChildCard({ child, onPress, onLongPress }: Props) {
+export default function ChildCard({ child, onPress, onLongPress, weightUnit = 'kg' }: Props) {
   const sexLabel = child.sex === 'male' ? 'Boy' : 'Girl'
   const av = avatarColors(child.name)
 
@@ -32,7 +35,7 @@ export default function ChildCard({ child, onPress, onLongPress }: Props) {
       delayLongPress={250}
       activeOpacity={0.85}
       accessibilityRole="button"
-      accessibilityLabel={`${child.name}, ${formatAge(child.birth_date)}, ${child.weight_kg} kilograms, ${sexLabel}`}
+      accessibilityLabel={`${child.name}, ${formatAge(child.birth_date)}, ${formatWeight(child.weight_kg, weightUnit)}, ${sexLabel}`}
       accessibilityHint="Opens daily nutrition targets. Long-press for options."
     >
       <View style={[styles.avatar, { backgroundColor: av.bg }]}>
@@ -44,7 +47,7 @@ export default function ChildCard({ child, onPress, onLongPress }: Props) {
         <Text style={styles.name}>{child.name}</Text>
         <View style={styles.chips}>
           <Chip label={formatAge(child.birth_date)} />
-          <Chip label={`${child.weight_kg} kg`} />
+          <Chip label={formatWeight(child.weight_kg, weightUnit)} />
           <Chip label={sexLabel} />
         </View>
       </View>

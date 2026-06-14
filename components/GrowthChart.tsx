@@ -1,9 +1,12 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Measurement } from '../types'
 import { colors } from '../lib/theme'
+import { kgToLbs } from '../lib/utils'
+import { WeightUnit } from '../lib/settings'
 
 interface Props {
   measurements: Measurement[] // assumed sorted ascending by date
+  weightUnit?: WeightUnit
 }
 
 const MAX_BAR = 120
@@ -14,8 +17,10 @@ function shortDate(iso: string): string {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
 
-export default function GrowthChart({ measurements }: Props) {
+export default function GrowthChart({ measurements, weightUnit = 'kg' }: Props) {
   if (measurements.length === 0) return null
+
+  const display = (kg: number) => (weightUnit === 'lbs' ? kgToLbs(kg) : kg)
 
   const weights = measurements.map((m) => m.weight_kg)
   const min = Math.min(...weights)
@@ -32,7 +37,7 @@ export default function GrowthChart({ measurements }: Props) {
         const height = range > 0 ? MIN_BAR + ((m.weight_kg - min) / range) * (MAX_BAR - MIN_BAR) : MAX_BAR * 0.6
         return (
           <View key={`${m.date}-${i}`} style={styles.col}>
-            <Text style={styles.value}>{m.weight_kg}</Text>
+            <Text style={styles.value}>{display(m.weight_kg)}</Text>
             <View style={[styles.bar, { height }]} />
             <Text style={styles.date}>{shortDate(m.date)}</Text>
           </View>

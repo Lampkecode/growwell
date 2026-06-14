@@ -13,7 +13,8 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById, removeMeasurement } from '../../lib/storage'
 import { Child } from '../../types'
-import { bmi } from '../../lib/utils'
+import { bmi, formatWeight, kgToLbs } from '../../lib/utils'
+import { getSettings, WeightUnit } from '../../lib/settings'
 import GrowthChart from '../../components/GrowthChart'
 import { colors, shadow } from '../../lib/theme'
 
@@ -29,9 +30,11 @@ export default function GrowthScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
   const [child, setChild] = useState<Child | null>(null)
+  const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(() => {
+    getSettings().then((s) => setWeightUnit(s.weightUnit))
     return getChildById(id).then((c) => {
       setChild(c)
       setLoading(false)
@@ -79,8 +82,9 @@ export default function GrowthScreen() {
   const history = [...child.measurements].sort((a, b) => b.date.localeCompare(a.date))
   const first = child.measurements[0]
   const latest = history[0]
-  const gain =
-    first && latest ? Math.round((latest.weight_kg - first.weight_kg) * 10) / 10 : 0
+  const gainKg = first && latest ? latest.weight_kg - first.weight_kg : 0
+  const gain = weightUnit === 'lbs' ? kgToLbs(gainKg) : Math.round(gainKg * 10) / 10
+  const gainUnit = weightUnit === 'lbs' ? 'lbs' : 'kg'
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -95,10 +99,10 @@ export default function GrowthScreen() {
       {child.measurements.length > 1 && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Weight over time</Text>
-          <GrowthChart measurements={child.measurements} />
+          <GrowthChart measurements={child.measurements} weightUnit={weightUnit} />
           <Text style={styles.trend}>
             {gain >= 0 ? '+' : ''}
-            {gain} kg since first recorded
+            {gain} {gainUnit} since first recorded
           </Text>
         </View>
       )}
@@ -114,7 +118,7 @@ export default function GrowthScreen() {
           >
             <Text style={styles.rowDate}>{longDate(m.date)}</Text>
             <View style={styles.rowRight}>
-              <Text style={styles.rowWeight}>{m.weight_kg} kg</Text>
+              <Text style={styles.rowWeight}>{formatWeight(m.weight_kg, weightUnit)}</Text>
               {m.height_cm != null && (
                 <Text style={styles.rowSub}>
                   {m.height_cm} cm · BMI {bmi(m.weight_kg, m.height_cm)}

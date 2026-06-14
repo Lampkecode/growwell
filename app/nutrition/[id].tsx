@@ -13,7 +13,8 @@ import { Ionicons } from '@expo/vector-icons'
 import { useEffect, useState } from 'react'
 import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
-import { bmi } from '../../lib/utils'
+import { bmi, formatWeight } from '../../lib/utils'
+import { getSettings, WeightUnit } from '../../lib/settings'
 import { getTip } from '../../lib/tips'
 import { getFocus } from '../../lib/focus'
 import { buildSummary } from '../../lib/summary'
@@ -46,6 +47,7 @@ export default function NutritionScreen() {
   const [child, setChild] = useState<Child | null>(null)
   const [needs, setNeeds] = useState<NutritionNeeds | null>(null)
   const [tip, setTip] = useState('')
+  const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -57,6 +59,7 @@ export default function NutritionScreen() {
       }
       setLoading(false)
     })
+    getSettings().then((s) => setWeightUnit(s.weightUnit))
   }, [id])
 
   async function handleShare() {
@@ -110,7 +113,7 @@ export default function NutritionScreen() {
           <Text style={styles.childName}>{child.name}</Text>
           <Text style={styles.childAge}>{formatAge(child.birth_date)}</Text>
           <View style={styles.chips}>
-            <Chip label={`${child.weight_kg} kg`} />
+            <Chip label={formatWeight(child.weight_kg, weightUnit)} />
             {child.height_cm != null && <Chip label={`${child.height_cm} cm`} />}
             <Chip label={child.sex === 'male' ? 'Boy' : 'Girl'} />
             <Chip label={ACTIVITY_LABEL[child.activity_level]} />

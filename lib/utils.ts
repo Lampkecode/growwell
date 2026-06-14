@@ -6,6 +6,15 @@ export function inchesToCm(inches: number): number {
   return Math.round(inches * 2.54 * 10) / 10
 }
 
+export function kgToLbs(kg: number): number {
+  return Math.round((kg / 0.45359237) * 10) / 10
+}
+
+// Formats a weight stored in kg into the parent's preferred display unit.
+export function formatWeight(kg: number, unit: 'kg' | 'lbs'): string {
+  return unit === 'lbs' ? `${kgToLbs(kg)} lbs` : `${kg} kg`
+}
+
 // Body Mass Index (kg/m²), rounded to one decimal.
 export function bmi(weightKg: number, heightCm: number): number {
   const m = heightCm / 100

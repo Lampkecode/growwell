@@ -1,11 +1,27 @@
-import { lbsToKg, inchesToCm, bmi, describeAge, dateToString } from './utils'
+import {
+  lbsToKg,
+  kgToLbs,
+  inchesToCm,
+  bmi,
+  describeAge,
+  dateToString,
+  formatWeight,
+} from './utils'
 
 describe('unit conversions', () => {
   it('converts pounds to kilograms', () => {
     expect(lbsToKg(10)).toBeCloseTo(4.54, 2)
   })
+  it('converts kilograms to pounds', () => {
+    expect(kgToLbs(10)).toBe(22)
+    expect(kgToLbs(20)).toBe(44.1)
+  })
   it('converts inches to centimetres', () => {
     expect(inchesToCm(10)).toBe(25.4)
+  })
+  it('formats weight in the preferred unit', () => {
+    expect(formatWeight(10, 'kg')).toBe('10 kg')
+    expect(formatWeight(10, 'lbs')).toBe('22 lbs')
   })
 })
 
