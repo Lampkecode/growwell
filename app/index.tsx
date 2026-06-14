@@ -1,6 +1,8 @@
 import {
   ActivityIndicator,
+  Alert,
   FlatList,
+  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
@@ -8,8 +10,7 @@ import {
 } from 'react-native'
 import { useCallback, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
-import { Pressable } from 'react-native'
-import { getChildren } from '../lib/storage'
+import { getChildren, deleteChild } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
 import { Child } from '../types'
 import ChildCard from '../components/ChildCard'
@@ -44,6 +45,29 @@ export default function HomeScreen() {
     await load()
   }
 
+  function onCardLongPress(child: Child) {
+    Alert.alert(child.name, 'What would you like to do?', [
+      { text: 'Edit profile', onPress: () => router.push(`/edit-child/${child.id}`) },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: () =>
+          Alert.alert('Remove child', `Remove ${child.name}?`, [
+            { text: 'Cancel', style: 'cancel' },
+            {
+              text: 'Remove',
+              style: 'destructive',
+              onPress: async () => {
+                await deleteChild(child.id)
+                await load()
+              },
+            },
+          ]),
+      },
+      { text: 'Cancel', style: 'cancel' },
+    ])
+  }
+
   if (loading) {
     return (
       <View style={styles.center}>
@@ -60,7 +84,11 @@ export default function HomeScreen() {
         data={children}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <ChildCard child={item} onPress={() => router.push(`/nutrition/${item.id}`)} />
+          <ChildCard
+            child={item}
+            onPress={() => router.push(`/nutrition/${item.id}`)}
+            onLongPress={() => onCardLongPress(item)}
+          />
         )}
         contentContainerStyle={styles.list}
         refreshControl={
@@ -72,7 +100,9 @@ export default function HomeScreen() {
               <Text style={styles.headerTitle}>
                 {children.length} {children.length === 1 ? 'profile' : 'profiles'}
               </Text>
-              <Text style={styles.headerHint}>Tap a child to see their daily nutrition targets.</Text>
+              <Text style={styles.headerHint}>
+                Tap a child for their targets · long-press for quick options.
+              </Text>
             </View>
           ) : null
         }

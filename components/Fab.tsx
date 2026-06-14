@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { colors, fabShadow } from '../lib/theme'
 
 interface Props {
@@ -7,9 +8,15 @@ interface Props {
 }
 
 export default function Fab({ label, onPress }: Props) {
+  const insets = useSafeAreaInsets()
+
   return (
     <Pressable
-      style={({ pressed }) => [styles.fab, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.fab,
+        { bottom: Math.max(24, insets.bottom + 12) },
+        pressed && styles.pressed,
+      ]}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -24,7 +31,6 @@ const styles = StyleSheet.create({
   fab: {
     position: 'absolute',
     right: 20,
-    bottom: 28,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.primary,

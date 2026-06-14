@@ -17,14 +17,21 @@ function formatAge(birthDate: string): string {
 interface Props {
   child: Child
   onPress: () => void
+  onLongPress?: () => void
 }
 
-export default function ChildCard({ child, onPress }: Props) {
+export default function ChildCard({ child, onPress, onLongPress }: Props) {
   const sexLabel = child.sex === 'male' ? 'Boy' : 'Girl'
   const av = avatarColors(child.name)
 
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
+    <TouchableOpacity
+      style={styles.card}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={250}
+      activeOpacity={0.85}
+    >
       <View style={[styles.avatar, { backgroundColor: av.bg }]}>
         <Text style={[styles.avatarText, { color: av.fg }]}>
           {child.name.charAt(0).toUpperCase()}
