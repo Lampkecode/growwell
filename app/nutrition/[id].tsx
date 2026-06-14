@@ -15,6 +15,7 @@ import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
 import { bmi } from '../../lib/utils'
 import { getTip } from '../../lib/tips'
+import { getFocus } from '../../lib/focus'
 import { buildSummary } from '../../lib/summary'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
@@ -148,6 +149,18 @@ export default function NutritionScreen() {
           targetCups={Math.round(needs.water / 0.236)}
         />
       )}
+
+      {(() => {
+        const focus = getFocus(child.birth_date, child.sex)
+        return (
+          <View style={styles.focus}>
+            <Text style={styles.focusStar}>⭐</Text>
+            <Text style={styles.focusText}>
+              <Text style={styles.focusBold}>Focus: {focus.nutrient}</Text> — {focus.reason}
+            </Text>
+          </View>
+        )
+      })()}
 
       <Text style={styles.sectionTitle}>Daily Nutrition Targets</Text>
       <NutritionPanel needs={needs} />
@@ -283,6 +296,17 @@ const styles = StyleSheet.create({
     marginTop: 8,
     opacity: 0.85,
   },
+  focus: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: colors.warnSoft,
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 16,
+  },
+  focusStar: { fontSize: 16, marginRight: 10 },
+  focusText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
+  focusBold: { fontWeight: '700', color: colors.warn },
   tipCard: {
     flexDirection: 'row',
     backgroundColor: colors.primarySofter,

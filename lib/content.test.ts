@@ -1,5 +1,6 @@
 import { getMealPlan } from './meals'
 import { getTip } from './tips'
+import { getFocus } from './focus'
 
 beforeAll(() => {
   jest.useFakeTimers()
@@ -30,5 +31,18 @@ describe('getTip', () => {
 
   it('returns a non-empty tip for any age', () => {
     expect(getTip('2011-06-10').length).toBeGreaterThan(0) // 15 years
+  })
+})
+
+describe('getFocus', () => {
+  it('flags iron for infants', () => {
+    expect(getFocus('2025-10-10', 'male').nutrient).toBe('Iron') // 8 months
+  })
+
+  it('differs by sex for teens (iron for girls)', () => {
+    const boy = getFocus('2010-06-10', 'male') // 16 years
+    const girl = getFocus('2010-06-10', 'female')
+    expect(girl.nutrient).toBe('Iron')
+    expect(boy.nutrient).not.toBe('Iron')
   })
 })
