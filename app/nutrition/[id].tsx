@@ -3,6 +3,7 @@ import {
   Alert,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   View,
@@ -14,6 +15,7 @@ import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
 import { bmi } from '../../lib/utils'
 import { getTip } from '../../lib/tips'
+import { buildSummary } from '../../lib/summary'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
@@ -54,6 +56,15 @@ export default function NutritionScreen() {
       setLoading(false)
     })
   }, [id])
+
+  async function handleShare() {
+    if (!child || !needs) return
+    try {
+      await Share.share({ message: buildSummary(child, needs) })
+    } catch {
+      // user dismissed or sharing unavailable — nothing to do
+    }
+  }
 
   async function handleDelete() {
     Alert.alert('Remove child', `Are you sure you want to remove ${child?.name}?`, [
@@ -145,6 +156,11 @@ export default function NutritionScreen() {
       <Pressable style={styles.editBtn} onPress={() => router.push(`/growth/${id}`)}>
         <Ionicons name="trending-up-outline" size={18} color={colors.primary} />
         <Text style={styles.editBtnText}>Growth &amp; history</Text>
+      </Pressable>
+
+      <Pressable style={styles.editBtn} onPress={handleShare}>
+        <Ionicons name="share-outline" size={18} color={colors.primary} />
+        <Text style={styles.editBtnText}>Share summary</Text>
       </Pressable>
 
       <Pressable style={styles.editBtn} onPress={() => router.push(`/edit-child/${id}`)}>
