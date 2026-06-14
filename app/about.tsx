@@ -63,6 +63,16 @@ export default function AboutScreen() {
         ))}
       </Card>
 
+      <Card title="Supplements">
+        <Text style={styles.body}>
+          Many infants and children are advised to take a daily{' '}
+          <Text style={styles.b}>vitamin D</Text> supplement — especially if
+          breastfed or with limited sun exposure. Don't give other supplements
+          (such as iron) without medical advice, as too much can be harmful.
+          Always confirm doses with your paediatrician.
+        </Text>
+      </Card>
+
       <Card title="Important">
         <Text style={styles.body}>
           These figures are population estimates for general guidance. Every

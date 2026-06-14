@@ -52,4 +52,14 @@ describe('getFoodGuide', () => {
     expect(g.foods.length).toBeGreaterThan(0)
     expect(g.hiddenCount).toBe(0)
   })
+
+  it('every suggested food carries at least one nutrient tag', () => {
+    const g = getFoodGuide('2011-06-10', [])
+    expect(g.foods.every((f) => f.nutrients.length > 0)).toBe(true)
+  })
+
+  it('first foods include an iron source (the age-7-12mo priority)', () => {
+    const g = getFoodGuide('2025-10-10', []) // 8 months
+    expect(g.foods.some((f) => f.nutrients.includes('Iron'))).toBe(true)
+  })
 })
