@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { useFocusEffect, useLocalSearchParams } from 'expo-router'
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById } from '../../lib/storage'
 import { getFoodGuide } from '../../lib/foods'
@@ -19,14 +19,15 @@ import {
   toggleFood,
   buildShoppingList,
 } from '../../lib/mealPlanner'
+import { addFromPlan } from '../../lib/shopping'
 import { colors, shadow } from '../../lib/theme'
 
 export default function PlannerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
+  const router = useRouter()
   const [child, setChild] = useState<Child | null>(null)
   const [plan, setPlan] = useState<WeekPlan>({})
   const [day, setDay] = useState(0)
-  const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [loading, setLoading] = useState(true)
 
   useFocusEffect(
@@ -47,6 +48,11 @@ export default function PlannerScreen() {
 
   async function onToggle(food: string) {
     setPlan(await toggleFood(id, day, food))
+  }
+
+  async function sendToShopping() {
+    await addFromPlan(id, plan)
+    router.push(`/shopping/${id}`)
   }
 
   if (loading) {
@@ -113,20 +119,16 @@ export default function PlannerScreen() {
         {shopping.length === 0 ? (
           <Text style={styles.muted}>Pick foods across the week to build a list.</Text>
         ) : (
-          shopping.map((item, i) => (
-            <Pressable
-              key={item}
-              style={[styles.shopRow, i === shopping.length - 1 && styles.shopRowLast]}
-              onPress={() => setChecked((c) => ({ ...c, [item]: !c[item] }))}
-            >
-              <Ionicons
-                name={checked[item] ? 'checkbox' : 'square-outline'}
-                size={20}
-                color={checked[item] ? colors.primary : colors.textFaint}
-              />
-              <Text style={[styles.shopText, checked[item] && styles.shopTextDone]}>{item}</Text>
+          <>
+            <Text style={styles.shopSummary}>
+              {shopping.length} {shopping.length === 1 ? 'food' : 'foods'} planned this week
+            </Text>
+            <Pressable style={styles.shopBtn} onPress={sendToShopping}>
+              <Ionicons name="cart-outline" size={18} color="#FFFFFF" />
+              <Text style={styles.shopBtnText}>Add this week's foods to shopping list</Text>
+              <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
             </Pressable>
-          ))
+          </>
         )}
       </View>
     </ScrollView>
@@ -178,15 +180,16 @@ const styles = StyleSheet.create({
   chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   chipText: { fontSize: 13, fontWeight: '600', color: colors.textMuted },
   chipTextOn: { color: '#FFFFFF' },
-  shopRow: {
+  shopSummary: { fontSize: 14, color: colors.textMuted, marginBottom: 12 },
+  shopBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0F4F2',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: colors.primary,
+    borderRadius: 12,
+    paddingVertical: 13,
+    paddingHorizontal: 16,
   },
-  shopRowLast: { borderBottomWidth: 0 },
-  shopText: { fontSize: 15, color: colors.text },
-  shopTextDone: { textDecorationLine: 'line-through', color: colors.textFaint },
+  shopBtnText: { fontSize: 14, fontWeight: '700', color: '#FFFFFF' },
 })
