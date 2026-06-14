@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
+import type { Measurement } from '../../types'
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -9,7 +11,7 @@ import {
 } from 'react-native'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
-import { getChildById } from '../../lib/storage'
+import { getChildById, removeMeasurement } from '../../lib/storage'
 import { Child } from '../../types'
 import { bmi } from '../../lib/utils'
 import GrowthChart from '../../components/GrowthChart'
@@ -29,14 +31,34 @@ export default function GrowthScreen() {
   const [child, setChild] = useState<Child | null>(null)
   const [loading, setLoading] = useState(true)
 
+  const load = useCallback(() => {
+    return getChildById(id).then((c) => {
+      setChild(c)
+      setLoading(false)
+    })
+  }, [id])
+
   useFocusEffect(
     useCallback(() => {
-      getChildById(id).then((c) => {
-        setChild(c)
-        setLoading(false)
-      })
-    }, [id])
+      load()
+    }, [load])
   )
+
+  function onDeleteMeasurement(m: Measurement) {
+    if (!child) return
+    const index = child.measurements.indexOf(m)
+    Alert.alert('Remove measurement', 'Delete this recorded measurement?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: async () => {
+          await removeMeasurement(id, index)
+          await load()
+        },
+      },
+    ])
+  }
 
   if (loading) {
     return (
@@ -84,9 +106,11 @@ export default function GrowthScreen() {
       <View style={styles.card}>
         <Text style={styles.cardTitle}>History</Text>
         {history.map((m, i) => (
-          <View
+          <Pressable
             key={`${m.date}-${i}`}
+            onLongPress={() => onDeleteMeasurement(m)}
             style={[styles.row, i === history.length - 1 && styles.rowLast]}
+            accessibilityHint="Long-press to remove this measurement"
           >
             <Text style={styles.rowDate}>{longDate(m.date)}</Text>
             <View style={styles.rowRight}>
@@ -97,8 +121,9 @@ export default function GrowthScreen() {
                 </Text>
               )}
             </View>
-          </View>
+          </Pressable>
         ))}
+        <Text style={styles.hint}>Long-press an entry to remove it.</Text>
       </View>
 
       <Text style={styles.disclaimer}>
@@ -152,6 +177,7 @@ const styles = StyleSheet.create({
   rowRight: { alignItems: 'flex-end' },
   rowWeight: { fontSize: 15, fontWeight: '700', color: colors.primary },
   rowSub: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
+  hint: { fontSize: 12, color: colors.textFaint, marginTop: 10 },
   disclaimer: {
     fontSize: 12,
     color: colors.textFaint,

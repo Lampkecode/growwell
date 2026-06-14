@@ -75,6 +75,24 @@ export async function clearAllChildren(): Promise<void> {
   await AsyncStorage.removeItem(KEY)
 }
 
+// Remove the measurement at the given index in the child's stored (ascending)
+// measurement list, keeping current weight/height in sync with the latest.
+export async function removeMeasurement(id: string, index: number): Promise<void> {
+  const children = await getChildren()
+  const next = children.map((c) => {
+    if (c.id !== id) return c
+    const measurements = c.measurements.filter((_, i) => i !== index)
+    const latest = measurements[measurements.length - 1]
+    return {
+      ...c,
+      measurements,
+      weight_kg: latest ? latest.weight_kg : c.weight_kg,
+      height_cm: latest ? latest.height_cm ?? c.height_cm : c.height_cm,
+    }
+  })
+  await AsyncStorage.setItem(KEY, JSON.stringify(next))
+}
+
 // Append a dated measurement and update the child's current weight/height to
 // the most recent reading.
 export async function addMeasurement(id: string, m: Measurement): Promise<void> {
