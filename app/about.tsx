@@ -23,6 +23,10 @@ const SOURCES: Source[] = [
     name: 'CDC Growth Charts (percentiles)',
     url: 'https://www.cdc.gov/growthcharts/',
   },
+  {
+    name: 'USDA FoodData Central (food logging)',
+    url: 'https://fdc.nal.usda.gov',
+  },
 ]
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {

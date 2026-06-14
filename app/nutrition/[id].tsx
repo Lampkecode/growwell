@@ -8,9 +8,9 @@ import {
   Text,
   View,
 } from 'react-native'
-import { useLocalSearchParams, useRouter } from 'expo-router'
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
 import { bmi, formatWeight, formatHeight } from '../../lib/utils'
@@ -29,7 +29,11 @@ import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
 import WaterTracker from '../../components/WaterTracker'
+import NutrientProgress from '../../components/NutrientProgress'
 import Chip from '../../components/Chip'
+import { getIntake } from '../../lib/intake'
+import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
+import { FOODS } from '../../data/foodNutrition'
 import { avatarColors, colors, shadow } from '../../lib/theme'
 
 function formatAge(birthDate: string): string {
@@ -56,7 +60,17 @@ export default function NutritionScreen() {
   const [tip, setTip] = useState('')
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
+  const [progress, setProgress] = useState<ProgressRow[]>([])
   const [loading, setLoading] = useState(true)
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!needs) return
+      getIntake(id).then((entries) =>
+        setProgress(buildProgress(sumIntake(entries, FOODS), needs))
+      )
+    }, [id, needs])
+  )
 
   useEffect(() => {
     getChildById(id).then((c) => {
@@ -206,6 +220,24 @@ export default function NutritionScreen() {
           childId={child.id}
           targetCups={Math.round(needs.water / 0.236)}
         />
+      )}
+
+      {FOODS.length > 0 && (
+        <View style={styles.todayCard}>
+          <View style={styles.todayHead}>
+            <Text style={styles.todayTitle}>Today's intake</Text>
+            <Pressable onPress={() => router.push(`/log-food/${id}`)} hitSlop={8}>
+              <Text style={styles.logLink}>＋ Log food</Text>
+            </Pressable>
+          </View>
+          {progress.length > 0 ? (
+            <NutrientProgress rows={progress} />
+          ) : (
+            <Text style={styles.todayEmpty}>
+              Log what your child eats to track progress toward today's targets.
+            </Text>
+          )}
+        </View>
       )}
 
       {(() => {
@@ -414,6 +446,22 @@ const styles = StyleSheet.create({
   focusStar: { fontSize: 16, marginRight: 10 },
   focusText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   focusBold: { fontWeight: '700', color: colors.warn },
+  todayCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 24,
+    ...shadow,
+  },
+  todayHead: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  todayTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
+  logLink: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  todayEmpty: { fontSize: 14, color: colors.textMuted, lineHeight: 20 },
   tipCard: {
     flexDirection: 'row',
     backgroundColor: colors.primarySofter,
