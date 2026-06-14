@@ -24,9 +24,18 @@ const ACTIVITY_HELP: Record<ActivityLevel, string> = {
   active: '60+ min of vigorous activity most days.',
 }
 
+// Anchor the picker a couple of years back so most birth dates are a short
+// scroll away rather than starting at today.
+function defaultBirthDate(): Date {
+  const d = new Date()
+  d.setFullYear(d.getFullYear() - 2)
+  return d
+}
+
 export default function AddChildScreen() {
   const [name, setName] = useState('')
-  const [date, setDate] = useState(new Date())
+  const [date, setDate] = useState(defaultBirthDate())
+  const [dateChosen, setDateChosen] = useState(false)
   const [showPicker, setShowPicker] = useState(false)
   const [weightInput, setWeightInput] = useState('')
   const [unit, setUnit] = useState<WeightUnit>('kg')
@@ -38,13 +47,20 @@ export default function AddChildScreen() {
 
   function onDateChange(_event: DateTimePickerEvent, selected?: Date) {
     if (Platform.OS === 'android') setShowPicker(false)
-    if (selected) setDate(selected)
+    if (selected) {
+      setDate(selected)
+      setDateChosen(true)
+    }
   }
 
   async function handleSave() {
     setError(null)
     if (!name.trim()) {
       setError("Please enter the child's name.")
+      return
+    }
+    if (!dateChosen) {
+      setError("Please select the child's date of birth.")
       return
     }
     if (date > new Date()) {
@@ -69,7 +85,8 @@ export default function AddChildScreen() {
     setLoading(false)
 
     setName('')
-    setDate(new Date())
+    setDate(defaultBirthDate())
+    setDateChosen(false)
     setWeightInput('')
     setSex('male')
     setActivity('moderate')
@@ -100,8 +117,10 @@ export default function AddChildScreen() {
 
         <Text style={styles.label}>Date of birth</Text>
         <Pressable style={styles.dateButton} onPress={() => setShowPicker(true)}>
-          <Text style={styles.dateButtonText}>
-            {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          <Text style={dateChosen ? styles.dateButtonText : styles.datePlaceholder}>
+            {dateChosen
+              ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+              : 'Select date of birth'}
           </Text>
         </Pressable>
         {showPicker && (
@@ -211,6 +230,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   dateButtonText: { fontSize: 16, color: '#1B2A24' },
+  datePlaceholder: { fontSize: 16, color: '#A0B5AC' },
   doneBtn: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 4, marginBottom: 12 },
   doneBtnText: { color: '#2D6A4F', fontWeight: '700', fontSize: 15 },
   weightRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20 },
