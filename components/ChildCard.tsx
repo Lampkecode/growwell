@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { Child } from '../types'
 import { ageInMonths } from '../lib/nutrition'
 import { avatarColors, colors, shadow } from '../lib/theme'
@@ -38,11 +38,15 @@ export default function ChildCard({ child, onPress, onLongPress, weightUnit = 'k
       accessibilityLabel={`${child.name}, ${formatAge(child.birth_date)}, ${formatWeight(child.weight_kg, weightUnit)}, ${sexLabel}`}
       accessibilityHint="Opens daily nutrition targets. Long-press for options."
     >
-      <View style={[styles.avatar, { backgroundColor: av.bg }]}>
-        <Text style={[styles.avatarText, { color: av.fg }]}>
-          {child.name.charAt(0).toUpperCase()}
-        </Text>
-      </View>
+      {child.photoUri ? (
+        <Image source={{ uri: child.photoUri }} style={styles.avatarPhoto} />
+      ) : (
+        <View style={[styles.avatar, { backgroundColor: av.bg }]}>
+          <Text style={[styles.avatarText, { color: av.fg }]}>
+            {child.name.charAt(0).toUpperCase()}
+          </Text>
+        </View>
+      )}
       <View style={styles.info}>
         <Text style={styles.name}>{child.name}</Text>
         <View style={styles.chips}>
@@ -73,6 +77,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: 14,
+  },
+  avatarPhoto: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     marginRight: 14,
   },
   avatarText: {

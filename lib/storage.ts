@@ -13,7 +13,7 @@ type ChildInput = Pick<
   | 'sex'
   | 'activity_level'
   | 'allergens'
->
+> & { photoUri?: string }
 
 // Backfill fields added in later versions so older saved profiles still load.
 export function normalizeChild(c: Partial<Child>): Child {
@@ -102,6 +102,14 @@ export async function removeMeasurement(id: string, index: number): Promise<void
     }
   })
   await AsyncStorage.setItem(KEY, JSON.stringify(next))
+}
+
+export async function updatePhotoUri(id: string, photoUri: string | undefined): Promise<void> {
+  const children = await getChildren()
+  await AsyncStorage.setItem(
+    KEY,
+    JSON.stringify(children.map((c) => (c.id === id ? { ...c, photoUri } : c)))
+  )
 }
 
 // Append a dated measurement and update the child's current weight/height to

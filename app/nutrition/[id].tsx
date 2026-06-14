@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  Image,
   Pressable,
   ScrollView,
   Share,
@@ -32,8 +33,10 @@ import WaterTracker from '../../components/WaterTracker'
 import NutrientProgress from '../../components/NutrientProgress'
 import Collapsible from '../../components/Collapsible'
 import Chip from '../../components/Chip'
-import { getIntake } from '../../lib/intake'
+import { getIntake, addIntakeEntry } from '../../lib/intake'
 import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
+import { getCalorieProjection } from '../../lib/calorieProjection'
+import { getRecommendedMeals, MealReco } from '../../lib/mealRecommend'
 import { FOODS } from '../../data/foodNutrition'
 import { avatarColors, colors, shadow } from '../../lib/theme'
 
@@ -78,15 +81,18 @@ export default function NutritionScreen() {
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [progress, setProgress] = useState<ProgressRow[]>([])
+  const [recos, setRecos] = useState<MealReco[]>([])
   const [loading, setLoading] = useState(true)
 
   useFocusEffect(
     useCallback(() => {
-      if (!needs) return
-      getIntake(id).then((entries) =>
-        setProgress(buildProgress(sumIntake(entries, FOODS), needs))
-      )
-    }, [id, needs])
+      if (!needs || !child) return
+      getIntake(id).then((entries) => {
+        const totals = sumIntake(entries, FOODS)
+        setProgress(buildProgress(totals, needs))
+        setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
+      })
+    }, [id, needs, child])
   )
 
   useEffect(() => {
@@ -103,6 +109,19 @@ export default function NutritionScreen() {
       setHeightUnit(s.heightUnit)
     })
   }, [id])
+
+  async function handleLogMeal(reco: MealReco) {
+    for (const item of reco.template.items) {
+      await addIntakeEntry(id, item.foodId, item.servings)
+    }
+    // Refresh progress and recos after logging
+    if (needs && child) {
+      const entries = await getIntake(id)
+      const totals = sumIntake(entries, FOODS)
+      setProgress(buildProgress(totals, needs))
+      setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
+    }
+  }
 
   async function handleShare() {
     if (!child || !needs) return
@@ -147,11 +166,15 @@ export default function NutritionScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Identity */}
       <View style={styles.childHeader}>
-        <View style={[styles.avatar, { backgroundColor: avatarColors(child.name).bg }]}>
-          <Text style={[styles.avatarText, { color: avatarColors(child.name).fg }]}>
-            {child.name.charAt(0).toUpperCase()}
-          </Text>
-        </View>
+        {child.photoUri ? (
+          <Image source={{ uri: child.photoUri }} style={styles.avatarPhoto} />
+        ) : (
+          <View style={[styles.avatar, { backgroundColor: avatarColors(child.name).bg }]}>
+            <Text style={[styles.avatarText, { color: avatarColors(child.name).fg }]}>
+              {child.name.charAt(0).toUpperCase()}
+            </Text>
+          </View>
+        )}
         <View style={styles.headerInfo}>
           <Text style={styles.childName}>{child.name}</Text>
           <Text style={styles.childAge}>{formatAge(child.birth_date)}</Text>
@@ -167,6 +190,7 @@ export default function NutritionScreen() {
       <View style={styles.quickRow}>
         <QuickAction icon="restaurant-outline" label="Log food" onPress={() => router.push(`/log-food/${id}`)} />
         <QuickAction icon="fast-food-outline" label="Meals" onPress={() => router.push(`/meal-plan/${id}`)} />
+        <QuickAction icon="cart-outline" label="Shopping" onPress={() => router.push(`/shopping/${id}`)} />
         <QuickAction icon="trending-up-outline" label="Growth" onPress={() => router.push(`/growth/${id}`)} />
         <QuickAction icon="create-outline" label="Edit" onPress={() => router.push(`/edit-child/${id}`)} />
       </View>
@@ -187,7 +211,26 @@ export default function NutritionScreen() {
         </View>
         {FOODS.length > 0 &&
           (progress.length > 0 ? (
-            <NutrientProgress rows={progress} />
+            <>
+              <NutrientProgress rows={progress} />
+              {(() => {
+                const kcal = progress.find((r) => r.label === 'Calories')?.total ?? 0
+                const proj = getCalorieProjection(kcal, needs.calories, new Date().getHours())
+                if (!proj || kcal === 0) return null
+                const badgeColor =
+                  proj.status === 'behind'
+                    ? colors.warn
+                    : proj.status === 'over'
+                      ? colors.primary
+                      : colors.accent
+                return (
+                  <View style={[styles.paceBadge, { backgroundColor: badgeColor + '22' }]}>
+                    <View style={[styles.paceDot, { backgroundColor: badgeColor }]} />
+                    <Text style={[styles.paceText, { color: badgeColor }]}>{proj.message}</Text>
+                  </View>
+                )
+              })()}
+            </>
           ) : (
             <Text style={styles.todayEmpty}>
               Log what your child eats to track progress toward today's targets.
@@ -249,6 +292,38 @@ export default function NutritionScreen() {
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} hideHeading />
       </Collapsible>
 
+      {months >= 12 && recos.length > 0 && (
+        <Collapsible
+          title="What to make next?"
+          subtitle={`${recos.length} idea${recos.length !== 1 ? 's' : ''} based on today's intake`}
+        >
+          {recos.map((reco) => (
+            <View key={reco.template.id} style={styles.recoCard}>
+              <View style={styles.recoHeader}>
+                <Text style={styles.recoName}>{reco.template.name}</Text>
+                <View style={[styles.recoTimePill, { backgroundColor: colors.primarySoft }]}>
+                  <Text style={styles.recoTimeText}>
+                    {reco.template.time.charAt(0).toUpperCase() + reco.template.time.slice(1)}
+                  </Text>
+                </View>
+              </View>
+              <Text style={styles.recoMacros}>
+                ~{reco.calories} kcal · {reco.protein}g protein
+              </Text>
+              <Pressable
+                style={styles.recoLogBtn}
+                onPress={() => handleLogMeal(reco)}
+                accessibilityRole="button"
+                accessibilityLabel={`Log ${reco.template.name}`}
+              >
+                <Ionicons name="add-circle-outline" size={16} color={colors.primary} />
+                <Text style={styles.recoLogBtnText}>Log this meal</Text>
+              </Pressable>
+            </View>
+          ))}
+        </Collapsible>
+      )}
+
       <Pressable
         style={styles.shareLink}
         onPress={handleShare}
@@ -290,6 +365,7 @@ const styles = StyleSheet.create({
     marginRight: 14,
   },
   avatarText: { fontSize: 24, fontWeight: '800' },
+  avatarPhoto: { width: 56, height: 56, borderRadius: 28, marginRight: 14 },
   headerInfo: { flex: 1 },
   childName: { fontSize: 21, fontWeight: '700', color: colors.text, marginBottom: 2 },
   childAge: { fontSize: 14, color: colors.textMuted, marginBottom: 8 },
@@ -351,13 +427,25 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
     marginBottom: 8,
   },
+  paceBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 20,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    alignSelf: 'flex-start',
+    marginTop: 10,
+  },
+  paceDot: { width: 7, height: 7, borderRadius: 4 },
+  paceText: { fontSize: 13, fontWeight: '600' },
   growthRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 9,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F4F2',
+    borderBottomColor: colors.border,
   },
   growthRowLast: { borderBottomWidth: 0 },
   growthLabel: { fontSize: 15, color: colors.text },
@@ -381,4 +469,38 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   shareLinkText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
+  recoCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 10,
+    ...shadow,
+  },
+  recoHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+    gap: 8,
+  },
+  recoName: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
+  recoTimePill: {
+    borderRadius: 10,
+    paddingVertical: 3,
+    paddingHorizontal: 9,
+  },
+  recoTimeText: { fontSize: 12, fontWeight: '600', color: colors.primary },
+  recoMacros: { fontSize: 13, color: colors.textMuted, marginBottom: 10 },
+  recoLogBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'flex-start',
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    borderRadius: 10,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  recoLogBtnText: { fontSize: 14, fontWeight: '700', color: colors.primary },
 })

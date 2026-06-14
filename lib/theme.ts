@@ -1,20 +1,20 @@
 // Shared design tokens so colours and spacing stay consistent across screens.
 export const colors = {
-  bg: '#F4FAF6',
+  bg: '#F3FAF5',
   surface: '#FFFFFF',
-  primary: '#2D6A4F',
-  primarySoft: '#D8F3DC',
-  primarySofter: '#EAF7EE',
-  border: '#D4ECD9',
-  text: '#1B2A24',
-  textMuted: '#5A7368',
-  textFaint: '#8AA89E',
-  placeholder: '#A0B5AC',
+  primary: '#1D8B4E',      // vivid emerald — warmer and more alive than the old muted #2D6A4F
+  primarySoft: '#BFEDCE',
+  primarySofter: '#E2F8EB',
+  border: '#B0E2C3',
+  text: '#0E2A1C',
+  textMuted: '#3A6648',
+  textFaint: '#76A788',
+  placeholder: '#A2C5B0',
   accent: '#52B788',
   danger: '#D64045',
   dangerSoft: '#FDE8E8',
-  warn: '#B7791F',
-  warnSoft: '#FCF3E3',
+  warn: '#C47A1B',
+  warnSoft: '#FEF3DC',
 }
 
 export const shadow = {
@@ -26,7 +26,7 @@ export const shadow = {
 } as const
 
 export const fabShadow = {
-  shadowColor: '#1B2A24',
+  shadowColor: '#0E2A1C',
   shadowOffset: { width: 0, height: 4 },
   shadowOpacity: 0.25,
   shadowRadius: 10,
@@ -36,8 +36,8 @@ export const fabShadow = {
 // Friendly avatar palette; a child's name maps to a stable colour so each
 // profile is visually distinct. Each entry is a soft background + bold text.
 const AVATAR_PALETTE: { bg: string; fg: string }[] = [
-  { bg: '#D8F3DC', fg: '#2D6A4F' }, // green
-  { bg: '#FCE7D2', fg: '#B5651D' }, // peach
+  { bg: '#BFEDCE', fg: '#1D8B4E' }, // vivid green
+  { bg: '#FCE7D2', fg: '#B55A15' }, // amber
   { bg: '#DCE7FB', fg: '#3A5BA0' }, // blue
   { bg: '#F3DCEF', fg: '#9C3D86' }, // pink
   { bg: '#FBF1C7', fg: '#9A7D1A' }, // yellow

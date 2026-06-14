@@ -171,6 +171,15 @@ export default function RootLayout() {
             ),
           }}
         />
+        <Stack.Screen
+          name="shopping/[id]"
+          options={{
+            headerShown: true,
+            title: 'Shopping List',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
       </Stack>
     </>
   )

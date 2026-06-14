@@ -32,7 +32,13 @@ const DEFAULT_REMINDERS: ReminderSettings = {
   vitaminD: false,
   vitaminDTime: '09:00',
   weighIn: false,
+  mealtime: false,
+  breakfastTime: '08:00',
+  lunchTime: '12:00',
+  dinnerTime: '18:00',
 }
+
+type PickerKey = 'water' | 'vitaminD' | 'breakfast' | 'lunch' | 'dinner'
 
 function timeToDate(hhmm: string): Date {
   const [h, m] = hhmm.split(':').map(Number)
@@ -49,13 +55,29 @@ function displayTime(hhmm: string): string {
   return timeToDate(hhmm).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 }
 
+function pickerValue(key: PickerKey, r: ReminderSettings): string {
+  if (key === 'water') return r.waterTime
+  if (key === 'vitaminD') return r.vitaminDTime
+  if (key === 'breakfast') return r.breakfastTime
+  if (key === 'lunch') return r.lunchTime
+  return r.dinnerTime
+}
+
+function applyPickerChange(key: PickerKey, time: string, r: ReminderSettings): ReminderSettings {
+  if (key === 'water') return { ...r, waterTime: time }
+  if (key === 'vitaminD') return { ...r, vitaminDTime: time }
+  if (key === 'breakfast') return { ...r, breakfastTime: time }
+  if (key === 'lunch') return { ...r, lunchTime: time }
+  return { ...r, dinnerTime: time }
+}
+
 export default function SettingsScreen() {
   const router = useRouter()
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
   const [reminders, setReminders] = useState<ReminderSettings>(DEFAULT_REMINDERS)
-  const [picker, setPicker] = useState<'water' | 'vitaminD' | null>(null)
+  const [picker, setPicker] = useState<PickerKey | null>(null)
 
   useFocusEffect(
     useCallback(() => {
@@ -80,16 +102,11 @@ export default function SettingsScreen() {
     }
   }
 
-  function onTimeChange(which: 'water' | 'vitaminD') {
+  function onTimeChange(which: PickerKey) {
     return (_e: DateTimePickerEvent, selected?: Date) => {
       if (Platform.OS === 'android') setPicker(null)
       if (selected) {
-        const time = dateToTime(selected)
-        applyReminders(
-          which === 'water'
-            ? { ...reminders, waterTime: time }
-            : { ...reminders, vitaminDTime: time }
-        )
+        applyReminders(applyPickerChange(which, dateToTime(selected), reminders))
       }
     }
   }
@@ -237,7 +254,7 @@ export default function SettingsScreen() {
           />
         </View>
 
-        <View style={[styles.remRow, styles.remRowLast]}>
+        <View style={styles.remRow}>
           <View style={styles.remLabelWrap}>
             <Text style={styles.remLabel}>Monthly weigh-in</Text>
           </View>
@@ -248,9 +265,42 @@ export default function SettingsScreen() {
           />
         </View>
 
+        <View style={[styles.remRow, styles.remRowLast]}>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Meal-time reminders</Text>
+            <Text style={styles.remSubLabel}>Breakfast · Lunch · Dinner</Text>
+          </View>
+          <Switch
+            value={reminders.mealtime}
+            onValueChange={(v) => applyReminders({ ...reminders, mealtime: v })}
+            trackColor={{ true: colors.primary }}
+          />
+        </View>
+
+        {reminders.mealtime && (
+          <View style={styles.mealTimes}>
+            {(
+              [
+                { key: 'breakfast' as PickerKey, label: 'Breakfast', time: reminders.breakfastTime },
+                { key: 'lunch' as PickerKey, label: 'Lunch', time: reminders.lunchTime },
+                { key: 'dinner' as PickerKey, label: 'Dinner', time: reminders.dinnerTime },
+              ] as const
+            ).map(({ key, label, time }, i, arr) => (
+              <Pressable
+                key={key}
+                style={[styles.mealTimeRow, i === arr.length - 1 && styles.mealTimeRowLast]}
+                onPress={() => setPicker(key)}
+              >
+                <Text style={styles.mealTimeLabel}>{label}</Text>
+                <Text style={styles.remTime}>{displayTime(time)}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+
         {picker && (
           <DateTimePicker
-            value={timeToDate(picker === 'water' ? reminders.waterTime : reminders.vitaminDTime)}
+            value={timeToDate(pickerValue(picker, reminders))}
             mode="time"
             display={Platform.OS === 'ios' ? 'spinner' : 'default'}
             onChange={onTimeChange(picker)}
@@ -287,7 +337,7 @@ export default function SettingsScreen() {
         <Text style={styles.dangerText}>Remove all profiles</Text>
       </Pressable>
 
-      <Text style={styles.version}>KidNutri • v1.0</Text>
+      <Text style={styles.version}>KidNutri · v1.0</Text>
     </ScrollView>
   )
 }
@@ -321,7 +371,7 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F4F2',
+    borderBottomColor: colors.border,
   },
   dataRowLast: { borderBottomWidth: 0, paddingBottom: 2 },
   dataText: { fontSize: 15, fontWeight: '600', color: colors.text },
@@ -331,12 +381,30 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F4F2',
+    borderBottomColor: colors.border,
   },
   remRowLast: { borderBottomWidth: 0 },
   remLabelWrap: { flex: 1 },
   remLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
+  remSubLabel: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   remTime: { fontSize: 13, color: colors.primary, fontWeight: '600', marginTop: 2 },
+  mealTimes: {
+    marginTop: 10,
+    backgroundColor: colors.primarySofter,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+  },
+  mealTimeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  mealTimeRowLast: { borderBottomWidth: 0 },
+  mealTimeLabel: { fontSize: 14, fontWeight: '600', color: colors.text },
   doneBtn: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 4, marginTop: 4 },
   doneBtnText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
   dangerRow: {

@@ -1,4 +1,5 @@
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -9,6 +10,8 @@ import {
   View,
 } from 'react-native'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
+import * as ImagePicker from 'expo-image-picker'
+import * as FileSystem from 'expo-file-system/legacy'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { useCallback, useState } from 'react'
 import { addChild } from '../lib/storage'
@@ -59,6 +62,7 @@ export default function AddChildScreen() {
   const [showMore, setShowMore] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [photoUri, setPhotoUri] = useState<string | undefined>()
   const router = useRouter()
 
   // Start from the parent's preferred units.
@@ -70,6 +74,24 @@ export default function AddChildScreen() {
       })
     }, [])
   )
+
+  async function pickPhoto() {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
+    if (status !== 'granted') return
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.7,
+    })
+    if (result.canceled || !result.assets[0]) return
+    const src = result.assets[0].uri
+    const dir = FileSystem.documentDirectory + 'kidnutri_photos/'
+    await FileSystem.makeDirectoryAsync(dir, { intermediates: true })
+    const dest = dir + Date.now() + '.jpg'
+    await FileSystem.copyAsync({ from: src, to: dest })
+    setPhotoUri(dest)
+  }
 
   function toggleAllergen(value: Allergen) {
     setAllergens((prev) =>
@@ -133,6 +155,7 @@ export default function AddChildScreen() {
       sex,
       activity_level: activity,
       allergens,
+      photoUri,
     })
     setLoading(false)
     router.back()
@@ -149,6 +172,17 @@ export default function AddChildScreen() {
         </Text>
 
         {error && <Text style={styles.error}>{error}</Text>}
+
+        <Pressable style={styles.avatarPicker} onPress={pickPhoto} accessibilityLabel="Add profile photo">
+          {photoUri ? (
+            <Image source={{ uri: photoUri }} style={styles.avatarPickerImg} />
+          ) : (
+            <View style={styles.avatarPickerPlaceholder}>
+              <Text style={styles.avatarPickerEmoji}>📷</Text>
+              <Text style={styles.avatarPickerHint}>Add photo</Text>
+            </View>
+          )}
+        </Pressable>
 
         <Text style={styles.label}>Child's name</Text>
         <TextInput
@@ -357,4 +391,19 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: { opacity: 0.6 },
   buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  avatarPicker: { alignSelf: 'center', marginBottom: 24 },
+  avatarPickerImg: { width: 88, height: 88, borderRadius: 44 },
+  avatarPickerPlaceholder: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: colors.border,
+    borderStyle: 'dashed',
+  },
+  avatarPickerEmoji: { fontSize: 26 },
+  avatarPickerHint: { fontSize: 11, color: colors.textMuted, marginTop: 2, fontWeight: '600' },
 })

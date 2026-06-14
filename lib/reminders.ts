@@ -51,6 +51,30 @@ export function buildReminderRequests(r: ReminderSettings): ReminderSpec[] {
     })
   }
 
+  if (r.mealtime) {
+    const breakfast = parseTime(r.breakfastTime)
+    specs.push({
+      key: 'meal-breakfast',
+      title: 'Breakfast time! 🥣',
+      body: 'Log what the kids ate to stay on track today.',
+      trigger: { kind: 'daily', hour: breakfast.hour, minute: breakfast.minute },
+    })
+    const lunch = parseTime(r.lunchTime)
+    specs.push({
+      key: 'meal-lunch',
+      title: 'Lunch time! 🥗',
+      body: "Don't forget to log lunch — keep those targets in sight.",
+      trigger: { kind: 'daily', hour: lunch.hour, minute: lunch.minute },
+    })
+    const dinner = parseTime(r.dinnerTime)
+    specs.push({
+      key: 'meal-dinner',
+      title: 'Dinner time! 🍽️',
+      body: "Log dinner to complete today's nutrition picture.",
+      trigger: { kind: 'daily', hour: dinner.hour, minute: dinner.minute },
+    })
+  }
+
   return specs
 }
 

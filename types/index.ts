@@ -31,6 +31,7 @@ export interface Child {
   allergens: Allergen[]
   measurements: Measurement[]
   created_at: string
+  photoUri?: string
 }
 
 export interface NutritionNeeds {

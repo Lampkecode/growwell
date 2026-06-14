@@ -10,6 +10,10 @@ export interface ReminderSettings {
   vitaminD: boolean
   vitaminDTime: string // 'HH:MM'
   weighIn: boolean
+  mealtime: boolean
+  breakfastTime: string // 'HH:MM'
+  lunchTime: string // 'HH:MM'
+  dinnerTime: string // 'HH:MM'
 }
 
 export interface Settings {
@@ -32,6 +36,10 @@ const DEFAULTS: Settings = {
     vitaminD: false,
     vitaminDTime: '09:00',
     weighIn: false,
+    mealtime: false,
+    breakfastTime: '08:00',
+    lunchTime: '12:00',
+    dinnerTime: '18:00',
   },
 }
 

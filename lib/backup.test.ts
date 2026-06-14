@@ -20,6 +20,10 @@ const settings: Settings = {
     vitaminD: false,
     vitaminDTime: '09:00',
     weighIn: false,
+    mealtime: false,
+    breakfastTime: '08:00',
+    lunchTime: '12:00',
+    dinnerTime: '18:00',
   },
 }
 

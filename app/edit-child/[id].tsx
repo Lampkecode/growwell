@@ -1,6 +1,7 @@
 import {
   ActivityIndicator,
   Alert,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -11,10 +12,12 @@ import {
   View,
 } from 'react-native'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
+import * as ImagePicker from 'expo-image-picker'
+import * as FileSystem from 'expo-file-system/legacy'
 import { Ionicons } from '@expo/vector-icons'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
-import { getChildById, updateChild, deleteChild } from '../../lib/storage'
+import { getChildById, updateChild, updatePhotoUri, deleteChild } from '../../lib/storage'
 import {
   lbsToKg,
   inchesToCm,
@@ -26,6 +29,7 @@ import {
   MAX_WEIGHT_KG,
 } from '../../lib/utils'
 import { getSettings } from '../../lib/settings'
+import { colors } from '../../lib/theme'
 import Segmented from '../../components/Segmented'
 import ChipToggleGroup from '../../components/ChipToggleGroup'
 import DoneAccessory, { INPUT_ACCESSORY_ID } from '../../components/DoneAccessory'
@@ -58,6 +62,7 @@ export default function EditChildScreen() {
   const [sex, setSex] = useState<Sex>('male')
   const [activity, setActivity] = useState<ActivityLevel>('moderate')
   const [allergens, setAllergens] = useState<Allergen[]>([])
+  const [photoUri, setPhotoUri] = useState<string | undefined>()
 
   useEffect(() => {
     Promise.all([getChildById(id), getSettings()]).then(([child, s]) => {
@@ -67,6 +72,7 @@ export default function EditChildScreen() {
         setSex(child.sex)
         setActivity(child.activity_level)
         setAllergens(child.allergens)
+        setPhotoUri(child.photoUri)
         // Show the stored kg/cm values in the parent's preferred units.
         setUnit(s.weightUnit)
         setWeightInput(
@@ -86,6 +92,25 @@ export default function EditChildScreen() {
       setLoading(false)
     })
   }, [id])
+
+  async function pickPhoto() {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
+    if (status !== 'granted') return
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.7,
+    })
+    if (result.canceled || !result.assets[0]) return
+    const src = result.assets[0].uri
+    const dir = FileSystem.documentDirectory + 'kidnutri_photos/'
+    await FileSystem.makeDirectoryAsync(dir, { intermediates: true })
+    const dest = dir + Date.now() + '.jpg'
+    await FileSystem.copyAsync({ from: src, to: dest })
+    setPhotoUri(dest)
+    await updatePhotoUri(id, dest)
+  }
 
   function toggleAllergen(value: Allergen) {
     setAllergens((prev) =>
@@ -164,7 +189,7 @@ export default function EditChildScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#2D6A4F" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     )
   }
@@ -177,11 +202,22 @@ export default function EditChildScreen() {
       <ScrollView contentContainerStyle={styles.inner} keyboardShouldPersistTaps="handled">
         {error && <Text style={styles.error}>{error}</Text>}
 
+        <Pressable style={styles.avatarPicker} onPress={pickPhoto} accessibilityLabel="Change profile photo">
+          {photoUri ? (
+            <Image source={{ uri: photoUri }} style={styles.avatarPickerImg} />
+          ) : (
+            <View style={styles.avatarPickerPlaceholder}>
+              <Text style={styles.avatarPickerEmoji}>📷</Text>
+              <Text style={styles.avatarPickerHint}>Add photo</Text>
+            </View>
+          )}
+        </Pressable>
+
         <Text style={styles.label}>Child's name</Text>
         <TextInput
           style={styles.input}
           placeholder="e.g. Emma"
-          placeholderTextColor="#A0B5AC"
+          placeholderTextColor={colors.placeholder}
           value={name}
           onChangeText={setName}
           autoCapitalize="words"
@@ -237,7 +273,7 @@ export default function EditChildScreen() {
           <TextInput
             style={[styles.input, styles.weightInput]}
             placeholder={unit === 'kg' ? 'e.g. 12.5' : 'e.g. 27.6'}
-            placeholderTextColor="#A0B5AC"
+            placeholderTextColor={colors.placeholder}
             value={weightInput}
             onChangeText={setWeightInput}
             keyboardType="decimal-pad"
@@ -261,7 +297,7 @@ export default function EditChildScreen() {
           <TextInput
             style={[styles.input, styles.weightInput]}
             placeholder={heightUnit === 'cm' ? 'e.g. 95' : 'e.g. 37'}
-            placeholderTextColor="#A0B5AC"
+            placeholderTextColor={colors.placeholder}
             value={heightInput}
             onChangeText={setHeightInput}
             keyboardType="decimal-pad"
@@ -309,18 +345,18 @@ export default function EditChildScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4FAF6' },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F4FAF6' },
+  container: { flex: 1, backgroundColor: colors.bg },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
   inner: { padding: 24, paddingBottom: 48 },
   error: {
-    backgroundColor: '#FDE8E8',
-    color: '#D64045',
+    backgroundColor: colors.dangerSoft,
+    color: colors.danger,
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
     fontSize: 14,
   },
-  label: { fontSize: 14, fontWeight: '600', color: '#2D6A4F', marginBottom: 6, marginTop: 4 },
+  label: { fontSize: 14, fontWeight: '600', color: colors.primary, marginBottom: 6, marginTop: 4 },
   removeBtn: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -329,49 +365,49 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     marginTop: 14,
   },
-  removeText: { color: '#D64045', fontSize: 14, fontWeight: '600' },
-  help: { fontSize: 13, color: '#5A7368', marginTop: -12, marginBottom: 20 },
-  subHelp: { fontSize: 13, color: '#5A7368', marginBottom: 10 },
+  removeText: { color: colors.danger, fontSize: 14, fontWeight: '600' },
+  help: { fontSize: 13, color: colors.textMuted, marginTop: -12, marginBottom: 20 },
+  subHelp: { fontSize: 13, color: colors.textMuted, marginBottom: 10 },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: '#1B2A24',
+    color: colors.text,
     marginBottom: 20,
   },
   dateButton: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginBottom: 8,
   },
-  dateButtonText: { fontSize: 16, color: '#1B2A24' },
-  ageHint: { fontSize: 13, color: '#2D6A4F', fontWeight: '600', marginBottom: 12 },
+  dateButtonText: { fontSize: 16, color: colors.text },
+  ageHint: { fontSize: 13, color: colors.primary, fontWeight: '600', marginBottom: 12 },
   doneBtn: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 4, marginBottom: 12 },
-  doneBtnText: { color: '#2D6A4F', fontWeight: '700', fontSize: 15 },
+  doneBtnText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
   weightRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20 },
   weightInput: { flex: 1, marginBottom: 0 },
   unitToggle: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   unitBtn: { paddingHorizontal: 16, paddingVertical: 14 },
-  unitBtnActive: { backgroundColor: '#2D6A4F' },
-  unitText: { fontSize: 15, fontWeight: '600', color: '#5A7368' },
+  unitBtnActive: { backgroundColor: colors.primary },
+  unitText: { fontSize: 15, fontWeight: '600', color: colors.textMuted },
   unitTextActive: { color: '#FFFFFF' },
   button: {
-    backgroundColor: '#2D6A4F',
+    backgroundColor: colors.primary,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',
@@ -379,4 +415,19 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: { opacity: 0.6 },
   buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  avatarPicker: { alignSelf: 'center', marginBottom: 24 },
+  avatarPickerImg: { width: 88, height: 88, borderRadius: 44 },
+  avatarPickerPlaceholder: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: colors.border,
+    borderStyle: 'dashed',
+  },
+  avatarPickerEmoji: { fontSize: 26 },
+  avatarPickerHint: { fontSize: 11, color: colors.textMuted, marginTop: 2, fontWeight: '600' },
 })
