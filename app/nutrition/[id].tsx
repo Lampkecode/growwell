@@ -172,27 +172,52 @@ export default function NutritionScreen() {
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} />
       </View>
 
-      <Pressable style={styles.mealBtn} onPress={() => router.push(`/meal-plan/${id}`)}>
+      <Pressable
+        style={styles.mealBtn}
+        onPress={() => router.push(`/meal-plan/${id}`)}
+        accessibilityRole="button"
+        accessibilityLabel="See a sample day of meals"
+      >
         <Ionicons name="restaurant-outline" size={18} color="#FFFFFF" />
         <Text style={styles.mealBtnText}>See a sample day of meals</Text>
       </Pressable>
 
-      <Pressable style={styles.editBtn} onPress={() => router.push(`/growth/${id}`)}>
+      <Pressable
+        style={styles.editBtn}
+        onPress={() => router.push(`/growth/${id}`)}
+        accessibilityRole="button"
+        accessibilityLabel="Growth and history"
+      >
         <Ionicons name="trending-up-outline" size={18} color={colors.primary} />
         <Text style={styles.editBtnText}>Growth &amp; history</Text>
       </Pressable>
 
-      <Pressable style={styles.editBtn} onPress={handleShare}>
+      <Pressable
+        style={styles.editBtn}
+        onPress={handleShare}
+        accessibilityRole="button"
+        accessibilityLabel="Share summary"
+      >
         <Ionicons name="share-outline" size={18} color={colors.primary} />
         <Text style={styles.editBtnText}>Share summary</Text>
       </Pressable>
 
-      <Pressable style={styles.editBtn} onPress={() => router.push(`/edit-child/${id}`)}>
+      <Pressable
+        style={styles.editBtn}
+        onPress={() => router.push(`/edit-child/${id}`)}
+        accessibilityRole="button"
+        accessibilityLabel="Edit profile"
+      >
         <Ionicons name="create-outline" size={18} color={colors.primary} />
         <Text style={styles.editBtnText}>Edit profile</Text>
       </Pressable>
 
-      <Pressable style={styles.deleteBtn} onPress={handleDelete}>
+      <Pressable
+        style={styles.deleteBtn}
+        onPress={handleDelete}
+        accessibilityRole="button"
+        accessibilityLabel="Remove child profile"
+      >
         <Ionicons name="trash-outline" size={16} color={colors.danger} />
         <Text style={styles.deleteBtnText}>Remove child profile</Text>
       </Pressable>

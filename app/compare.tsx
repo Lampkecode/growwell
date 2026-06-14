@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { getChildren } from '../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
+import { getSettings, WeightUnit } from '../lib/settings'
+import { formatWeight } from '../lib/utils'
 import { Child, NutritionNeeds } from '../types'
 import { colors, shadow } from '../lib/theme'
 
@@ -28,9 +30,11 @@ function shortAge(birthDate: string): string {
 
 export default function CompareScreen() {
   const [children, setChildren] = useState<Child[]>([])
+  const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    getSettings().then((s) => setWeightUnit(s.weightUnit))
     getChildren().then((data) => {
       setChildren(
         [...data].sort((a, b) => a.birth_date.localeCompare(b.birth_date))
@@ -67,6 +71,20 @@ export default function CompareScreen() {
                     {c.name}
                   </Text>
                   <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
+                </View>
+              ))}
+            </View>
+
+            {/* Weight row (from the profile, in the preferred unit) */}
+            <View style={styles.row}>
+              <View style={styles.labelCell}>
+                <Text style={styles.labelText}>Weight</Text>
+              </View>
+              {children.map((c) => (
+                <View key={c.id} style={styles.valueCell}>
+                  <Text style={styles.valueMuted}>
+                    {formatWeight(c.weight_kg, weightUnit)}
+                  </Text>
                 </View>
               ))}
             </View>
@@ -126,6 +144,7 @@ const styles = StyleSheet.create({
   headAge: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
   valueCell: { width: 90, paddingVertical: 12, alignItems: 'center' },
   valueText: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  valueMuted: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
   disclaimer: {
     fontSize: 12,
     color: colors.textFaint,

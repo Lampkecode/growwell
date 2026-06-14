@@ -8,8 +8,10 @@ Built with **React Native (Expo)** and **TypeScript**.
 
 - 👶 Add, edit, and remove multiple child profiles (long-press a card for quick actions)
 - 📊 Daily targets for calories, protein, fat, carbs, fiber, water, calcium,
-  iron, vitamin D, plus daily limits for saturated fat, added sugars, and sodium
+  iron, vitamins A/C/D, zinc, potassium, plus daily limits for saturated fat,
+  added sugars, and sodium
 - 🎯 Tailored to age, sex, and activity level; protein scaled to body weight
+- ↔️ Compare profiles side by side; weights shown in your preferred unit
 - 📈 **Growth tracking** — log weight/height over time with a trend chart and history
 - 📏 Optional height with **BMI** display
 - 🍎 Age-appropriate **suggested foods** (nutrient-tagged, allergy-filtered) and a **sample day** of meals
