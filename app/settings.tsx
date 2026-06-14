@@ -1,0 +1,107 @@
+import { useCallback, useState } from 'react'
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { useFocusEffect, useRouter } from 'expo-router'
+import { Ionicons } from '@expo/vector-icons'
+import Segmented from '../components/Segmented'
+import { getSettings, updateSettings, WeightUnit } from '../lib/settings'
+import { clearAllChildren } from '../lib/storage'
+import { colors, shadow } from '../lib/theme'
+
+export default function SettingsScreen() {
+  const router = useRouter()
+  const [unit, setUnit] = useState<WeightUnit>('kg')
+
+  useFocusEffect(
+    useCallback(() => {
+      getSettings().then((s) => setUnit(s.weightUnit))
+    }, [])
+  )
+
+  async function changeUnit(next: WeightUnit) {
+    setUnit(next)
+    await updateSettings({ weightUnit: next })
+  }
+
+  function confirmClear() {
+    Alert.alert(
+      'Remove all profiles',
+      'This permanently deletes every child profile on this device. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete all',
+          style: 'destructive',
+          onPress: async () => {
+            await clearAllChildren()
+            router.replace('/')
+          },
+        },
+      ]
+    )
+  }
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Default weight unit</Text>
+        <Text style={styles.cardHint}>Used as the starting unit when adding a child.</Text>
+        <Segmented<WeightUnit>
+          value={unit}
+          onChange={changeUnit}
+          options={[
+            { label: 'Kilograms (kg)', value: 'kg' },
+            { label: 'Pounds (lbs)', value: 'lbs' },
+          ]}
+        />
+      </View>
+
+      <Pressable style={styles.linkRow} onPress={() => router.push('/about')}>
+        <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
+        <Text style={styles.linkText}>About & data sources</Text>
+        <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+      </Pressable>
+
+      <Pressable style={styles.dangerRow} onPress={confirmClear}>
+        <Ionicons name="trash-outline" size={20} color={colors.danger} />
+        <Text style={styles.dangerText}>Remove all profiles</Text>
+      </Pressable>
+
+      <Text style={styles.version}>KidNutri • v1.0</Text>
+    </ScrollView>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.bg },
+  content: { padding: 20, paddingBottom: 48 },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+    ...shadow,
+  },
+  cardTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 4 },
+  cardHint: { fontSize: 13, color: colors.textMuted, marginBottom: 14 },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+    ...shadow,
+  },
+  linkText: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
+  dangerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: colors.dangerSoft,
+    borderRadius: 16,
+    padding: 18,
+  },
+  dangerText: { fontSize: 15, fontWeight: '700', color: colors.danger },
+  version: { textAlign: 'center', color: colors.textFaint, fontSize: 13, marginTop: 24 },
+})

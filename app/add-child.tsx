@@ -9,9 +9,10 @@ import {
   View,
 } from 'react-native'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
-import { useRouter } from 'expo-router'
-import { useState } from 'react'
+import { useFocusEffect, useRouter } from 'expo-router'
+import { useCallback, useState } from 'react'
 import { addChild } from '../lib/storage'
+import { getSettings } from '../lib/settings'
 import {
   lbsToKg,
   dateToString,
@@ -54,6 +55,13 @@ export default function AddChildScreen() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
+
+  // Start from the parent's preferred unit.
+  useFocusEffect(
+    useCallback(() => {
+      getSettings().then((s) => setUnit(s.weightUnit))
+    }, [])
+  )
 
   function toggleAllergen(value: Allergen) {
     setAllergens((prev) =>

@@ -55,3 +55,7 @@ export async function deleteChild(id: string): Promise<void> {
     JSON.stringify(children.filter((c) => c.id !== id))
   )
 }
+
+export async function clearAllChildren(): Promise<void> {
+  await AsyncStorage.removeItem(KEY)
+}

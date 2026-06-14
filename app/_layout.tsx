@@ -1,5 +1,5 @@
 import { Stack, useRouter } from 'expo-router'
-import { Pressable, Text } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { Ionicons } from '@expo/vector-icons'
 import { colors } from '../lib/theme'
@@ -25,14 +25,24 @@ export default function RootLayout() {
             title: 'KidNutri',
             ...baseHeader,
             headerRight: () => (
-              <Pressable
-                onPress={() => router.push('/about')}
-                hitSlop={12}
-                accessibilityRole="button"
-                accessibilityLabel="About and sources"
-              >
-                <Ionicons name="information-circle-outline" size={24} color={colors.primary} />
-              </Pressable>
+              <View style={{ flexDirection: 'row', gap: 18 }}>
+                <Pressable
+                  onPress={() => router.push('/about')}
+                  hitSlop={12}
+                  accessibilityRole="button"
+                  accessibilityLabel="About and sources"
+                >
+                  <Ionicons name="information-circle-outline" size={24} color={colors.primary} />
+                </Pressable>
+                <Pressable
+                  onPress={() => router.push('/settings')}
+                  hitSlop={12}
+                  accessibilityRole="button"
+                  accessibilityLabel="Settings"
+                >
+                  <Ionicons name="settings-outline" size={22} color={colors.primary} />
+                </Pressable>
+              </View>
             ),
           }}
         />
@@ -73,6 +83,15 @@ export default function RootLayout() {
           options={{
             headerShown: true,
             title: 'About & Sources',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
+          name="settings"
+          options={{
+            headerShown: true,
+            title: 'Settings',
             headerBackTitle: 'Back',
             ...baseHeader,
           }}
