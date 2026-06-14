@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react'
 import { getChildById, deleteChild } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
 import { bmi } from '../../lib/utils'
+import { getTip } from '../../lib/tips'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
@@ -40,6 +41,7 @@ export default function NutritionScreen() {
   const router = useRouter()
   const [child, setChild] = useState<Child | null>(null)
   const [needs, setNeeds] = useState<NutritionNeeds | null>(null)
+  const [tip, setTip] = useState('')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -47,6 +49,7 @@ export default function NutritionScreen() {
       if (c) {
         setChild(c)
         setNeeds(getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level))
+        setTip(getTip(c.birth_date))
       }
       setLoading(false)
     })
@@ -119,6 +122,13 @@ export default function NutritionScreen() {
         <Text style={styles.heroUnit}>kcal / day</Text>
         <Text style={styles.heroCaption}>Estimated daily energy need</Text>
       </View>
+
+      {!!tip && (
+        <View style={styles.tipCard}>
+          <Text style={styles.tipIcon}>💡</Text>
+          <Text style={styles.tipText}>{tip}</Text>
+        </View>
+      )}
 
       <Text style={styles.sectionTitle}>Daily Nutrition Targets</Text>
       <NutritionPanel needs={needs} />
@@ -249,6 +259,15 @@ const styles = StyleSheet.create({
     marginTop: 8,
     opacity: 0.85,
   },
+  tipCard: {
+    flexDirection: 'row',
+    backgroundColor: colors.primarySofter,
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 24,
+  },
+  tipIcon: { fontSize: 18, marginRight: 10 },
+  tipText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   sectionTitle: {
     fontSize: 17,
     fontWeight: '700',
