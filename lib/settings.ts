@@ -14,7 +14,12 @@ const DEFAULTS: Settings = { weightUnit: 'kg', sortBy: 'recent', seenWelcome: fa
 
 export async function getSettings(): Promise<Settings> {
   const raw = await AsyncStorage.getItem(KEY)
-  return raw ? { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Settings>) } : DEFAULTS
+  if (!raw) return DEFAULTS
+  try {
+    return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Settings>) }
+  } catch {
+    return DEFAULTS
+  }
 }
 
 export async function updateSettings(patch: Partial<Settings>): Promise<Settings> {

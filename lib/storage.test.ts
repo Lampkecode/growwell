@@ -82,6 +82,13 @@ describe('normalize', () => {
   })
 })
 
+describe('resilience', () => {
+  it('returns an empty list when stored data is corrupted', async () => {
+    await AsyncStorage.setItem('kidnutri_children', 'not valid json{')
+    expect(await getChildren()).toEqual([])
+  })
+})
+
 describe('clearAllChildren', () => {
   it('removes every profile', async () => {
     await addChild(baseInput)

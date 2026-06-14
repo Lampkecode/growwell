@@ -28,7 +28,13 @@ function normalize(c: Partial<Child>): Child {
 
 export async function getChildren(): Promise<Child[]> {
   const raw = await AsyncStorage.getItem(KEY)
-  return raw ? (JSON.parse(raw) as Partial<Child>[]).map(normalize) : []
+  if (!raw) return []
+  try {
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? (parsed as Partial<Child>[]).map(normalize) : []
+  } catch {
+    return []
+  }
 }
 
 export async function addChild(data: ChildInput): Promise<Child> {
