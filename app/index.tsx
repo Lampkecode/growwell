@@ -12,7 +12,7 @@ import { useCallback, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { getChildren, deleteChild } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
-import { getSettings, updateSettings } from '../lib/settings'
+import { getSettings, updateSettings, SortBy } from '../lib/settings'
 import { Child } from '../types'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
@@ -23,6 +23,7 @@ export default function HomeScreen() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [showWelcome, setShowWelcome] = useState(false)
+  const [sortBy, setSortBy] = useState<SortBy>('recent')
   const router = useRouter()
 
   const load = useCallback(async () => {
@@ -33,9 +34,18 @@ export default function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       load().then(() => setLoading(false))
-      getSettings().then((s) => setShowWelcome(!s.seenWelcome))
+      getSettings().then((s) => {
+        setShowWelcome(!s.seenWelcome)
+        setSortBy(s.sortBy)
+      })
     }, [load])
   )
+
+  const sorted = [...children].sort((a, b) => {
+    if (sortBy === 'name') return a.name.localeCompare(b.name)
+    if (sortBy === 'age') return b.birth_date.localeCompare(a.birth_date) // youngest first
+    return b.created_at.localeCompare(a.created_at) // most recent first
+  })
 
   async function dismissWelcome() {
     setShowWelcome(false)
@@ -89,7 +99,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <FlatList
-        data={children}
+        data={sorted}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <ChildCard
