@@ -4,10 +4,11 @@ export type WeightUnit = 'kg' | 'lbs'
 
 export interface Settings {
   weightUnit: WeightUnit
+  seenWelcome: boolean
 }
 
 const KEY = 'kidnutri_settings'
-const DEFAULTS: Settings = { weightUnit: 'kg' }
+const DEFAULTS: Settings = { weightUnit: 'kg', seenWelcome: false }
 
 export async function getSettings(): Promise<Settings> {
   const raw = await AsyncStorage.getItem(KEY)

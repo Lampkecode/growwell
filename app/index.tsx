@@ -12,15 +12,17 @@ import { useCallback, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { getChildren, deleteChild } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
+import { getSettings, updateSettings } from '../lib/settings'
 import { Child } from '../types'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
-import { colors } from '../lib/theme'
+import { colors, shadow } from '../lib/theme'
 
 export default function HomeScreen() {
   const [children, setChildren] = useState<Child[]>([])
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [showWelcome, setShowWelcome] = useState(false)
   const router = useRouter()
 
   const load = useCallback(async () => {
@@ -31,8 +33,14 @@ export default function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       load().then(() => setLoading(false))
+      getSettings().then((s) => setShowWelcome(!s.seenWelcome))
     }, [load])
   )
+
+  async function dismissWelcome() {
+    setShowWelcome(false)
+    await updateSettings({ seenWelcome: true })
+  }
 
   async function onRefresh() {
     setRefreshing(true)
@@ -95,16 +103,31 @@ export default function HomeScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />
         }
         ListHeaderComponent={
-          hasChildren ? (
-            <View style={styles.header}>
-              <Text style={styles.headerTitle}>
-                {children.length} {children.length === 1 ? 'profile' : 'profiles'}
-              </Text>
-              <Text style={styles.headerHint}>
-                Tap a child for their targets · long-press for quick options.
-              </Text>
-            </View>
-          ) : null
+          <View>
+            {showWelcome && (
+              <View style={styles.welcome}>
+                <Text style={styles.welcomeTitle}>👋 Welcome to KidNutri</Text>
+                <Text style={styles.welcomeText}>
+                  Add your child's details to get daily nutrition targets and
+                  food ideas based on official guidance. These are general
+                  estimates — always consult your paediatrician for advice.
+                </Text>
+                <Pressable style={styles.welcomeBtn} onPress={dismissWelcome}>
+                  <Text style={styles.welcomeBtnText}>Got it</Text>
+                </Pressable>
+              </View>
+            )}
+            {hasChildren && (
+              <View style={styles.header}>
+                <Text style={styles.headerTitle}>
+                  {children.length} {children.length === 1 ? 'profile' : 'profiles'}
+                </Text>
+                <Text style={styles.headerHint}>
+                  Tap a child for their targets · long-press for quick options.
+                </Text>
+              </View>
+            )}
+          </View>
         }
         ListEmptyComponent={
           <View style={styles.empty}>
@@ -140,6 +163,37 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingBottom: 110,
     flexGrow: 1,
+  },
+  welcome: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+    ...shadow,
+  },
+  welcomeTitle: {
+    fontSize: 17,
+    fontWeight: '800',
+    color: colors.text,
+    marginBottom: 6,
+  },
+  welcomeText: {
+    fontSize: 14,
+    color: colors.textMuted,
+    lineHeight: 20,
+    marginBottom: 14,
+  },
+  welcomeBtn: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.primarySoft,
+    borderRadius: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 18,
+  },
+  welcomeBtnText: {
+    color: colors.primary,
+    fontSize: 14,
+    fontWeight: '700',
   },
   header: {
     marginBottom: 4,
