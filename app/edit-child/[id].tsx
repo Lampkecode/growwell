@@ -13,7 +13,13 @@ import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/dat
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { getChildById, updateChild } from '../../lib/storage'
-import { lbsToKg, dateToString } from '../../lib/utils'
+import {
+  lbsToKg,
+  dateToString,
+  describeAge,
+  MIN_WEIGHT_KG,
+  MAX_WEIGHT_KG,
+} from '../../lib/utils'
 import Segmented from '../../components/Segmented'
 import { ActivityLevel, Sex } from '../../types'
 
@@ -75,6 +81,10 @@ export default function EditChildScreen() {
       return
     }
     const weightKg = unit === 'lbs' ? lbsToKg(rawWeight) : rawWeight
+    if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
+      setError('That weight looks off — please double-check it.')
+      return
+    }
 
     setSaving(true)
     await updateChild(id, {
@@ -120,6 +130,7 @@ export default function EditChildScreen() {
             {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </Text>
         </Pressable>
+        <Text style={styles.ageHint}>{describeAge(date)}</Text>
         {showPicker && (
           <DateTimePicker
             value={date}
@@ -227,6 +238,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   dateButtonText: { fontSize: 16, color: '#1B2A24' },
+  ageHint: { fontSize: 13, color: '#2D6A4F', fontWeight: '600', marginBottom: 12 },
   doneBtn: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 4, marginBottom: 12 },
   doneBtnText: { color: '#2D6A4F', fontWeight: '700', fontSize: 15 },
   weightRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20 },

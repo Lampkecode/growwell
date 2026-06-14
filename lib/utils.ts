@@ -8,3 +8,22 @@ export function dateToString(date: Date): string {
   const d = String(date.getDate()).padStart(2, '0')
   return `${y}-${m}-${d}`
 }
+
+// Reasonable bounds to catch obvious weight typos (in kilograms).
+export const MIN_WEIGHT_KG = 0.5
+export const MAX_WEIGHT_KG = 150
+
+// Human-readable age from a birth Date, e.g. "3 months old", "5y 4m old".
+export function describeAge(date: Date): string {
+  const now = new Date()
+  let months =
+    (now.getFullYear() - date.getFullYear()) * 12 +
+    (now.getMonth() - date.getMonth())
+  if (months < 0) months = 0
+  if (months < 1) return 'Newborn'
+  if (months < 12) return `${months} month${months !== 1 ? 's' : ''} old`
+  const years = Math.floor(months / 12)
+  const rem = months % 12
+  if (rem === 0) return `${years} year${years !== 1 ? 's' : ''} old`
+  return `${years}y ${rem}m old`
+}
