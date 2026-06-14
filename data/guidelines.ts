@@ -1,9 +1,12 @@
 // Nutrient values: National Academies (NASEM) Dietary Reference Intakes (DRI)
 //   - https://www.ncbi.nlm.nih.gov/books/NBK545442/
 //   - https://ods.od.nih.gov/HealthInformation/nutrientrecommendations.aspx
+// Sodium limits: NASEM 2019 Chronic Disease Risk Reduction Intake (CDRR).
+// Saturated fat & added sugar limits: Dietary Guidelines for Americans 2020–2025
+//   (< 10% of total calories for ages 2+).
 // Calorie values: Dietary Guidelines for Americans 2020–2025, Estimated Energy
-//   Requirements by age, sex, and physical activity level.
-//   Infants/toddlers (<3 yr) use the IOM EER equation (see lib/nutrition.ts).
+//   Requirements by age, sex, and physical activity level. Infants/toddlers
+//   (< 3 yr) use the IOM EER equation (see lib/nutrition.ts).
 import { Sex } from '../types'
 
 // A value that is either the same for both sexes (number) or differs by sex.
@@ -24,13 +27,15 @@ export interface AgeGroupGuideline {
   label: string
   minMonths: number
   maxMonths: number
-  protein: MaybeBySex // g/day (RDA, or AI for infants)
+  proteinPerKg: number // g per kg body weight per day (RDA, or AI for infants)
   fat: FatTarget
   carbs: number // g/day (RDA, or AI for infants)
+  fiber: MaybeBySex | null // g/day (AI), null for infants
+  water: MaybeBySex // litres/day total water (AI)
   calcium: number // mg/day
   iron: MaybeBySex // mg/day
   vitaminD: number // IU/day
-  fiber: MaybeBySex | null // g/day (AI), null for infants
+  sodiumLimit: number | null // mg/day (CDRR); null for infants < 1 yr
 }
 
 export const AGE_GUIDELINES: AgeGroupGuideline[] = [
@@ -38,73 +43,85 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     label: '0–6 months',
     minMonths: 0,
     maxMonths: 6,
-    protein: 9.1,
+    proteinPerKg: 1.52,
     fat: { type: 'grams', grams: 31 },
     carbs: 60,
+    fiber: null,
+    water: 0.7,
     calcium: 200,
     iron: 0.27,
     vitaminD: 400,
-    fiber: null,
+    sodiumLimit: null,
   },
   {
     label: '7–12 months',
     minMonths: 7,
     maxMonths: 12,
-    protein: 11,
+    proteinPerKg: 1.2,
     fat: { type: 'grams', grams: 30 },
     carbs: 95,
+    fiber: null,
+    water: 0.8,
     calcium: 260,
     iron: 11,
     vitaminD: 400,
-    fiber: null,
+    sodiumLimit: null,
   },
   {
     label: '1–3 years',
     minMonths: 13,
     maxMonths: 47,
-    protein: 13,
+    proteinPerKg: 1.05,
     fat: { type: 'percent', minPct: 30, maxPct: 40 },
     carbs: 130,
+    fiber: 19,
+    water: 1.3,
     calcium: 700,
     iron: 7,
     vitaminD: 600,
-    fiber: 19,
+    sodiumLimit: 1200,
   },
   {
     label: '4–8 years',
     minMonths: 48,
     maxMonths: 107,
-    protein: 19,
+    proteinPerKg: 0.95,
     fat: { type: 'percent', minPct: 25, maxPct: 35 },
     carbs: 130,
+    fiber: 25,
+    water: 1.7,
     calcium: 1000,
     iron: 10,
     vitaminD: 600,
-    fiber: 25,
+    sodiumLimit: 1500,
   },
   {
     label: '9–13 years',
     minMonths: 108,
     maxMonths: 167,
-    protein: 34,
+    proteinPerKg: 0.95,
     fat: { type: 'percent', minPct: 25, maxPct: 35 },
     carbs: 130,
+    fiber: { male: 31, female: 26 },
+    water: { male: 2.4, female: 2.1 },
     calcium: 1300,
     iron: 8,
     vitaminD: 600,
-    fiber: { male: 31, female: 26 },
+    sodiumLimit: 1800,
   },
   {
     label: '14–18 years',
     minMonths: 168,
     maxMonths: 228,
-    protein: { male: 52, female: 46 },
+    proteinPerKg: 0.85,
     fat: { type: 'percent', minPct: 25, maxPct: 35 },
     carbs: 130,
+    fiber: { male: 38, female: 26 },
+    water: { male: 3.3, female: 2.3 },
     calcium: 1300,
     iron: { male: 11, female: 15 },
     vitaminD: 600,
-    fiber: { male: 38, female: 26 },
+    sodiumLimit: 2300,
   },
 ]
 

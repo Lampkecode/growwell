@@ -49,6 +49,7 @@ export function getNutritionNeeds(
   activity: ActivityLevel
 ): NutritionNeeds {
   const months = ageInMonths(birthDate)
+  const isUnderTwo = months < 24
   const guideline =
     AGE_GUIDELINES.find(
       (g) => months >= g.minMonths && months <= g.maxMonths
@@ -66,16 +67,28 @@ export function getNutritionNeeds(
     fatMax = Math.round((calories * (guideline.fat.maxPct / 100)) / 9)
   }
 
+  // Daily limits per the Dietary Guidelines: < 10% of calories for both
+  // saturated fat and added sugars, for ages 2 and older.
+  const saturatedFatMax = isUnderTwo
+    ? null
+    : Math.round((calories * 0.1) / 9)
+  const addedSugarMax = isUnderTwo ? null : Math.round((calories * 0.1) / 4)
+
   return {
     ageGroup: guideline.label,
+    isUnderTwo,
     calories,
-    protein: resolveBySex(guideline.protein, sex),
+    protein: Math.round(guideline.proteinPerKg * weightKg),
     fatMin,
     fatMax,
     carbs: guideline.carbs,
+    fiber: guideline.fiber == null ? null : resolveBySex(guideline.fiber, sex),
+    water: resolveBySex(guideline.water, sex),
     calcium: guideline.calcium,
     iron: resolveBySex(guideline.iron, sex),
     vitaminD: guideline.vitaminD,
-    fiber: guideline.fiber == null ? null : resolveBySex(guideline.fiber, sex),
+    saturatedFatMax,
+    addedSugarMax,
+    sodiumLimit: guideline.sodiumLimit,
   }
 }

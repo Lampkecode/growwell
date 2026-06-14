@@ -14,13 +14,21 @@ export interface Child {
 
 export interface NutritionNeeds {
   ageGroup: string
+  isUnderTwo: boolean
+  // Energy & macronutrients
   calories: number
-  protein: number
-  fatMin: number
-  fatMax: number
-  carbs: number
-  calcium: number
-  iron: number
-  vitaminD: number
-  fiber: number | null
+  protein: number // g/day (weight-based)
+  fatMin: number // g/day
+  fatMax: number // g/day
+  carbs: number // g/day
+  fiber: number | null // g/day
+  water: number // litres/day (total water, incl. from food)
+  // Key micronutrients
+  calcium: number // mg/day
+  iron: number // mg/day
+  vitaminD: number // IU/day
+  // Daily limits (upper guidance)
+  saturatedFatMax: number | null // g/day; null under age 2
+  addedSugarMax: number | null // g/day; null under age 2 (avoid entirely)
+  sodiumLimit: number | null // mg/day; null under age 1
 }
