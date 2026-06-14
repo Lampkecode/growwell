@@ -13,16 +13,12 @@ parents. Ordered roughly by value-to-effort.
 
 ## High value (need verified source data — do NOT hand-type)
 
-### 1. BMI-for-age / weight-for-age **percentiles**
-We show the BMI value; the missing piece is the clinical classification.
-
-- Classify BMI against **CDC BMI-for-age percentiles** (underweight `<5th`,
-  healthy `5th–85th`, overweight `85th–95th`, obese `≥95th`); for under-2s use
-  **WHO weight-for-length**.
-- ⚠️ Requires the official **LMS reference tables** (CDC 2–20 yr, WHO 0–5 yr),
-  imported from source CSVs, with z-scores via the standard LMS formula.
-- Plot measurements on the official **growth curves**, not just the bar trend.
-- Present sensitively (avoid alarming language; always defer to a clinician).
+### 1. ✅ BMI-for-age / weight-for-age **percentiles** — shipped
+Weight-for-age, height-for-age, and BMI-for-age percentiles + CDC weight-status
+category now show on the nutrition screen. Data is generated from the official
+CDC LMS files by `scripts/build-growth-data.mjs` → `data/growthLms.ts`.
+Remaining polish: plot points on the official **growth curves** (not just the
+bar trend), and add **WHO** standards for under-2 / weight-for-length.
 
 ### 2. Food-group servings (MyPlate / Dietary Guidelines pattern)
 - Show daily amounts per group (veg, fruit, grains, protein, dairy, oils) for

@@ -18,6 +18,13 @@ import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import { getTip } from '../../lib/tips'
 import { getFocus } from '../../lib/focus'
 import { buildSummary } from '../../lib/summary'
+import {
+  weightForAgePercentile,
+  heightForAgePercentile,
+  bmiForAgePercentile,
+  classifyBmiPercentile,
+  ordinal,
+} from '../../lib/growthStandards'
 import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
@@ -136,17 +143,50 @@ export default function NutritionScreen() {
         </View>
       </View>
 
-      {child.height_cm != null && (
-        <View style={styles.bmiCard}>
-          <View>
-            <Text style={styles.bmiLabel}>Body Mass Index</Text>
-            <Text style={styles.bmiNote}>
-              For children, a doctor reads BMI against age &amp; sex growth charts.
+      {(() => {
+        const months = ageInMonths(child.birth_date)
+        const wPct = weightForAgePercentile(months, child.sex, child.weight_kg)
+        const hPct =
+          child.height_cm != null
+            ? heightForAgePercentile(months, child.sex, child.height_cm)
+            : null
+        const bmiVal = child.height_cm != null ? bmi(child.weight_kg, child.height_cm) : null
+        const bmiPct =
+          bmiVal != null ? bmiForAgePercentile(months, child.sex, bmiVal) : null
+        if (wPct == null && hPct == null && bmiPct == null) return null
+        return (
+          <View style={styles.growthCard}>
+            <Text style={styles.growthTitle}>Growth percentiles</Text>
+            {wPct != null && (
+              <View style={styles.growthRow}>
+                <Text style={styles.growthLabel}>Weight-for-age</Text>
+                <Text style={styles.growthValue}>{ordinal(wPct)} pct</Text>
+              </View>
+            )}
+            {hPct != null && (
+              <View style={styles.growthRow}>
+                <Text style={styles.growthLabel}>Height-for-age</Text>
+                <Text style={styles.growthValue}>{ordinal(hPct)} pct</Text>
+              </View>
+            )}
+            {bmiVal != null && (
+              <View style={[styles.growthRow, styles.growthRowLast]}>
+                <Text style={styles.growthLabel}>
+                  BMI{bmiPct != null ? ` · ${classifyBmiPercentile(bmiPct)}` : ''}
+                </Text>
+                <Text style={styles.growthValue}>
+                  {bmiVal}
+                  {bmiPct != null ? ` · ${ordinal(bmiPct)}` : ''}
+                </Text>
+              </View>
+            )}
+            <Text style={styles.growthNote}>
+              Compared with CDC growth charts. A single reading isn't a diagnosis —
+              your paediatrician interprets these alongside the overall trend.
             </Text>
           </View>
-          <Text style={styles.bmiValue}>{bmi(child.weight_kg, child.height_cm)}</Text>
-        </View>
-      )}
+        )
+      })()}
 
       <View style={styles.hero}>
         <Text style={styles.heroValue}>{needs.calories.toLocaleString()}</Text>
@@ -306,19 +346,38 @@ const styles = StyleSheet.create({
     color: colors.textFaint,
     marginTop: 6,
   },
-  bmiCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+  growthCard: {
     backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 18,
     marginBottom: 20,
     ...shadow,
   },
-  bmiLabel: { fontSize: 15, fontWeight: '700', color: colors.text },
-  bmiNote: { fontSize: 12, color: colors.textMuted, marginTop: 2, maxWidth: 220 },
-  bmiValue: { fontSize: 30, fontWeight: '800', color: colors.primary },
+  growthTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 8,
+  },
+  growthRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F4F2',
+  },
+  growthRowLast: { borderBottomWidth: 0 },
+  growthLabel: { fontSize: 15, color: colors.text },
+  growthValue: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  growthNote: {
+    fontSize: 12,
+    color: colors.textMuted,
+    lineHeight: 17,
+    marginTop: 10,
+  },
   hero: {
     backgroundColor: colors.primary,
     borderRadius: 18,

@@ -19,6 +19,10 @@ const SOURCES: Source[] = [
     name: 'Dietary Guidelines for Americans 2020–2025',
     url: 'https://www.dietaryguidelines.gov',
   },
+  {
+    name: 'CDC Growth Charts (percentiles)',
+    url: 'https://www.cdc.gov/growthcharts/',
+  },
 ]
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
