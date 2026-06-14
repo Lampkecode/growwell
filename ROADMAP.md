@@ -1,36 +1,28 @@
 # KidNutri Roadmap
 
 Researched ideas for making the app more accurate, more useful, and easier for
-parents. Ordered roughly by value-to-effort. Nothing here is committed work —
-it's a backlog to pull from.
+parents. Ordered roughly by value-to-effort.
+
+## ✅ Shipped
+- **Height + BMI** display (the *value*; percentile classification still pending — see below).
+- **Growth tracking over time** — dated measurement history with a trend chart.
+- **Food & meal suggestions per age** — nutrient-tagged, allergy-filtered foods plus a sample-day menu.
+- **Age-appropriate tips** and a **Settings** screen (units, data management).
 
 ## High value
 
-### 1. Growth status (BMI-for-age / weight-for-age percentiles)
-The single most-requested thing parents want: *"is my child a healthy weight?"*
+### 1. BMI-for-age / weight-for-age **percentiles**
+We show the BMI value; the missing piece is the clinical classification.
 
-- Add a **height** field to the profile.
-- Compute **BMI** (`kg / m²`) and classify it against **CDC BMI-for-age
-  percentiles** (underweight `<5th`, healthy `5th–85th`, overweight
-  `85th–95th`, obese `≥95th`); for under-2s use **WHO weight-for-length**.
+- Classify BMI against **CDC BMI-for-age percentiles** (underweight `<5th`,
+  healthy `5th–85th`, overweight `85th–95th`, obese `≥95th`); for under-2s use
+  **WHO weight-for-length**.
 - ⚠️ Accuracy note: this requires the official **LMS reference tables** (CDC
   for 2–20 yr, WHO for 0–5 yr). These must be imported from the source data,
   **not hand-typed**, to stay accurate. Plan: bundle the CDC/WHO LMS CSVs and
   compute z-scores/percentiles with the standard LMS formula.
+- Plot measurements on the official **growth curves**, not just the bar trend.
 - Present sensitively (avoid alarming language; always defer to a clinician).
-
-### 2. Growth tracking over time
-- Store a **history of weight (and height) measurements** with dates instead of
-  a single current value.
-- Plot them on the **WHO/CDC growth curves** so parents can see the trend.
-- Needs a charting library (`react-native-svg` + `victory-native` or
-  `react-native-gifted-charts`) and a small schema change in `lib/storage.ts`.
-
-### 3. Food & meal suggestions per age
-- For each age group, show **age-appropriate meal/snack ideas** and
-  **portion guidance** (e.g. MyPlate / NHS "5 A Day").
-- Tie into the existing nutrient info: from the "Iron" sheet, link to
-  iron-rich meal ideas.
 
 ## Medium value
 
