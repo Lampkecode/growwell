@@ -9,6 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native'
+import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { addMeasurement } from '../../lib/storage'
 import {
@@ -26,12 +27,19 @@ export default function LogMeasurementScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
 
+  const [date, setDate] = useState(new Date())
+  const [showPicker, setShowPicker] = useState(false)
   const [weightInput, setWeightInput] = useState('')
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightInput, setHeightInput] = useState('')
   const [heightUnit, setHeightUnit] = useState<'cm' | 'in'>('cm')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  function onDateChange(_event: DateTimePickerEvent, selected?: Date) {
+    if (Platform.OS === 'android') setShowPicker(false)
+    if (selected) setDate(selected)
+  }
 
   async function handleSave() {
     setError(null)
@@ -62,7 +70,7 @@ export default function LogMeasurementScreen() {
 
     setSaving(true)
     await addMeasurement(id, {
-      date: dateToString(new Date()),
+      date: dateToString(date),
       weight_kg: weightKg,
       height_cm,
     })
@@ -81,6 +89,27 @@ export default function LogMeasurementScreen() {
         </Text>
 
         {error && <Text style={styles.error}>{error}</Text>}
+
+        <Text style={styles.label}>Date</Text>
+        <Pressable style={styles.dateButton} onPress={() => setShowPicker(true)}>
+          <Text style={styles.dateButtonText}>
+            {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </Text>
+        </Pressable>
+        {showPicker && (
+          <DateTimePicker
+            value={date}
+            mode="date"
+            display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+            maximumDate={new Date()}
+            onChange={onDateChange}
+          />
+        )}
+        {Platform.OS === 'ios' && showPicker && (
+          <Pressable style={styles.doneBtn} onPress={() => setShowPicker(false)}>
+            <Text style={styles.doneBtnText}>Done</Text>
+          </Pressable>
+        )}
 
         <Text style={styles.label}>Weight</Text>
         <View style={styles.row}>
@@ -153,6 +182,18 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   label: { fontSize: 14, fontWeight: '600', color: colors.primary, marginBottom: 6, marginTop: 4 },
+  dateButton: {
+    backgroundColor: colors.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    marginBottom: 20,
+  },
+  dateButtonText: { fontSize: 16, color: colors.text },
+  doneBtn: { alignSelf: 'flex-end', paddingVertical: 6, paddingHorizontal: 4, marginBottom: 12, marginTop: -12 },
+  doneBtnText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
   input: {
     backgroundColor: colors.surface,
     borderRadius: 12,
