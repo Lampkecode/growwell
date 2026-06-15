@@ -20,6 +20,9 @@ import {
   IntakeEntry,
 } from '../../lib/intake'
 import { getRecentFoods, pushRecentFood } from '../../lib/recentFoods'
+import { getChildById } from '../../lib/storage'
+import { getNutritionNeeds } from '../../lib/nutrition'
+import { sumIntake } from '../../lib/intakeTotals'
 import { showToast } from '../../lib/toast'
 import { colors, shadow } from '../../lib/theme'
 
@@ -28,17 +31,23 @@ export default function LogFoodScreen() {
   const [entries, setEntries] = useState<IntakeEntry[]>([])
   const [recent, setRecent] = useState<string[]>([])
   const [yesterdayCount, setYesterdayCount] = useState(0)
+  const [calorieTarget, setCalorieTarget] = useState<number | null>(null)
   const [query, setQuery] = useState('')
 
   const load = useCallback(async () => {
-    const [e, r, prev] = await Promise.all([
+    const [e, r, prev, child] = await Promise.all([
       getIntake(id),
       getRecentFoods(id),
       getIntakeForDate(id, yesterday()),
+      getChildById(id),
     ])
     setEntries(e)
     setRecent(r)
     setYesterdayCount(prev.length)
+    if (child) {
+      const needs = getNutritionNeeds(child.birth_date, child.weight_kg, child.sex, child.activity_level)
+      setCalorieTarget(needs.calories)
+    }
   }, [id])
   useFocusEffect(
     useCallback(() => {
@@ -51,6 +60,10 @@ export default function LogFoodScreen() {
     const q = query.trim().toLowerCase()
     return q ? FOODS.filter((f) => f.name.toLowerCase().includes(q)) : FOODS
   }, [query])
+
+  // Running calorie total for the day's log, so progress is visible without
+  // leaving this screen.
+  const loggedCalories = useMemo(() => sumIntake(entries, FOODS).calories, [entries])
 
   // Recent foods the parent hasn't already logged today — the quick-add list.
   const loggedIds = useMemo(() => new Set(entries.map((e) => e.foodId)), [entries])
@@ -81,6 +94,24 @@ export default function LogFoodScreen() {
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
+      {calorieTarget != null && (() => {
+        const over = loggedCalories > calorieTarget
+        const pct = Math.min(100, Math.round((loggedCalories / calorieTarget) * 100))
+        return (
+          <View style={styles.summary}>
+            <View style={styles.summaryRow}>
+              <Text style={styles.summaryLabel}>Logged today</Text>
+              <Text style={[styles.summaryVal, over && styles.summaryOver]}>
+                {loggedCalories.toLocaleString()} / {calorieTarget.toLocaleString()} kcal
+              </Text>
+            </View>
+            <View style={[styles.track, over && styles.trackOver]}>
+              <View style={[styles.fill, { width: `${pct}%` }, over && styles.fillOver]} />
+            </View>
+          </View>
+        )
+      })()}
+
       {entries.length === 0 && yesterdayCount > 0 && (
         <Pressable
           style={styles.copyCard}
@@ -213,6 +244,38 @@ export default function LogFoodScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
+  summary: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    marginBottom: 16,
+    ...shadow,
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  summaryLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  summaryVal: { fontSize: 14, fontWeight: '700', color: colors.text },
+  summaryOver: { color: colors.pop },
+  track: {
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: colors.primarySoft,
+    overflow: 'hidden',
+  },
+  trackOver: { backgroundColor: colors.popSoft },
+  fill: { height: 8, borderRadius: 4, backgroundColor: colors.accent },
+  fillOver: { backgroundColor: colors.pop },
   copyCard: {
     flexDirection: 'row',
     alignItems: 'center',
