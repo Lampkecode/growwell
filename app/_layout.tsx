@@ -4,7 +4,9 @@ import { StatusBar } from 'expo-status-bar'
 import { Ionicons } from '@expo/vector-icons'
 import * as Notifications from 'expo-notifications'
 import { colors } from '../lib/theme'
+import { useAppFonts, FONT_FAMILY } from '../lib/fonts'
 import Toast from '../components/Toast'
+import BootSplash from '../components/BootSplash'
 import SubscriptionProvider from '../components/SubscriptionProvider'
 import PremiumGate from '../components/PremiumGate'
 
@@ -21,12 +23,15 @@ Notifications.setNotificationHandler({
 const baseHeader = {
   headerStyle: { backgroundColor: colors.bg },
   headerTintColor: colors.primary,
-  headerTitleStyle: { fontWeight: '700' as const },
+  headerTitleStyle: { fontWeight: '700' as const, fontFamily: FONT_FAMILY.bold },
   headerShadowVisible: false,
 }
 
 export default function RootLayout() {
   const router = useRouter()
+  const [fontsLoaded] = useAppFonts()
+
+  if (!fontsLoaded) return <BootSplash />
 
   return (
     <SubscriptionProvider>
