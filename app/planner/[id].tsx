@@ -76,16 +76,22 @@ export default function PlannerScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.dayRow}>
-        {DAYS.map((d, i) => (
-          <Pressable
-            key={d}
-            style={[styles.dayTab, i === day && styles.dayTabActive]}
-            onPress={() => setDay(i)}
-          >
-            <Text style={[styles.dayText, i === day && styles.dayTextActive]}>{d}</Text>
-            {(plan[i]?.length ?? 0) > 0 && <View style={styles.dot} />}
-          </Pressable>
-        ))}
+        {DAYS.map((d, i) => {
+          const count = plan[i]?.length ?? 0
+          return (
+            <Pressable
+              key={d}
+              style={[styles.dayTab, i === day && styles.dayTabActive]}
+              onPress={() => setDay(i)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: i === day }}
+              accessibilityLabel={`${d}${count > 0 ? `, ${count} food${count === 1 ? '' : 's'} planned` : ''}`}
+            >
+              <Text style={[styles.dayText, i === day && styles.dayTextActive]}>{d}</Text>
+              {count > 0 && <View style={styles.dot} />}
+            </Pressable>
+          )
+        })}
       </View>
 
       {foods.length === 0 ? (
@@ -103,6 +109,9 @@ export default function PlannerScreen() {
                   key={f.name}
                   style={[styles.chip, on && styles.chipOn]}
                   onPress={() => onToggle(f.name)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: on }}
+                  accessibilityLabel={`${f.name}${on ? ', planned' : ''}`}
                 >
                   <Text style={[styles.chipText, on && styles.chipTextOn]}>
                     {f.emoji} {f.name}
