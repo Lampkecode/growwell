@@ -1,7 +1,12 @@
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { LayoutAnimation, Platform, Pressable, StyleSheet, Text, UIManager, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { colors, shadow } from '../lib/theme'
+
+// LayoutAnimation needs this flag on Android (Expo Go + dev/prod builds).
+if (Platform.OS === 'android') {
+  UIManager.setLayoutAnimationEnabledExperimental?.(true)
+}
 
 interface Props {
   title: string
@@ -18,7 +23,10 @@ export default function Collapsible({ title, subtitle, defaultOpen = false, chil
     <View style={styles.wrap}>
       <Pressable
         style={styles.header}
-        onPress={() => setOpen((o) => !o)}
+        onPress={() => {
+          LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
+          setOpen((o) => !o)
+        }}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         accessibilityLabel={title}

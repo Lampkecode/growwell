@@ -68,7 +68,7 @@ export default function ChildCard({ child, onPress, onLongPress, onMenu, weightU
           <Ionicons name="ellipsis-vertical" size={20} color={colors.textMuted} />
         </Pressable>
       ) : (
-        <Text style={styles.arrow}>›</Text>
+        <Ionicons name="chevron-forward" size={18} color={colors.textFaint} style={styles.chevron} />
       )}
     </TouchableOpacity>
   )
@@ -113,16 +113,14 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     color: colors.text,
-    marginBottom: 7,
+    marginBottom: 6,
   },
   chips: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
   },
-  arrow: {
-    fontSize: 24,
-    color: colors.accent,
+  chevron: {
     marginLeft: 8,
   },
   menuBtn: {

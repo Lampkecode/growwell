@@ -15,10 +15,10 @@ export default function Chip({ label }: Props) {
 
 const styles = StyleSheet.create({
   chip: {
-    backgroundColor: colors.primarySofter,
-    borderRadius: 8,
-    paddingHorizontal: 9,
-    paddingVertical: 3,
+    backgroundColor: colors.primarySoft,
+    borderRadius: 100,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
   text: {
     fontSize: 12,

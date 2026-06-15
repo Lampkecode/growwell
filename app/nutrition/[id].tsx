@@ -395,7 +395,7 @@ const styles = StyleSheet.create({
   },
   heroPill: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderRadius: 100,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     backgroundColor: colors.surface,
-    borderRadius: 14,
+    borderRadius: 16,
     paddingVertical: 12,
     ...shadow,
   },
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
   growthNote: { fontSize: 12, color: colors.textMuted, lineHeight: 17, marginTop: 10 },
   ageCard: {
     backgroundColor: colors.primarySofter,
-    borderRadius: 14,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 16,
   },

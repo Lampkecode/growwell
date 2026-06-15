@@ -9,25 +9,28 @@ interface Props {
 export default function NutrientProgress({ rows }: Props) {
   return (
     <View>
-      {rows.map((r) => (
-        <View key={r.label} style={styles.row}>
-          <View style={styles.head}>
-            <Text style={styles.label}>{r.label}</Text>
-            <Text style={styles.amount}>
-              {r.total} / {r.target} {r.unit}
-            </Text>
+      {rows.map((r) => {
+        const over = r.pct >= 100
+        return (
+          <View key={r.label} style={styles.row}>
+            <View style={styles.head}>
+              <Text style={styles.label}>{r.label}</Text>
+              <Text style={[styles.amount, over && styles.amountOver]}>
+                {r.total} / {r.target} {r.unit}
+              </Text>
+            </View>
+            <View style={[styles.track, over && styles.trackOver]}>
+              <View
+                style={[
+                  styles.fill,
+                  { width: `${Math.min(r.pct, 100)}%` },
+                  over && styles.fillOver,
+                ]}
+              />
+            </View>
           </View>
-          <View style={styles.track}>
-            <View
-              style={[
-                styles.fill,
-                { width: `${r.pct}%` },
-                r.pct >= 100 && styles.fillFull,
-              ]}
-            />
-          </View>
-        </View>
-      ))}
+        )
+      })}
     </View>
   )
 }
@@ -42,16 +45,18 @@ const styles = StyleSheet.create({
   },
   label: { fontSize: 14, fontWeight: '600', color: colors.text },
   amount: { fontSize: 12, color: colors.textMuted },
+  amountOver: { color: colors.pop, fontWeight: '700' },
   track: {
     height: 8,
     borderRadius: 4,
-    backgroundColor: colors.primarySofter,
+    backgroundColor: colors.primarySoft,
     overflow: 'hidden',
   },
+  trackOver: { backgroundColor: colors.popSoft },
   fill: {
     height: 8,
     borderRadius: 4,
     backgroundColor: colors.accent,
   },
-  fillFull: { backgroundColor: colors.primary },
+  fillOver: { backgroundColor: colors.pop },
 })
