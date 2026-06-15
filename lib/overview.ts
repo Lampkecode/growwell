@@ -12,6 +12,9 @@ import {
 export const WEIGH_IN_STALE_DAYS = 30
 // How many percentile points of movement counts as a real trend (vs. noise).
 const TREND_THRESHOLD = 3
+// Don't nudge about unlogged food until the afternoon — first thing in the
+// morning there's simply nothing logged yet, and flagging that is just nagging.
+export const FOOD_NUDGE_AFTER_HOUR = 14
 
 export type AlertSeverity = 'info' | 'warn'
 
@@ -58,12 +61,12 @@ export function buildAlerts(
   const alerts: OverviewAlert[] = []
 
   for (const c of children) {
-    if (unloggedChildIds.has(c.id)) {
+    if (unloggedChildIds.has(c.id) && now.getHours() >= FOOD_NUDGE_AFTER_HOUR) {
       alerts.push({
         id: `log-${c.id}`,
         childId: c.id,
         childName: c.name,
-        message: `No food logged for ${c.name} today`,
+        message: `Log today's meals for ${c.name}`,
         severity: 'info',
       })
     }
@@ -76,7 +79,7 @@ export function buildAlerts(
           id: `weigh-${c.id}`,
           childId: c.id,
           childName: c.name,
-          message: `It's been ${days} days since ${c.name}'s last weigh-in`,
+          message: `Time for ${c.name}'s monthly weigh-in`,
           severity: 'warn',
         })
       }

@@ -14,6 +14,7 @@ const settings: Settings = {
   heightUnit: 'in',
   sortBy: 'recent',
   seenWelcome: true,
+  showHomeReminders: true,
   reminders: {
     water: false,
     waterTime: '10:00',

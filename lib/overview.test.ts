@@ -17,13 +17,20 @@ function makeChild(over: Partial<Child> & { name: string }): Child {
   }
 }
 
-const NOW = new Date('2026-06-14T12:00:00')
+const NOW = new Date('2026-06-14T15:00:00') // afternoon, past the food-nudge hour
 
 describe('buildAlerts', () => {
-  it('flags a child with no food logged today', () => {
+  it('flags a child with no food logged in the afternoon', () => {
     const c = makeChild({ name: 'Mia', measurements: [{ date: '2026-06-10', weight_kg: 18, height_cm: 110 }] })
     const alerts = buildAlerts([c], new Set([c.id]), NOW)
     expect(alerts.some((a) => a.id === `log-${c.id}`)).toBe(true)
+  })
+
+  it('does not nag about unlogged food in the morning', () => {
+    const morning = new Date('2026-06-14T08:00:00')
+    const c = makeChild({ name: 'Mia', measurements: [{ date: '2026-06-10', weight_kg: 18, height_cm: 110 }] })
+    const alerts = buildAlerts([c], new Set([c.id]), morning)
+    expect(alerts.some((a) => a.id === `log-${c.id}`)).toBe(false)
   })
 
   it('does not flag a recently weighed child but does flag a stale one', () => {

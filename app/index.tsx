@@ -74,6 +74,7 @@ export default function HomeScreen() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [showWelcome, setShowWelcome] = useState(false)
+  const [showReminders, setShowReminders] = useState(true)
   const [sortBy, setSortBy] = useState<SortBy>('recent')
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heroWidth, setHeroWidth] = useState(0)
@@ -99,6 +100,7 @@ export default function HomeScreen() {
       load().then(() => setLoading(false))
       getSettings().then((s) => {
         setShowWelcome(!s.seenWelcome)
+        setShowReminders(s.showHomeReminders)
         setSortBy(s.sortBy)
         setWeightUnit(s.weightUnit)
       })
@@ -230,9 +232,9 @@ export default function HomeScreen() {
               </View>
             )}
 
-            {hasChildren && alerts.length > 0 && (
+            {hasChildren && showReminders && alerts.length > 0 && (
               <View style={styles.attnCard}>
-                <TickLabel>Needs attention</TickLabel>
+                <TickLabel>A couple of things</TickLabel>
                 {alerts.map((a) => (
                   <Pressable
                     key={a.id}
@@ -241,12 +243,7 @@ export default function HomeScreen() {
                     accessibilityRole="button"
                     accessibilityLabel={a.message}
                   >
-                    <View
-                      style={[
-                        styles.attnDot,
-                        { backgroundColor: a.severity === 'warn' ? colors.warn : colors.accent },
-                      ]}
-                    />
+                    <View style={styles.attnDot} />
                     <Text style={styles.attnText}>{a.message}</Text>
                     <Ionicons name="chevron-forward" size={16} color={colors.textFaint} />
                   </Pressable>
@@ -418,7 +415,7 @@ const styles = StyleSheet.create({
     gap: space.md - 2,
     paddingVertical: 9,
   },
-  attnDot: { width: 8, height: 8, borderRadius: 4 },
+  attnDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.primarySoft, borderWidth: 1.5, borderColor: colors.primary },
   attnText: { flex: 1, fontSize: 14, color: colors.text, fontWeight: '600' },
   empty: {
     flex: 1,

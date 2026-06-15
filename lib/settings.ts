@@ -21,6 +21,7 @@ export interface Settings {
   heightUnit: HeightUnit
   sortBy: SortBy
   seenWelcome: boolean
+  showHomeReminders: boolean
   reminders: ReminderSettings
 }
 
@@ -30,6 +31,7 @@ const DEFAULTS: Settings = {
   heightUnit: 'in',
   sortBy: 'recent',
   seenWelcome: false,
+  showHomeReminders: true,
   reminders: {
     water: false,
     waterTime: '10:00',

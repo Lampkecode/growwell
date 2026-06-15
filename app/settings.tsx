@@ -79,6 +79,7 @@ export default function SettingsScreen() {
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
+  const [showHomeReminders, setShowHomeReminders] = useState(true)
   const [reminders, setReminders] = useState<ReminderSettings>(DEFAULT_REMINDERS)
   const [picker, setPicker] = useState<PickerKey | null>(null)
 
@@ -88,10 +89,16 @@ export default function SettingsScreen() {
         setUnit(s.weightUnit)
         setHeightUnit(s.heightUnit)
         setSortBy(s.sortBy)
+        setShowHomeReminders(s.showHomeReminders)
         setReminders(s.reminders)
       })
     }, [])
   )
+
+  async function changeHomeReminders(next: boolean) {
+    setShowHomeReminders(next)
+    await updateSettings({ showHomeReminders: next })
+  }
 
   async function applyReminders(next: ReminderSettings) {
     setReminders(next)
@@ -246,6 +253,22 @@ export default function SettingsScreen() {
             { label: 'Age', value: 'age' },
           ]}
         />
+      </View>
+
+      <View style={styles.card}>
+        <View style={styles.toggleRow}>
+          <View style={styles.toggleLabelWrap}>
+            <Text style={styles.cardTitle}>Home reminders</Text>
+            <Text style={styles.toggleHint}>
+              Show the gentle "a couple of things" check-ins on the home screen.
+            </Text>
+          </View>
+          <Switch
+            value={showHomeReminders}
+            onValueChange={changeHomeReminders}
+            trackColor={{ true: colors.accent }}
+          />
+        </View>
       </View>
 
       <View style={styles.card}>
@@ -413,6 +436,9 @@ const styles = StyleSheet.create({
   },
   cardTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 4 },
   cardHint: { fontSize: 13, color: colors.textMuted, marginBottom: 14 },
+  toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  toggleLabelWrap: { flex: 1 },
+  toggleHint: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
   subRow: { flexDirection: 'row', marginTop: 8, marginBottom: 4 },
   subBadge: { borderRadius: 8, paddingVertical: 5, paddingHorizontal: 10 },
   subBadgeText: { fontSize: 13, fontWeight: '700' },
