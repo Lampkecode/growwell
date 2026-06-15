@@ -94,6 +94,9 @@ const ACTIVITY_LABEL = {
   active: 'Active',
 } as const
 
+// Food id → display name, for spelling out what's in a suggested meal.
+const FOOD_NAME = new Map(FOODS.map((f) => [f.id, f.name]))
+
 function QuickAction({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
   return (
     <Pressable
@@ -392,6 +395,12 @@ export default function NutritionScreen() {
                   </Text>
                 </View>
               </View>
+              <Text style={styles.recoIngredients} numberOfLines={2}>
+                {reco.template.items
+                  .map((it) => FOOD_NAME.get(it.foodId))
+                  .filter(Boolean)
+                  .join(' · ')}
+              </Text>
               <Text style={styles.recoMacros}>
                 ~{reco.calories} kcal · {reco.protein}g protein
               </Text>
@@ -591,7 +600,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
   },
   recoTimeText: { fontSize: 12, fontWeight: '600', color: colors.primary },
-  recoMacros: { fontSize: 13, color: colors.textMuted, marginBottom: 10 },
+  recoIngredients: { fontSize: 13, color: colors.text, marginTop: 6, lineHeight: 18 },
+  recoMacros: { fontSize: 13, color: colors.textMuted, marginTop: 2, marginBottom: 10 },
   recoLogBtn: {
     flexDirection: 'row',
     alignItems: 'center',
