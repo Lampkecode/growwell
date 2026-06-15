@@ -1,125 +1,111 @@
 // ============================================================================
-// GrowWell design tokens — "Verdant & Coral"
+// GrowWell design tokens — "Garden after dark"
 // ============================================================================
 //
-// A signature two-colour identity, the way Discord owns Blurple, Strava owns
-// orange, and Spotify owns its green. GrowWell owns a NEAR-COMPLEMENTARY DUO:
+// The app a parent opens AFTER BEDTIME — kids finally asleep, a quiet moment to
+// check in. So the surface is a calm, premium dark, the way Spotify and Discord
+// own the night. But where they go near-black + acid-green / blurple, GrowWell
+// goes its own way:
 //
-//   • Verdant  #0F8257  — a deep, living jade-emerald (hue ~152°).
-//                          "Grow": health, vitality, nature, positive/"go".
-//   • Coral    #E85530  — a warm coral-orange (hue ~12°), ~140° opposite Verdant.
-//                          "Well": warmth, care, appetite, human energy.
+//   • Background is a deep GREEN-INK (#0B1711), not black — warmer, and tied to
+//     the brand's verdant DNA.
+//   • The single bold accent is a warm CORAL (#F4572E) — appetite, care, energy.
+//     Coral-on-dark-green is uncommon and unmistakably GrowWell (Spotify=green,
+//     Discord=blurple).
+//   • A fresh MINT (#34D199) carries "growth / on-track" data.
 //
-// Why this pairing is ownable: health/nutrition apps almost universally reach
-// for green + teal or green + blue (cool, clinical). Pairing a trustworthy green
-// with a WARM coral is unusual, friendly, and family-facing — and the specific
-// tones below were tuned by hand rather than pulled from a stock palette.
-//
-// Colour-theory basis:
-//   - Verdant and Coral sit ~140° apart on the wheel: a "split/near-complement"
-//     that gives maximum vibrancy without the vibrating harshness of a true
-//     180° complement.
-//   - Verdant is the calm, dominant brand colour (≈60% of coloured surface).
-//     Coral is the high-energy spark used sparingly (≈10%) for the single most
-//     important action on a screen — the 60-30-10 rule.
-//   - Neutrals carry a faint Verdant undertone (low-saturation greens) so greys
-//     feel part of the family instead of a separate cool-grey system.
-//
-// Accessibility: every text/background pairing used for body or control text is
-// tuned to clear WCAG AA. Key checks (contrast ratio):
-//   white on primary  #0F8257 → 4.83:1  (AA normal)
-//   white on pop      #E85530 → 3.64:1  (AA large — pop is for big/bold only)
-//   textMuted on bg   → 5.1:1   (AA normal)
-//   text on bg        → ~13:1   (AAA)
+// Elevation comes from layered surfaces (bg → surface → surfaceAlt), not heavy
+// shadows (which barely read on dark). Vibrant button fills carry bold/large
+// text only (AA-large); body text always sits on the dark surfaces (AAA).
 // ============================================================================
 
 export const colors = {
-  // --- Surfaces ---
-  bg: '#F8FBF9', // app background: near-white with the faintest Verdant wash
-  surface: '#FFFFFF', // cards, sheets
-  surfaceAlt: '#EDF7F2', // inset/section panels, subtle elevation
+  // --- Surfaces (three elevation levels) ---
+  bg: '#0B1711', // app background: deep green-ink
+  surface: '#13241B', // cards, sheets (one step up)
+  surfaceAlt: '#1C3327', // inputs, raised panels, toasts (two steps up)
 
-  // --- Ink surfaces (the bold hero field; "dark hero → light body" rhythm) ---
-  inkVerdant: '#0A3A28', // deep forest hero surface (onInk text ≈ 12:1, AAA)
-  inkVerdantSoft: '#12533A', // layered panel on the ink surface
-  onInk: '#EAF6EF', // primary text/icons on ink
-  onInkMuted: '#9FC4B3', // secondary text on ink (AA on inkVerdant)
+  // --- Ink / hero surfaces ---
+  inkVerdant: '#0E2018', // hero field base (for gradients)
+  inkVerdantSoft: '#1A3527', // layered panel on the hero
+  onInk: '#ECF7F0', // text/icons on hero
+  onInkMuted: '#9BB9AA', // secondary text on hero
 
   // --- Brand: Verdant (primary) ---
-  primary: '#0F8257', // primary actions, headers, icons (white text = AA)
-  primaryStrong: '#0F5C38', // pressed states, deep headers, high-emphasis ink-green
-  primarySoft: '#D6F2E4', // soft-filled chips / secondary buttons
-  primarySofter: '#ECF9F2', // faint section tint behind content
+  primary: '#17A86C', // primary actions/icons (bold white text = AA-large)
+  primaryStrong: '#0E6E47', // pressed / deeper
+  primarySoft: '#173628', // dark-green chip / secondary-button fill
+  primarySofter: '#122A1F', // faint section tint behind content
 
   // --- Brand: Coral (the signature spark) ---
-  pop: '#E85530', // reserve for the one hero action per screen (e.g. the FAB)
-  popSoft: '#FDE8E3', // coral wash for highlight pills / badges
+  pop: '#F4572E', // the one hero action per screen (FAB, growth line)
+  popSoft: '#3A1C13', // dark coral tint for badges/pills
 
-  // --- Secondary green (positive / data-positive) ---
-  accent: '#2FB179', // lively spring green: "on track", chart positives, toggles
+  // --- Secondary green (positive / data) ---
+  accent: '#34D199', // bright mint: "on track", chart positives, toggles
 
-  // --- Ink & neutrals (Verdant-tinted greys) ---
-  text: '#182E26', // primary text — near-black with a green undertone
-  textMuted: '#58746A', // secondary text, labels (AA on bg)
-  textFaint: '#88A39A', // hints, disclaimers, tertiary
-  placeholder: '#A7BCB2', // input placeholders
-  border: '#DCEBE4', // hairlines, card outlines
-  borderStrong: '#C5DDD3', // input outlines needing more definition
+  // --- Ink & neutrals ---
+  text: '#ECF7F0', // primary text (AAA on bg)
+  textMuted: '#93B0A1', // secondary text, labels (AA on bg)
+  textFaint: '#6A8779', // hints, disclaimers, tertiary
+  placeholder: '#5E7A6C', // input placeholders
+  border: '#213A2C', // hairlines, card outlines
+  borderStrong: '#2E4B3A', // input outlines needing more definition
 
-  // --- Semantic states ---
-  success: '#1A9E5C',
-  successSoft: '#DCF4E7',
-  warn: '#E0922B',
-  warnSoft: '#FBEEDA',
-  danger: '#E23C36',
-  dangerSoft: '#FDE9E8',
-  info: '#2F80D6',
-  infoSoft: '#E3EEFB',
+  // --- Semantic states (tuned for dark) ---
+  success: '#34D199',
+  successSoft: '#14301F',
+  warn: '#F0B23C',
+  warnSoft: '#33280F',
+  danger: '#FF6B6B',
+  dangerSoft: '#34191A',
+  info: '#56A8E8',
+  infoSoft: '#14283A',
 }
 
-// Categorical palette for data viz (growth chart, compare, percentile bands).
-// Ordered for maximum adjacent-hue separation so series stay distinguishable.
+// Categorical palette for data viz — brightened so series read on the dark field.
 export const chartPalette = [
-  '#0F8257', // verdant
-  '#E85530', // coral
-  '#2F80D6', // blue
-  '#E0922B', // amber
-  '#7C5CD6', // violet
-  '#14A89B', // teal
+  '#22C07E', // verdant
+  '#FF7A52', // coral
+  '#56A8E8', // blue
+  '#F0B23C', // amber
+  '#9B7BFF', // violet
+  '#2FD0C0', // teal
 ] as const
 
-// Brand gradient (Verdant → brighter Verdant) for future hero/splash surfaces.
-export const brandGradient = ['#0F8257', '#16A06C'] as const
+// Hero gradient (verdant glow → ink) for the dark "now playing"-style headers.
+export const brandGradient = ['#1A4631', '#0B1711'] as const
 
+// Soft lift — barely visible on dark, but kept for elevation on lighter overlays.
 export const shadow = {
-  shadowColor: '#0B2A20',
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.06,
-  shadowRadius: 8,
-  elevation: 2,
+  shadowColor: '#000000',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.25,
+  shadowRadius: 12,
+  elevation: 3,
 } as const
 
-// The FAB carries the coral spark, so it gets a warm, slightly stronger lift.
+// The FAB carries the coral spark, so it gets a warm glow.
 export const fabShadow = {
-  shadowColor: '#7A2A14',
+  shadowColor: '#F4572E',
   shadowOffset: { width: 0, height: 4 },
-  shadowOpacity: 0.28,
-  shadowRadius: 10,
-  elevation: 6,
+  shadowOpacity: 0.4,
+  shadowRadius: 14,
+  elevation: 8,
 } as const
 
 // Friendly avatar palette; a child's name maps to a stable colour so each
-// profile is visually distinct. Soft background + bold same-hue foreground,
-// spanning the wheel so siblings rarely collide.
+// profile is visually distinct. Dark tinted background + bright same-hue
+// foreground — colourful glowing chips on the dark field, spanning the wheel.
 const AVATAR_PALETTE: { bg: string; fg: string }[] = [
-  { bg: '#D6F2E4', fg: '#0F8257' }, // verdant
-  { bg: '#FBE4DC', fg: '#C24628' }, // coral
-  { bg: '#DEEAFB', fg: '#2C6CC0' }, // blue
-  { bg: '#E9E2FA', fg: '#6849C2' }, // violet
-  { bg: '#FBEFCF', fg: '#956711' }, // amber
-  { bg: '#D2F0EC', fg: '#127E75' }, // teal
-  { bg: '#FBE0EE', fg: '#B23B82' }, // pink
-  { bg: '#E9F3CF', fg: '#5C7817' }, // lime
+  { bg: '#16382A', fg: '#3FD89B' }, // verdant
+  { bg: '#3A201A', fg: '#FF8A6B' }, // coral
+  { bg: '#16294A', fg: '#6FB3FF' }, // blue
+  { bg: '#241C44', fg: '#A98BFF' }, // violet
+  { bg: '#33280F', fg: '#F0C04C' }, // amber
+  { bg: '#123431', fg: '#3FD6C6' }, // teal
+  { bg: '#33162A', fg: '#FF7FC0' }, // pink
+  { bg: '#26310F', fg: '#A6D84C' }, // lime
 ]
 
 export function avatarColors(name: string): { bg: string; fg: string } {
@@ -145,17 +131,17 @@ export const space = {
   xxxl: 32,
 } as const
 
-// Corner radii. cards=lg, inputs/buttons=md, hero=xl, pills=pill.
+// Corner radii — generous, for the rounded Spotify/Discord geometry.
 export const radius = {
-  sm: 10,
+  sm: 12,
   md: 14,
-  lg: 16,
-  xl: 20,
+  lg: 18,
+  xl: 24,
   pill: 999,
 } as const
 
-// Type scale. Display roles use Fraunces (set via <Display>); the rest are
-// Hanken sizes documented here so screens reference one source of truth.
+// Type scale. Display roles use Bricolage Grotesque (set via <Display>); the
+// rest are Hanken sizes documented here so screens reference one source of truth.
 export const type = {
   displayXL: { fontSize: 56, lineHeight: 58 }, // the single hero numeral
   displayL: { fontSize: 32, lineHeight: 36 }, // hero headline

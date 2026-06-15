@@ -279,12 +279,14 @@ const styles = StyleSheet.create({
   tooltip: {
     position: 'absolute',
     top: 0,
-    backgroundColor: colors.text,
+    backgroundColor: colors.surfaceAlt,
     borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
     paddingVertical: 7,
     paddingHorizontal: 10,
   },
-  tipDate: { color: '#FFFFFF', fontSize: 11, opacity: 0.8 },
-  tipValue: { color: '#FFFFFF', fontSize: 15, fontWeight: '800', marginTop: 1 },
+  tipDate: { color: colors.textMuted, fontSize: 11 },
+  tipValue: { color: colors.text, fontSize: 15, fontWeight: '800', marginTop: 1 },
   hint: { fontSize: 11, color: colors.textFaint, marginTop: 6, textAlign: 'center' },
 })

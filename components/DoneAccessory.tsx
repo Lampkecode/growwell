@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    backgroundColor: '#EDF1EF',
+    backgroundColor: colors.surfaceAlt,
     borderTopWidth: 1,
     borderTopColor: colors.border,
     paddingHorizontal: 16,

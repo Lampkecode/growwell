@@ -47,7 +47,7 @@ export default function RootLayout() {
 
   return (
     <SubscriptionProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <PremiumGate>
         <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen
