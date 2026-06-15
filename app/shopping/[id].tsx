@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   Alert,
   FlatList,
@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
+import * as Clipboard from 'expo-clipboard'
 import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { getIntake } from '../../lib/intake'
@@ -26,6 +27,8 @@ import {
   clearChecked,
   clearAll,
   buildShoppingText,
+  categorizeByName,
+  getStapleQuickAdd,
   ShoppingItem,
   ShoppingCategory,
   CATEGORY_ORDER,
@@ -41,6 +44,11 @@ const CATEGORY_ICON: Record<ShoppingCategory, string> = {
   Other: '🛒',
 }
 
+type RowData =
+  | { type: 'header'; cat: ShoppingCategory }
+  | { type: 'item'; item: ShoppingItem }
+  | { type: 'collected-header'; count: number }
+
 export default function ShoppingScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
@@ -50,12 +58,19 @@ export default function ShoppingScreen() {
   const [addText, setAddText] = useState('')
   const [addCategory, setAddCategory] = useState<ShoppingCategory>('Produce')
   const [loading, setLoading] = useState(true)
+  const [collectedOpen, setCollectedOpen] = useState(false)
+  const [staples, setStaples] = useState<{ name: string; category: ShoppingCategory; unit: string }[]>([])
+
+  const loadStaples = useCallback(async (currentItems: ShoppingItem[]) => {
+    setStaples(await getStapleQuickAdd(id, currentItems))
+  }, [id])
 
   useFocusEffect(
     useCallback(() => {
       async function load() {
         const [child, list] = await Promise.all([getChildById(id), getShoppingList(id)])
         setItems(list)
+        loadStaples(list)
         if (child) {
           setChildName(child.name)
           const needs = getNutritionNeeds(
@@ -71,35 +86,62 @@ export default function ShoppingScreen() {
         setLoading(false)
       }
       load()
-    }, [id])
+    }, [id, loadStaples])
   )
 
+  // Auto-categorize as the user types — only overrides when we have a confident match.
+  useEffect(() => {
+    if (!addText.trim()) return
+    const detected = categorizeByName(addText)
+    if (detected !== 'Other') setAddCategory(detected)
+  }, [addText])
+
   async function handleToggle(itemId: string) {
-    setItems(await toggleItem(id, itemId))
+    const updated = await toggleItem(id, itemId)
+    setItems(updated)
   }
 
   async function handleRemove(itemId: string) {
-    setItems(await removeItem(id, itemId))
+    const updated = await removeItem(id, itemId)
+    setItems(updated)
+    loadStaples(updated)
   }
 
   async function handleSetQty(itemId: string, qty: number) {
-    setItems(await setItemQty(id, itemId, qty))
+    const updated = await setItemQty(id, itemId, qty)
+    setItems(updated)
   }
 
   async function handleAdd() {
     const trimmed = addText.trim()
     if (!trimmed) return
-    setItems(await addCustomItem(id, trimmed, addCategory))
+    const updated = await addCustomItem(id, trimmed, addCategory)
+    setItems(updated)
+    loadStaples(updated)
     setAddText('')
+  }
+
+  async function handleAddStaple(staple: { name: string; category: ShoppingCategory; unit: string }) {
+    const updated = await addCustomItem(id, staple.name, staple.category, staple.unit)
+    setItems(updated)
+    loadStaples(updated)
   }
 
   async function handleShare() {
     if (items.length === 0) return
+    const text = buildShoppingText(items, childName)
     try {
-      await Share.share({ message: buildShoppingText(items, childName) })
+      await Share.share({ message: text })
     } catch {
-      // user dismissed or sharing unavailable
+      // share sheet dismissed — fall through silently
     }
+  }
+
+  async function handleCopy() {
+    if (items.length === 0) return
+    const text = buildShoppingText(items, childName)
+    await Clipboard.setStringAsync(text)
+    Alert.alert('Copied', 'Shopping list copied to clipboard.')
   }
 
   async function handleAddFromRecos() {
@@ -107,10 +149,10 @@ export default function ShoppingScreen() {
       Alert.alert('No recommendations', 'Log some food first so we can suggest what to buy.')
       return
     }
-    const updated = await addFromRecos(id, recos)
-    const added = updated.length - items.length
+    const { items: updated, addedCount } = await addFromRecos(id, recos)
     setItems(updated)
-    if (added === 0) {
+    loadStaples(updated)
+    if (addedCount === 0) {
       Alert.alert('Already there', 'All recommended ingredients are already on your list.')
     }
   }
@@ -121,7 +163,11 @@ export default function ShoppingScreen() {
       {
         text: 'Clear',
         style: 'destructive',
-        onPress: async () => setItems(await clearChecked(id)),
+        onPress: async () => {
+          const updated = await clearChecked(id)
+          setItems(updated)
+          loadStaples(updated)
+        },
       },
     ])
   }
@@ -132,22 +178,41 @@ export default function ShoppingScreen() {
       {
         text: 'Clear all',
         style: 'destructive',
-        onPress: async () => setItems(await clearAll(id)),
+        onPress: async () => {
+          const updated = await clearAll(id)
+          setItems(updated)
+          loadStaples(updated)
+        },
       },
     ])
   }
 
-  // Group items by category in the canonical order; within each aisle the
-  // collected (checked) items sink to the bottom.
-  const grouped = CATEGORY_ORDER.flatMap((cat) => {
-    const catItems = items
-      .filter((i) => i.category === cat)
-      .sort((a, b) => Number(a.checked) - Number(b.checked))
+  const unchecked = items.filter((i) => !i.checked)
+  const checked = items.filter((i) => i.checked)
+
+  // Active aisles: only unchecked items, grouped by category.
+  const activeRows: RowData[] = CATEGORY_ORDER.flatMap((cat) => {
+    const catItems = unchecked.filter((i) => i.category === cat)
     if (catItems.length === 0) return []
-    return [{ type: 'header' as const, cat }, ...catItems.map((i) => ({ type: 'item' as const, ...i }))]
+    return [
+      { type: 'header' as const, cat },
+      ...catItems.map((item) => ({ type: 'item' as const, item })),
+    ]
   })
 
-  const checkedCount = items.filter((i) => i.checked).length
+  // Collected section at the bottom (collapsible).
+  const collectedRows: RowData[] = checked.length > 0
+    ? [
+        { type: 'collected-header' as const, count: checked.length },
+        ...(collectedOpen
+          ? checked.map((item) => ({ type: 'item' as const, item }))
+          : []),
+      ]
+    : []
+
+  const grouped: RowData[] = [...activeRows, ...collectedRows]
+
+  const checkedCount = checked.length
   const totalCount = items.length
   const progressPct = totalCount > 0 ? (checkedCount / totalCount) * 100 : 0
 
@@ -157,7 +222,7 @@ export default function ShoppingScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Progress + share */}
+      {/* Progress bar + share / copy */}
       {totalCount > 0 && (
         <View style={styles.actionBar}>
           <View style={styles.progressWrap}>
@@ -168,10 +233,15 @@ export default function ShoppingScreen() {
               <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
             </View>
           </View>
-          <Pressable style={styles.shareBtn} onPress={handleShare} hitSlop={8}>
-            <Ionicons name="share-outline" size={18} color={colors.primary} />
-            <Text style={styles.shareBtnText}>Share</Text>
-          </Pressable>
+          <View style={styles.actionBtns}>
+            <Pressable style={styles.iconBtn} onPress={handleCopy} hitSlop={8} accessibilityLabel="Copy list to clipboard">
+              <Ionicons name="copy-outline" size={18} color={colors.primary} />
+            </Pressable>
+            <Pressable style={styles.shareBtn} onPress={handleShare} hitSlop={8} accessibilityLabel="Share list">
+              <Ionicons name="share-outline" size={18} color={colors.primary} />
+              <Text style={styles.shareBtnText}>Share</Text>
+            </Pressable>
+          </View>
         </View>
       )}
 
@@ -197,19 +267,43 @@ export default function ShoppingScreen() {
         <FlatList
           data={grouped}
           style={styles.listFlex}
-          keyExtractor={(item) => item.type === 'header' ? `hdr-${item.cat}` : item.id}
+          keyExtractor={(row) => {
+            if (row.type === 'header') return `hdr-${row.cat}`
+            if (row.type === 'collected-header') return 'collected-hdr'
+            return row.item.id
+          }}
           contentContainerStyle={styles.list}
-          renderItem={({ item }) => {
-            if (item.type === 'header') {
+          renderItem={({ item: row }) => {
+            if (row.type === 'header') {
               return (
                 <View style={styles.categoryHeader}>
-                  <Text style={styles.categoryEmoji}>{CATEGORY_ICON[item.cat]}</Text>
-                  <Text style={styles.categoryLabel}>{item.cat}</Text>
+                  <Text style={styles.categoryEmoji}>{CATEGORY_ICON[row.cat]}</Text>
+                  <Text style={styles.categoryLabel}>{row.cat}</Text>
                 </View>
               )
             }
+
+            if (row.type === 'collected-header') {
+              return (
+                <Pressable
+                  style={styles.collectedHeader}
+                  onPress={() => setCollectedOpen((o) => !o)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${collectedOpen ? 'Collapse' : 'Expand'} collected items`}
+                >
+                  <Ionicons
+                    name={collectedOpen ? 'chevron-down' : 'chevron-forward'}
+                    size={14}
+                    color={colors.textMuted}
+                  />
+                  <Text style={styles.collectedLabel}>Collected ({row.count})</Text>
+                </Pressable>
+              )
+            }
+
+            const { item } = row
             return (
-              <View style={styles.itemRow}>
+              <View style={[styles.itemRow, item.checked && styles.itemRowChecked]}>
                 <Pressable
                   style={[styles.checkbox, item.checked && styles.checkboxChecked]}
                   onPress={() => handleToggle(item.id)}
@@ -239,6 +333,9 @@ export default function ShoppingScreen() {
                   >
                     <Ionicons name="add" size={16} color={colors.primary} />
                   </Pressable>
+                  {item.unit !== 'pcs' && (
+                    <Text style={styles.unitLabel}>{item.unit}</Text>
+                  )}
                 </View>
                 <Pressable onPress={() => handleRemove(item.id)} hitSlop={12}>
                   <Ionicons name="close-circle-outline" size={20} color={colors.textFaint} />
@@ -249,7 +346,7 @@ export default function ShoppingScreen() {
         />
       )}
 
-      {/* Bottom bar: clear actions, category picker, add row */}
+      {/* Bottom bar: clear actions, staples, category picker, add row */}
       <View style={styles.bottomBar}>
         {checkedCount > 0 && (
           <View style={styles.footer}>
@@ -264,6 +361,29 @@ export default function ShoppingScreen() {
             )}
           </View>
         )}
+
+        {/* Frequently added quick-add strip */}
+        {staples.length > 0 && (
+          <View>
+            <Text style={styles.staplesLabel}>Frequently added</Text>
+            <View style={styles.staplesRow}>
+              {staples.map((s) => (
+                <Pressable
+                  key={s.name}
+                  style={styles.stapleChip}
+                  onPress={() => handleAddStaple(s)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Add ${s.name}`}
+                >
+                  <Ionicons name="add" size={13} color={colors.primary} />
+                  <Text style={styles.stapleChipText}>{s.name}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        )}
+
+        {/* Category picker */}
         <View style={styles.catPicker}>
           {CATEGORY_ORDER.map((cat) => (
             <Pressable
@@ -277,6 +397,8 @@ export default function ShoppingScreen() {
             </Pressable>
           ))}
         </View>
+
+        {/* Add row */}
         <View style={styles.addRow}>
           <TextInput
             style={styles.addInput}
@@ -317,6 +439,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   progressFill: { height: 6, borderRadius: 3, backgroundColor: colors.accent },
+  actionBtns: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  iconBtn: { padding: 4 },
   shareBtn: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   shareBtnText: { fontSize: 14, fontWeight: '700', color: colors.primary },
   recoBanner: {
@@ -340,7 +464,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   categoryEmoji: { fontSize: 16 },
-  categoryLabel: { fontSize: 13, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.5, textTransform: 'uppercase' },
+  categoryLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
+  },
+  collectedHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 22,
+    marginBottom: 6,
+    paddingHorizontal: 2,
+  },
+  collectedLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
+  },
   itemRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -352,6 +497,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
     ...shadow,
   },
+  itemRowChecked: { opacity: 0.6 },
   checkbox: {
     width: 22,
     height: 22,
@@ -374,7 +520,20 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   stepBtn: { paddingHorizontal: 8, paddingVertical: 5 },
-  stepQty: { fontSize: 14, fontWeight: '700', color: colors.text, minWidth: 18, textAlign: 'center' },
+  stepQty: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: colors.text,
+    minWidth: 18,
+    textAlign: 'center',
+  },
+  unitLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.textMuted,
+    paddingRight: 8,
+    paddingLeft: 2,
+  },
   bottomBar: {
     backgroundColor: colors.surface,
     borderTopWidth: 1,
@@ -384,6 +543,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     gap: 10,
   },
+  staplesLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+    marginBottom: 6,
+  },
+  staplesRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  stapleChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.primary,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  stapleChipText: { fontSize: 12, fontWeight: '600', color: colors.primary },
   catPicker: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   catChip: {
     borderRadius: 14,

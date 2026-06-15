@@ -8,44 +8,50 @@ export interface ShoppingItem {
   id: string
   name: string
   category: ShoppingCategory
+  unit: string
   checked: boolean
   qty: number
 }
 
-// Maps food IDs from foodNutrition.ts to human-readable names and aisle categories.
-export const FOOD_META: Record<string, { name: string; category: ShoppingCategory }> = {
-  apple:            { name: 'Apples',            category: 'Produce'  },
-  banana:           { name: 'Bananas',           category: 'Produce'  },
-  strawberries:     { name: 'Strawberries',      category: 'Produce'  },
-  blueberries:      { name: 'Blueberries',       category: 'Produce'  },
-  orange:           { name: 'Oranges',           category: 'Produce'  },
-  avocado:          { name: 'Avocado',           category: 'Produce'  },
-  broccoli:         { name: 'Broccoli',          category: 'Produce'  },
-  carrot:           { name: 'Carrots',           category: 'Produce'  },
-  spinach:          { name: 'Spinach',           category: 'Produce'  },
-  'sweet-potato':   { name: 'Sweet potato',      category: 'Produce'  },
-  egg:              { name: 'Eggs',              category: 'Protein'  },
-  'chicken-breast': { name: 'Chicken breast',    category: 'Protein'  },
-  'ground-beef':    { name: 'Ground beef',       category: 'Protein'  },
-  salmon:           { name: 'Salmon',            category: 'Protein'  },
-  tofu:             { name: 'Tofu',              category: 'Protein'  },
-  lentils:          { name: 'Lentils',           category: 'Protein'  },
-  'black-beans':    { name: 'Black beans',       category: 'Protein'  },
-  'peanut-butter':  { name: 'Peanut butter',     category: 'Protein'  },
-  almonds:          { name: 'Almonds',           category: 'Protein'  },
-  'milk-whole':     { name: 'Whole milk',        category: 'Dairy'    },
-  'yogurt-plain':   { name: 'Plain yogurt',      category: 'Dairy'    },
-  cheddar:          { name: 'Cheddar cheese',    category: 'Dairy'    },
-  oatmeal:          { name: 'Oats',              category: 'Grains'   },
-  'bread-wheat':    { name: 'Whole wheat bread', category: 'Grains'   },
-  pasta:            { name: 'Pasta',             category: 'Grains'   },
-  'rice-white':     { name: 'White rice',        category: 'Grains'   },
+// Maps food IDs from foodNutrition.ts to human-readable names, aisle categories,
+// and a sensible purchase unit derived from the USDA serving description.
+export const FOOD_META: Record<string, { name: string; category: ShoppingCategory; unit: string }> = {
+  apple:            { name: 'Apples',            category: 'Produce',  unit: 'ea'     },
+  banana:           { name: 'Bananas',           category: 'Produce',  unit: 'ea'     },
+  strawberries:     { name: 'Strawberries',      category: 'Produce',  unit: 'cups'   },
+  blueberries:      { name: 'Blueberries',       category: 'Produce',  unit: 'cups'   },
+  orange:           { name: 'Oranges',           category: 'Produce',  unit: 'ea'     },
+  avocado:          { name: 'Avocado',           category: 'Produce',  unit: 'ea'     },
+  broccoli:         { name: 'Broccoli',          category: 'Produce',  unit: 'cups'   },
+  carrot:           { name: 'Carrots',           category: 'Produce',  unit: 'ea'     },
+  spinach:          { name: 'Spinach',           category: 'Produce',  unit: 'cups'   },
+  'sweet-potato':   { name: 'Sweet potato',      category: 'Produce',  unit: 'ea'     },
+  egg:              { name: 'Eggs',              category: 'Protein',  unit: 'ea'     },
+  'chicken-breast': { name: 'Chicken breast',    category: 'Protein',  unit: 'oz'     },
+  'ground-beef':    { name: 'Ground beef',       category: 'Protein',  unit: 'oz'     },
+  salmon:           { name: 'Salmon',            category: 'Protein',  unit: 'oz'     },
+  tofu:             { name: 'Tofu',              category: 'Protein',  unit: 'oz'     },
+  lentils:          { name: 'Lentils',           category: 'Protein',  unit: 'cups'   },
+  'black-beans':    { name: 'Black beans',       category: 'Protein',  unit: 'cups'   },
+  'peanut-butter':  { name: 'Peanut butter',     category: 'Protein',  unit: 'tbsp'   },
+  almonds:          { name: 'Almonds',           category: 'Protein',  unit: 'oz'     },
+  'milk-whole':     { name: 'Whole milk',        category: 'Dairy',    unit: 'cups'   },
+  'yogurt-plain':   { name: 'Plain yogurt',      category: 'Dairy',    unit: 'cups'   },
+  cheddar:          { name: 'Cheddar cheese',    category: 'Dairy',    unit: 'oz'     },
+  oatmeal:          { name: 'Oats',              category: 'Grains',   unit: 'cups'   },
+  'bread-wheat':    { name: 'Whole wheat bread', category: 'Grains',   unit: 'slices' },
+  pasta:            { name: 'Pasta',             category: 'Grains',   unit: 'oz'     },
+  'rice-white':     { name: 'White rice',        category: 'Grains',   unit: 'cups'   },
 }
 
 export const CATEGORY_ORDER: ShoppingCategory[] = ['Produce', 'Protein', 'Dairy', 'Grains', 'Other']
 
 function key(childId: string): string {
   return `kidnutri_shopping_${childId}`
+}
+
+function staplesKey(childId: string): string {
+  return `kidnutri_staples_${childId}`
 }
 
 function newId(): string {
@@ -57,8 +63,10 @@ export async function getShoppingList(childId: string): Promise<ShoppingItem[]> 
   if (!raw) return []
   try {
     const parsed = JSON.parse(raw)
-    // Normalize older items that predate the `qty` field.
-    return Array.isArray(parsed) ? parsed.map((i) => ({ ...i, qty: i.qty ?? 1 })) : []
+    // Normalize items that predate the qty / unit fields.
+    return Array.isArray(parsed)
+      ? parsed.map((i) => ({ qty: 1, unit: 'pcs', ...i }))
+      : []
   } catch {
     return []
   }
@@ -86,9 +94,7 @@ export async function setItemQty(
   qty: number
 ): Promise<ShoppingItem[]> {
   const items = await getShoppingList(childId)
-  if (qty <= 0) {
-    return persist(childId, items.filter((i) => i.id !== itemId))
-  }
+  if (qty <= 0) return persist(childId, items.filter((i) => i.id !== itemId))
   return persist(childId, items.map((i) => (i.id === itemId ? { ...i, qty } : i)))
 }
 
@@ -101,14 +107,68 @@ export async function clearAll(childId: string): Promise<ShoppingItem[]> {
   return persist(childId, [])
 }
 
+// ── Staples (frequently-added items) ─────────────────────────────────────────
+
+interface StapleRecord {
+  name: string
+  category: ShoppingCategory
+  unit: string
+  count: number
+}
+
+async function getStapleStore(childId: string): Promise<Record<string, StapleRecord>> {
+  const raw = await AsyncStorage.getItem(staplesKey(childId))
+  if (!raw) return {}
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return {}
+  }
+}
+
+async function pushStaple(
+  childId: string,
+  name: string,
+  category: ShoppingCategory,
+  unit: string
+): Promise<void> {
+  const store = await getStapleStore(childId)
+  const k = name.toLowerCase()
+  const prev = store[k]
+  store[k] = { name, category, unit, count: (prev?.count ?? 0) + 1 }
+  await AsyncStorage.setItem(staplesKey(childId), JSON.stringify(store))
+}
+
+// Returns top `limit` items that the user has added at least twice and that
+// are not already on the current list — for the "Frequently added" quick-add strip.
+export async function getStapleQuickAdd(
+  childId: string,
+  currentItems: ShoppingItem[],
+  limit = 6
+): Promise<{ name: string; category: ShoppingCategory; unit: string }[]> {
+  const store = await getStapleStore(childId)
+  const currentNames = new Set(currentItems.map((i) => i.name.toLowerCase()))
+  return Object.values(store)
+    .filter((s) => s.count >= 2 && !currentNames.has(s.name.toLowerCase()))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit)
+    .map(({ name, category, unit }) => ({ name, category, unit }))
+}
+
+// ── Add items ─────────────────────────────────────────────────────────────────
+
 export async function addCustomItem(
   childId: string,
   name: string,
-  category: ShoppingCategory = 'Other'
+  category: ShoppingCategory = 'Other',
+  unit = 'pcs'
 ): Promise<ShoppingItem[]> {
   const items = await getShoppingList(childId)
   const trimmed = name.trim()
   const lower = trimmed.toLowerCase()
+  // Always record toward the staple count so the quick-add strip surfaces the
+  // item after ≥2 total adds (new item or qty bump both count).
+  void pushStaple(childId, trimmed, category, unit)
   // Merge into an existing same-name, same-category row by bumping its qty.
   const existing = items.find(
     (i) => i.name.toLowerCase() === lower && i.category === category
@@ -119,7 +179,7 @@ export async function addCustomItem(
       items.map((i) => (i.id === existing.id ? { ...i, qty: i.qty + 1 } : i))
     )
   }
-  const item: ShoppingItem = { id: newId(), name: trimmed, category, checked: false, qty: 1 }
+  const item: ShoppingItem = { id: newId(), name: trimmed, category, unit, checked: false, qty: 1 }
   return persist(childId, [...items, item])
 }
 
@@ -127,8 +187,8 @@ export async function addCustomItem(
 // recommendations, mapped through FOOD_META. Unmapped foods are skipped.
 export function aggregateRecoQuantities(
   recos: MealReco[]
-): { name: string; category: ShoppingCategory; qty: number }[] {
-  const counts = new Map<string, { name: string; category: ShoppingCategory; qty: number }>()
+): { name: string; category: ShoppingCategory; unit: string; qty: number }[] {
+  const counts = new Map<string, { name: string; category: ShoppingCategory; unit: string; qty: number }>()
   for (const reco of recos) {
     for (const item of reco.template.items) {
       const meta = FOOD_META[item.foodId]
@@ -137,7 +197,7 @@ export function aggregateRecoQuantities(
       if (existing) {
         existing.qty += 1
       } else {
-        counts.set(meta.name, { name: meta.name, category: meta.category, qty: 1 })
+        counts.set(meta.name, { name: meta.name, category: meta.category, unit: meta.unit, qty: 1 })
       }
     }
   }
@@ -146,11 +206,13 @@ export function aggregateRecoQuantities(
 
 // Merge desired quantities into the existing list using max-merge so repeated
 // additions are idempotent rather than ever-growing.
+// Returns the merged list and the count of net-new items added.
 function mergeQuantities(
   existing: ShoppingItem[],
-  desired: { name: string; category: ShoppingCategory; qty: number }[]
-): ShoppingItem[] {
+  desired: { name: string; category: ShoppingCategory; unit: string; qty: number }[]
+): { result: ShoppingItem[]; addedCount: number } {
   const result = [...existing]
+  let addedCount = 0
   for (const want of desired) {
     const lower = want.name.toLowerCase()
     const match = result.find((i) => i.name.toLowerCase() === lower)
@@ -161,20 +223,28 @@ function mergeQuantities(
         id: newId(),
         name: want.name,
         category: want.category,
+        unit: want.unit,
         checked: false,
         qty: want.qty,
       })
+      addedCount += 1
     }
   }
-  return result
+  return { result, addedCount }
 }
 
 // Add all ingredients from the given meal recommendations, aggregating duplicate
 // foods into quantities and max-merging with anything already on the list.
-export async function addFromRecos(childId: string, recos: MealReco[]): Promise<ShoppingItem[]> {
+// Returns the updated list and the exact count of net-new items added.
+export async function addFromRecos(
+  childId: string,
+  recos: MealReco[]
+): Promise<{ items: ShoppingItem[]; addedCount: number }> {
   const existing = await getShoppingList(childId)
   const desired = aggregateRecoQuantities(recos)
-  return persist(childId, mergeQuantities(existing, desired))
+  const { result, addedCount } = mergeQuantities(existing, desired)
+  const items = await persist(childId, result)
+  return { items, addedCount }
 }
 
 // Pure: best-effort category for a free-text food name, matched against the
@@ -199,10 +269,15 @@ export async function addFromPlan(childId: string, plan: WeekPlan): Promise<Shop
     for (const day of Object.keys(plan)) {
       if ((plan[Number(day)] ?? []).includes(name)) days += 1
     }
-    return { name, category: categorizeByName(name), qty: Math.max(days, 1) }
+    const category = categorizeByName(name)
+    const unit =
+      Object.values(FOOD_META).find((m) => m.name.toLowerCase() === name.toLowerCase())?.unit ??
+      'pcs'
+    return { name, category, unit, qty: Math.max(days, 1) }
   })
   const existing = await getShoppingList(childId)
-  return persist(childId, mergeQuantities(existing, desired))
+  const { result } = mergeQuantities(existing, desired)
+  return persist(childId, result)
 }
 
 // Pure: render the (unchecked) list as shareable plain text, grouped by aisle.
@@ -214,7 +289,9 @@ export function buildShoppingText(items: ShoppingItem[], childName: string): str
     if (catItems.length === 0) continue
     lines.push('', cat)
     for (const i of catItems) {
-      lines.push(`- ${i.name}${i.qty > 1 ? ` ×${i.qty}` : ''}`)
+      const qtyPart = i.qty > 1 ? ` ×${i.qty}` : ''
+      const unitPart = i.unit && i.unit !== 'pcs' ? ` ${i.unit}` : ''
+      lines.push(`- ${i.name}${qtyPart}${unitPart}`)
     }
   }
   return lines.join('\n')
