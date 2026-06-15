@@ -26,6 +26,9 @@ export default function Segmented<T extends string>({
             key={opt.value}
             style={[styles.pill, active && styles.pillActive]}
             onPress={() => onChange(opt.value)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: active }}
+            accessibilityLabel={opt.label}
           >
             <Text style={[styles.text, active && styles.textActive]}>
               {opt.label}
