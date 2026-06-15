@@ -488,5 +488,25 @@ export const FOODS: FoodNutrition[] = [
     "vitaminA": 4.4,
     "vitaminC": 14.4,
     "vitaminD": 0
-  }
+  },
+  { "id": "steak", "name": "Steak (sirloin)", "serving": "3 oz", "protein": 23, "fat": 12, "carbs": 0, "calories": 207, "fiber": 0, "calcium": 6, "iron": 1.6, "potassium": 320, "sodium": 55, "zinc": 4.5, "vitaminA": 0, "vitaminC": 0, "vitaminD": 5 },
+  { "id": "pork-chop", "name": "Pork chop", "serving": "3 oz", "protein": 24, "fat": 11, "carbs": 0, "calories": 206, "fiber": 0, "calcium": 26, "iron": 0.7, "potassium": 357, "sodium": 53, "zinc": 2, "vitaminA": 2, "vitaminC": 0.5, "vitaminD": 53 },
+  { "id": "turkey", "name": "Turkey breast", "serving": "3 oz", "protein": 26, "fat": 1.8, "carbs": 0, "calories": 125, "fiber": 0, "calcium": 12, "iron": 1.2, "potassium": 248, "sodium": 54, "zinc": 1.5, "vitaminA": 0, "vitaminC": 0, "vitaminD": 0 },
+  { "id": "tuna", "name": "Tuna (canned)", "serving": "3 oz", "protein": 22, "fat": 0.8, "carbs": 0, "calories": 99, "fiber": 0, "calcium": 11, "iron": 1.3, "potassium": 201, "sodium": 287, "zinc": 0.7, "vitaminA": 5, "vitaminC": 0, "vitaminD": 40 },
+  { "id": "shrimp", "name": "Shrimp", "serving": "3 oz", "protein": 20, "fat": 0.2, "carbs": 0.2, "calories": 84, "fiber": 0, "calcium": 56, "iron": 0.4, "potassium": 198, "sodium": 94, "zinc": 1.3, "vitaminA": 51, "vitaminC": 0, "vitaminD": 4 },
+  { "id": "chicken-thigh", "name": "Chicken thigh", "serving": "3 oz", "protein": 24, "fat": 8, "carbs": 0, "calories": 177, "fiber": 0, "calcium": 9, "iron": 1.1, "potassium": 215, "sodium": 76, "zinc": 2, "vitaminA": 18, "vitaminC": 0, "vitaminD": 4 },
+  { "id": "greek-yogurt", "name": "Greek yogurt", "serving": "1 cup", "protein": 25, "fat": 0.9, "carbs": 9, "calories": 146, "fiber": 0, "calcium": 250, "iron": 0.2, "potassium": 350, "sodium": 88, "zinc": 1.5, "vitaminA": 2, "vitaminC": 0, "vitaminD": 0 },
+  { "id": "mozzarella", "name": "Mozzarella", "serving": "1 oz", "protein": 6.3, "fat": 6.3, "carbs": 0.6, "calories": 85, "fiber": 0, "calcium": 143, "iron": 0.1, "potassium": 21, "sodium": 178, "zinc": 0.8, "vitaminA": 50, "vitaminC": 0, "vitaminD": 4 },
+  { "id": "milk-2percent", "name": "2% milk", "serving": "1 cup", "protein": 8, "fat": 4.8, "carbs": 12, "calories": 122, "fiber": 0, "calcium": 293, "iron": 0.1, "potassium": 342, "sodium": 115, "zinc": 1.2, "vitaminA": 134, "vitaminC": 0, "vitaminD": 120 },
+  { "id": "brown-rice", "name": "Brown rice", "serving": "1/2 cup", "protein": 2.7, "fat": 1, "carbs": 26, "calories": 124, "fiber": 1.6, "calcium": 10, "iron": 0.5, "potassium": 77, "sodium": 4, "zinc": 0.6, "vitaminA": 0, "vitaminC": 0, "vitaminD": 0 },
+  { "id": "quinoa", "name": "Quinoa", "serving": "1/2 cup", "protein": 4, "fat": 1.8, "carbs": 20, "calories": 111, "fiber": 2.6, "calcium": 16, "iron": 1.4, "potassium": 159, "sodium": 7, "zinc": 1, "vitaminA": 0, "vitaminC": 0, "vitaminD": 0 },
+  { "id": "peas", "name": "Peas", "serving": "1/2 cup", "protein": 4.3, "fat": 0.2, "carbs": 12.5, "calories": 67, "fiber": 4.4, "calcium": 22, "iron": 1.2, "potassium": 217, "sodium": 2, "zinc": 0.9, "vitaminA": 32, "vitaminC": 11, "vitaminD": 0 },
+  { "id": "corn", "name": "Corn", "serving": "1/2 cup", "protein": 2.7, "fat": 1.4, "carbs": 19.4, "calories": 89, "fiber": 2.1, "calcium": 2, "iron": 0.5, "potassium": 174, "sodium": 1, "zinc": 0.7, "vitaminA": 7, "vitaminC": 5, "vitaminD": 0 },
+  { "id": "green-beans", "name": "Green beans", "serving": "1/2 cup", "protein": 1.2, "fat": 0.2, "carbs": 4.9, "calories": 22, "fiber": 2, "calcium": 28, "iron": 0.5, "potassium": 91, "sodium": 1, "zinc": 0.2, "vitaminA": 18, "vitaminC": 6, "vitaminD": 0 },
+  { "id": "grapes", "name": "Grapes", "serving": "1 cup", "protein": 1.1, "fat": 0.2, "carbs": 27, "calories": 104, "fiber": 1.4, "calcium": 15, "iron": 0.5, "potassium": 288, "sodium": 3, "zinc": 0.1, "vitaminA": 5, "vitaminC": 4.8, "vitaminD": 0 },
+  { "id": "pear", "name": "Pear", "serving": "1 medium", "protein": 0.6, "fat": 0.2, "carbs": 27, "calories": 101, "fiber": 5.5, "calcium": 16, "iron": 0.3, "potassium": 206, "sodium": 2, "zinc": 0.2, "vitaminA": 1, "vitaminC": 7.7, "vitaminD": 0 },
+  { "id": "mango", "name": "Mango", "serving": "1 cup", "protein": 1.4, "fat": 0.6, "carbs": 25, "calories": 99, "fiber": 2.6, "calcium": 18, "iron": 0.3, "potassium": 277, "sodium": 2, "zinc": 0.2, "vitaminA": 89, "vitaminC": 60, "vitaminD": 0 },
+  { "id": "oat-cereal", "name": "Oat cereal (O's)", "serving": "1 cup", "protein": 3, "fat": 2, "carbs": 20, "calories": 100, "fiber": 3, "calcium": 100, "iron": 8.1, "potassium": 200, "sodium": 140, "zinc": 3.7, "vitaminA": 150, "vitaminC": 6, "vitaminD": 40 },
+  { "id": "chicken-nuggets", "name": "Chicken nuggets", "serving": "4 pieces", "protein": 9, "fat": 11, "carbs": 11, "calories": 180, "fiber": 0.6, "calcium": 18, "iron": 0.8, "potassium": 180, "sodium": 350, "zinc": 0.6, "vitaminA": 0, "vitaminC": 0, "vitaminD": 0 },
+  { "id": "mac-cheese", "name": "Macaroni & cheese", "serving": "1 cup", "protein": 11, "fat": 12, "carbs": 40, "calories": 310, "fiber": 2, "calcium": 110, "iron": 1.8, "potassium": 130, "sodium": 560, "zinc": 1, "vitaminA": 60, "vitaminC": 0, "vitaminD": 0 }
 ]
