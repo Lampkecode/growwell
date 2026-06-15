@@ -5,7 +5,7 @@ import { bmi, describeAge } from './utils'
 // system share sheet (e.g. to send to a paediatrician).
 export function buildSummary(child: Child, n: NutritionNeeds): string {
   const lines: string[] = []
-  lines.push('KidNutri — daily nutrition targets')
+  lines.push('GrowWell — daily nutrition targets')
   lines.push('')
 
   const id: string[] = [

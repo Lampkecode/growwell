@@ -1,4 +1,4 @@
-# KidNutri — agent guide
+# GrowWell — agent guide
 
 Mobile app that gives parents accurate daily nutrition targets and food guidance
 for their children, by age, sex, weight, and activity level.

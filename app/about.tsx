@@ -41,7 +41,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 export default function AboutScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.hero}>🥦 KidNutri</Text>
+      <Text style={styles.hero}>🥦 GrowWell</Text>
       <Text style={styles.tagline}>
         Trustworthy daily nutrition targets for your children, based on official
         public-health guidance.
@@ -90,7 +90,7 @@ export default function AboutScreen() {
         </Text>
       </Card>
 
-      <Text style={styles.version}>KidNutri • v1.0</Text>
+      <Text style={styles.version}>GrowWell • v1.0</Text>
     </ScrollView>
   )
 }

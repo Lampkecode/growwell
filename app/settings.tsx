@@ -23,7 +23,9 @@ import {
 } from '../lib/settings'
 import { syncReminders } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
+import { addTJTestChild } from '../lib/sampleData'
 import { exportData, importData } from '../lib/backup'
+import { useSubscription } from '../components/SubscriptionProvider'
 import { colors, shadow } from '../lib/theme'
 
 const DEFAULT_REMINDERS: ReminderSettings = {
@@ -73,6 +75,7 @@ function applyPickerChange(key: PickerKey, time: string, r: ReminderSettings): R
 
 export default function SettingsScreen() {
   const router = useRouter()
+  const { isPremium, manage } = useSubscription()
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
@@ -97,7 +100,7 @@ export default function SettingsScreen() {
     if (!ok) {
       Alert.alert(
         'Notifications off',
-        'Enable notifications for KidNutri in your device settings to receive reminders.'
+        'Enable notifications for GrowWell in your device settings to receive reminders.'
       )
     }
   }
@@ -126,6 +129,11 @@ export default function SettingsScreen() {
     await updateSettings({ sortBy: next })
   }
 
+  async function handleAddTJ() {
+    await addTJTestChild()
+    router.replace('/')
+  }
+
   async function handleBackup() {
     try {
       await exportData()
@@ -150,7 +158,7 @@ export default function SettingsScreen() {
                 router.replace('/')
               }
             } catch {
-              Alert.alert('Restore failed', "That file isn't a valid KidNutri backup.")
+              Alert.alert('Restore failed', "That file isn't a valid GrowWell backup.")
             }
           },
         },
@@ -178,6 +186,23 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Subscription</Text>
+        <View style={styles.subRow}>
+          <View
+            style={[styles.subBadge, { backgroundColor: isPremium ? colors.primarySoft : colors.dangerSoft }]}
+          >
+            <Text style={[styles.subBadgeText, { color: isPremium ? colors.primary : colors.danger }]}>
+              {isPremium ? 'Premium · Active' : 'Inactive'}
+            </Text>
+          </View>
+        </View>
+        <Pressable style={[styles.dataRow, styles.dataRowLast]} onPress={manage}>
+          <Ionicons name="card-outline" size={20} color={colors.primary} />
+          <Text style={styles.dataText}>Manage subscription</Text>
+        </Pressable>
+      </View>
+
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Default weight unit</Text>
         <Text style={styles.cardHint}>Used as the starting unit when adding a child.</Text>
@@ -316,6 +341,10 @@ export default function SettingsScreen() {
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Data</Text>
         <Text style={styles.cardHint}>Save a backup file or restore from one.</Text>
+        <Pressable style={styles.dataRow} onPress={handleAddTJ}>
+          <Ionicons name="flask-outline" size={20} color={colors.primary} />
+          <Text style={styles.dataText}>Add TJ (test child)</Text>
+        </Pressable>
         <Pressable style={styles.dataRow} onPress={handleBackup}>
           <Ionicons name="cloud-upload-outline" size={20} color={colors.primary} />
           <Text style={styles.dataText}>Back up data</Text>
@@ -337,7 +366,7 @@ export default function SettingsScreen() {
         <Text style={styles.dangerText}>Remove all profiles</Text>
       </Pressable>
 
-      <Text style={styles.version}>KidNutri · v1.0</Text>
+      <Text style={styles.version}>GrowWell · v1.0</Text>
     </ScrollView>
   )
 }
@@ -354,6 +383,9 @@ const styles = StyleSheet.create({
   },
   cardTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 4 },
   cardHint: { fontSize: 13, color: colors.textMuted, marginBottom: 14 },
+  subRow: { flexDirection: 'row', marginTop: 8, marginBottom: 4 },
+  subBadge: { borderRadius: 8, paddingVertical: 5, paddingHorizontal: 10 },
+  subBadgeText: { fontSize: 13, fontWeight: '700' },
   linkRow: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -5,6 +5,8 @@ import { Ionicons } from '@expo/vector-icons'
 import * as Notifications from 'expo-notifications'
 import { colors } from '../lib/theme'
 import Toast from '../components/Toast'
+import SubscriptionProvider from '../components/SubscriptionProvider'
+import PremiumGate from '../components/PremiumGate'
 
 // Show reminders even while the app is foregrounded.
 Notifications.setNotificationHandler({
@@ -27,14 +29,15 @@ export default function RootLayout() {
   const router = useRouter()
 
   return (
-    <>
+    <SubscriptionProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
+      <PremiumGate>
+        <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen
           name="index"
           options={{
             headerShown: true,
-            title: 'KidNutri',
+            title: 'GrowWell',
             ...baseHeader,
             headerRight: () => (
               <View style={{ flexDirection: 'row', gap: 18 }}>
@@ -181,8 +184,9 @@ export default function RootLayout() {
             ...baseHeader,
           }}
         />
-      </Stack>
+        </Stack>
+      </PremiumGate>
       <Toast />
-    </>
+    </SubscriptionProvider>
   )
 }

@@ -1,4 +1,4 @@
-# KidNutri 🥦
+# GrowWell 🥦
 
 A mobile app that helps parents look up daily nutrition targets for their children. Enter a child's name, date of birth, sex, weight, and activity level, and the app calculates personalised daily targets for calories, protein, fat, carbohydrates, calcium, iron, vitamin D, and fiber.
 
@@ -87,7 +87,7 @@ components/
   ChildCard.tsx            Child list item (colour-coded avatar)
   NutritionPanel.tsx       Grouped daily targets + tap-to-learn modal
   FoodSuggestions.tsx      Age-appropriate, allergy-filtered foods
-  GrowthChart.tsx          View-based weight trend chart
+  GrowthLineChart.tsx      Interactive SVG line chart (weight/height/BMI)
   WaterTracker.tsx         Daily cups-of-water tally
   Segmented.tsx            Single-select selector
   ChipToggleGroup.tsx      Multi-select chips (allergies)

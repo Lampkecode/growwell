@@ -1,0 +1,207 @@
+import { useState } from 'react'
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg'
+import { SeriesPoint } from '../lib/growthSeries'
+import { colors } from '../lib/theme'
+
+interface Props {
+  points: SeriesPoint[] // assumed sorted ascending by date
+  unitLabel: string
+}
+
+// Outer padding the chart sits inside: screen content (20) + card (18) per side.
+const OUTER_PADDING = (20 + 18) * 2
+const HEIGHT = 210
+const PAD = { left: 38, right: 16, top: 18, bottom: 28 }
+
+function shortDate(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+  })
+}
+
+function longDate(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })
+}
+
+function ms(iso: string): number {
+  return new Date(`${iso}T00:00:00`).getTime()
+}
+
+// Trim a value for compact display (one decimal, no trailing .0).
+function fmt(n: number): string {
+  return (Math.round(n * 10) / 10).toString()
+}
+
+export default function GrowthLineChart({ points, unitLabel }: Props) {
+  const { width: winWidth } = useWindowDimensions()
+  const [selected, setSelected] = useState<number | null>(null)
+
+  if (points.length < 2) {
+    return (
+      <View style={styles.empty}>
+        <Text style={styles.emptyText}>
+          Not enough data for this metric yet. Log another measurement
+          {unitLabel === 'cm' || unitLabel === 'in' ? ' with a height' : ''} to
+          see the trend.
+        </Text>
+      </View>
+    )
+  }
+
+  const width = Math.max(260, winWidth - OUTER_PADDING)
+  const plotW = width - PAD.left - PAD.right
+  const plotH = HEIGHT - PAD.top - PAD.bottom
+
+  const values = points.map((p) => p.value)
+  let min = Math.min(...values)
+  let max = Math.max(...values)
+  const span = max - min || Math.max(1, max * 0.1)
+  min -= span * 0.08
+  max += span * 0.08
+  const yRange = max - min
+
+  const t0 = ms(points[0].date)
+  const t1 = ms(points[points.length - 1].date)
+  const tRange = t1 - t0 || 1
+
+  const x = (p: SeriesPoint, i: number) =>
+    points.length === 1 || tRange === 1
+      ? PAD.left + (plotW * i) / Math.max(1, points.length - 1)
+      : PAD.left + (plotW * (ms(p.date) - t0)) / tRange
+  const y = (v: number) => PAD.top + plotH * (1 - (v - min) / yRange)
+
+  const coords = points.map((p, i) => ({ px: x(p, i), py: y(p.value) }))
+  const polyPoints = coords.map((c) => `${c.px},${c.py}`).join(' ')
+
+  // Three horizontal gridlines: min, mid, max of the (unpadded) value range.
+  const gridValues = [max, (max + min) / 2, min]
+
+  // X labels: first, last, and middle when there's room.
+  const labelIdx = new Set<number>([0, points.length - 1])
+  if (points.length >= 3) labelIdx.add(Math.floor((points.length - 1) / 2))
+
+  const sel = selected != null ? coords[selected] : null
+  const tipWidth = 132
+  const tipLeft = sel ? Math.min(Math.max(sel.px - tipWidth / 2, 4), width - tipWidth - 4) : 0
+
+  return (
+    <View style={{ width }}>
+      <Svg width={width} height={HEIGHT}>
+        {gridValues.map((gv, i) => {
+          const gy = y(gv)
+          return (
+            <Line
+              key={`g${i}`}
+              x1={PAD.left}
+              y1={gy}
+              x2={width - PAD.right}
+              y2={gy}
+              stroke={colors.border}
+              strokeWidth={1}
+            />
+          )
+        })}
+        {gridValues.map((gv, i) => (
+          <SvgText
+            key={`gl${i}`}
+            x={PAD.left - 6}
+            y={y(gv) + 4}
+            fontSize={10}
+            fill={colors.textMuted}
+            textAnchor="end"
+          >
+            {fmt(gv)}
+          </SvgText>
+        ))}
+
+        <Polyline
+          points={polyPoints}
+          fill="none"
+          stroke={colors.accent}
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+
+        {coords.map((c, i) => {
+          const active = selected === i
+          return (
+            <Circle
+              key={`pt${i}`}
+              cx={c.px}
+              cy={c.py}
+              r={active ? 6 : 4}
+              fill={active ? colors.primary : '#FFFFFF'}
+              stroke={active ? colors.primary : colors.accent}
+              strokeWidth={2}
+            />
+          )
+        })}
+
+        {/* Enlarged transparent hit targets for easy tapping. */}
+        {coords.map((c, i) => (
+          <Circle
+            key={`hit${i}`}
+            cx={c.px}
+            cy={c.py}
+            r={16}
+            fill="transparent"
+            onPress={() => setSelected((cur) => (cur === i ? null : i))}
+          />
+        ))}
+
+        {points.map((p, i) =>
+          labelIdx.has(i) ? (
+            <SvgText
+              key={`xl${i}`}
+              x={coords[i].px}
+              y={HEIGHT - 8}
+              fontSize={10}
+              fill={colors.textMuted}
+              textAnchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}
+            >
+              {shortDate(p.date)}
+            </SvgText>
+          ) : null
+        )}
+      </Svg>
+
+      {sel && selected != null && (
+        <View style={[styles.tooltip, { left: tipLeft, width: tipWidth }]}>
+          <Text style={styles.tipDate}>{longDate(points[selected].date)}</Text>
+          <Text style={styles.tipValue}>
+            {fmt(points[selected].value)} {unitLabel}
+          </Text>
+        </View>
+      )}
+
+      <Text style={styles.hint}>Tap a point to see its value.</Text>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  empty: {
+    backgroundColor: colors.primarySofter,
+    borderRadius: 12,
+    padding: 14,
+  },
+  emptyText: { fontSize: 13, color: colors.text, lineHeight: 19 },
+  tooltip: {
+    position: 'absolute',
+    top: 0,
+    backgroundColor: colors.text,
+    borderRadius: 10,
+    paddingVertical: 7,
+    paddingHorizontal: 10,
+  },
+  tipDate: { color: '#FFFFFF', fontSize: 11, opacity: 0.8 },
+  tipValue: { color: '#FFFFFF', fontSize: 15, fontWeight: '800', marginTop: 1 },
+  hint: { fontSize: 11, color: colors.textFaint, marginTop: 6, textAlign: 'center' },
+})

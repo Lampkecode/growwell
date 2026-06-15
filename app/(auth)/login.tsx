@@ -37,7 +37,7 @@ export default function LoginScreen() {
       <View style={styles.inner}>
         <View style={styles.header}>
           <Text style={styles.emoji}>🥦</Text>
-          <Text style={styles.title}>KidNutri</Text>
+          <Text style={styles.title}>GrowWell</Text>
           <Text style={styles.subtitle}>Sign in to your account</Text>
         </View>
 

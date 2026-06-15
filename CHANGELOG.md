@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to KidNutri. Dates are approximate; see git history for detail.
+All notable changes to GrowWell. Dates are approximate; see git history for detail.
 
 ## Unreleased
 

@@ -1,4 +1,4 @@
-import { addChild } from './storage'
+import { addChild, addMeasurement } from './storage'
 import { dateToString } from './utils'
 import { ActivityLevel, Allergen, Sex } from '../types'
 
@@ -25,6 +25,34 @@ function monthsAgo(n: number): string {
   const d = new Date()
   d.setMonth(d.getMonth() - n)
   return dateToString(d)
+}
+
+// TJ: fully-populated test child with 12 months of growth history.
+export async function addTJTestChild(): Promise<void> {
+  const dob = new Date()
+  dob.setMonth(dob.getMonth() - 50) // ~4 years 2 months old
+  const tj = await addChild({
+    name: 'TJ',
+    birth_date: dateToString(dob),
+    weight_kg: 17.2,
+    height_cm: 103,
+    sex: 'male',
+    activity_level: 'active',
+    allergens: ['eggs', 'wheat'],
+  })
+  const history: { mo: number; weight_kg: number; height_cm: number }[] = [
+    { mo: 12, weight_kg: 14.2, height_cm: 96.5 },
+    { mo: 10, weight_kg: 14.8, height_cm: 98.0 },
+    { mo: 8,  weight_kg: 15.3, height_cm: 99.5 },
+    { mo: 6,  weight_kg: 15.7, height_cm: 101.0 },
+    { mo: 4,  weight_kg: 16.1, height_cm: 102.0 },
+    { mo: 2,  weight_kg: 16.7, height_cm: 102.5 },
+  ]
+  for (const h of history) {
+    const d = new Date()
+    d.setMonth(d.getMonth() - h.mo)
+    await addMeasurement(tj.id, { date: dateToString(d), weight_kg: h.weight_kg, height_cm: h.height_cm })
+  }
 }
 
 export async function addSampleChildren(): Promise<void> {

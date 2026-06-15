@@ -1,6 +1,6 @@
-# KidNutri — Claude Code Guide
+# GrowWell — Claude Code Guide
 
-KidNutri is a React Native + Expo app that gives parents accurate daily nutrition targets and food guidance for their children based on age, sex, weight, activity level, and allergies.
+GrowWell is a React Native + Expo app that gives parents accurate daily nutrition targets and food guidance for their children based on age, sex, weight, activity level, and allergies.
 
 **📝 Living Document**: This guide evolves as the project grows. Claude should update it freely whenever patterns change, new conventions emerge, or guidance becomes stale.
 
@@ -16,6 +16,8 @@ npx expo export --platform ios --output-dir /tmp/build  # Bundle
 ```
 
 **Dev**: `npm run start` (use `--tunnel` if device can't connect)
+
+**Subscriptions & Expo Go**: the app uses `react-native-iap` (native Nitro module) for the premium subscription. It's **lazy-loaded only in real builds** — `storeAvailable` in [lib/subscription.ts](lib/subscription.ts) detects Expo Go (`ExecutionEnvironment.StoreClient`) and skips it. **Expo Go still works**: the app is unlocked there (gate bypassed) so day-to-day dev is unaffected — but purchases/restore and the live paywall only run on an EAS **dev build** on a physical device (`npx expo start --dev-client`). Store/build setup: [docs/SUBSCRIPTION_SETUP.md](docs/SUBSCRIPTION_SETUP.md).
 
 ## Project Layout
 

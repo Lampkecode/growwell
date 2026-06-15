@@ -1,4 +1,4 @@
-# KidNutri Roadmap
+# GrowWell Roadmap
 
 Researched ideas for making the app more accurate, more useful, and easier for
 parents. Ordered roughly by value-to-effort.

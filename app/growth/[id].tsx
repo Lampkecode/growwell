@@ -13,9 +13,11 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById, removeMeasurement } from '../../lib/storage'
 import { Child } from '../../types'
-import { bmi, formatWeight, kgToLbs } from '../../lib/utils'
-import { getSettings, WeightUnit } from '../../lib/settings'
-import GrowthChart from '../../components/GrowthChart'
+import { bmi, formatWeight } from '../../lib/utils'
+import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
+import GrowthLineChart from '../../components/GrowthLineChart'
+import Segmented from '../../components/Segmented'
+import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
 import { colors, shadow } from '../../lib/theme'
 
 function longDate(iso: string): string {
@@ -31,10 +33,15 @@ export default function GrowthScreen() {
   const router = useRouter()
   const [child, setChild] = useState<Child | null>(null)
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
+  const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
+  const [metric, setMetric] = useState<GrowthMetric>('weight')
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(() => {
-    getSettings().then((s) => setWeightUnit(s.weightUnit))
+    getSettings().then((s) => {
+      setWeightUnit(s.weightUnit)
+      setHeightUnit(s.heightUnit)
+    })
     return getChildById(id).then((c) => {
       setChild(c)
       setLoading(false)
@@ -80,11 +87,13 @@ export default function GrowthScreen() {
   }
 
   const history = [...child.measurements].sort((a, b) => b.date.localeCompare(a.date))
-  const first = child.measurements[0]
-  const latest = history[0]
-  const gainKg = first && latest ? latest.weight_kg - first.weight_kg : 0
-  const gain = weightUnit === 'lbs' ? kgToLbs(gainKg) : Math.round(gainKg * 10) / 10
-  const gainUnit = weightUnit === 'lbs' ? 'lbs' : 'kg'
+
+  const series = buildGrowthSeries(child.measurements, metric, weightUnit, heightUnit)
+  const unitLabel = metricUnitLabel(metric, weightUnit, heightUnit)
+  const metricTitle =
+    metric === 'weight' ? 'Weight over time' : metric === 'height' ? 'Height over time' : 'BMI over time'
+  const gain =
+    series.length > 1 ? Math.round((series[series.length - 1].value - series[0].value) * 10) / 10 : 0
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -98,12 +107,23 @@ export default function GrowthScreen() {
 
       {child.measurements.length > 1 ? (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Weight over time</Text>
-          <GrowthChart measurements={child.measurements} weightUnit={weightUnit} />
-          <Text style={styles.trend}>
-            {gain >= 0 ? '+' : ''}
-            {gain} {gainUnit} since first recorded
-          </Text>
+          <Segmented<GrowthMetric>
+            value={metric}
+            onChange={setMetric}
+            options={[
+              { label: 'Weight', value: 'weight' },
+              { label: 'Height', value: 'height' },
+              { label: 'BMI', value: 'bmi' },
+            ]}
+          />
+          <Text style={styles.cardTitle}>{metricTitle}</Text>
+          <GrowthLineChart points={series} unitLabel={unitLabel} />
+          {series.length > 1 && (
+            <Text style={styles.trend}>
+              {gain >= 0 ? '+' : ''}
+              {gain} {unitLabel} since first recorded
+            </Text>
+          )}
         </View>
       ) : (
         <View style={styles.emptyCard}>

@@ -293,11 +293,11 @@ export default function NutritionScreen() {
       </View>
 
       {/* Reference (one tap away, out of the way) */}
-      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits">
+      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" defaultOpen>
         <NutritionPanel needs={needs} />
       </Collapsible>
 
-      <Collapsible title="Suggested foods" subtitle={foodsSubtitle}>
+      <Collapsible title="Suggested foods" subtitle={foodsSubtitle} defaultOpen>
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} hideHeading />
       </Collapsible>
 
@@ -305,6 +305,7 @@ export default function NutritionScreen() {
         <Collapsible
           title="What to make next?"
           subtitle={`${recos.length} idea${recos.length !== 1 ? 's' : ''} based on today's intake`}
+          defaultOpen
         >
           {recos.map((reco) => (
             <View key={reco.template.id} style={styles.recoCard}>

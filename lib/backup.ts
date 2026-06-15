@@ -32,7 +32,7 @@ export function parseBackup(json: string): {
 } {
   const data = JSON.parse(json)
   if (!data || typeof data !== 'object' || !Array.isArray(data.children)) {
-    throw new Error('This file is not a valid KidNutri backup.')
+    throw new Error('This file is not a valid GrowWell backup.')
   }
   return {
     children: (data.children as Partial<Child>[]).map(normalizeChild),
@@ -49,12 +49,12 @@ export function parseBackup(json: string): {
 export async function exportData(): Promise<void> {
   const [children, settings] = await Promise.all([getChildren(), getSettings()])
   const json = serializeBackup(children, settings)
-  const uri = `${FileSystem.cacheDirectory}kidnutri-backup-${Date.now()}.json`
+  const uri = `${FileSystem.cacheDirectory}growwell-backup-${Date.now()}.json`
   await FileSystem.writeAsStringAsync(uri, json)
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, {
       mimeType: 'application/json',
-      dialogTitle: 'KidNutri backup',
+      dialogTitle: 'GrowWell backup',
       UTI: 'public.json',
     })
   }
