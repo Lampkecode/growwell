@@ -5,7 +5,7 @@ import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
 import { getSettings, WeightUnit } from '../lib/settings'
 import { formatWeight } from '../lib/utils'
 import { Child, NutritionNeeds } from '../types'
-import { colors, shadow } from '../lib/theme'
+import { colors, shadow, chartPalette } from '../lib/theme'
 
 interface Row {
   label: string
@@ -65,12 +65,18 @@ export default function CompareScreen() {
             {/* Header row */}
             <View style={styles.row}>
               <View style={styles.labelCell} />
-              {children.map((c) => (
+              {children.map((c, i) => (
                 <View key={c.id} style={styles.headCell}>
                   <Text style={styles.headName} numberOfLines={1}>
                     {c.name}
                   </Text>
                   <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
+                  <View
+                    style={[
+                      styles.headAccent,
+                      { backgroundColor: chartPalette[i % chartPalette.length] },
+                    ]}
+                  />
                 </View>
               ))}
             </View>
@@ -134,7 +140,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F4F2',
+    borderBottomColor: colors.border,
   },
   rowLast: { borderBottomWidth: 0 },
   labelCell: { width: 96, paddingVertical: 12, justifyContent: 'center' },
@@ -142,6 +148,7 @@ const styles = StyleSheet.create({
   headCell: { width: 90, paddingVertical: 12, alignItems: 'center' },
   headName: { fontSize: 14, fontWeight: '700', color: colors.text },
   headAge: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
+  headAccent: { height: 3, width: 22, borderRadius: 2, marginTop: 6 },
   valueCell: { width: 90, paddingVertical: 12, alignItems: 'center' },
   valueText: { fontSize: 15, fontWeight: '700', color: colors.primary },
   valueMuted: { fontSize: 14, fontWeight: '600', color: colors.textMuted },

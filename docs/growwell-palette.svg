@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="870" viewBox="0 0 960 870" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="870" rx="20" fill="#FFFFFF" stroke="#DCEBE4"/>
+
+  <text x="40" y="48" font-size="26" font-weight="800" fill="#182E26">GrowWell — Verdant &amp; Coral</text>
+  <text x="40" y="72" font-size="13" fill="#58746A">A near-complementary brand duo (~140° apart) · every text pairing AA-checked</text>
+
+  <!-- Signature duo -->
+  <rect x="40" y="92" width="430" height="120" rx="16" fill="#0F8257"/>
+  <text x="62" y="150" font-size="18" font-weight="800" fill="#FFFFFF" letter-spacing="1">VERDANT</text>
+  <text x="62" y="176" font-size="15" fill="#D6F2E4">#0F8257</text>
+  <text x="62" y="197" font-size="12" fill="#D6F2E4">Primary · hue 152° · "grow"</text>
+
+  <rect x="490" y="92" width="430" height="120" rx="16" fill="#E85530"/>
+  <text x="512" y="150" font-size="18" font-weight="800" fill="#FFFFFF" letter-spacing="1">CORAL</text>
+  <text x="512" y="176" font-size="15" fill="#FDE8E3">#E85530</text>
+  <text x="512" y="197" font-size="12" fill="#FDE8E3">Spark (use sparingly) · hue 12° · "well"</text>
+
+  <!-- Brand supports -->
+  <text x="40" y="250" font-size="11" font-weight="700" fill="#88A39A" letter-spacing="1.5">BRAND SUPPORTS</text>
+  <rect x="40"  y="262" width="210" height="58" rx="12" fill="#0F5C38"/>
+  <rect x="263" y="262" width="210" height="58" rx="12" fill="#2FB179"/>
+  <rect x="486" y="262" width="210" height="58" rx="12" fill="#D6F2E4"/>
+  <rect x="709" y="262" width="210" height="58" rx="12" fill="#FDE8E3"/>
+  <text x="40"  y="338" font-size="12" font-weight="700" fill="#182E26">primaryStrong</text><text x="40"  y="352" font-size="11" fill="#58746A">#0F5C38</text>
+  <text x="263" y="338" font-size="12" font-weight="700" fill="#182E26">accent</text><text x="263" y="352" font-size="11" fill="#58746A">#2FB179</text>
+  <text x="486" y="338" font-size="12" font-weight="700" fill="#182E26">primarySoft</text><text x="486" y="352" font-size="11" fill="#58746A">#D6F2E4</text>
+  <text x="709" y="338" font-size="12" font-weight="700" fill="#182E26">popSoft</text><text x="709" y="352" font-size="11" fill="#58746A">#FDE8E3</text>
+
+  <!-- Neutrals -->
+  <text x="40" y="392" font-size="11" font-weight="700" fill="#88A39A" letter-spacing="1.5">SURFACES &amp; INK (Verdant-tinted neutrals)</text>
+  <rect x="40"  y="404" width="140" height="58" rx="12" fill="#F8FBF9" stroke="#DCEBE4"/>
+  <rect x="188" y="404" width="140" height="58" rx="12" fill="#FFFFFF" stroke="#DCEBE4"/>
+  <rect x="336" y="404" width="140" height="58" rx="12" fill="#EDF7F2" stroke="#DCEBE4"/>
+  <rect x="484" y="404" width="140" height="58" rx="12" fill="#DCEBE4"/>
+  <rect x="632" y="404" width="140" height="58" rx="12" fill="#182E26"/>
+  <rect x="780" y="404" width="140" height="58" rx="12" fill="#58746A"/>
+  <text x="40"  y="480" font-size="12" font-weight="700" fill="#182E26">bg</text><text x="40"  y="494" font-size="11" fill="#58746A">#F8FBF9</text>
+  <text x="188" y="480" font-size="12" font-weight="700" fill="#182E26">surface</text><text x="188" y="494" font-size="11" fill="#58746A">#FFFFFF</text>
+  <text x="336" y="480" font-size="12" font-weight="700" fill="#182E26">surfaceAlt</text><text x="336" y="494" font-size="11" fill="#58746A">#EDF7F2</text>
+  <text x="484" y="480" font-size="12" font-weight="700" fill="#182E26">border</text><text x="484" y="494" font-size="11" fill="#58746A">#DCEBE4</text>
+  <text x="632" y="480" font-size="12" font-weight="700" fill="#182E26">text</text><text x="632" y="494" font-size="11" fill="#58746A">#182E26</text>
+  <text x="780" y="480" font-size="12" font-weight="700" fill="#182E26">textMuted</text><text x="780" y="494" font-size="11" fill="#58746A">#58746A</text>
+
+  <!-- Semantic -->
+  <text x="40" y="528" font-size="11" font-weight="700" fill="#88A39A" letter-spacing="1.5">SEMANTIC</text>
+  <rect x="40"  y="540" width="210" height="58" rx="12" fill="#1A9E5C"/>
+  <rect x="263" y="540" width="210" height="58" rx="12" fill="#E0922B"/>
+  <rect x="486" y="540" width="210" height="58" rx="12" fill="#E23C36"/>
+  <rect x="709" y="540" width="210" height="58" rx="12" fill="#2F80D6"/>
+  <text x="40"  y="616" font-size="12" font-weight="700" fill="#182E26">success</text><text x="40"  y="630" font-size="11" fill="#58746A">#1A9E5C</text>
+  <text x="263" y="616" font-size="12" font-weight="700" fill="#182E26">warn</text><text x="263" y="630" font-size="11" fill="#58746A">#E0922B</text>
+  <text x="486" y="616" font-size="12" font-weight="700" fill="#182E26">danger</text><text x="486" y="630" font-size="11" fill="#58746A">#E23C36</text>
+  <text x="709" y="616" font-size="12" font-weight="700" fill="#182E26">info</text><text x="709" y="630" font-size="11" fill="#58746A">#2F80D6</text>
+
+  <!-- Chart palette -->
+  <text x="40" y="664" font-size="11" font-weight="700" fill="#88A39A" letter-spacing="1.5">CHART PALETTE</text>
+  <rect x="40"  y="676" width="140" height="44" rx="10" fill="#0F8257"/>
+  <rect x="188" y="676" width="140" height="44" rx="10" fill="#E85530"/>
+  <rect x="336" y="676" width="140" height="44" rx="10" fill="#2F80D6"/>
+  <rect x="484" y="676" width="140" height="44" rx="10" fill="#E0922B"/>
+  <rect x="632" y="676" width="140" height="44" rx="10" fill="#7C5CD6"/>
+  <rect x="780" y="676" width="140" height="44" rx="10" fill="#14A89B"/>
+  <text x="40"  y="736" font-size="11" fill="#58746A">#0F8257</text>
+  <text x="188" y="736" font-size="11" fill="#58746A">#E85530</text>
+  <text x="336" y="736" font-size="11" fill="#58746A">#2F80D6</text>
+  <text x="484" y="736" font-size="11" fill="#58746A">#E0922B</text>
+  <text x="632" y="736" font-size="11" fill="#58746A">#7C5CD6</text>
+  <text x="780" y="736" font-size="11" fill="#58746A">#14A89B</text>
+
+  <!-- Avatars -->
+  <text x="40" y="772" font-size="11" font-weight="700" fill="#88A39A" letter-spacing="1.5">AVATARS — stable soft-bg + bold-fg per child</text>
+  <g>
+    <circle cx="70"  cy="812" r="22" fill="#D6F2E4"/><text x="70"  y="818" font-size="18" font-weight="800" fill="#0F8257" text-anchor="middle">A</text>
+    <circle cx="180" cy="812" r="22" fill="#FBE4DC"/><text x="180" y="818" font-size="18" font-weight="800" fill="#C24628" text-anchor="middle">B</text>
+    <circle cx="290" cy="812" r="22" fill="#DEEAFB"/><text x="290" y="818" font-size="18" font-weight="800" fill="#2C6CC0" text-anchor="middle">C</text>
+    <circle cx="400" cy="812" r="22" fill="#E9E2FA"/><text x="400" y="818" font-size="18" font-weight="800" fill="#6849C2" text-anchor="middle">D</text>
+    <circle cx="510" cy="812" r="22" fill="#FBEFCF"/><text x="510" y="818" font-size="18" font-weight="800" fill="#956711" text-anchor="middle">E</text>
+    <circle cx="620" cy="812" r="22" fill="#D2F0EC"/><text x="620" y="818" font-size="18" font-weight="800" fill="#127E75" text-anchor="middle">F</text>
+    <circle cx="730" cy="812" r="22" fill="#FBE0EE"/><text x="730" y="818" font-size="18" font-weight="800" fill="#B23B82" text-anchor="middle">G</text>
+    <circle cx="840" cy="812" r="22" fill="#E9F3CF"/><text x="840" y="818" font-size="18" font-weight="800" fill="#5C7817" text-anchor="middle">H</text>
+  </g>
+</svg>

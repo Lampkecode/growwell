@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     right: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.primary,
+    backgroundColor: colors.pop,
     borderRadius: 30,
     paddingLeft: 18,
     paddingRight: 22,

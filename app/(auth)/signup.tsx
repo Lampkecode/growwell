@@ -10,6 +10,7 @@ import {
 import { Link } from 'expo-router'
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { colors } from '../../lib/theme'
 
 export default function SignupScreen() {
   const [email, setEmail] = useState('')
@@ -79,7 +80,7 @@ export default function SignupScreen() {
         <TextInput
           style={styles.input}
           placeholder="Email address"
-          placeholderTextColor="#A0B5AC"
+          placeholderTextColor={colors.placeholder}
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
@@ -90,7 +91,7 @@ export default function SignupScreen() {
         <TextInput
           style={styles.input}
           placeholder="Password (min. 6 characters)"
-          placeholderTextColor="#A0B5AC"
+          placeholderTextColor={colors.placeholder}
           value={password}
           onChangeText={setPassword}
           secureTextEntry
@@ -99,7 +100,7 @@ export default function SignupScreen() {
         <TextInput
           style={styles.input}
           placeholder="Confirm password"
-          placeholderTextColor="#A0B5AC"
+          placeholderTextColor={colors.placeholder}
           value={confirm}
           onChangeText={setConfirm}
           secureTextEntry
@@ -132,7 +133,7 @@ export default function SignupScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4FAF6',
+    backgroundColor: colors.bg,
   },
   inner: {
     flex: 1,
@@ -150,16 +151,16 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '800',
-    color: '#2D6A4F',
+    color: colors.primary,
     marginBottom: 6,
   },
   subtitle: {
     fontSize: 16,
-    color: '#5A7368',
+    color: colors.textMuted,
   },
   error: {
-    backgroundColor: '#FDE8E8',
-    color: '#D64045',
+    backgroundColor: colors.dangerSoft,
+    color: colors.danger,
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
@@ -170,15 +171,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: '#1B2A24',
+    color: colors.text,
     marginBottom: 14,
   },
   button: {
-    backgroundColor: '#2D6A4F',
+    backgroundColor: colors.primary,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',
@@ -199,15 +200,15 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontSize: 15,
-    color: '#5A7368',
+    color: colors.textMuted,
   },
   linkBold: {
-    color: '#2D6A4F',
+    color: colors.primary,
     fontWeight: '700',
   },
   successContainer: {
     flex: 1,
-    backgroundColor: '#F4FAF6',
+    backgroundColor: colors.bg,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 32,
@@ -219,12 +220,12 @@ const styles = StyleSheet.create({
   successTitle: {
     fontSize: 26,
     fontWeight: '800',
-    color: '#2D6A4F',
+    color: colors.primary,
     marginBottom: 12,
   },
   successText: {
     fontSize: 16,
-    color: '#5A7368',
+    color: colors.textMuted,
     textAlign: 'center',
     lineHeight: 24,
     marginBottom: 32,

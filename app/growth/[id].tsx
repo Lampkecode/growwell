@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F4F2',
+    borderBottomColor: colors.border,
   },
   rowLast: { borderBottomWidth: 0, paddingBottom: 2 },
   rowDate: { fontSize: 15, color: colors.text },

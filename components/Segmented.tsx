@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { colors } from '../lib/theme'
 
 export interface SegmentedOption<T extends string> {
   label: string
@@ -44,21 +45,21 @@ const styles = StyleSheet.create({
   },
   pill: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#D4ECD9',
+    borderColor: colors.border,
     paddingVertical: 12,
     alignItems: 'center',
   },
   pillActive: {
-    backgroundColor: '#2D6A4F',
-    borderColor: '#2D6A4F',
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   text: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#5A7368',
+    color: colors.textMuted,
   },
   textActive: {
     color: '#FFFFFF',
