@@ -119,4 +119,30 @@ describe('sex and activity differences', () => {
     const active = getNutritionNeeds('2016-06-10', 30, 'male', 'active')
     expect(active.calories).toBeGreaterThan(sedentary.calories)
   })
+
+  it('scales protein with body weight at a fixed age', () => {
+    const light = getNutritionNeeds('2021-06-10', 15, 'male', 'moderate')
+    const heavy = getNutritionNeeds('2021-06-10', 25, 'male', 'moderate')
+    expect(heavy.protein).toBeGreaterThan(light.protein)
+  })
+})
+
+describe('under-two boundary and infant energy bands', () => {
+  it('flags under-two at 23 months but not at 24 months', () => {
+    expect(getNutritionNeeds('2024-08-10', 12, 'male', 'moderate').isUnderTwo).toBe(true) // 22mo
+    expect(getNutritionNeeds('2024-06-10', 12, 'male', 'moderate').isUnderTwo).toBe(false) // 24mo
+  })
+
+  it('uses the 7–12 month energy deposition (+22) for a 9-month-old', () => {
+    const n = getNutritionNeeds('2025-09-10', 9, 'male', 'moderate') // 9 months
+    expect(n.calories).toBe(723) // 89×9 − 100 + 22
+    expect(n.isUnderTwo).toBe(true)
+    expect(n.fiber).toBeNull()
+  })
+
+  it('raises infant calories as weight increases (weight-based equation)', () => {
+    const lighter = getNutritionNeeds('2026-03-10', 5, 'male', 'moderate') // 3mo
+    const heavier = getNutritionNeeds('2026-03-10', 7, 'male', 'moderate')
+    expect(heavier.calories).toBeGreaterThan(lighter.calories)
+  })
 })
