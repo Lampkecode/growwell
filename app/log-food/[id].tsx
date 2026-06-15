@@ -23,8 +23,17 @@ import { getRecentFoods, pushRecentFood } from '../../lib/recentFoods'
 import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
+import { FOOD_META, CATEGORY_ORDER, ShoppingCategory } from '../../lib/shopping'
 import { showToast } from '../../lib/toast'
 import { colors, shadow } from '../../lib/theme'
+
+const CATEGORY_ICON: Record<ShoppingCategory, string> = {
+  Produce: '🥦',
+  Protein: '🥩',
+  Dairy: '🥛',
+  Grains: '🌾',
+  Other: '🛒',
+}
 
 export default function LogFoodScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -60,6 +69,17 @@ export default function LogFoodScreen() {
     const q = query.trim().toLowerCase()
     return q ? FOODS.filter((f) => f.name.toLowerCase().includes(q)) : FOODS
   }, [query])
+
+  // Group the browsable list by food group (same aisles as the shopping list)
+  // so it's scannable instead of one long dump.
+  const groupedFoods = useMemo(
+    () =>
+      CATEGORY_ORDER.map((cat) => ({
+        cat,
+        foods: filtered.filter((f) => (FOOD_META[f.id]?.category ?? 'Other') === cat),
+      })).filter((g) => g.foods.length > 0),
+    [filtered]
+  )
 
   // Running calorie total for the day's log, so progress is visible without
   // leaving this screen.
@@ -148,13 +168,28 @@ export default function LogFoodScreen() {
                   </Text>
                 </View>
                 <View style={styles.stepper}>
-                  <Pressable style={styles.stepBtn} onPress={() => change(e.foodId, -1)}>
+                  <Pressable
+                    style={styles.stepBtn}
+                    onPress={() => change(e.foodId, -1)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Remove a serving of ${food.name}`}
+                  >
                     <Text style={styles.stepText}>−</Text>
                   </Pressable>
-                  <Pressable style={styles.stepBtn} onPress={() => change(e.foodId, 1)}>
+                  <Pressable
+                    style={styles.stepBtn}
+                    onPress={() => change(e.foodId, 1)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add a serving of ${food.name}`}
+                  >
                     <Text style={styles.stepText}>＋</Text>
                   </Pressable>
-                  <Pressable style={styles.stepBtn} onPress={() => remove(e.foodId)}>
+                  <Pressable
+                    style={styles.stepBtn}
+                    onPress={() => remove(e.foodId)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Remove ${food.name} from today's log`}
+                  >
                     <Ionicons name="trash-outline" size={16} color={colors.danger} />
                   </Pressable>
                 </View>
@@ -212,26 +247,37 @@ export default function LogFoodScreen() {
         autoCorrect={false}
       />
 
-      <View style={styles.card}>
-        {filtered.map((food, i) => (
-          <Pressable
-            key={food.id}
-            style={[styles.addRow, i === filtered.length - 1 && styles.rowLast]}
-            onPress={() => change(food.id, 1)}
-            accessibilityRole="button"
-            accessibilityLabel={`Add ${food.name}`}
-          >
-            <View style={styles.loggedInfo}>
-              <Text style={styles.foodName}>{food.name}</Text>
-              <Text style={styles.foodServing}>
-                {food.serving} · {food.calories} kcal
-              </Text>
+      {groupedFoods.length === 0 ? (
+        <View style={styles.card}>
+          <Text style={styles.empty}>No foods match “{query}”.</Text>
+        </View>
+      ) : (
+        groupedFoods.map(({ cat, foods }) => (
+          <View key={cat} style={styles.card}>
+            <View style={styles.groupHead}>
+              <Text style={styles.groupEmoji}>{CATEGORY_ICON[cat]}</Text>
+              <Text style={styles.groupLabel}>{cat}</Text>
             </View>
-            <Ionicons name="add-circle" size={26} color={colors.primary} />
-          </Pressable>
-        ))}
-        {filtered.length === 0 && <Text style={styles.empty}>No foods match “{query}”.</Text>}
-      </View>
+            {foods.map((food, i) => (
+              <Pressable
+                key={food.id}
+                style={[styles.addRow, i === foods.length - 1 && styles.rowLast]}
+                onPress={() => change(food.id, 1)}
+                accessibilityRole="button"
+                accessibilityLabel={`Add ${food.name}`}
+              >
+                <View style={styles.loggedInfo}>
+                  <Text style={styles.foodName}>{food.name}</Text>
+                  <Text style={styles.foodServing}>
+                    {food.serving} · {food.calories} kcal
+                  </Text>
+                </View>
+                <Ionicons name="add-circle" size={26} color={colors.primary} />
+              </Pressable>
+            ))}
+          </View>
+        ))
+      )}
 
       <Text style={styles.note}>
         Values are per the listed serving (USDA FoodData Central). A starter set —
@@ -356,6 +402,20 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   empty: { fontSize: 14, color: colors.textMuted, paddingVertical: 8 },
+  groupHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 4,
+  },
+  groupEmoji: { fontSize: 15 },
+  groupLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
   note: {
     fontSize: 12,
     color: colors.textFaint,
