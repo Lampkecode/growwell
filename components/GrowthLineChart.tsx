@@ -50,13 +50,30 @@ export default function GrowthLineChart({
   const { width: winWidth } = useWindowDimensions()
   const [selected, setSelected] = useState<number | null>(null)
 
-  if (points.length < 2) {
+  if (points.length === 0) {
     return (
       <View style={styles.empty}>
         <Text style={styles.emptyText}>
-          Not enough data for this metric yet. Log another measurement
+          No readings for this metric yet. Log a measurement
           {unitLabel === 'cm' || unitLabel === 'in' ? ' with a height' : ''} to
-          see the trend.
+          start tracking.
+        </Text>
+      </View>
+    )
+  }
+
+  // A single reading can't show a trend, but the parent should still see the
+  // value they recorded rather than an empty box.
+  if (points.length === 1) {
+    const p = points[0]
+    return (
+      <View style={styles.single}>
+        <Text style={styles.singleValue}>
+          {fmt(p.value)} {unitLabel}
+        </Text>
+        <Text style={styles.singleDate}>{longDate(p.date)}</Text>
+        <Text style={styles.singleNote}>
+          One reading so far — log another to see the trend.
         </Text>
       </View>
     )
@@ -103,8 +120,16 @@ export default function GrowthLineChart({
 
   const hasBands = bands.length > 0
 
+  const first = points[0]
+  const last = points[points.length - 1]
+  const delta = Math.round((last.value - first.value) * 10) / 10
+  const a11yLabel =
+    `Trend chart. Latest ${fmt(last.value)} ${unitLabel} on ${longDate(last.date)}. ` +
+    `${delta >= 0 ? 'Up' : 'Down'} ${fmt(Math.abs(delta))} ${unitLabel} since ${longDate(first.date)}.` +
+    (hasBands ? ' Shown against the CDC 3rd to 97th percentile range.' : '')
+
   return (
-    <View style={{ width }}>
+    <View style={{ width }} accessible accessibilityLabel={a11yLabel}>
       <Svg width={width} height={HEIGHT}>
         {gridValues.map((gv, i) => {
           const gy = y(gv)
@@ -242,6 +267,15 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   emptyText: { fontSize: 13, color: colors.text, lineHeight: 19 },
+  single: {
+    backgroundColor: colors.primarySofter,
+    borderRadius: 12,
+    padding: 16,
+    alignItems: 'center',
+  },
+  singleValue: { fontSize: 26, fontWeight: '800', color: colors.primary },
+  singleDate: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
+  singleNote: { fontSize: 12, color: colors.textFaint, marginTop: 8, textAlign: 'center' },
   tooltip: {
     position: 'absolute',
     top: 0,
