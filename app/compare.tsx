@@ -4,6 +4,7 @@ import { getChildren } from '../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
 import { getSettings, WeightUnit } from '../lib/settings'
 import { formatWeight } from '../lib/utils'
+import { weightForAgePercentile, ordinal } from '../lib/growthStandards'
 import { Child, NutritionNeeds } from '../types'
 import { colors, shadow, chartPalette } from '../lib/theme'
 
@@ -93,6 +94,21 @@ export default function CompareScreen() {
                   </Text>
                 </View>
               ))}
+            </View>
+
+            {/* Weight-for-age percentile, for growth context across siblings */}
+            <View style={styles.row}>
+              <View style={styles.labelCell}>
+                <Text style={styles.labelText}>Weight %ile</Text>
+              </View>
+              {children.map((c) => {
+                const p = weightForAgePercentile(ageInMonths(c.birth_date), c.sex, c.weight_kg)
+                return (
+                  <View key={c.id} style={styles.valueCell}>
+                    <Text style={styles.valueMuted}>{p != null ? `${ordinal(p)} pct` : '—'}</Text>
+                  </View>
+                )
+              })}
             </View>
 
             {ROWS.map((r, ri) => (
