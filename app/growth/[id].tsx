@@ -18,7 +18,14 @@ import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
-import { colors, shadow } from '../../lib/theme'
+import { colors, shadow, chartPalette } from '../../lib/theme'
+
+// Distinct line colour per metric (verdant / blue / violet from the chart set).
+const METRIC_COLOR: Record<GrowthMetric, string> = {
+  weight: chartPalette[0],
+  height: chartPalette[2],
+  bmi: chartPalette[4],
+}
 
 function longDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
@@ -117,7 +124,7 @@ export default function GrowthScreen() {
             ]}
           />
           <Text style={styles.cardTitle}>{metricTitle}</Text>
-          <GrowthLineChart points={series} unitLabel={unitLabel} />
+          <GrowthLineChart points={series} unitLabel={unitLabel} color={METRIC_COLOR[metric]} />
           {series.length > 1 && (
             <Text style={styles.trend}>
               {gain >= 0 ? '+' : ''}

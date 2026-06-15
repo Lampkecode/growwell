@@ -7,6 +7,7 @@ import { colors } from '../lib/theme'
 interface Props {
   points: SeriesPoint[] // assumed sorted ascending by date
   unitLabel: string
+  color?: string // line/point colour (defaults to the positive accent green)
 }
 
 // Outer padding the chart sits inside: screen content (20) + card (18) per side.
@@ -38,7 +39,7 @@ function fmt(n: number): string {
   return (Math.round(n * 10) / 10).toString()
 }
 
-export default function GrowthLineChart({ points, unitLabel }: Props) {
+export default function GrowthLineChart({ points, unitLabel, color = colors.accent }: Props) {
   const { width: winWidth } = useWindowDimensions()
   const [selected, setSelected] = useState<number | null>(null)
 
@@ -123,7 +124,7 @@ export default function GrowthLineChart({ points, unitLabel }: Props) {
         <Polyline
           points={polyPoints}
           fill="none"
-          stroke={colors.accent}
+          stroke={color}
           strokeWidth={2.5}
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -137,8 +138,8 @@ export default function GrowthLineChart({ points, unitLabel }: Props) {
               cx={c.px}
               cy={c.py}
               r={active ? 6 : 4}
-              fill={active ? colors.primary : '#FFFFFF'}
-              stroke={active ? colors.primary : colors.accent}
+              fill={active ? color : '#FFFFFF'}
+              stroke={color}
               strokeWidth={2}
             />
           )
