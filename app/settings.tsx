@@ -23,7 +23,7 @@ import {
 } from '../lib/settings'
 import { syncReminders } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
-import { addTJTestChild } from '../lib/sampleData'
+import { addTJTestChild, addMoreTestChildren } from '../lib/sampleData'
 import { exportData, importData } from '../lib/backup'
 import { useSubscription } from '../components/SubscriptionProvider'
 import { colors, shadow } from '../lib/theme'
@@ -138,6 +138,11 @@ export default function SettingsScreen() {
 
   async function handleAddTJ() {
     await addTJTestChild()
+    router.replace('/')
+  }
+
+  async function handleAddMoreTestKids() {
+    await addMoreTestChildren()
     router.replace('/')
   }
 
@@ -377,6 +382,15 @@ export default function SettingsScreen() {
         >
           <Ionicons name="flask-outline" size={20} color={colors.primary} />
           <Text style={styles.dataText}>Add TJ (test child)</Text>
+        </Pressable>
+        <Pressable
+          style={styles.dataRow}
+          onPress={handleAddMoreTestKids}
+          accessibilityRole="button"
+          accessibilityLabel="Add three more test children across different ages"
+        >
+          <Ionicons name="people-outline" size={20} color={colors.primary} />
+          <Text style={styles.dataText}>Add 3 test kids (varied ages)</Text>
         </Pressable>
         <Pressable
           style={styles.dataRow}
