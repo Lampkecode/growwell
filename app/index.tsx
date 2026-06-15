@@ -177,7 +177,12 @@ export default function HomeScreen() {
                   food ideas based on official guidance. These are general
                   estimates — always consult your paediatrician for advice.
                 </Text>
-                <Pressable style={styles.welcomeBtn} onPress={dismissWelcome}>
+                <Pressable
+                  style={styles.welcomeBtn}
+                  onPress={dismissWelcome}
+                  accessibilityRole="button"
+                  accessibilityLabel="Dismiss welcome message"
+                >
                   <Text style={styles.welcomeBtnText}>Got it</Text>
                 </Pressable>
               </View>
@@ -264,7 +269,12 @@ export default function HomeScreen() {
                         ]}
                       />
                     </View>
-                    <Pressable style={styles.compareBtn} onPress={() => router.push('/compare')}>
+                    <Pressable
+                      style={styles.compareBtn}
+                      onPress={() => router.push('/compare')}
+                      accessibilityRole="button"
+                      accessibilityLabel="Compare profiles"
+                    >
                       <Text style={styles.compareBtnText}>⇄ Compare profiles</Text>
                     </Pressable>
                   </>
@@ -281,10 +291,20 @@ export default function HomeScreen() {
               Tap <Text style={styles.emptyBold}>＋ Add child</Text> to create your first profile and
               get personalised nutrition guidance.
             </Text>
-            <Pressable style={styles.sampleBtn} onPress={loadSamples}>
+            <Pressable
+              style={styles.sampleBtn}
+              onPress={loadSamples}
+              accessibilityRole="button"
+              accessibilityLabel="Add example profiles"
+            >
               <Text style={styles.sampleBtnText}>Add example profiles</Text>
             </Pressable>
-            <Pressable style={[styles.sampleBtn, { marginTop: 10 }]} onPress={loadTJ}>
+            <Pressable
+              style={[styles.sampleBtn, { marginTop: 10 }]}
+              onPress={loadTJ}
+              accessibilityRole="button"
+              accessibilityLabel="Add TJ test child"
+            >
               <Text style={styles.sampleBtnText}>Add TJ (test child)</Text>
             </Pressable>
           </View>

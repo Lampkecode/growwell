@@ -107,6 +107,8 @@ export default function GrowthScreen() {
       <Pressable
         style={styles.logBtn}
         onPress={() => router.push(`/log-measurement/${id}`)}
+        accessibilityRole="button"
+        accessibilityLabel="Log a measurement"
       >
         <Ionicons name="add" size={20} color="#FFFFFF" />
         <Text style={styles.logBtnText}>Log a measurement</Text>

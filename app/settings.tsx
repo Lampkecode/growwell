@@ -197,7 +197,12 @@ export default function SettingsScreen() {
             </Text>
           </View>
         </View>
-        <Pressable style={[styles.dataRow, styles.dataRowLast]} onPress={manage}>
+        <Pressable
+          style={[styles.dataRow, styles.dataRowLast]}
+          onPress={manage}
+          accessibilityRole="button"
+          accessibilityLabel="Manage subscription"
+        >
           <Ionicons name="card-outline" size={20} color={colors.primary} />
           <Text style={styles.dataText}>Manage subscription</Text>
         </Pressable>
@@ -341,27 +346,52 @@ export default function SettingsScreen() {
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Data</Text>
         <Text style={styles.cardHint}>Save a backup file or restore from one.</Text>
-        <Pressable style={styles.dataRow} onPress={handleAddTJ}>
+        <Pressable
+          style={styles.dataRow}
+          onPress={handleAddTJ}
+          accessibilityRole="button"
+          accessibilityLabel="Add TJ test child"
+        >
           <Ionicons name="flask-outline" size={20} color={colors.primary} />
           <Text style={styles.dataText}>Add TJ (test child)</Text>
         </Pressable>
-        <Pressable style={styles.dataRow} onPress={handleBackup}>
+        <Pressable
+          style={styles.dataRow}
+          onPress={handleBackup}
+          accessibilityRole="button"
+          accessibilityLabel="Back up data"
+        >
           <Ionicons name="cloud-upload-outline" size={20} color={colors.primary} />
           <Text style={styles.dataText}>Back up data</Text>
         </Pressable>
-        <Pressable style={[styles.dataRow, styles.dataRowLast]} onPress={handleRestore}>
+        <Pressable
+          style={[styles.dataRow, styles.dataRowLast]}
+          onPress={handleRestore}
+          accessibilityRole="button"
+          accessibilityLabel="Restore from file"
+        >
           <Ionicons name="cloud-download-outline" size={20} color={colors.primary} />
           <Text style={styles.dataText}>Restore from file</Text>
         </Pressable>
       </View>
 
-      <Pressable style={styles.linkRow} onPress={() => router.push('/about')}>
+      <Pressable
+        style={styles.linkRow}
+        onPress={() => router.push('/about')}
+        accessibilityRole="button"
+        accessibilityLabel="About and data sources"
+      >
         <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
         <Text style={styles.linkText}>About & data sources</Text>
         <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
       </Pressable>
 
-      <Pressable style={styles.dangerRow} onPress={confirmClear}>
+      <Pressable
+        style={styles.dangerRow}
+        onPress={confirmClear}
+        accessibilityRole="button"
+        accessibilityLabel="Remove all profiles"
+      >
         <Ionicons name="trash-outline" size={20} color={colors.danger} />
         <Text style={styles.dangerText}>Remove all profiles</Text>
       </Pressable>
