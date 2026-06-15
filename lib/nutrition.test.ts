@@ -1,4 +1,11 @@
-import { getNutritionNeeds, ageInMonths, calorieRange, formatCalorieRange } from './nutrition'
+import {
+  getNutritionNeeds,
+  ageInMonths,
+  calorieRange,
+  formatCalorieRange,
+  totalWaterCups,
+  drinkWaterCups,
+} from './nutrition'
 
 // Freeze "today" so age-derived calculations are deterministic.
 beforeAll(() => {
@@ -146,6 +153,17 @@ describe('calorieRange / formatCalorieRange', () => {
 
   it('formats with a thousands separator and en-dash', () => {
     expect(formatCalorieRange(1400)).toBe('1,300–1,500')
+  })
+})
+
+describe('water cups', () => {
+  it('converts total litres to cups', () => {
+    expect(totalWaterCups(1.7)).toBe(7)
+  })
+
+  it('drinks figure (~80%) is lower than the total', () => {
+    expect(drinkWaterCups(1.7)).toBe(6)
+    expect(drinkWaterCups(1.7)).toBeLessThan(totalWaterCups(1.7))
   })
 })
 

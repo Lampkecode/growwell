@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native'
 import { NutritionNeeds } from '../types'
-import { formatCalorieRange } from '../lib/nutrition'
+import { formatCalorieRange, totalWaterCups, drinkWaterCups } from '../lib/nutrition'
 import { colors, shadow } from '../lib/theme'
 import { NUTRIENT_INFO } from '../data/nutrientInfo'
 
@@ -38,7 +38,7 @@ function buildSections(n: NutritionNeeds): Section[] {
       label: 'Water',
       value: n.water.toFixed(1),
       unit: 'L/day',
-      note: `≈ ${Math.round(n.water / 0.236)} cups · incl. from food`,
+      note: `≈ ${totalWaterCups(n.water)} cups total · ~${drinkWaterCups(n.water)} from drinks`,
     },
   ]
 

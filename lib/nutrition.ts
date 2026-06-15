@@ -109,3 +109,16 @@ export function formatCalorieRange(calories: number): string {
   const { low, high } = calorieRange(calories)
   return `${low.toLocaleString()}–${high.toLocaleString()}`
 }
+
+const CUP_LITRES = 0.236
+
+// Total daily water target in cups (this includes water from food).
+export function totalWaterCups(litres: number): number {
+  return Math.round(litres / CUP_LITRES)
+}
+
+// About 80% of total water intake comes from beverages and the rest from food
+// (IOM). This "from drinks" figure is the friendlier, actionable number.
+export function drinkWaterCups(litres: number): number {
+  return Math.round((litres * 0.8) / CUP_LITRES)
+}
