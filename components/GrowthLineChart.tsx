@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg'
 import { SeriesPoint } from '../lib/growthSeries'
+import { ReferenceBand } from '../lib/growthReference'
 import { colors } from '../lib/theme'
 
 interface Props {
   points: SeriesPoint[] // assumed sorted ascending by date
   unitLabel: string
   color?: string // line/point colour (defaults to the positive accent green)
+  bands?: ReferenceBand[] // CDC percentile reference curves drawn behind the line
 }
 
 // Outer padding the chart sits inside: screen content (20) + card (18) per side.
@@ -39,7 +41,12 @@ function fmt(n: number): string {
   return (Math.round(n * 10) / 10).toString()
 }
 
-export default function GrowthLineChart({ points, unitLabel, color = colors.accent }: Props) {
+export default function GrowthLineChart({
+  points,
+  unitLabel,
+  color = colors.accent,
+  bands = [],
+}: Props) {
   const { width: winWidth } = useWindowDimensions()
   const [selected, setSelected] = useState<number | null>(null)
 
@@ -60,8 +67,10 @@ export default function GrowthLineChart({ points, unitLabel, color = colors.acce
   const plotH = HEIGHT - PAD.top - PAD.bottom
 
   const values = points.map((p) => p.value)
-  let min = Math.min(...values)
-  let max = Math.max(...values)
+  // Reference bands share the y-axis so the child sits in the population range.
+  const bandValues = bands.flatMap((b) => b.points.map((p) => p.value))
+  let min = Math.min(...values, ...bandValues)
+  let max = Math.max(...values, ...bandValues)
   const span = max - min || Math.max(1, max * 0.1)
   min -= span * 0.08
   max += span * 0.08
@@ -75,6 +84,7 @@ export default function GrowthLineChart({ points, unitLabel, color = colors.acce
     points.length === 1 || tRange === 1
       ? PAD.left + (plotW * i) / Math.max(1, points.length - 1)
       : PAD.left + (plotW * (ms(p.date) - t0)) / tRange
+  const xByDate = (iso: string) => PAD.left + (plotW * (ms(iso) - t0)) / tRange
   const y = (v: number) => PAD.top + plotH * (1 - (v - min) / yRange)
 
   const coords = points.map((p, i) => ({ px: x(p, i), py: y(p.value) }))
@@ -91,6 +101,8 @@ export default function GrowthLineChart({ points, unitLabel, color = colors.acce
   const tipWidth = 132
   const tipLeft = sel ? Math.min(Math.max(sel.px - tipWidth / 2, 4), width - tipWidth - 4) : 0
 
+  const hasBands = bands.length > 0
+
   return (
     <View style={{ width }}>
       <Svg width={width} height={HEIGHT}>
@@ -106,6 +118,38 @@ export default function GrowthLineChart({ points, unitLabel, color = colors.acce
               stroke={colors.border}
               strokeWidth={1}
             />
+          )
+        })}
+
+        {/* CDC percentile reference curves, behind the child's own line. */}
+        {bands.map((band) => {
+          const isMedian = band.percentile === 50
+          const pts = band.points.map((p) => `${xByDate(p.date)},${y(p.value)}`).join(' ')
+          return (
+            <Polyline
+              key={`band${band.percentile}`}
+              points={pts}
+              fill="none"
+              stroke={isMedian ? colors.borderStrong : colors.border}
+              strokeWidth={isMedian ? 1.5 : 1}
+              strokeDasharray={isMedian ? undefined : [4, 4]}
+              strokeLinejoin="round"
+            />
+          )
+        })}
+        {bands.map((band) => {
+          const last = band.points[band.points.length - 1]
+          return (
+            <SvgText
+              key={`bandlbl${band.percentile}`}
+              x={xByDate(last.date) - 2}
+              y={y(last.value) - 3}
+              fontSize={9}
+              fill={colors.textFaint}
+              textAnchor="end"
+            >
+              {band.percentile}
+            </SvgText>
           )
         })}
         {gridValues.map((gv, i) => (
@@ -182,7 +226,11 @@ export default function GrowthLineChart({ points, unitLabel, color = colors.acce
         </View>
       )}
 
-      <Text style={styles.hint}>Tap a point to see its value.</Text>
+      <Text style={styles.hint}>
+        {hasBands
+          ? 'Dashed lines are the CDC 3rd–97th percentile range. Tap a point for its value.'
+          : 'Tap a point to see its value.'}
+      </Text>
     </View>
   )
 }

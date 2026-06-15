@@ -18,6 +18,7 @@ import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
+import { buildReferenceBands } from '../../lib/growthReference'
 import { colors, shadow, chartPalette } from '../../lib/theme'
 
 // Distinct line colour per metric (verdant / blue / violet from the chart set).
@@ -96,6 +97,14 @@ export default function GrowthScreen() {
   const history = [...child.measurements].sort((a, b) => b.date.localeCompare(a.date))
 
   const series = buildGrowthSeries(child.measurements, metric, weightUnit, heightUnit)
+  const bands = buildReferenceBands(
+    metric,
+    child.sex,
+    child.birth_date,
+    series.map((p) => p.date),
+    weightUnit,
+    heightUnit
+  )
   const unitLabel = metricUnitLabel(metric, weightUnit, heightUnit)
   const metricTitle =
     metric === 'weight' ? 'Weight over time' : metric === 'height' ? 'Height over time' : 'BMI over time'
@@ -126,7 +135,12 @@ export default function GrowthScreen() {
             ]}
           />
           <Text style={styles.cardTitle}>{metricTitle}</Text>
-          <GrowthLineChart points={series} unitLabel={unitLabel} color={METRIC_COLOR[metric]} />
+          <GrowthLineChart
+            points={series}
+            unitLabel={unitLabel}
+            color={METRIC_COLOR[metric]}
+            bands={bands}
+          />
           {series.length > 1 && (
             <Text style={styles.trend}>
               {gain >= 0 ? '+' : ''}
