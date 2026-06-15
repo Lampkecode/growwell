@@ -1,4 +1,4 @@
-import { getNutritionNeeds, ageInMonths } from './nutrition'
+import { getNutritionNeeds, ageInMonths, calorieRange, formatCalorieRange } from './nutrition'
 
 // Freeze "today" so age-derived calculations are deterministic.
 beforeAll(() => {
@@ -124,6 +124,28 @@ describe('sex and activity differences', () => {
     const light = getNutritionNeeds('2021-06-10', 15, 'male', 'moderate')
     const heavy = getNutritionNeeds('2021-06-10', 25, 'male', 'moderate')
     expect(heavy.protein).toBeGreaterThan(light.protein)
+  })
+})
+
+describe('calorieRange / formatCalorieRange', () => {
+  it('brackets the value by ~7% rounded to the nearest 10', () => {
+    expect(calorieRange(1400)).toEqual({ low: 1300, high: 1500 }) // ±100
+    expect(calorieRange(600)).toEqual({ low: 560, high: 640 }) // ±40
+  })
+
+  it('keeps the point value centred inside the band', () => {
+    const { low, high } = calorieRange(1850)
+    expect(low).toBeLessThan(1850)
+    expect(high).toBeGreaterThan(1850)
+    expect(1850 - low).toBe(high - 1850)
+  })
+
+  it('applies a ±20 floor for very small values', () => {
+    expect(calorieRange(200)).toEqual({ low: 180, high: 220 })
+  })
+
+  it('formats with a thousands separator and en-dash', () => {
+    expect(formatCalorieRange(1400)).toBe('1,300–1,500')
   })
 })
 

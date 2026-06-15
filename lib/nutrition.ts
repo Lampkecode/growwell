@@ -96,3 +96,16 @@ export function getNutritionNeeds(
     sodiumLimit: guideline.sodiumLimit,
   }
 }
+
+// Calorie needs are an estimate, so a modest ±band communicates individual
+// variation. ~7% of the value, rounded to the nearest 10, with a ±20 floor.
+// The point value is still the tracking target; this is for display only.
+export function calorieRange(calories: number): { low: number; high: number } {
+  const delta = Math.max(20, Math.round((calories * 0.07) / 10) * 10)
+  return { low: calories - delta, high: calories + delta }
+}
+
+export function formatCalorieRange(calories: number): string {
+  const { low, high } = calorieRange(calories)
+  return `${low.toLocaleString()}–${high.toLocaleString()}`
+}

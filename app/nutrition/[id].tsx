@@ -12,7 +12,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useCallback, useEffect, useState } from 'react'
 import { getChildById } from '../../lib/storage'
-import { getNutritionNeeds, ageInMonths } from '../../lib/nutrition'
+import { getNutritionNeeds, ageInMonths, formatCalorieRange } from '../../lib/nutrition'
 import { bmi, formatWeight, formatHeight } from '../../lib/utils'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import { getTip } from '../../lib/tips'
@@ -209,7 +209,8 @@ export default function NutritionScreen() {
         <View style={styles.todayHead}>
           <View>
             <Text style={styles.todayTitle}>Today</Text>
-            <Text style={styles.todayKcal}>{needs.calories.toLocaleString()} kcal target</Text>
+            <Text style={styles.todayKcal}>{formatCalorieRange(needs.calories)} kcal</Text>
+            <Text style={styles.todayKcalSub}>estimated daily target</Text>
           </View>
           {FOODS.length > 0 && (
             <Pressable style={styles.logBtn} onPress={() => router.push(`/log-food/${id}`)}>
@@ -430,6 +431,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   todayKcal: { fontSize: 24, fontWeight: '800', color: colors.primary, marginTop: 2 },
+  todayKcalSub: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
   logBtn: {
     flexDirection: 'row',
     alignItems: 'center',

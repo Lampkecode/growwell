@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native'
 import { NutritionNeeds } from '../types'
+import { formatCalorieRange } from '../lib/nutrition'
 import { colors, shadow } from '../lib/theme'
 import { NUTRIENT_INFO } from '../data/nutrientInfo'
 
@@ -19,7 +20,7 @@ interface Section {
 
 function buildSections(n: NutritionNeeds): Section[] {
   const energy: Row[] = [
-    { icon: '🔥', label: 'Calories', value: String(n.calories), unit: 'kcal/day' },
+    { icon: '🔥', label: 'Calories', value: formatCalorieRange(n.calories), unit: 'kcal/day', note: 'estimated range' },
     { icon: '🥩', label: 'Protein', value: String(n.protein), unit: 'g/day' },
     {
       icon: '🥑',
