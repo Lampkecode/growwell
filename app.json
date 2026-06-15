@@ -9,7 +9,10 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.lampkecode.kidnutri"
+      "bundleIdentifier": "com.lampkecode.kidnutri",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.lampkecode.kidnutri",
