@@ -41,7 +41,8 @@ import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
 import { getCalorieProjection } from '../../lib/calorieProjection'
 import { getRecommendedMeals, MealReco } from '../../lib/mealRecommend'
 import { FOODS } from '../../data/foodNutrition'
-import { colors, radius, shadow, space } from '../../lib/theme'
+import { LinearGradient } from 'expo-linear-gradient'
+import { avatarColors, colors, radius, shadow, space } from '../../lib/theme'
 
 // Whole months between a birth date and an arbitrary measurement date.
 function monthsAtDate(birth: string, dateStr: string): number {
@@ -209,11 +210,17 @@ export default function NutritionScreen() {
   const bmiVal = child.height_cm != null ? bmi(child.weight_kg, child.height_cm) : null
   const bmiPct = bmiVal != null ? bmiForAgePercentile(months, child.sex, bmiVal) : null
   const showGrowth = wPct != null || hPct != null || bmiPct != null
+  const av = avatarColors(child.name)
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Growth-station hero — the child's own Growth Line */}
-      <View style={styles.hero}>
+      {/* Growth-station hero — a "now playing" header glowing in the child's colour */}
+      <LinearGradient
+        colors={[av.fg + '40', colors.inkVerdant]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.hero}
+      >
         <View style={styles.heroTopRow}>
           {child.photoUri ? (
             <Image source={{ uri: child.photoUri }} style={styles.heroAvatarPhoto} />
@@ -259,7 +266,7 @@ export default function NutritionScreen() {
           )}
           <HeroPill label={child.sex === 'male' ? 'Boy' : 'Girl'} />
         </View>
-      </View>
+      </LinearGradient>
 
       {/* Quick actions */}
       <View style={styles.quickRow}>

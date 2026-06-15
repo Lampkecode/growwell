@@ -29,7 +29,8 @@ import Segmented from '../components/Segmented'
 import Display from '../components/Display'
 import TickLabel from '../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../components/GrowthCurveHero'
-import { colors, radius, shadow, space } from '../lib/theme'
+import { LinearGradient } from 'expo-linear-gradient'
+import { brandGradient, colors, radius, shadow, space } from '../lib/theme'
 
 function ordinalLabel(p: number): string {
   const n = Math.round(p)
@@ -216,11 +217,16 @@ export default function HomeScreen() {
               </View>
             )}
 
-            {/* Signature ink hero — the Growth Line */}
+            {/* Signature hero — the Growth Line, on a soft verdant glow */}
             {showHero && (
-              <View style={styles.hero}>
+              <LinearGradient
+                colors={[...brandGradient]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.hero}
+              >
                 <Text style={styles.heroGreeting}>{greeting()}</Text>
-                <Display variant="l" weight="semibold" color={colors.onInk} style={styles.heroHeadline}>
+                <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
                   Growing well
                 </Display>
                 <View style={styles.heroCurve} onLayout={onHeroLayout}>
@@ -231,7 +237,7 @@ export default function HomeScreen() {
                 <Text style={styles.heroCaption}>
                   Each point is a child's weight-for-age percentile.
                 </Text>
-              </View>
+              </LinearGradient>
             )}
 
             {hasChildren && showReminders && alerts.length > 0 && (
