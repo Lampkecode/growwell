@@ -128,6 +128,11 @@ export default function LogFoodScreen() {
             <View style={[styles.track, over && styles.trackOver]}>
               <View style={[styles.fill, { width: `${pct}%` }, over && styles.fillOver]} />
             </View>
+            <Text style={[styles.summaryRemaining, over && styles.summaryOver]}>
+              {over
+                ? `${(loggedCalories - calorieTarget).toLocaleString()} kcal over target`
+                : `${(calorieTarget - loggedCalories).toLocaleString()} kcal to go`}
+            </Text>
           </View>
         )
       })()}
@@ -313,6 +318,7 @@ const styles = StyleSheet.create({
   },
   summaryVal: { fontSize: 14, fontWeight: '700', color: colors.text },
   summaryOver: { color: colors.pop },
+  summaryRemaining: { fontSize: 12, color: colors.textMuted, marginTop: 6, fontWeight: '600' },
   track: {
     height: 8,
     borderRadius: 4,
