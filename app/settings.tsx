@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import {
   Alert,
+  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -25,6 +26,7 @@ import { syncReminders } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
 import { addTJTestChild, addMoreTestChildren } from '../lib/sampleData'
 import { exportData, importData } from '../lib/backup'
+import { TERMS_URL, PRIVACY_URL } from '../lib/legal'
 import { useSubscription } from '../components/SubscriptionProvider'
 import { colors, shadow } from '../lib/theme'
 
@@ -432,6 +434,28 @@ export default function SettingsScreen() {
         <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
         <Text style={styles.linkText}>About & data sources</Text>
         <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+      </Pressable>
+
+      <Pressable
+        style={styles.linkRow}
+        onPress={() => Linking.openURL(PRIVACY_URL)}
+        accessibilityRole="link"
+        accessibilityLabel="Privacy Policy"
+      >
+        <Ionicons name="lock-closed-outline" size={20} color={colors.primary} />
+        <Text style={styles.linkText}>Privacy Policy</Text>
+        <Ionicons name="open-outline" size={18} color={colors.textFaint} />
+      </Pressable>
+
+      <Pressable
+        style={styles.linkRow}
+        onPress={() => Linking.openURL(TERMS_URL)}
+        accessibilityRole="link"
+        accessibilityLabel="Terms of Use"
+      >
+        <Ionicons name="document-text-outline" size={20} color={colors.primary} />
+        <Text style={styles.linkText}>Terms of Use</Text>
+        <Ionicons name="open-outline" size={18} color={colors.textFaint} />
       </Pressable>
 
       <Pressable

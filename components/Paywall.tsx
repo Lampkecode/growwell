@@ -2,11 +2,9 @@ import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, Vi
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons'
 import { useSubscription } from './SubscriptionProvider'
+import Logo from './Logo'
+import { TERMS_URL, PRIVACY_URL } from '../lib/legal'
 import { colors, shadow } from '../lib/theme'
-
-// TODO: replace with your hosted legal pages before submitting to the stores.
-const TERMS_URL = 'https://growwell.app/terms'
-const PRIVACY_URL = 'https://growwell.app/privacy'
 
 const BENEFITS = [
   { icon: 'people-outline', text: 'Unlimited child profiles' },
@@ -30,7 +28,9 @@ export default function Paywall() {
         { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 },
       ]}
     >
-      <Text style={styles.emoji}>🥦</Text>
+      <View style={styles.logoWrap}>
+        <Logo size={64} />
+      </View>
       <Text style={styles.title}>GrowWell Premium</Text>
       <Text style={styles.subtitle}>
         Everything you need to track and support your child's nutrition.
@@ -95,7 +95,7 @@ export default function Paywall() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { paddingHorizontal: 24, alignItems: 'center' },
-  emoji: { fontSize: 52, marginBottom: 8 },
+  logoWrap: { marginBottom: 8 },
   title: { fontSize: 28, fontWeight: '800', color: colors.primary, marginBottom: 6 },
   subtitle: {
     fontSize: 15,
