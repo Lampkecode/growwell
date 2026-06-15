@@ -2,6 +2,7 @@ import {
   ActivityIndicator,
   Alert,
   FlatList,
+  LayoutChangeEvent,
   Pressable,
   RefreshControl,
   StyleSheet,
@@ -25,7 +26,10 @@ import { Child } from '../types'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
 import Segmented from '../components/Segmented'
-import { avatarColors, colors, shadow } from '../lib/theme'
+import Display from '../components/Display'
+import TickLabel from '../components/TickLabel'
+import GrowthCurveHero, { CurveNode } from '../components/GrowthCurveHero'
+import { colors, radius, shadow, space } from '../lib/theme'
 
 function ordinalLabel(p: number): string {
   const n = Math.round(p)
@@ -34,17 +38,24 @@ function ordinalLabel(p: number): string {
   return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`
 }
 
-const TREND_META = {
-  up: { icon: 'arrow-up' as const, color: colors.accent, label: 'rising' },
-  down: { icon: 'arrow-down' as const, color: colors.warn, label: 'easing' },
-  flat: { icon: 'remove' as const, color: colors.textMuted, label: 'steady' },
-}
-
 function greeting(): string {
   const h = new Date().getHours()
-  if (h < 12) return 'Good morning 👋'
-  if (h < 18) return 'Good afternoon 👋'
-  return 'Good evening 👋'
+  if (h < 12) return 'Good morning'
+  if (h < 18) return 'Good afternoon'
+  return 'Good evening'
+}
+
+// Map each child's weight-for-age percentile to a normalized node, ordered so
+// the signature line rises left→right (the "growing well" gesture). Percentile
+// 0–100 maps into a 0.12–0.88 band so dots never sit flush to the hero edges.
+function heroNodesFrom(highlights: GrowthHighlight[]): CurveNode[] {
+  const sorted = [...highlights].sort((a, b) => a.percentile - b.percentile)
+  return sorted.map((h, i) => ({
+    x: sorted.length === 1 ? 0.5 : i / (sorted.length - 1),
+    y: 0.12 + (Math.min(99, Math.max(1, h.percentile)) / 100) * 0.76,
+    topLabel: ordinalLabel(h.percentile),
+    bottomLabel: h.name,
+  }))
 }
 
 export default function HomeScreen() {
@@ -56,6 +67,7 @@ export default function HomeScreen() {
   const [showWelcome, setShowWelcome] = useState(false)
   const [sortBy, setSortBy] = useState<SortBy>('recent')
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
+  const [heroWidth, setHeroWidth] = useState(0)
   const router = useRouter()
 
   const load = useCallback(async () => {
@@ -148,6 +160,9 @@ export default function HomeScreen() {
   }
 
   const hasChildren = children.length > 0
+  const heroNodes = heroNodesFrom(highlights)
+  const showHero = hasChildren && heroNodes.length > 0
+  const onHeroLayout = (e: LayoutChangeEvent) => setHeroWidth(e.nativeEvent.layout.width)
 
   return (
     <View style={styles.container}>
@@ -187,16 +202,28 @@ export default function HomeScreen() {
                 </Pressable>
               </View>
             )}
-            {hasChildren && (
-              <View style={styles.header}>
-                <Text style={styles.headerTitle}>{greeting()}</Text>
-                <Text style={styles.headerHint}>Here's how everyone's doing.</Text>
+
+            {/* Signature ink hero — the Growth Line */}
+            {showHero && (
+              <View style={styles.hero}>
+                <Text style={styles.heroGreeting}>{greeting()}</Text>
+                <Display variant="l" weight="semibold" color={colors.onInk} style={styles.heroHeadline}>
+                  Growing well
+                </Display>
+                <View style={styles.heroCurve} onLayout={onHeroLayout}>
+                  {heroWidth > 0 && (
+                    <GrowthCurveHero nodes={heroNodes} onLayoutWidth={heroWidth} />
+                  )}
+                </View>
+                <Text style={styles.heroCaption}>
+                  Each point is a child's weight-for-age percentile.
+                </Text>
               </View>
             )}
 
             {hasChildren && alerts.length > 0 && (
               <View style={styles.attnCard}>
-                <Text style={styles.sectionTitle}>Needs attention</Text>
+                <TickLabel>Needs attention</TickLabel>
                 {alerts.map((a) => (
                   <Pressable
                     key={a.id}
@@ -218,57 +245,20 @@ export default function HomeScreen() {
               </View>
             )}
 
-            {hasChildren && highlights.length > 0 && (
-              <View style={styles.ghCard}>
-                <Text style={styles.sectionTitle}>Growth highlights</Text>
-                {highlights.map((h) => {
-                  const t = h.trend ? TREND_META[h.trend] : null
-                  const av = avatarColors(h.name)
-                  return (
-                    <Pressable
-                      key={h.childId}
-                      style={styles.ghRow}
-                      onPress={() => router.push(`/growth/${h.childId}`)}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${h.name}, ${ordinalLabel(h.percentile)} percentile weight${t ? `, ${t.label}` : ''}`}
-                    >
-                      <View style={[styles.ghAvatar, { backgroundColor: av.bg }]}>
-                        <Text style={[styles.ghAvatarText, { color: av.fg }]}>
-                          {h.name.charAt(0).toUpperCase()}
-                        </Text>
-                      </View>
-                      <Text style={styles.ghName}>{h.name}</Text>
-                      <Text style={styles.ghPct}>{ordinalLabel(h.percentile)} pct</Text>
-                      {t && (
-                        <View style={styles.ghTrend}>
-                          <Ionicons name={t.icon} size={15} color={t.color} />
-                          <Text style={[styles.ghTrendText, { color: t.color }]}>{t.label}</Text>
-                        </View>
-                      )}
-                    </Pressable>
-                  )
-                })}
-                <Text style={styles.ghNote}>
-                  Weight-for-age vs CDC charts. Trend follows each child's own curve.
-                </Text>
-              </View>
-            )}
-
             {hasChildren && (
-              <View style={styles.header}>
+              <View style={styles.controls}>
+                <TickLabel>{children.length === 1 ? 'Your child' : 'Your children'}</TickLabel>
                 {children.length >= 2 && (
                   <>
-                    <View style={styles.sortRow}>
-                      <Segmented<SortBy>
-                        value={sortBy}
-                        onChange={changeSort}
-                        options={[
-                          { label: 'Recent', value: 'recent' },
-                          { label: 'Name', value: 'name' },
-                          { label: 'Age', value: 'age' },
-                        ]}
-                      />
-                    </View>
+                    <Segmented<SortBy>
+                      value={sortBy}
+                      onChange={changeSort}
+                      options={[
+                        { label: 'Recent', value: 'recent' },
+                        { label: 'Name', value: 'name' },
+                        { label: 'Age', value: 'age' },
+                      ]}
+                    />
                     <Pressable
                       style={styles.compareBtn}
                       onPress={() => router.push('/compare')}
@@ -327,33 +317,33 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   list: {
-    padding: 20,
+    padding: space.xl,
     paddingBottom: 110,
     flexGrow: 1,
   },
   welcome: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.lg,
     padding: 18,
-    marginBottom: 16,
+    marginBottom: space.lg,
     ...shadow,
   },
   welcomeTitle: {
     fontSize: 17,
     fontWeight: '800',
     color: colors.text,
-    marginBottom: 6,
+    marginBottom: space.xs + 2,
   },
   welcomeText: {
     fontSize: 14,
     color: colors.textMuted,
     lineHeight: 20,
-    marginBottom: 14,
+    marginBottom: space.md + 2,
   },
   welcomeBtn: {
     alignSelf: 'flex-start',
     backgroundColor: colors.primarySoft,
-    borderRadius: 10,
+    borderRadius: radius.sm,
     paddingVertical: 9,
     paddingHorizontal: 18,
   },
@@ -362,22 +352,43 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
-  header: {
-    marginBottom: 4,
-    paddingBottom: 12,
+  hero: {
+    backgroundColor: colors.inkVerdant,
+    borderRadius: radius.xl,
+    paddingTop: space.xl,
+    paddingHorizontal: space.xl,
+    paddingBottom: space.lg,
+    marginBottom: space.lg,
+    overflow: 'hidden',
   },
-  sortRow: {
-    marginTop: 14,
-    marginBottom: -8,
+  heroGreeting: {
+    color: colors.onInkMuted,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  heroHeadline: {
+    marginTop: 2,
+  },
+  heroCurve: {
+    marginTop: space.sm,
+  },
+  heroCaption: {
+    color: colors.onInkMuted,
+    fontSize: 12,
+    lineHeight: 16,
+    marginTop: space.sm,
+  },
+  controls: {
+    marginBottom: space.xs,
   },
   compareBtn: {
     alignSelf: 'flex-start',
-    marginTop: 12,
+    marginTop: space.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 10,
-    paddingVertical: 8,
+    borderRadius: radius.sm,
+    paddingVertical: space.sm,
     paddingHorizontal: 14,
   },
   compareBtnText: {
@@ -385,65 +396,21 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
-  headerTitle: {
-    fontSize: 22,
-    fontWeight: '800',
-    color: colors.text,
-    marginBottom: 2,
-  },
-  headerHint: {
-    fontSize: 14,
-    color: colors.textMuted,
-  },
-  sectionTitle: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: 10,
-  },
   attnCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 14,
+    borderRadius: radius.lg,
+    padding: space.lg,
+    marginBottom: space.lg,
     ...shadow,
   },
   attnRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: space.md - 2,
     paddingVertical: 9,
   },
   attnDot: { width: 8, height: 8, borderRadius: 4 },
   attnText: { flex: 1, fontSize: 14, color: colors.text, fontWeight: '600' },
-  ghCard: {
-    backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 14,
-    ...shadow,
-  },
-  ghRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingVertical: 8,
-  },
-  ghAvatar: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ghAvatarText: { fontSize: 14, fontWeight: '800' },
-  ghName: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
-  ghPct: { fontSize: 14, fontWeight: '700', color: colors.primary },
-  ghTrend: { flexDirection: 'row', alignItems: 'center', gap: 3, width: 64, justifyContent: 'flex-end' },
-  ghTrendText: { fontSize: 12, fontWeight: '600' },
-  ghNote: { fontSize: 11, color: colors.textFaint, lineHeight: 16, marginTop: 8 },
   empty: {
     flex: 1,
     alignItems: 'center',
@@ -453,33 +420,33 @@ const styles = StyleSheet.create({
   },
   emptyEmoji: {
     fontSize: 64,
-    marginBottom: 16,
+    marginBottom: space.lg,
   },
   emptyTitle: {
     fontSize: 22,
     fontWeight: '700',
     color: colors.text,
-    marginBottom: 8,
+    marginBottom: space.sm,
   },
   emptyText: {
     fontSize: 15,
     color: colors.textMuted,
     textAlign: 'center',
     lineHeight: 22,
-    paddingHorizontal: 24,
+    paddingHorizontal: space.xxl,
   },
   emptyBold: {
     fontWeight: '700',
     color: colors.primary,
   },
   sampleBtn: {
-    marginTop: 24,
+    marginTop: space.xxl,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
+    borderRadius: radius.md,
+    paddingVertical: space.md,
+    paddingHorizontal: space.xl,
   },
   sampleBtnText: {
     color: colors.primary,
@@ -487,4 +454,3 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 })
-

@@ -39,6 +39,12 @@ export const colors = {
   surface: '#FFFFFF', // cards, sheets
   surfaceAlt: '#EDF7F2', // inset/section panels, subtle elevation
 
+  // --- Ink surfaces (the bold hero field; "dark hero → light body" rhythm) ---
+  inkVerdant: '#0A3A28', // deep forest hero surface (onInk text ≈ 12:1, AAA)
+  inkVerdantSoft: '#12533A', // layered panel on the ink surface
+  onInk: '#EAF6EF', // primary text/icons on ink
+  onInkMuted: '#9FC4B3', // secondary text on ink (AA on inkVerdant)
+
   // --- Brand: Verdant (primary) ---
   primary: '#0F8257', // primary actions, headers, icons (white text = AA)
   primaryStrong: '#0F5C38', // pressed states, deep headers, high-emphasis ink-green
@@ -123,3 +129,39 @@ export function avatarColors(name: string): { bg: string; fg: string } {
   }
   return AVATAR_PALETTE[hash % AVATAR_PALETTE.length]
 }
+
+// ============================================================================
+// Scales — a formal system so spacing, corners, and type stay deliberate.
+// ============================================================================
+
+// 4-based spacing scale. Reach for these instead of ad-hoc pixel values.
+export const space = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+  xxxl: 32,
+} as const
+
+// Corner radii. cards=lg, inputs/buttons=md, hero=xl, pills=pill.
+export const radius = {
+  sm: 10,
+  md: 14,
+  lg: 16,
+  xl: 20,
+  pill: 999,
+} as const
+
+// Type scale. Display roles use Fraunces (set via <Display>); the rest are
+// Hanken sizes documented here so screens reference one source of truth.
+export const type = {
+  displayXL: { fontSize: 56, lineHeight: 58 }, // the single hero numeral
+  displayL: { fontSize: 32, lineHeight: 36 }, // hero headline
+  headline: { fontSize: 22, lineHeight: 28 }, // section / card headline
+  title: { fontSize: 18, lineHeight: 24 },
+  body: { fontSize: 15, lineHeight: 22 },
+  label: { fontSize: 13, lineHeight: 18 },
+  caption: { fontSize: 12, lineHeight: 16 },
+} as const

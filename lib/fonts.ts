@@ -8,13 +8,23 @@ import {
   HankenGrotesk_700Bold,
   HankenGrotesk_800ExtraBold,
 } from '@expo-google-fonts/hanken-grotesk'
+import {
+  Fraunces_400Regular,
+  Fraunces_600SemiBold,
+  Fraunces_700Bold,
+} from '@expo-google-fonts/fraunces'
 
 export const FONT_FAMILY = {
+  // Hanken Grotesk — body / UI (the global default; see applyGlobalFont).
   regular: 'HankenGrotesk_400Regular',
   medium: 'HankenGrotesk_500Medium',
   semibold: 'HankenGrotesk_600SemiBold',
   bold: 'HankenGrotesk_700Bold',
   extrabold: 'HankenGrotesk_800ExtraBold',
+  // Fraunces — display only (headlines + big numerals). Opt-in via <Display>.
+  display: 'Fraunces_400Regular',
+  displaySemibold: 'Fraunces_600SemiBold',
+  displayBold: 'Fraunces_700Bold',
 }
 
 // Loads every weight used across the app.
@@ -25,6 +35,9 @@ export function useAppFonts() {
     HankenGrotesk_600SemiBold,
     HankenGrotesk_700Bold,
     HankenGrotesk_800ExtraBold,
+    Fraunces_400Regular,
+    Fraunces_600SemiBold,
+    Fraunces_700Bold,
   })
 }
 

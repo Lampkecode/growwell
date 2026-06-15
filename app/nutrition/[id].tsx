@@ -32,12 +32,49 @@ import FoodSuggestions from '../../components/FoodSuggestions'
 import WaterTracker from '../../components/WaterTracker'
 import NutrientProgress from '../../components/NutrientProgress'
 import Collapsible from '../../components/Collapsible'
+import Display from '../../components/Display'
+import StatNumeral from '../../components/StatNumeral'
+import TickLabel from '../../components/TickLabel'
+import GrowthCurveHero, { CurveNode } from '../../components/GrowthCurveHero'
 import { getIntake, addIntakeEntry } from '../../lib/intake'
 import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
 import { getCalorieProjection } from '../../lib/calorieProjection'
 import { getRecommendedMeals, MealReco } from '../../lib/mealRecommend'
 import { FOODS } from '../../data/foodNutrition'
-import { avatarColors, colors, shadow } from '../../lib/theme'
+import { colors, radius, shadow, space } from '../../lib/theme'
+
+// Whole months between a birth date and an arbitrary measurement date.
+function monthsAtDate(birth: string, dateStr: string): number {
+  const b = new Date(`${birth}T00:00:00`)
+  const d = new Date(`${dateStr}T00:00:00`)
+  return Math.max(0, (d.getFullYear() - b.getFullYear()) * 12 + (d.getMonth() - b.getMonth()))
+}
+
+// The child's own weight-for-age trajectory as normalized curve nodes. Falls
+// back to a gentle ambient rise ending at the current percentile when there
+// isn't enough measurement history to plot a real line.
+function trajectoryNodes(child: Child, currentPct: number | null): CurveNode[] {
+  const band = (p: number) => 0.15 + (Math.min(99, Math.max(1, p)) / 100) * 0.7
+  const history = [...child.measurements]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((m) => weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg))
+    .filter((p): p is number => p != null)
+
+  if (history.length >= 2) {
+    return history.map((p, i) => ({
+      x: i / (history.length - 1),
+      y: band(p),
+      emphasis: i === history.length - 1,
+    }))
+  }
+  if (currentPct == null) return []
+  // Not enough history: a soft three-point rise toward the current value.
+  return [
+    { x: 0, y: band(Math.max(1, currentPct - 12)) },
+    { x: 0.5, y: band(Math.max(1, currentPct - 5)) },
+    { x: 1, y: band(currentPct), emphasis: true },
+  ]
+}
 
 type IconName = React.ComponentProps<typeof Ionicons>['name']
 
@@ -71,10 +108,10 @@ function QuickAction({ icon, label, onPress }: { icon: IconName; label: string; 
   )
 }
 
-function HeroPill({ label, color }: { label: string; color: string }) {
+function HeroPill({ label }: { label: string }) {
   return (
     <View style={styles.heroPill}>
-      <Text style={[styles.heroPillText, { color }]}>{label}</Text>
+      <Text style={styles.heroPillText}>{label}</Text>
     </View>
   )
 }
@@ -90,6 +127,7 @@ export default function NutritionScreen() {
   const [progress, setProgress] = useState<ProgressRow[]>([])
   const [recos, setRecos] = useState<MealReco[]>([])
   const [loading, setLoading] = useState(true)
+  const [heroWidth, setHeroWidth] = useState(0)
 
   useFocusEffect(
     useCallback(() => {
@@ -171,27 +209,52 @@ export default function NutritionScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Identity hero */}
-      <View style={[styles.heroCard, { backgroundColor: avatarColors(child.name).bg }]}>
-        {child.photoUri ? (
-          <Image source={{ uri: child.photoUri }} style={styles.heroAvatarPhoto} />
-        ) : (
-          <View style={[styles.heroAvatar, { backgroundColor: avatarColors(child.name).fg + '22' }]}>
-            <Text style={[styles.heroAvatarText, { color: avatarColors(child.name).fg }]}>
-              {child.name.charAt(0).toUpperCase()}
-            </Text>
+      {/* Growth-station hero — the child's own Growth Line */}
+      <View style={styles.hero}>
+        <View style={styles.heroTopRow}>
+          {child.photoUri ? (
+            <Image source={{ uri: child.photoUri }} style={styles.heroAvatarPhoto} />
+          ) : (
+            <View style={styles.heroAvatar}>
+              <Text style={styles.heroAvatarText}>{child.name.charAt(0).toUpperCase()}</Text>
+            </View>
+          )}
+          <View style={styles.heroIdentity}>
+            <Display variant="l" weight="semibold" color={colors.onInk} numberOfLines={1}>
+              {child.name}
+            </Display>
+            <Text style={styles.heroAge}>{formatAge(child.birth_date)}</Text>
+          </View>
+          {wPct != null && (
+            <StatNumeral
+              value={ordinal(wPct)}
+              label="weight pctl"
+              variant="l"
+              color={colors.onInk}
+              labelColor={colors.onInkMuted}
+              align="center"
+            />
+          )}
+        </View>
+
+        {wPct != null && (
+          <View style={styles.heroCurve} onLayout={(e) => setHeroWidth(e.nativeEvent.layout.width)}>
+            {heroWidth > 0 && (
+              <GrowthCurveHero
+                nodes={trajectoryNodes(child, wPct)}
+                onLayoutWidth={heroWidth}
+                height={116}
+              />
+            )}
           </View>
         )}
-        <Text style={[styles.heroName, { color: avatarColors(child.name).fg }]}>{child.name}</Text>
-        <Text style={[styles.heroAge, { color: avatarColors(child.name).fg }]}>
-          {formatAge(child.birth_date)}
-        </Text>
+
         <View style={styles.heroPills}>
-          <HeroPill label={formatWeight(child.weight_kg, weightUnit)} color={avatarColors(child.name).fg} />
+          <HeroPill label={formatWeight(child.weight_kg, weightUnit)} />
           {child.height_cm != null && (
-            <HeroPill label={formatHeight(child.height_cm, heightUnit)} color={avatarColors(child.name).fg} />
+            <HeroPill label={formatHeight(child.height_cm, heightUnit)} />
           )}
-          <HeroPill label={child.sex === 'male' ? 'Boy' : 'Girl'} color={avatarColors(child.name).fg} />
+          <HeroPill label={child.sex === 'male' ? 'Boy' : 'Girl'} />
         </View>
       </View>
 
@@ -208,7 +271,7 @@ export default function NutritionScreen() {
       <View style={styles.todayCard}>
         <View style={styles.todayHead}>
           <View>
-            <Text style={styles.todayTitle}>Today</Text>
+            <TickLabel>Today</TickLabel>
             <Text style={styles.todayKcal}>{formatCalorieRange(needs.calories)} kcal</Text>
             <Text style={styles.todayKcalSub}>estimated daily target</Text>
           </View>
@@ -255,7 +318,7 @@ export default function NutritionScreen() {
       {/* Growth status */}
       {showGrowth && (
         <View style={styles.growthCard}>
-          <Text style={styles.growthTitle}>Growth percentiles</Text>
+          <TickLabel>Growth percentiles</TickLabel>
           {wPct != null && (
             <View style={styles.growthRow}>
               <Text style={styles.growthLabel}>Weight-for-age</Text>
@@ -358,48 +421,52 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   notFound: { fontSize: 16, color: colors.textMuted },
-  heroCard: {
-    alignItems: 'center',
-    borderRadius: 20,
-    padding: 20,
-    marginBottom: 14,
-    ...shadow,
+  hero: {
+    backgroundColor: colors.inkVerdant,
+    borderRadius: radius.xl,
+    paddingTop: space.xl,
+    paddingHorizontal: space.xl,
+    paddingBottom: space.lg,
+    marginBottom: space.lg,
+    overflow: 'hidden',
   },
+  heroTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+  },
+  heroIdentity: { flex: 1 },
   heroAvatar: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: 48,
+    height: 48,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 3,
-    borderColor: '#FFFFFF',
-    ...shadow,
+    backgroundColor: colors.inkVerdantSoft,
   },
   heroAvatarPhoto: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    borderWidth: 3,
-    borderColor: '#FFFFFF',
-    ...shadow,
+    width: 48,
+    height: 48,
+    borderRadius: radius.pill,
+    borderWidth: 2,
+    borderColor: colors.inkVerdantSoft,
   },
-  heroAvatarText: { fontSize: 34, fontWeight: '800' },
-  heroName: { fontSize: 26, fontWeight: '800', marginTop: 12 },
-  heroAge: { fontSize: 14, fontWeight: '600', opacity: 0.75, marginTop: 2 },
+  heroAvatarText: { fontSize: 22, fontWeight: '800', color: colors.onInk },
+  heroAge: { fontSize: 14, fontWeight: '600', color: colors.onInkMuted, marginTop: 2 },
+  heroCurve: { marginTop: space.sm },
   heroPills: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 8,
-    marginTop: 12,
+    gap: space.sm,
+    marginTop: space.md,
   },
   heroPill: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 100,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderRadius: radius.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
-  heroPillText: { fontSize: 13, fontWeight: '700' },
+  heroPillText: { fontSize: 13, fontWeight: '700', color: colors.onInk },
   quickRow: { flexDirection: 'row', gap: 10, marginBottom: 16 },
   qaTile: {
     flex: 1,
@@ -423,13 +490,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 14,
   },
-  todayTitle: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
   todayKcal: { fontSize: 24, fontWeight: '800', color: colors.primary, marginTop: 2 },
   todayKcalSub: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
   logBtn: {
@@ -449,14 +509,6 @@ const styles = StyleSheet.create({
     padding: 18,
     marginBottom: 16,
     ...shadow,
-  },
-  growthTitle: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: 8,
   },
   paceBadge: {
     flexDirection: 'row',

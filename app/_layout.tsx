@@ -9,6 +9,18 @@ import Toast from '../components/Toast'
 import BootSplash from '../components/BootSplash'
 import SubscriptionProvider from '../components/SubscriptionProvider'
 import PremiumGate from '../components/PremiumGate'
+import Logo from '../components/Logo'
+
+function HomeHeaderTitle() {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <Logo size={28} />
+      <Text style={{ fontSize: 18, fontWeight: '700', fontFamily: FONT_FAMILY.bold, color: colors.primary }}>
+        GrowWell
+      </Text>
+    </View>
+  )
+}
 
 // Show reminders even while the app is foregrounded.
 Notifications.setNotificationHandler({
@@ -42,7 +54,7 @@ export default function RootLayout() {
           name="index"
           options={{
             headerShown: true,
-            title: 'GrowWell',
+            headerTitle: () => <HomeHeaderTitle />,
             ...baseHeader,
             headerRight: () => (
               <View style={{ flexDirection: 'row', gap: 18 }}>
