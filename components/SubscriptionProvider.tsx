@@ -14,6 +14,7 @@ import {
   openManageSubscriptions,
   addPurchaseListeners,
 } from '../lib/subscription'
+import { hasCompAccess, redeemCompCode } from '../lib/compAccess'
 import { showToast } from '../lib/toast'
 
 const CACHE_KEY = 'kidnutri_premium'
@@ -26,6 +27,7 @@ interface SubscriptionContextValue {
   purchase: () => Promise<void>
   restore: () => Promise<void>
   manage: () => Promise<void>
+  redeem: (code: string) => Promise<boolean> // free-access promo code
 }
 
 const SubscriptionContext = createContext<SubscriptionContextValue | null>(null)
@@ -46,6 +48,11 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
   // Refresh entitlement from the store; falls back to the cached value on failure
   // so a flaky network doesn't lock a paying user out.
   const refresh = useCallback(async () => {
+    // A redeemed free-access code always wins, even over the store result.
+    if (await hasCompAccess()) {
+      setIsPremium(true)
+      return true
+    }
     try {
       const active = await isPremiumActive()
       setIsPremium(active)
@@ -71,9 +78,10 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
     let cleanupListeners: (() => void) | undefined
 
     async function init() {
-      // Optimistic: trust the last known entitlement while the store connects.
+      // Optimistic: trust a redeemed code / the last known entitlement while the
+      // store connects, so the app unlocks instantly.
       const cached = await AsyncStorage.getItem(CACHE_KEY)
-      if (cached === '1') setIsPremium(true)
+      if (cached === '1' || (await hasCompAccess())) setIsPremium(true)
 
       try {
         await connectStore()
@@ -146,9 +154,19 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
     }
   }, [])
 
+  // Redeem a free-access promo code. On success the app unlocks immediately.
+  const redeem = useCallback(async (code: string) => {
+    const ok = await redeemCompCode(code)
+    if (ok) {
+      setIsPremium(true)
+      showToast('Unlocked — enjoy GrowWell ✨')
+    }
+    return ok
+  }, [])
+
   return (
     <SubscriptionContext.Provider
-      value={{ isPremium, loading, purchasing, product, purchase, restore, manage }}
+      value={{ isPremium, loading, purchasing, product, purchase, restore, manage, redeem }}
     >
       {children}
     </SubscriptionContext.Provider>
