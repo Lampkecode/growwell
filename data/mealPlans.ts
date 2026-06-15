@@ -35,10 +35,10 @@ export const MEAL_PLANS: MealPlan[] = [
     intro: 'Soft first foods alongside usual milk feeds. No honey, no added salt or sugar.',
     portions: 'Start with 1–2 teaspoons and build up gradually as appetite grows.',
     meals: [
-      { emoji: '🌅', name: 'Breakfast', idea: 'Iron-fortified baby cereal mixed with milk, plus a little mashed banana.' },
-      { emoji: '🍽️', name: 'Lunch', idea: 'Soft-cooked, mashed vegetables with pureed beans or chicken.' },
-      { emoji: '🌙', name: 'Dinner', idea: 'Well-cooked soft pasta or rice with mashed veg and a little grated cheese.' },
-      { emoji: '🍎', name: 'Snacks', idea: 'Mashed avocado or full-fat plain yoghurt. Plus milk feeds through the day.' },
+      { emoji: '🌅', name: 'Breakfast', idea: 'Iron-fortified baby cereal mixed with milk and a little mashed banana — or soft porridge with pureed pear.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Soft-cooked, mashed vegetables with pureed beans or chicken — or mashed lentils with soft carrot.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Well-cooked soft pasta or rice with mashed veg and grated cheese — or mashed sweet potato with soft flaked fish (no bones).' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Mashed avocado or full-fat plain yoghurt — or soft fruit pieces. Plus milk feeds through the day.' },
     ],
   },
   {
@@ -47,10 +47,10 @@ export const MEAL_PLANS: MealPlan[] = [
     intro: 'Three small meals and two snacks, cut into soft, choking-safe pieces.',
     portions: 'A toddler portion is about the size of their own fist — offer a little, then more if still hungry.',
     meals: [
-      { emoji: '🌅', name: 'Breakfast', idea: 'Wholegrain toast with thin nut or seed butter, soft fruit, and milk.' },
-      { emoji: '🍽️', name: 'Lunch', idea: 'Soft chicken or beans with cooked vegetables and rice.' },
-      { emoji: '🌙', name: 'Dinner', idea: 'Flaked fish or lentils with mashed potato and soft greens.' },
-      { emoji: '🍎', name: 'Snacks', idea: 'Plain yoghurt, cheese cubes, or soft fruit pieces.' },
+      { emoji: '🌅', name: 'Breakfast', idea: 'Wholegrain toast with thin nut or seed butter and soft fruit — or porridge with mashed banana and milk.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Soft chicken or beans with cooked vegetables and rice — or a cheese and avocado sandwich with soft veg sticks.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Flaked fish or lentils with mashed potato and soft greens — or soft pasta with tomato, veg, and grated cheese.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Plain yoghurt, cheese cubes, or soft fruit — or wholegrain crackers with a thin smear of hummus.' },
     ],
   },
   {
@@ -59,10 +59,10 @@ export const MEAL_PLANS: MealPlan[] = [
     intro: 'Balanced plates: about half fruit and veg, plus wholegrains, protein, and dairy.',
     portions: "Use the child's hand as a guide: a palm of protein, a fist of vegetables, a cupped hand of carbs.",
     meals: [
-      { emoji: '🌅', name: 'Breakfast', idea: 'Porridge or wholegrain cereal with milk and berries.' },
-      { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain sandwich with chicken, egg, or beans, veg sticks, and fruit.' },
-      { emoji: '🌙', name: 'Dinner', idea: 'Fish, lean meat, or tofu with potatoes or rice and two vegetables.' },
-      { emoji: '🍎', name: 'Snacks', idea: 'Fruit, yoghurt, or a small handful of nuts and seeds.' },
+      { emoji: '🌅', name: 'Breakfast', idea: 'Porridge or wholegrain cereal with milk and berries — or eggs on wholegrain toast with fruit.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain sandwich with chicken, egg, or beans, veg sticks, and fruit — or a rice bowl with chicken and vegetables.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Fish, lean meat, or tofu with potatoes or rice and two vegetables — or a bean and vegetable pasta bake.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Fruit, yoghurt, or a small handful of nuts and seeds — or wholegrain crackers with cheese.' },
     ],
   },
   {
@@ -71,10 +71,10 @@ export const MEAL_PLANS: MealPlan[] = [
     intro: 'Bigger portions to fuel a growth spurt — prioritise calcium, vitamin D, and iron.',
     portions: 'Base meals on the plate model: half vegetables and fruit, a quarter protein, a quarter wholegrains.',
     meals: [
-      { emoji: '🌅', name: 'Breakfast', idea: 'Oats or eggs on wholegrain toast, milk, and fruit.' },
-      { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain wrap with chicken or beans, salad, cheese, and fruit.' },
-      { emoji: '🌙', name: 'Dinner', idea: 'Oily fish or lean meat/lentils with wholegrains and plenty of vegetables.' },
-      { emoji: '🍎', name: 'Snacks', idea: 'Yoghurt, fruit, wholegrain crackers with cheese, or nuts.' },
+      { emoji: '🌅', name: 'Breakfast', idea: 'Oats or eggs on wholegrain toast, milk, and fruit — or yoghurt with granola, berries, and seeds.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Wholegrain wrap with chicken or beans, salad, cheese, and fruit — or a pasta salad with tuna and vegetables.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Oily fish or lean meat/lentils with wholegrains and plenty of vegetables — or a stir-fry with tofu, rice, and mixed veg.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Yoghurt, fruit, wholegrain crackers with cheese, or nuts — or a smoothie with milk, banana, and oats.' },
     ],
   },
   {
@@ -83,10 +83,10 @@ export const MEAL_PLANS: MealPlan[] = [
     intro: 'High energy and nutrient needs — choose nutrient-dense foods over sugary drinks and fast food.',
     portions: 'Teen appetites are large during growth — keep portions generous but nutrient-dense; the plate model still applies.',
     meals: [
-      { emoji: '🌅', name: 'Breakfast', idea: 'Eggs or overnight oats with milk, nuts, and fruit.' },
-      { emoji: '🍽️', name: 'Lunch', idea: 'Grain bowl with chicken, beans, or tofu, leafy greens, and dressing.' },
-      { emoji: '🌙', name: 'Dinner', idea: 'Oily fish (twice a week) or lean meat/legumes with wholegrains and vegetables.' },
-      { emoji: '🍎', name: 'Snacks', idea: 'Greek yoghurt, fruit, nut butter on wholegrain toast, or trail mix.' },
+      { emoji: '🌅', name: 'Breakfast', idea: 'Eggs or overnight oats with milk, nuts, and fruit — or a wholegrain bagel with peanut butter and banana.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Grain bowl with chicken, beans, or tofu, leafy greens, and dressing — or a hearty wholegrain sandwich with salad and fruit.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Oily fish (twice a week) or lean meat/legumes with wholegrains and vegetables — or a bean chilli with rice and salad.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Greek yoghurt, fruit, nut butter on wholegrain toast, or trail mix — or milk with wholegrain crackers and cheese.' },
     ],
   },
 ]
