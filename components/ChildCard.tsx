@@ -1,11 +1,15 @@
 import { Image, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import Svg, { Polyline } from 'react-native-svg'
 import { Child } from '../types'
 import { ageInMonths } from '../lib/nutrition'
-import { avatarColors, colors, shadow } from '../lib/theme'
+import { buildGrowthSeries } from '../lib/growthSeries'
+import { weightForAgePercentile, ordinal } from '../lib/growthStandards'
+import { GrowthHighlight } from '../lib/overview'
+import { avatarColors, colors, radius, shadow, space } from '../lib/theme'
 import { formatWeight } from '../lib/utils'
 import { WeightUnit } from '../lib/settings'
-import Chip from './Chip'
+import Display from './Display'
 
 function formatAge(birthDate: string): string {
   const months = ageInMonths(birthDate)
@@ -17,17 +21,64 @@ function formatAge(birthDate: string): string {
   return `${years}y ${rem}m`
 }
 
+const TREND = {
+  up: { icon: 'arrow-up' as const, color: colors.accent, label: 'rising' },
+  down: { icon: 'arrow-down' as const, color: colors.warn, label: 'easing' },
+  flat: { icon: 'remove' as const, color: colors.textMuted, label: 'steady' },
+}
+
+// A tiny stretched-to-fit sparkline of the child's weight trajectory.
+function Sparkline({ child, weightUnit }: { child: Child; weightUnit: WeightUnit }) {
+  const series = buildGrowthSeries(child.measurements, 'weight', weightUnit, 'cm')
+  if (series.length < 2) return null
+  const vals = series.map((s) => s.value)
+  const min = Math.min(...vals)
+  const max = Math.max(...vals)
+  const range = max - min || 1
+  const pts = series
+    .map((s, i) => {
+      const x = (i / (series.length - 1)) * 100
+      const y = 30 - ((s.value - min) / range) * 26 // pad: 4..30 within a 0..34 box
+      return `${x.toFixed(1)},${y.toFixed(1)}`
+    })
+    .join(' ')
+  return (
+    <Svg width="100%" height={34} viewBox="0 0 100 34" preserveAspectRatio="none">
+      <Polyline
+        points={pts}
+        fill="none"
+        stroke={colors.accent}
+        strokeWidth={2}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </Svg>
+  )
+}
+
 interface Props {
   child: Child
   onPress: () => void
   onLongPress?: () => void
   onMenu?: () => void
   weightUnit?: WeightUnit
+  highlight?: GrowthHighlight
 }
 
-export default function ChildCard({ child, onPress, onLongPress, onMenu, weightUnit = 'kg' }: Props) {
+export default function ChildCard({
+  child,
+  onPress,
+  onLongPress,
+  onMenu,
+  weightUnit = 'kg',
+  highlight,
+}: Props) {
   const sexLabel = child.sex === 'male' ? 'Boy' : 'Girl'
   const av = avatarColors(child.name)
+  const months = ageInMonths(child.birth_date)
+  const pct = highlight?.percentile ?? weightForAgePercentile(months, child.sex, child.weight_kg)
+  const trend = highlight?.trend ? TREND[highlight.trend] : null
 
   return (
     <TouchableOpacity
@@ -37,94 +88,117 @@ export default function ChildCard({ child, onPress, onLongPress, onMenu, weightU
       delayLongPress={250}
       activeOpacity={0.85}
       accessibilityRole="button"
-      accessibilityLabel={`${child.name}, ${formatAge(child.birth_date)}, ${formatWeight(child.weight_kg, weightUnit)}, ${sexLabel}`}
+      accessibilityLabel={`${child.name}, ${formatAge(child.birth_date)}, ${formatWeight(child.weight_kg, weightUnit)}, ${sexLabel}${pct != null ? `, ${ordinal(pct)} percentile weight` : ''}`}
       accessibilityHint="Opens daily nutrition targets. Long-press for options."
     >
-      {child.photoUri ? (
-        <Image source={{ uri: child.photoUri }} style={[styles.avatarPhoto, { borderColor: av.fg }]} />
-      ) : (
-        <View style={[styles.avatar, { backgroundColor: av.bg, borderColor: av.fg }]}>
-          <Text style={[styles.avatarText, { color: av.fg }]}>
-            {child.name.charAt(0).toUpperCase()}
+      <View style={styles.topRow}>
+        {child.photoUri ? (
+          <Image source={{ uri: child.photoUri }} style={[styles.avatarPhoto, { borderColor: av.fg }]} />
+        ) : (
+          <View style={[styles.avatar, { backgroundColor: av.bg, borderColor: av.fg, shadowColor: av.fg }]}>
+            <Text style={[styles.avatarText, { color: av.fg }]}>
+              {child.name.charAt(0).toUpperCase()}
+            </Text>
+          </View>
+        )}
+        <View style={styles.info}>
+          <Text style={styles.name}>{child.name}</Text>
+          <Text style={styles.sub}>
+            {formatAge(child.birth_date)} · {formatWeight(child.weight_kg, weightUnit)}
           </Text>
         </View>
-      )}
-      <View style={styles.info}>
-        <Text style={styles.name}>{child.name}</Text>
-        <View style={styles.chips}>
-          <Chip label={formatAge(child.birth_date)} />
-          <Chip label={formatWeight(child.weight_kg, weightUnit)} />
-          <Chip label={sexLabel} />
-        </View>
+        {onMenu ? (
+          <Pressable
+            onPress={onMenu}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={`Options for ${child.name}`}
+            style={styles.menuBtn}
+          >
+            <Ionicons name="ellipsis-vertical" size={20} color={colors.textMuted} />
+          </Pressable>
+        ) : null}
       </View>
-      {onMenu ? (
-        <Pressable
-          onPress={onMenu}
-          hitSlop={12}
-          accessibilityRole="button"
-          accessibilityLabel={`Options for ${child.name}`}
-          style={styles.menuBtn}
-        >
-          <Ionicons name="ellipsis-vertical" size={20} color={colors.textMuted} />
-        </Pressable>
-      ) : (
-        <Ionicons name="chevron-forward" size={18} color={colors.textFaint} style={styles.chevron} />
-      )}
+
+      <View style={styles.sparkWrap}>
+        <Sparkline child={child} weightUnit={weightUnit} />
+      </View>
+
+      <View style={styles.bottomRow}>
+        {pct != null ? (
+          <View style={styles.statWrap}>
+            <Display variant="l" weight="black" tabular color={colors.pop} style={styles.statValue}>
+              {ordinal(pct)}
+            </Display>
+            <Text style={styles.statLabel}>weight pctl</Text>
+          </View>
+        ) : (
+          <Text style={styles.statLabel}>Add a measurement to track growth</Text>
+        )}
+        {trend && (
+          <View style={[styles.trendChip, { backgroundColor: trend.color + '1F' }]}>
+            <Ionicons name={trend.icon} size={13} color={trend.color} />
+            <Text style={[styles.trendText, { color: trend.color }]}>{trend.label}</Text>
+          </View>
+        )}
+      </View>
     </TouchableOpacity>
   )
 }
 
 const styles = StyleSheet.create({
   card: {
-    flexDirection: 'row',
-    alignItems: 'center',
     backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 12,
-    ...shadow,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: space.lg,
+    marginBottom: space.md,
   },
+  topRow: { flexDirection: 'row', alignItems: 'center' },
   avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: colors.primarySoft,
+    width: 52,
+    height: 52,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
+    marginRight: space.md,
     borderWidth: 2,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
   },
   avatarPhoto: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    marginRight: 14,
+    width: 52,
+    height: 52,
+    borderRadius: radius.pill,
+    marginRight: space.md,
     borderWidth: 2,
   },
-  avatarText: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: colors.primary,
+  avatarText: { fontSize: 21, fontWeight: '800' },
+  info: { flex: 1 },
+  name: { fontSize: 18, fontWeight: '800', color: colors.text },
+  sub: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
+  menuBtn: { marginLeft: space.sm, padding: 4 },
+  sparkWrap: { marginTop: space.md, marginBottom: space.sm, height: 34 },
+  bottomRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+  statWrap: { flexDirection: 'column' },
+  statValue: { fontSize: 30, lineHeight: 32 },
+  statLabel: {
+    fontSize: 12,
+    color: colors.textFaint,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+    marginTop: 2,
   },
-  info: {
-    flex: 1,
-  },
-  name: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: colors.text,
-    marginBottom: 6,
-  },
-  chips: {
+  trendChip: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
+    alignItems: 'center',
+    gap: 4,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
   },
-  chevron: {
-    marginLeft: 8,
-  },
-  menuBtn: {
-    marginLeft: 8,
-    padding: 4,
-  },
+  trendText: { fontSize: 12, fontWeight: '700' },
 })

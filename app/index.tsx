@@ -174,6 +174,7 @@ export default function HomeScreen() {
   const heroNodes = heroNodesFrom(highlights)
   const showHero = hasChildren && heroNodes.length > 0
   const onHeroLayout = (e: LayoutChangeEvent) => setHeroWidth(e.nativeEvent.layout.width)
+  const highlightById = new Map(highlights.map((h) => [h.childId, h]))
 
   return (
     <View style={styles.container}>
@@ -184,6 +185,7 @@ export default function HomeScreen() {
           <ChildCard
             child={item}
             weightUnit={weightUnit}
+            highlight={highlightById.get(item.id)}
             onPress={() => router.push(`/nutrition/${item.id}`)}
             onLongPress={() => onCardLongPress(item)}
             onMenu={() => onCardLongPress(item)}
@@ -255,29 +257,50 @@ export default function HomeScreen() {
               <View style={styles.controls}>
                 <TickLabel>{children.length === 1 ? 'Your child' : 'Your children'}</TickLabel>
                 {children.length >= 2 && (
-                  <>
-                    <Segmented<SortBy>
-                      value={sortBy}
-                      onChange={changeSort}
-                      options={[
-                        { label: 'Recent', value: 'recent' },
-                        { label: 'Name', value: 'name' },
-                        { label: 'Age', value: 'age' },
-                      ]}
-                    />
-                    <Pressable
-                      style={styles.compareBtn}
-                      onPress={() => router.push('/compare')}
-                      accessibilityRole="button"
-                      accessibilityLabel="Compare profiles"
-                    >
-                      <Text style={styles.compareBtnText}>⇄ Compare profiles</Text>
-                    </Pressable>
-                  </>
+                  <Segmented<SortBy>
+                    value={sortBy}
+                    onChange={changeSort}
+                    options={[
+                      { label: 'Recent', value: 'recent' },
+                      { label: 'Name', value: 'name' },
+                      { label: 'Age', value: 'age' },
+                    ]}
+                  />
                 )}
               </View>
             )}
           </View>
+        }
+        ListFooterComponent={
+          hasChildren ? (
+            <View style={styles.explore}>
+              <TickLabel>Explore</TickLabel>
+              <View style={styles.exploreRow}>
+                {children.length >= 2 && (
+                  <Pressable
+                    style={styles.exploreTile}
+                    onPress={() => router.push('/compare')}
+                    accessibilityRole="button"
+                    accessibilityLabel="Compare profiles"
+                  >
+                    <Ionicons name="swap-horizontal" size={22} color={colors.accent} />
+                    <Text style={styles.exploreTitle}>Compare</Text>
+                    <Text style={styles.exploreSub}>Side by side</Text>
+                  </Pressable>
+                )}
+                <Pressable
+                  style={styles.exploreTile}
+                  onPress={() => router.push('/learn')}
+                  accessibilityRole="button"
+                  accessibilityLabel="Learn, trusted reading"
+                >
+                  <Ionicons name="newspaper-outline" size={22} color={colors.pop} />
+                  <Text style={styles.exploreTitle}>Learn</Text>
+                  <Text style={styles.exploreSub}>Trusted reading</Text>
+                </Pressable>
+              </View>
+            </View>
+          ) : null
         }
         ListEmptyComponent={
           <View style={styles.empty}>
@@ -387,21 +410,25 @@ const styles = StyleSheet.create({
   controls: {
     marginBottom: space.xs,
   },
-  compareBtn: {
-    alignSelf: 'flex-start',
-    marginTop: space.md,
+  explore: {
+    marginTop: space.sm,
+  },
+  exploreRow: {
+    flexDirection: 'row',
+    gap: space.md,
+  },
+  exploreTile: {
+    flex: 1,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.sm,
-    paddingVertical: space.sm,
-    paddingHorizontal: 14,
+    borderRadius: radius.lg,
+    paddingVertical: space.lg,
+    paddingHorizontal: space.lg,
+    gap: 6,
   },
-  compareBtnText: {
-    color: colors.primary,
-    fontSize: 14,
-    fontWeight: '700',
-  },
+  exploreTitle: { color: colors.text, fontSize: 16, fontWeight: '800', marginTop: 4 },
+  exploreSub: { color: colors.textMuted, fontSize: 12 },
   attnCard: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
