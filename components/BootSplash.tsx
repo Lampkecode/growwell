@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
+import Logo from './Logo'
 import { colors } from '../lib/theme'
 
 // Branded boot screen shown while the app initialises. A gentle fade/rise for
@@ -48,7 +49,9 @@ export default function BootSplash() {
   return (
     <View style={styles.container}>
       <Animated.View style={{ opacity: fade, transform: [{ translateY: rise }], alignItems: 'center' }}>
-        <Animated.Text style={[styles.emoji, { transform: [{ scale: pulse }] }]}>🥦</Animated.Text>
+        <Animated.View style={[styles.logo, { transform: [{ scale: pulse }] }]}>
+          <Logo size={96} />
+        </Animated.View>
         <Text style={styles.wordmark}>GrowWell</Text>
         <Text style={styles.tagline}>Nutrition that grows with them</Text>
       </Animated.View>
@@ -64,7 +67,7 @@ export default function BootSplash() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
-  emoji: { fontSize: 64, marginBottom: 10 },
+  logo: { marginBottom: 8 },
   wordmark: { fontSize: 34, fontWeight: '800', color: colors.primary, letterSpacing: 0.3 },
   tagline: { fontSize: 14, color: colors.textMuted, marginTop: 6 },
   dots: { flexDirection: 'row', gap: 8, position: 'absolute', bottom: 72 },

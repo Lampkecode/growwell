@@ -1,4 +1,5 @@
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native'
+import Logo from '../components/Logo'
 import { colors, shadow } from '../lib/theme'
 
 interface Source {
@@ -41,7 +42,10 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 export default function AboutScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.hero}>🥦 GrowWell</Text>
+      <View style={styles.heroRow}>
+        <Logo size={44} />
+        <Text style={styles.hero}>GrowWell</Text>
+      </View>
       <Text style={styles.tagline}>
         Trustworthy daily nutrition targets for your children, based on official
         public-health guidance.
@@ -98,7 +102,8 @@ export default function AboutScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
-  hero: { fontSize: 30, fontWeight: '800', color: colors.primary, marginBottom: 6 },
+  heroRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
+  hero: { fontSize: 30, fontWeight: '800', color: colors.primary },
   tagline: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 20 },
   card: {
     backgroundColor: colors.surface,

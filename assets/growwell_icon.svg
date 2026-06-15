@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g>
+    <!-- stem -->
+    <path d="M120 206 C114 172 114 150 120 118" fill="none" stroke="#0F8257" stroke-width="13" stroke-linecap="round"/>
+    <!-- left leaf (verdant) -->
+    <path d="M120 156 C92 150 64 126 46 92 C82 104 110 124 120 156 Z" fill="#0F8257"/>
+    <!-- right leaf (coral) -->
+    <path d="M120 130 C150 122 182 96 200 58 C160 70 132 96 120 130 Z" fill="#E85530"/>
+    <!-- seed dot -->
+    <circle cx="120" cy="203" r="9" fill="#E85530"/>
+  </g>
+</svg>

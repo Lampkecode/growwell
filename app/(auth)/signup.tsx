@@ -10,6 +10,7 @@ import {
 import { Link } from 'expo-router'
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import Logo from '../../components/Logo'
 import { colors } from '../../lib/theme'
 
 export default function SignupScreen() {
@@ -70,7 +71,9 @@ export default function SignupScreen() {
     >
       <View style={styles.inner}>
         <View style={styles.header}>
-          <Text style={styles.emoji}>🥦</Text>
+          <View style={styles.logo}>
+            <Logo size={76} />
+          </View>
           <Text style={styles.title}>Create account</Text>
           <Text style={styles.subtitle}>It's free and takes 30 seconds</Text>
         </View>
@@ -144,9 +147,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 40,
   },
-  emoji: {
-    fontSize: 52,
-    marginBottom: 8,
+  logo: {
+    marginBottom: 10,
   },
   title: {
     fontSize: 32,
