@@ -15,10 +15,20 @@ export default function WaterTracker({ childId, targetCups }: Props) {
     getWaterCups(childId).then(setCups)
   }, [childId])
 
+  function update(next: number) {
+    const clamped = Math.max(0, next)
+    setCups(clamped)
+    setWaterCups(childId, clamped)
+  }
+
   function change(delta: number) {
-    const next = Math.max(0, cups + delta)
-    setCups(next)
-    setWaterCups(childId, next)
+    update(cups + delta)
+  }
+
+  // Tapping a dot jumps straight to that count; tapping the last filled dot
+  // clears it — far quicker than pressing ＋ a handful of times.
+  function tapDot(index: number) {
+    update(cups === index + 1 ? index : index + 1)
   }
 
   const reached = cups >= targetCups
@@ -35,7 +45,14 @@ export default function WaterTracker({ childId, targetCups }: Props) {
 
       <View style={styles.dots}>
         {Array.from({ length: dots }).map((_, i) => (
-          <View key={i} style={[styles.dot, i < cups && styles.dotFull]} />
+          <Pressable
+            key={i}
+            onPress={() => tapDot(i)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={`Set water to ${i + 1} cup${i === 0 ? '' : 's'}`}
+            style={[styles.dot, i < cups && styles.dotFull]}
+          />
         ))}
       </View>
 

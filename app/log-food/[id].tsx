@@ -12,23 +12,33 @@ import { Ionicons } from '@expo/vector-icons'
 import { FOODS } from '../../data/foodNutrition'
 import {
   getIntake,
+  getIntakeForDate,
   addIntakeEntry,
   removeIntakeEntry,
+  copyYesterdayIntake,
+  yesterday,
   IntakeEntry,
 } from '../../lib/intake'
 import { getRecentFoods, pushRecentFood } from '../../lib/recentFoods'
+import { showToast } from '../../lib/toast'
 import { colors, shadow } from '../../lib/theme'
 
 export default function LogFoodScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const [entries, setEntries] = useState<IntakeEntry[]>([])
   const [recent, setRecent] = useState<string[]>([])
+  const [yesterdayCount, setYesterdayCount] = useState(0)
   const [query, setQuery] = useState('')
 
   const load = useCallback(async () => {
-    const [e, r] = await Promise.all([getIntake(id), getRecentFoods(id)])
+    const [e, r, prev] = await Promise.all([
+      getIntake(id),
+      getRecentFoods(id),
+      getIntakeForDate(id, yesterday()),
+    ])
     setEntries(e)
     setRecent(r)
+    setYesterdayCount(prev.length)
   }, [id])
   useFocusEffect(
     useCallback(() => {
@@ -59,12 +69,36 @@ export default function LogFoodScreen() {
     await load()
   }
 
+  async function copyYesterday() {
+    const n = await copyYesterdayIntake(id)
+    await load()
+    showToast(n === 1 ? 'Added 1 food from yesterday' : `Added ${n} foods from yesterday`)
+  }
+
   return (
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
+      {entries.length === 0 && yesterdayCount > 0 && (
+        <Pressable
+          style={styles.copyCard}
+          onPress={copyYesterday}
+          accessibilityRole="button"
+          accessibilityLabel={`Add the ${yesterdayCount} foods logged yesterday`}
+        >
+          <Ionicons name="repeat" size={20} color={colors.primary} />
+          <View style={styles.copyTextWrap}>
+            <Text style={styles.copyTitle}>Same as yesterday?</Text>
+            <Text style={styles.copySub}>
+              Add the {yesterdayCount} food{yesterdayCount !== 1 ? 's' : ''} you logged yesterday
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.primary} />
+        </Pressable>
+      )}
+
       {entries.length > 0 && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Logged today</Text>
@@ -179,6 +213,19 @@ export default function LogFoodScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
+  copyCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: colors.primarySofter,
+    borderRadius: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    marginBottom: 16,
+  },
+  copyTextWrap: { flex: 1 },
+  copyTitle: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  copySub: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,

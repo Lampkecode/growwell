@@ -13,7 +13,7 @@ import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/dat
 import * as ImagePicker from 'expo-image-picker'
 import * as FileSystem from 'expo-file-system/legacy'
 import { useFocusEffect, useRouter } from 'expo-router'
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { addChild } from '../lib/storage'
 import { getSettings } from '../lib/settings'
 import {
@@ -64,7 +64,16 @@ export default function AddChildScreen() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [photoUri, setPhotoUri] = useState<string | undefined>()
+  const scrollRef = useRef<ScrollView>(null)
   const router = useRouter()
+
+  // Surface a validation error and scroll it into view — the Save button sits
+  // far below the error banner, so without this a tap can look like nothing
+  // happened.
+  function fail(message: string) {
+    setError(message)
+    scrollRef.current?.scrollTo({ y: 0, animated: true })
+  }
 
   // Start from the parent's preferred units.
   useFocusEffect(
@@ -110,40 +119,25 @@ export default function AddChildScreen() {
 
   async function handleSave() {
     setError(null)
-    if (!name.trim()) {
-      setError("Please enter the child's name.")
-      return
-    }
-    if (!dateChosen) {
-      setError("Please select the child's date of birth.")
-      return
-    }
-    if (date > new Date()) {
-      setError('Birth date cannot be in the future.')
-      return
-    }
+    if (!name.trim()) return fail("Please enter the child's name.")
+    if (!dateChosen) return fail("Please select the child's date of birth.")
+    if (date > new Date()) return fail('Birth date cannot be in the future.')
     const rawWeight = parseFloat(weightInput)
-    if (isNaN(rawWeight) || rawWeight <= 0) {
-      setError('Please enter a valid weight.')
-      return
-    }
+    if (isNaN(rawWeight) || rawWeight <= 0) return fail('Please enter a valid weight.')
     const weightKg = unit === 'lbs' ? lbsToKg(rawWeight) : rawWeight
     if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
-      setError(`Weight should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
-      return
+      return fail(`Weight should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
     }
 
     let height_cm: number | undefined
     if (heightInput.trim()) {
       const rawHeight = parseFloat(heightInput)
       if (isNaN(rawHeight) || rawHeight <= 0) {
-        setError('Please enter a valid height, or leave it blank.')
-        return
+        return fail('Please enter a valid height, or leave it blank.')
       }
       height_cm = heightUnit === 'in' ? inchesToCm(rawHeight) : Math.round(rawHeight * 10) / 10
       if (height_cm < 30 || height_cm > 220) {
-        setError('Height should be between 30–220 cm.')
-        return
+        return fail('Height should be between 30–220 cm.')
       }
     }
 
@@ -169,7 +163,11 @@ export default function AddChildScreen() {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <ScrollView contentContainerStyle={styles.inner} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        ref={scrollRef}
+        contentContainerStyle={styles.inner}
+        keyboardShouldPersistTaps="handled"
+      >
         <Text style={styles.lead}>
           Add your child's details to get personalised daily nutrition targets.
         </Text>

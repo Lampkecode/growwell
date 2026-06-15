@@ -16,7 +16,7 @@ import * as ImagePicker from 'expo-image-picker'
 import * as FileSystem from 'expo-file-system/legacy'
 import { Ionicons } from '@expo/vector-icons'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getChildById, updateChild, updatePhotoUri, deleteChild } from '../../lib/storage'
 import {
   lbsToKg,
@@ -64,6 +64,14 @@ export default function EditChildScreen() {
   const [activity, setActivity] = useState<ActivityLevel>('moderate')
   const [allergens, setAllergens] = useState<Allergen[]>([])
   const [photoUri, setPhotoUri] = useState<string | undefined>()
+  const scrollRef = useRef<ScrollView>(null)
+
+  // Show a validation error and scroll it into view (the Save button is far
+  // below the banner, so otherwise a tap can look like nothing happened).
+  function fail(message: string) {
+    setError(message)
+    scrollRef.current?.scrollTo({ y: 0, animated: true })
+  }
 
   useEffect(() => {
     Promise.all([getChildById(id), getSettings()]).then(([child, s]) => {
@@ -126,36 +134,24 @@ export default function EditChildScreen() {
 
   async function handleSave() {
     setError(null)
-    if (!name.trim()) {
-      setError("Please enter the child's name.")
-      return
-    }
-    if (date > new Date()) {
-      setError('Birth date cannot be in the future.')
-      return
-    }
+    if (!name.trim()) return fail("Please enter the child's name.")
+    if (date > new Date()) return fail('Birth date cannot be in the future.')
     const rawWeight = parseFloat(weightInput)
-    if (isNaN(rawWeight) || rawWeight <= 0) {
-      setError('Please enter a valid weight.')
-      return
-    }
+    if (isNaN(rawWeight) || rawWeight <= 0) return fail('Please enter a valid weight.')
     const weightKg = unit === 'lbs' ? lbsToKg(rawWeight) : rawWeight
     if (weightKg < MIN_WEIGHT_KG || weightKg > MAX_WEIGHT_KG) {
-      setError(`Weight should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
-      return
+      return fail(`Weight should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
     }
 
     let height_cm: number | undefined
     if (heightInput.trim()) {
       const rawHeight = parseFloat(heightInput)
       if (isNaN(rawHeight) || rawHeight <= 0) {
-        setError('Please enter a valid height, or leave it blank.')
-        return
+        return fail('Please enter a valid height, or leave it blank.')
       }
       height_cm = heightUnit === 'in' ? inchesToCm(rawHeight) : Math.round(rawHeight * 10) / 10
       if (height_cm < 30 || height_cm > 220) {
-        setError('Height should be between 30–220 cm.')
-        return
+        return fail('Height should be between 30–220 cm.')
       }
     }
 
@@ -202,7 +198,11 @@ export default function EditChildScreen() {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <ScrollView contentContainerStyle={styles.inner} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        ref={scrollRef}
+        contentContainerStyle={styles.inner}
+        keyboardShouldPersistTaps="handled"
+      >
         {error && <Text style={styles.error}>{error}</Text>}
 
         <Pressable style={styles.avatarPicker} onPress={pickPhoto} accessibilityLabel="Change profile photo">

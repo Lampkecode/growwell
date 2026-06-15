@@ -3,7 +3,12 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 )
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { getIntake, addIntakeEntry, removeIntakeEntry } from './intake'
+import {
+  getIntake,
+  addIntakeEntry,
+  removeIntakeEntry,
+  copyYesterdayIntake,
+} from './intake'
 
 beforeAll(() => {
   jest.useFakeTimers()
@@ -42,6 +47,40 @@ describe('intake log', () => {
   it('resets on a new day', async () => {
     await addIntakeEntry('c1', 'banana', 1)
     jest.setSystemTime(new Date('2026-06-16T12:00:00'))
+    expect(await getIntake('c1')).toEqual([])
+  })
+})
+
+describe('copyYesterdayIntake', () => {
+  beforeEach(() => jest.setSystemTime(new Date('2026-06-15T12:00:00')))
+
+  it("brings yesterday's foods into today and returns the count", async () => {
+    // Log on the 14th, then advance to the 15th.
+    jest.setSystemTime(new Date('2026-06-14T12:00:00'))
+    await addIntakeEntry('c1', 'banana', 1)
+    await addIntakeEntry('c1', 'oatmeal', 2)
+    jest.setSystemTime(new Date('2026-06-15T12:00:00'))
+
+    const count = await copyYesterdayIntake('c1')
+    expect(count).toBe(2)
+    expect(await getIntake('c1')).toEqual([
+      { foodId: 'banana', servings: 1 },
+      { foodId: 'oatmeal', servings: 2 },
+    ])
+  })
+
+  it('merges with foods already logged today', async () => {
+    jest.setSystemTime(new Date('2026-06-14T12:00:00'))
+    await addIntakeEntry('c1', 'banana', 1)
+    jest.setSystemTime(new Date('2026-06-15T12:00:00'))
+    await addIntakeEntry('c1', 'banana', 1) // already had one today
+
+    await copyYesterdayIntake('c1')
+    expect(await getIntake('c1')).toEqual([{ foodId: 'banana', servings: 2 }])
+  })
+
+  it('returns 0 when there was nothing logged yesterday', async () => {
+    expect(await copyYesterdayIntake('c1')).toBe(0)
     expect(await getIntake('c1')).toEqual([])
   })
 })

@@ -15,8 +15,14 @@ export function today(): string {
   return dateToString(new Date())
 }
 
-export async function getIntake(childId: string): Promise<IntakeEntry[]> {
-  const raw = await AsyncStorage.getItem(key(childId, today()))
+export function yesterday(): string {
+  const d = new Date()
+  d.setDate(d.getDate() - 1)
+  return dateToString(d)
+}
+
+export async function getIntakeForDate(childId: string, date: string): Promise<IntakeEntry[]> {
+  const raw = await AsyncStorage.getItem(key(childId, date))
   if (!raw) return []
   try {
     const parsed = JSON.parse(raw)
@@ -24,6 +30,10 @@ export async function getIntake(childId: string): Promise<IntakeEntry[]> {
   } catch {
     return []
   }
+}
+
+export async function getIntake(childId: string): Promise<IntakeEntry[]> {
+  return getIntakeForDate(childId, today())
 }
 
 async function save(childId: string, entries: IntakeEntry[]): Promise<void> {
@@ -49,4 +59,15 @@ export async function addIntakeEntry(
 export async function removeIntakeEntry(childId: string, foodId: string): Promise<void> {
   const entries = await getIntake(childId)
   await save(childId, entries.filter((e) => e.foodId !== foodId))
+}
+
+// Copies yesterday's logged foods into today, merging with anything already
+// logged. Returns how many of yesterday's foods were brought over. A one-tap
+// shortcut for the common case of a child eating the same things each day.
+export async function copyYesterdayIntake(childId: string): Promise<number> {
+  const prev = await getIntakeForDate(childId, yesterday())
+  for (const e of prev) {
+    await addIntakeEntry(childId, e.foodId, e.servings)
+  }
+  return prev.length
 }
