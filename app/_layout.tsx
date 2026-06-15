@@ -59,6 +59,14 @@ export default function RootLayout() {
             headerRight: () => (
               <View style={{ flexDirection: 'row', gap: 18 }}>
                 <Pressable
+                  onPress={() => router.push('/learn')}
+                  hitSlop={12}
+                  accessibilityRole="button"
+                  accessibilityLabel="Learn — trusted reading"
+                >
+                  <Ionicons name="newspaper-outline" size={22} color={colors.primary} />
+                </Pressable>
+                <Pressable
                   onPress={() => router.push('/about')}
                   hitSlop={12}
                   accessibilityRole="button"
@@ -115,6 +123,15 @@ export default function RootLayout() {
           options={{
             headerShown: true,
             title: 'About & Sources',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
+          name="learn"
+          options={{
+            headerShown: true,
+            title: 'Learn',
             headerBackTitle: 'Back',
             ...baseHeader,
           }}

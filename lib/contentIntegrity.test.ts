@@ -6,6 +6,7 @@ import { FOODS } from '../data/foodNutrition'
 import { MEAL_TEMPLATES } from '../data/mealTemplates'
 import { MEAL_PLANS } from '../data/mealPlans'
 import { ALLERGEN_OPTIONS } from '../data/allergens'
+import { ARTICLES, ARTICLE_TOPICS } from '../data/articles'
 import { FOOD_META, CATEGORY_ORDER } from './shopping'
 import { computeMealNutrition } from './mealRecommend'
 
@@ -70,6 +71,38 @@ describe('shopping FOOD_META', () => {
   it('uses only known aisle categories', () => {
     for (const meta of Object.values(FOOD_META)) {
       expect(CATEGORY_ORDER).toContain(meta.category)
+    }
+  })
+})
+
+describe('learn articles', () => {
+  it('have a non-empty title and source', () => {
+    for (const a of ARTICLES) {
+      expect(a.title.trim().length).toBeGreaterThan(0)
+      expect(a.source.trim().length).toBeGreaterThan(0)
+    }
+  })
+
+  it('use https URLs only', () => {
+    for (const a of ARTICLES) {
+      expect(a.url).toMatch(/^https:\/\//)
+    }
+  })
+
+  it('use only known topics', () => {
+    for (const a of ARTICLES) {
+      expect(ARTICLE_TOPICS).toContain(a.topic)
+    }
+  })
+
+  it('have no duplicate URLs', () => {
+    const urls = ARTICLES.map((a) => a.url)
+    expect(new Set(urls).size).toBe(urls.length)
+  })
+
+  it('have at least one article per listed topic', () => {
+    for (const topic of ARTICLE_TOPICS) {
+      expect(ARTICLES.some((a) => a.topic === topic)).toBe(true)
     }
   })
 })
