@@ -12,7 +12,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useCallback, useEffect, useState } from 'react'
 import { getChildById } from '../../lib/storage'
-import { getNutritionNeeds, ageInMonths, formatCalorieRange } from '../../lib/nutrition'
+import { getNutritionNeeds, ageInMonths, formatCalorieRange, drinkWaterCups } from '../../lib/nutrition'
 import { bmi, formatWeight, formatHeight } from '../../lib/utils'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import { getTip } from '../../lib/tips'
@@ -249,7 +249,7 @@ export default function NutritionScreen() {
       </View>
 
       {months >= 12 && (
-        <WaterTracker childId={child.id} targetCups={Math.round(needs.water / 0.236)} />
+        <WaterTracker childId={child.id} targetCups={drinkWaterCups(needs.water)} />
       )}
 
       {/* Growth status */}
