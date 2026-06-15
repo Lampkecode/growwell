@@ -317,8 +317,19 @@ export default function NutritionScreen() {
 
       {/* Growth status */}
       {showGrowth && (
-        <View style={styles.growthCard}>
-          <TickLabel>Growth percentiles</TickLabel>
+        <Pressable
+          style={styles.growthCard}
+          onPress={() => router.push(`/growth/${id}`)}
+          accessibilityRole="button"
+          accessibilityLabel="Open growth chart and history"
+        >
+          <View style={styles.growthHead}>
+            <TickLabel>Growth percentiles</TickLabel>
+            <View style={styles.growthLink}>
+              <Text style={styles.growthLinkText}>Chart</Text>
+              <Ionicons name="chevron-forward" size={14} color={colors.primary} />
+            </View>
+          </View>
           {wPct != null && (
             <View style={styles.growthRow}>
               <Text style={styles.growthLabel}>Weight-for-age</Text>
@@ -345,7 +356,7 @@ export default function NutritionScreen() {
           <Text style={styles.growthNote}>
             Compared with CDC growth charts — your paediatrician interprets these with the trend.
           </Text>
-        </View>
+        </Pressable>
       )}
 
       {/* For this age */}
@@ -510,6 +521,13 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     ...shadow,
   },
+  growthHead: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  growthLink: { flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: 12 },
+  growthLinkText: { fontSize: 13, fontWeight: '700', color: colors.primary },
   paceBadge: {
     flexDirection: 'row',
     alignItems: 'center',
