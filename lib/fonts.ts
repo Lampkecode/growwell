@@ -9,10 +9,10 @@ import {
   HankenGrotesk_800ExtraBold,
 } from '@expo-google-fonts/hanken-grotesk'
 import {
-  Fraunces_400Regular,
-  Fraunces_600SemiBold,
-  Fraunces_700Bold,
-} from '@expo-google-fonts/fraunces'
+  BricolageGrotesque_600SemiBold,
+  BricolageGrotesque_700Bold,
+  BricolageGrotesque_800ExtraBold,
+} from '@expo-google-fonts/bricolage-grotesque'
 
 export const FONT_FAMILY = {
   // Hanken Grotesk — body / UI (the global default; see applyGlobalFont).
@@ -21,10 +21,13 @@ export const FONT_FAMILY = {
   semibold: 'HankenGrotesk_600SemiBold',
   bold: 'HankenGrotesk_700Bold',
   extrabold: 'HankenGrotesk_800ExtraBold',
-  // Fraunces — display only (headlines + big numerals). Opt-in via <Display>.
-  display: 'Fraunces_400Regular',
-  displaySemibold: 'Fraunces_600SemiBold',
-  displayBold: 'Fraunces_700Bold',
+  // Bricolage Grotesque — display only (headlines + big numerals). Opt-in via
+  // <Display>. A characterful display grotesque, distinct from the clean
+  // grotesques Spotify/Discord use.
+  display: 'BricolageGrotesque_600SemiBold',
+  displaySemibold: 'BricolageGrotesque_600SemiBold',
+  displayBold: 'BricolageGrotesque_700Bold',
+  displayBlack: 'BricolageGrotesque_800ExtraBold',
 }
 
 // Loads every weight used across the app.
@@ -35,9 +38,9 @@ export function useAppFonts() {
     HankenGrotesk_600SemiBold,
     HankenGrotesk_700Bold,
     HankenGrotesk_800ExtraBold,
-    Fraunces_400Regular,
-    Fraunces_600SemiBold,
-    Fraunces_700Bold,
+    BricolageGrotesque_600SemiBold,
+    BricolageGrotesque_700Bold,
+    BricolageGrotesque_800ExtraBold,
   })
 }
 
