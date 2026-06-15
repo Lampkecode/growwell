@@ -390,6 +390,9 @@ export default function ShoppingScreen() {
               key={cat}
               style={[styles.catChip, addCategory === cat && styles.catChipOn]}
               onPress={() => setAddCategory(cat)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: addCategory === cat }}
+              accessibilityLabel={`Category: ${cat}`}
             >
               <Text style={[styles.catChipText, addCategory === cat && styles.catChipTextOn]}>
                 {cat}

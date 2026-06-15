@@ -182,6 +182,9 @@ export default function LogMeasurementScreen() {
                 key={u}
                 style={[styles.unitBtn, unit === u && styles.unitBtnActive]}
                 onPress={() => setUnit(u)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: unit === u }}
+                accessibilityLabel={`Weight in ${u}`}
               >
                 <Text style={[styles.unitText, unit === u && styles.unitTextActive]}>{u}</Text>
               </Pressable>
@@ -206,6 +209,9 @@ export default function LogMeasurementScreen() {
                 key={u}
                 style={[styles.unitBtn, heightUnit === u && styles.unitBtnActive]}
                 onPress={() => setHeightUnit(u)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: heightUnit === u }}
+                accessibilityLabel={`Height in ${u}`}
               >
                 <Text style={[styles.unitText, heightUnit === u && styles.unitTextActive]}>{u}</Text>
               </Pressable>
