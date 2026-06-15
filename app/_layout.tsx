@@ -6,6 +6,7 @@ import * as Notifications from 'expo-notifications'
 import { colors } from '../lib/theme'
 import { useAppFonts, FONT_FAMILY } from '../lib/fonts'
 import Toast from '../components/Toast'
+import KeyboardDoneBar from '../components/KeyboardDoneBar'
 import BootSplash from '../components/BootSplash'
 import SubscriptionProvider from '../components/SubscriptionProvider'
 import PremiumGate from '../components/PremiumGate'
@@ -221,6 +222,7 @@ export default function RootLayout() {
         </Stack>
       </PremiumGate>
       <Toast />
+      <KeyboardDoneBar />
     </SubscriptionProvider>
   )
 }
