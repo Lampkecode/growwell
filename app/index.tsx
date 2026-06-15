@@ -45,6 +45,15 @@ function greeting(): string {
   return 'Good evening'
 }
 
+// Send each attention item straight to the screen that resolves it, rather than
+// the generic child hub — "no food logged" → log food, "time to weigh in" → log
+// a measurement. Alert ids are prefixed by type in buildAlerts.
+function alertDestination(a: OverviewAlert): string {
+  if (a.id.startsWith('log-')) return `/log-food/${a.childId}`
+  if (a.id.startsWith('weigh-')) return `/log-measurement/${a.childId}`
+  return `/nutrition/${a.childId}`
+}
+
 // Map each child's weight-for-age percentile to a normalized node, ordered so
 // the signature line rises left→right (the "growing well" gesture). Percentile
 // 0–100 maps into a 0.12–0.88 band so dots never sit flush to the hero edges.
@@ -228,7 +237,7 @@ export default function HomeScreen() {
                   <Pressable
                     key={a.id}
                     style={styles.attnRow}
-                    onPress={() => router.push(`/nutrition/${a.childId}`)}
+                    onPress={() => router.push(alertDestination(a))}
                     accessibilityRole="button"
                     accessibilityLabel={a.message}
                   >
