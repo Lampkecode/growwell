@@ -109,3 +109,18 @@ export async function syncReminders(r: ReminderSettings): Promise<boolean> {
   }
   return true
 }
+
+// Fires a one-off notification a couple of seconds from now so a parent can
+// confirm reminders actually reach their device. Returns false if denied.
+export async function sendTestReminder(): Promise<boolean> {
+  const { status } = await Notifications.requestPermissionsAsync()
+  if (status !== 'granted') return false
+  await Notifications.scheduleNotificationAsync({
+    content: { title: 'GrowWell', body: 'Test reminder — notifications are working ✅' },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: 2,
+    } as Notifications.NotificationTriggerInput,
+  })
+  return true
+}

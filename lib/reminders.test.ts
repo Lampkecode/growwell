@@ -1,8 +1,12 @@
 jest.mock('expo-notifications', () => ({
-  SchedulableTriggerInputTypes: { DAILY: 'daily', MONTHLY: 'monthly' },
+  SchedulableTriggerInputTypes: { DAILY: 'daily', MONTHLY: 'monthly', TIME_INTERVAL: 'timeInterval' },
+  requestPermissionsAsync: jest.fn(),
+  scheduleNotificationAsync: jest.fn(),
+  cancelAllScheduledNotificationsAsync: jest.fn(),
 }))
 
-import { buildReminderRequests } from './reminders'
+import * as Notifications from 'expo-notifications'
+import { buildReminderRequests, sendTestReminder } from './reminders'
 import { ReminderSettings } from './settings'
 
 const off: ReminderSettings = {
@@ -51,5 +55,21 @@ describe('buildReminderRequests', () => {
     expect(specs[0].trigger).toEqual({ kind: 'daily', hour: 7, minute: 30 })
     expect(specs[1].trigger).toEqual({ kind: 'daily', hour: 12, minute: 15 })
     expect(specs[2].trigger).toEqual({ kind: 'daily', hour: 18, minute: 0 })
+  })
+})
+
+describe('sendTestReminder', () => {
+  beforeEach(() => jest.clearAllMocks())
+
+  it('schedules a one-off notification when permission is granted', async () => {
+    ;(Notifications.requestPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'granted' })
+    expect(await sendTestReminder()).toBe(true)
+    expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns false and schedules nothing when permission is denied', async () => {
+    ;(Notifications.requestPermissionsAsync as jest.Mock).mockResolvedValue({ status: 'denied' })
+    expect(await sendTestReminder()).toBe(false)
+    expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled()
   })
 })

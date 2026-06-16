@@ -22,7 +22,7 @@ import {
   SortBy,
   ReminderSettings,
 } from '../lib/settings'
-import { syncReminders } from '../lib/reminders'
+import { syncReminders, sendTestReminder } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
 import { exportData, importData } from '../lib/backup'
@@ -141,6 +141,16 @@ export default function SettingsScreen() {
   // Ref guard so a quick double-tap can't seed two sets of example children
   // before we navigate away.
   const seedingRef = useRef(false)
+  async function handleTestReminder() {
+    const ok = await sendTestReminder()
+    Alert.alert(
+      ok ? 'Test reminder sent' : 'Notifications are off',
+      ok
+        ? 'You should get a notification in a moment.'
+        : 'Allow notifications for GrowWell to test reminders.'
+    )
+  }
+
   async function handleAddExamples() {
     if (seedingRef.current) return
     seedingRef.current = true
@@ -401,6 +411,16 @@ export default function SettingsScreen() {
             <Text style={styles.doneBtnText}>Done</Text>
           </Pressable>
         )}
+
+        <Pressable
+          style={styles.testBtn}
+          onPress={handleTestReminder}
+          accessibilityRole="button"
+          accessibilityLabel="Send a test reminder now"
+        >
+          <Ionicons name="send-outline" size={16} color={colors.primary} />
+          <Text style={styles.testBtnText}>Send a test reminder</Text>
+        </Pressable>
       </View>
 
       <View style={styles.card}>
@@ -628,4 +648,16 @@ const styles = StyleSheet.create({
   },
   dangerText: { fontSize: 15, fontWeight: '700', color: colors.danger },
   version: { textAlign: 'center', color: colors.textFaint, fontSize: 13, marginTop: 24 },
+  testBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 14,
+    paddingVertical: 12,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  testBtnText: { fontSize: 14, fontWeight: '700', color: colors.primary },
 })
