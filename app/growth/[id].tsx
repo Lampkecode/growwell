@@ -14,6 +14,8 @@ import { Ionicons } from '@expo/vector-icons'
 import { getChildById, removeMeasurement } from '../../lib/storage'
 import { Child } from '../../types'
 import { bmi, formatWeight } from '../../lib/utils'
+import { ageInMonths } from '../../lib/nutrition'
+import { bmiForAgePercentile, classifyBmiPercentile, ordinal } from '../../lib/growthStandards'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
 import ChildNavBar from '../../components/ChildNavBar'
@@ -154,6 +156,23 @@ export default function GrowthScreen() {
               </Text>
             )}
           </View>
+          {metric === 'bmi' &&
+            child.height_cm != null &&
+            (() => {
+              const bmiPct = bmiForAgePercentile(
+                ageInMonths(child.birth_date),
+                child.sex,
+                bmi(child.weight_kg, child.height_cm)
+              )
+              if (bmiPct == null) return null
+              return (
+                <View style={styles.bmiBadge}>
+                  <Text style={styles.bmiBadgeText}>
+                    {classifyBmiPercentile(bmiPct)} · {ordinal(bmiPct)} percentile
+                  </Text>
+                </View>
+              )
+            })()}
           <GrowthLineChart
             points={series}
             unitLabel={unitLabel}
@@ -293,6 +312,16 @@ const styles = StyleSheet.create({
   noMargin: { marginBottom: 0 },
   chartHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 10 },
   latestVal: { fontSize: 18, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  bmiBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.infoSoft,
+    borderRadius: radius.pill,
+    paddingVertical: 5,
+    paddingHorizontal: 11,
+    marginBottom: 10,
+    marginTop: -2,
+  },
+  bmiBadgeText: { fontSize: 12, fontWeight: '700', color: colors.info },
   emptyCard: {
     backgroundColor: colors.primarySofter,
     borderRadius: 16,
