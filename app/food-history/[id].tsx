@@ -77,6 +77,9 @@ export default function FoodHistoryScreen() {
   const yesterdayStr = yesterday()
   const dayLabel = (date: string) =>
     date === todayStr ? 'Today' : date === yesterdayStr ? 'Yesterday' : formatDate(date)
+  const avgCals = days.length
+    ? Math.round(days.reduce((s, d) => s + d.calories, 0) / days.length)
+    : 0
 
   return (
     <ScrollView
@@ -88,6 +91,23 @@ export default function FoodHistoryScreen() {
           <Text style={styles.empty}>
             No food logged yet. Days you log food will show up here so you can look back.
           </Text>
+        </View>
+      )}
+
+      {days.length > 0 && (
+        <View style={styles.summaryCard}>
+          <View style={styles.summaryIcon}>
+            <Ionicons name="stats-chart" size={18} color={colors.accent} />
+          </View>
+          <View style={styles.summaryText}>
+            <Text style={styles.summaryStat}>
+              {days.length} day{days.length !== 1 ? 's' : ''} logged
+            </Text>
+            <Text style={styles.summarySub}>
+              Avg {avgCals.toLocaleString()} kcal/day
+              {calorieTarget != null ? ` · target ${calorieTarget.toLocaleString()}` : ''}
+            </Text>
+          </View>
         </View>
       )}
 
@@ -180,6 +200,27 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   cardToday: { borderLeftWidth: 3, borderLeftColor: colors.pop },
+  summaryCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    ...shadow,
+  },
+  summaryIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.md,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  summaryText: { flex: 1 },
+  summaryStat: { fontSize: 16, fontWeight: '800', color: colors.text },
+  summarySub: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
   dayHead: {
     flexDirection: 'row',
     alignItems: 'center',
