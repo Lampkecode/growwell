@@ -34,7 +34,11 @@ export default function Paywall() {
   const [code, setCode] = useState('')
   const [codeError, setCodeError] = useState<string | null>(null)
 
-  const priceLabel = product?.displayPrice ?? '$4.99 / month'
+  // displayPrice is the localized amount only (e.g. "$4.99"); pair it with the
+  // billing period so the renewal terms are always shown — Apple 3.1.2 requires
+  // the price AND duration, and the period would otherwise vanish once the live
+  // product loads. The SKU (growwell_premium_monthly) is monthly.
+  const priceLabel = `${product?.displayPrice ?? '$4.99'} / month`
 
   async function applyCode() {
     setCodeError(null)

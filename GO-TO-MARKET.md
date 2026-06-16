@@ -9,7 +9,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 - [~] **1. Run on a physical iPhone.** Eyeball every screen on glass: contrast, spacing, tap targets, keyboard, scroll perf. Surfaces half the items below. *(User action — Expo Go.)*
 - [ ] **2. Test IAP end-to-end in sandbox.** Buy, trial, restore, cancel, re-subscribe, lapse. Needs a dev/TestFlight build (not Expo Go).
 - [ ] **3. App Store Connect setup.** Bundle ID, subscription product + pricing, Paid Apps Agreement active, tax/banking.
-- [ ] **4. Restore Purchases button + paywall disclosures.** Price, duration, auto-renew terms, Privacy + Terms links (Apple 3.1.2).
+- [x] **4. Restore Purchases button + paywall disclosures.** Restore button, auto-renew disclosure, Terms + Privacy links, trial + price all already present. Fixed a 3.1.2 bug: the billing period vanished once the live product loaded (`displayPrice` is amount-only) — now always shows "<price> / month". *Still depends on: #6 (host the drafted legal pages + swap the placeholder URLs in `lib/legal.ts`) and #3 (App Store Connect product + 7-day trial config matching the paywall copy).*
 - [ ] **5. Privacy nutrition label = "No data collected"** + age-rating questionnaire.
 - [ ] **6. Privacy Policy + Terms at public URLs.**
 - [x] **7. Medical disclaimer at point of use** — targets panel + About already had one; added an inline "screening estimate, not a diagnosis" caveat under the BMI classification badge (most sensitive output), and a consult-a-paediatrician line to the Compare footer. Growth has its own footer note.
