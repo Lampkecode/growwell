@@ -153,6 +153,7 @@ export default function GrowthScreen() {
         </View>
       ) : (
         <View style={styles.emptyCard}>
+          {trendNote && <Text style={styles.emptyInterpretation}>{trendNote}</Text>}
           <Text style={styles.emptyText}>
             Log another measurement on a later date to see {child.name}'s growth
             trend here.
@@ -227,6 +228,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   emptyText: { fontSize: 14, color: colors.text, lineHeight: 20 },
+  emptyInterpretation: { fontSize: 14, color: colors.text, fontWeight: '600', lineHeight: 20, marginBottom: 8 },
   trend: { fontSize: 13, color: colors.textMuted, marginTop: 8 },
   interpretation: {
     fontSize: 14,
