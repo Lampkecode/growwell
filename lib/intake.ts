@@ -61,6 +61,11 @@ export async function removeIntakeEntry(childId: string, foodId: string): Promis
   await save(childId, entries.filter((e) => e.foodId !== foodId))
 }
 
+// Clears everything logged for the child today.
+export async function clearIntake(childId: string): Promise<void> {
+  await save(childId, [])
+}
+
 // Copies yesterday's logged foods into today, merging with anything already
 // logged. Returns how many of yesterday's foods were brought over. A one-tap
 // shortcut for the common case of a child eating the same things each day.

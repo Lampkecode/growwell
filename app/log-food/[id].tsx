@@ -17,6 +17,7 @@ import {
   addIntakeEntry,
   removeIntakeEntry,
   copyYesterdayIntake,
+  clearIntake,
   yesterday,
   IntakeEntry,
 } from '../../lib/intake'
@@ -48,6 +49,7 @@ export default function LogFoodScreen() {
   const [recent, setRecent] = useState<string[]>([])
   const [yesterdayCount, setYesterdayCount] = useState(0)
   const [calorieTarget, setCalorieTarget] = useState<number | null>(null)
+  const [proteinTarget, setProteinTarget] = useState<number | null>(null)
   const [customFoods, setCustomFoods] = useState<FoodNutrition[]>([])
   const [query, setQuery] = useState('')
   // Inline "add a custom food" form.
@@ -71,6 +73,7 @@ export default function LogFoodScreen() {
     if (child) {
       const needs = getNutritionNeeds(child.birth_date, child.weight_kg, child.sex, child.activity_level)
       setCalorieTarget(needs.calories)
+      setProteinTarget(needs.protein)
     }
   }, [id])
   useFocusEffect(
@@ -100,9 +103,10 @@ export default function LogFoodScreen() {
     [filtered]
   )
 
-  // Running calorie total for the day's log, so progress is visible without
-  // leaving this screen.
-  const loggedCalories = useMemo(() => sumIntake(entries, allFoods).calories, [entries, allFoods])
+  // Running totals for the day's log, so progress is visible without leaving
+  // this screen.
+  const loggedTotals = useMemo(() => sumIntake(entries, allFoods), [entries, allFoods])
+  const loggedCalories = loggedTotals.calories
 
   // Recent foods the parent hasn't already logged today — the quick-add list.
   const loggedIds = useMemo(() => new Set(entries.map((e) => e.foodId)), [entries])
@@ -153,6 +157,20 @@ export default function LogFoodScreen() {
     showToast(`Added ${name}`)
   }
 
+  function confirmClearToday() {
+    Alert.alert("Clear today's log", 'Remove everything logged today?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Clear',
+        style: 'destructive',
+        onPress: async () => {
+          await clearIntake(id)
+          await load()
+        },
+      },
+    ])
+  }
+
   function confirmRemoveCustom(food: FoodNutrition) {
     Alert.alert('Remove food', `Remove "${food.name}" from your custom foods?`, [
       { text: 'Cancel', style: 'cancel' },
@@ -187,11 +205,18 @@ export default function LogFoodScreen() {
             <View style={[styles.track, over && styles.trackOver]}>
               <View style={[styles.fill, { width: `${pct}%` }, over && styles.fillOver]} />
             </View>
-            <Text style={[styles.summaryRemaining, over && styles.summaryOver]}>
-              {over
-                ? `${(loggedCalories - calorieTarget).toLocaleString()} kcal over target`
-                : `${(calorieTarget - loggedCalories).toLocaleString()} kcal to go`}
-            </Text>
+            <View style={styles.summaryFooter}>
+              <Text style={[styles.summaryRemaining, over && styles.summaryOver]}>
+                {over
+                  ? `${(loggedCalories - calorieTarget).toLocaleString()} kcal over target`
+                  : `${(calorieTarget - loggedCalories).toLocaleString()} kcal to go`}
+              </Text>
+              {proteinTarget != null && (
+                <Text style={styles.summaryProtein}>
+                  {Math.round(loggedTotals.protein)} / {Math.round(proteinTarget)} g protein
+                </Text>
+              )}
+            </View>
           </View>
         )
       })()}
@@ -216,7 +241,17 @@ export default function LogFoodScreen() {
 
       {entries.length > 0 && (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Logged today</Text>
+          <View style={styles.loggedHead}>
+            <Text style={styles.cardTitle}>Logged today</Text>
+            <Pressable
+              onPress={confirmClearToday}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel="Clear today's log"
+            >
+              <Text style={styles.clearText}>Clear</Text>
+            </Pressable>
+          </View>
           {entries.map((e, i) => {
             const food = foodsById.get(e.foodId)
             if (!food) return null
@@ -461,7 +496,20 @@ const styles = StyleSheet.create({
   },
   summaryVal: { fontSize: 14, fontWeight: '700', color: colors.text },
   summaryOver: { color: colors.pop },
-  summaryRemaining: { fontSize: 12, color: colors.textMuted, marginTop: 6, fontWeight: '600' },
+  summaryFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  summaryRemaining: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
+  summaryProtein: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
+  loggedHead: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  clearText: { fontSize: 13, fontWeight: '700', color: colors.danger },
   track: {
     height: 8,
     borderRadius: 4,

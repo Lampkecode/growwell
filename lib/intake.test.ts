@@ -8,6 +8,7 @@ import {
   addIntakeEntry,
   removeIntakeEntry,
   copyYesterdayIntake,
+  clearIntake,
 } from './intake'
 
 beforeAll(() => {
@@ -41,6 +42,13 @@ describe('intake log', () => {
   it('removes a food entirely', async () => {
     await addIntakeEntry('c1', 'egg', 2)
     await removeIntakeEntry('c1', 'egg')
+    expect(await getIntake('c1')).toEqual([])
+  })
+
+  it('clears the whole day', async () => {
+    await addIntakeEntry('c1', 'egg', 2)
+    await addIntakeEntry('c1', 'banana', 1)
+    await clearIntake('c1')
     expect(await getIntake('c1')).toEqual([])
   })
 
