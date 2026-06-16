@@ -286,7 +286,7 @@ export default function LogFoodScreen() {
                 <View style={styles.loggedInfo}>
                   <Text style={styles.foodName}>{food.name}</Text>
                   <Text style={styles.foodServing}>
-                    {e.servings} × {food.serving}
+                    {e.servings} × {food.serving} · {Math.round(e.servings * food.calories)} kcal
                   </Text>
                 </View>
                 <View style={styles.stepper}>
