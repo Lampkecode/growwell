@@ -44,7 +44,7 @@ import { getCalorieProjection } from '../../lib/calorieProjection'
 import { getRecommendedMeals, MealReco } from '../../lib/mealRecommend'
 import { FOODS } from '../../data/foodNutrition'
 import { LinearGradient } from 'expo-linear-gradient'
-import { avatarColors, colors, radius, shadow, space } from '../../lib/theme'
+import { avatarColors, colors, fabShadow, radius, shadow, space } from '../../lib/theme'
 
 // Whole months between a birth date and an arbitrary measurement date.
 function monthsAtDate(birth: string, dateStr: string): number {
@@ -298,22 +298,46 @@ export default function NutritionScreen() {
       {/* Today */}
       <View style={styles.todayCard}>
         <View style={styles.todayHead}>
-          <View>
-            <TickLabel>Today</TickLabel>
-            <Text style={styles.todayKcal}>{formatCalorieRange(needs.calories)} kcal</Text>
-            <Text style={styles.todayKcalSub}>estimated daily target</Text>
-          </View>
+          <TickLabel>Today</TickLabel>
           {FOODS.length > 0 && (
-            <Pressable style={styles.logBtn} onPress={() => router.push(`/log-food/${id}`)}>
+            <Pressable style={styles.logPill} onPress={() => router.push(`/log-food/${id}`)}>
               <Ionicons name="add" size={18} color="#FFFFFF" />
-              <Text style={styles.logBtnText}>Log food</Text>
+              <Text style={styles.logPillText}>Log food</Text>
             </Pressable>
           )}
         </View>
+        {(() => {
+          const calRow = progress.find((r) => r.label === 'Calories')
+          const loggedCal = calRow?.total ?? 0
+          const targetCal = calRow?.target ?? needs.calories
+          const over = loggedCal > targetCal
+          const pct = targetCal ? Math.min(100, Math.round((loggedCal / targetCal) * 100)) : 0
+          return (
+            <>
+              <View style={styles.kcalRow}>
+                <Display
+                  variant="l"
+                  weight="black"
+                  tabular
+                  color={over ? colors.pop : colors.primary}
+                  style={styles.kcalNum}
+                >
+                  {Math.round(loggedCal).toLocaleString()}
+                </Display>
+                <Text style={styles.kcalTarget}>
+                  / {Math.round(targetCal).toLocaleString()} kcal
+                </Text>
+              </View>
+              <View style={[styles.kcalTrack, over && styles.kcalTrackOver]}>
+                <View style={[styles.kcalFill, { width: `${pct}%` }, over && styles.kcalFillOver]} />
+              </View>
+            </>
+          )
+        })()}
         {FOODS.length > 0 &&
           (progress.length > 0 ? (
             <>
-              <NutrientProgress rows={progress} />
+              <NutrientProgress rows={progress.filter((r) => r.label !== 'Calories')} />
               {(() => {
                 const kcal = progress.find((r) => r.label === 'Calories')?.total ?? 0
                 const proj = getCalorieProjection(kcal, needs.calories, new Date().getHours())
@@ -534,21 +558,42 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 10,
   },
-  todayKcal: { fontSize: 24, fontWeight: '800', color: colors.primary, marginTop: 2 },
-  todayKcalSub: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
-  logBtn: {
+  logPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: colors.primary,
-    borderRadius: 12,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
     paddingVertical: 9,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
+    ...fabShadow,
   },
-  logBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
-  todayEmpty: { fontSize: 14, color: colors.textMuted, lineHeight: 20 },
+  logPillText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  kcalRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  kcalNum: { fontSize: 40, lineHeight: 44 },
+  kcalTarget: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
+  kcalTrack: {
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySoft,
+    marginTop: 10,
+    marginBottom: 4,
+  },
+  kcalTrackOver: { backgroundColor: colors.popSoft },
+  kcalFill: {
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent,
+    shadowColor: colors.accent,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  kcalFillOver: { backgroundColor: colors.pop, shadowColor: colors.pop },
+  todayEmpty: { fontSize: 14, color: colors.textMuted, lineHeight: 20, marginTop: 12 },
   growthCard: {
     backgroundColor: colors.surface,
     borderRadius: 16,
