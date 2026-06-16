@@ -264,6 +264,9 @@ export default function SettingsScreen() {
 
       <View style={styles.card}>
         <View style={styles.toggleRow}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="notifications-outline" size={18} color={colors.primary} />
+          </View>
           <View style={styles.toggleLabelWrap}>
             <Text style={styles.cardTitle}>Home reminders</Text>
             <Text style={styles.toggleHint}>
@@ -333,7 +336,7 @@ export default function SettingsScreen() {
           <Switch
             value={reminders.mealtime}
             onValueChange={(v) => applyReminders({ ...reminders, mealtime: v })}
-            trackColor={{ true: colors.primary }}
+            trackColor={{ true: colors.accent }}
           />
         </View>
 
