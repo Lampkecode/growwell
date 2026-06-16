@@ -77,7 +77,12 @@ export default function MealPlanScreen() {
       ))}
 
       <View style={styles.portions}>
-        <Text style={styles.portionsTitle}>🍽️ Portion guide</Text>
+        <View style={styles.portionsHead}>
+          <View style={[styles.mealChip, { backgroundColor: colors.primarySoft }]}>
+            <Text style={styles.emoji}>🍽️</Text>
+          </View>
+          <Text style={styles.portionsTitle}>Portion guide</Text>
+        </View>
         <Text style={styles.portionsText}>{plan.portions}</Text>
       </View>
 
@@ -140,7 +145,8 @@ const styles = StyleSheet.create({
     marginTop: 2,
     marginBottom: 14,
   },
-  portionsTitle: { fontSize: 15, fontWeight: '700', color: colors.primary, marginBottom: 6 },
+  portionsHead: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 },
+  portionsTitle: { fontSize: 15, fontWeight: '700', color: colors.primary },
   portionsText: { fontSize: 14, color: colors.text, lineHeight: 21 },
   disclaimer: {
     fontSize: 12,
