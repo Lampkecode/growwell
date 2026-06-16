@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
-import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg'
+import Svg, { Circle, Defs, Line, LinearGradient, Path, Polyline, Stop, Text as SvgText } from 'react-native-svg'
 import { SeriesPoint } from '../lib/growthSeries'
 import { ReferenceBand } from '../lib/growthReference'
 import { colors } from '../lib/theme'
@@ -106,6 +106,16 @@ export default function GrowthLineChart({
 
   const coords = points.map((p, i) => ({ px: x(p, i), py: y(p.value) }))
   const polyPoints = coords.map((c) => `${c.px},${c.py}`).join(' ')
+  // Soft gradient fill under the child's own line (a "now playing" depth cue,
+  // matching the home hero). Drawn faint so the reference bands still read.
+  const baseY = PAD.top + plotH
+  const areaD =
+    `M ${coords[0].px},${coords[0].py} ` +
+    coords
+      .slice(1)
+      .map((c) => `L ${c.px},${c.py} `)
+      .join('') +
+    `L ${coords[coords.length - 1].px},${baseY} L ${coords[0].px},${baseY} Z`
 
   // Three horizontal gridlines: min, mid, max of the (unpadded) value range.
   const gridValues = [max, (max + min) / 2, min]
@@ -131,6 +141,13 @@ export default function GrowthLineChart({
   return (
     <View style={{ width }} accessible accessibilityLabel={a11yLabel}>
       <Svg width={width} height={HEIGHT}>
+        <Defs>
+          <LinearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={color} stopOpacity={0.18} />
+            <Stop offset="1" stopColor={color} stopOpacity={0} />
+          </LinearGradient>
+        </Defs>
+
         {gridValues.map((gv, i) => {
           const gy = y(gv)
           return (
@@ -145,6 +162,9 @@ export default function GrowthLineChart({
             />
           )
         })}
+
+        {/* Gradient area under the child's line (behind the bands + line). */}
+        <Path d={areaD} fill="url(#chartArea)" />
 
         {/* CDC percentile reference curves, behind the child's own line. */}
         {bands.map((band) => {
