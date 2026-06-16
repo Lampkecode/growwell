@@ -224,12 +224,25 @@ export default function LogFoodScreen() {
                   ? `${(loggedCalories - calorieTarget).toLocaleString()} kcal over target`
                   : `${(calorieTarget - loggedCalories).toLocaleString()} kcal to go`}
               </Text>
-              {proteinTarget != null && (
-                <Text style={styles.summaryProtein}>
-                  {Math.round(loggedTotals.protein)} / {Math.round(proteinTarget)} g protein
-                </Text>
-              )}
             </View>
+            {proteinTarget != null && (
+              <View style={styles.proteinRow}>
+                <Text style={styles.proteinLabel}>Protein</Text>
+                <View style={styles.proteinTrack}>
+                  <View
+                    style={[
+                      styles.proteinFill,
+                      {
+                        width: `${Math.min(100, Math.round((loggedTotals.protein / proteinTarget) * 100))}%`,
+                      },
+                    ]}
+                  />
+                </View>
+                <Text style={styles.proteinVal}>
+                  {Math.round(loggedTotals.protein)}/{Math.round(proteinTarget)}g
+                </Text>
+              </View>
+            )}
             {(() => {
               const proj = getCalorieProjection(loggedCalories, calorieTarget, new Date().getHours())
               if (!proj || loggedCalories === 0) return null
@@ -609,6 +622,16 @@ const styles = StyleSheet.create({
   },
   summaryRemaining: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
   summaryProtein: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
+  proteinRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
+  proteinLabel: { fontSize: 12, fontWeight: '700', color: colors.textMuted, width: 50 },
+  proteinTrack: {
+    flex: 1,
+    height: 6,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySoft,
+  },
+  proteinFill: { height: 6, borderRadius: radius.pill, backgroundColor: colors.accent },
+  proteinVal: { fontSize: 12, fontWeight: '600', color: colors.textMuted, fontVariant: ['tabular-nums'] },
   paceBadge: {
     flexDirection: 'row',
     alignItems: 'center',
