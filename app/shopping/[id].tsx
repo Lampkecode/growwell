@@ -257,7 +257,9 @@ export default function ShoppingScreen() {
 
       {/* Generate from recommendations banner */}
       <Pressable style={styles.recoBanner} onPress={handleAddFromRecos}>
-        <Ionicons name="sparkles-outline" size={18} color={colors.primary} />
+        <View style={styles.recoIcon}>
+          <Ionicons name="sparkles" size={16} color={colors.accent} />
+        </View>
         <Text style={styles.recoBannerText}>
           Add ingredients from today's meal suggestions
           {recos.length > 0 ? ` (${recos.length} meals)` : ''}
@@ -476,6 +478,14 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
+  recoIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: radius.sm,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   recoBannerText: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.primary },
   list: { padding: 16, paddingBottom: 24 },
   categoryHeader: {
@@ -529,11 +539,11 @@ const styles = StyleSheet.create({
   },
   itemRowChecked: { opacity: 0.6 },
   checkbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 6,
+    width: 24,
+    height: 24,
+    borderRadius: radius.pill,
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',
   },
