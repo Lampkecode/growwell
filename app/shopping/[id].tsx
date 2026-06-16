@@ -238,6 +238,7 @@ export default function ShoppingScreen() {
           <View style={styles.progressWrap}>
             <Text style={styles.progressText}>
               {checkedCount} of {totalCount} collected
+              {checkedCount === totalCount ? ' · all done 🎉' : ` · ${progressPct}%`}
             </Text>
             <View style={styles.progressTrack}>
               <View style={[styles.progressFill, { width: `${progressPct}%` }]} />
