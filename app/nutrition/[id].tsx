@@ -53,30 +53,35 @@ function monthsAtDate(birth: string, dateStr: string): number {
   return Math.max(0, (d.getFullYear() - b.getFullYear()) * 12 + (d.getMonth() - b.getMonth()))
 }
 
-// The child's own weight-for-age trajectory as normalized curve nodes. Falls
-// back to a gentle ambient rise ending at the current percentile when there
-// isn't enough measurement history to plot a real line.
-function trajectoryNodes(child: Child, currentPct: number | null): CurveNode[] {
-  const band = (p: number) => 0.15 + (Math.min(99, Math.max(1, p)) / 100) * 0.7
+// Percentile → vertical band (0.15–0.85, so the 50th sits dead-centre at 0.50).
+const heroBand = (p: number) => 0.15 + (Math.min(99, Math.max(1, p)) / 100) * 0.7
+
+// The child's own weight-for-age trajectory as normalized curve nodes. With ≥2
+// plottable measurements it's a real connected series; otherwise it's a single
+// honest dot at the current percentile (no invented rise) — read against the
+// dashed 50th-percentile reference drawn in the hero.
+function trajectoryNodes(
+  child: Child,
+  currentPct: number | null
+): { nodes: CurveNode[]; connect: boolean } {
   const history = [...child.measurements]
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((m) => weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg))
     .filter((p): p is number => p != null)
 
   if (history.length >= 2) {
-    return history.map((p, i) => ({
-      x: i / (history.length - 1),
-      y: band(p),
-      emphasis: i === history.length - 1,
-    }))
+    return {
+      connect: true,
+      nodes: history.map((p, i) => ({
+        x: i / (history.length - 1),
+        y: heroBand(p),
+        emphasis: i === history.length - 1,
+      })),
+    }
   }
-  if (currentPct == null) return []
-  // Not enough history: a soft three-point rise toward the current value.
-  return [
-    { x: 0, y: band(Math.max(1, currentPct - 12)) },
-    { x: 0.5, y: band(Math.max(1, currentPct - 5)) },
-    { x: 1, y: band(currentPct), emphasis: true },
-  ]
+  if (currentPct == null) return { nodes: [], connect: false }
+  // Not enough history for a line — just mark where they stand today.
+  return { nodes: [{ x: 0.5, y: heroBand(currentPct), emphasis: true }], connect: false }
 }
 
 type IconName = React.ComponentProps<typeof Ionicons>['name']
@@ -239,13 +244,19 @@ export default function NutritionScreen() {
 
         {wPct != null && (
           <View style={styles.heroCurve} onLayout={(e) => setHeroWidth(e.nativeEvent.layout.width)}>
-            {heroWidth > 0 && (
-              <GrowthCurveHero
-                nodes={trajectoryNodes(child, wPct)}
-                onLayoutWidth={heroWidth}
-                height={116}
-              />
-            )}
+            {heroWidth > 0 && (() => {
+              const traj = trajectoryNodes(child, wPct)
+              return (
+                <GrowthCurveHero
+                  nodes={traj.nodes}
+                  connect={traj.connect}
+                  referenceY={heroBand(50)}
+                  referenceLabel="50th"
+                  onLayoutWidth={heroWidth}
+                  height={116}
+                />
+              )
+            })()}
           </View>
         )}
 
