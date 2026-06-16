@@ -11,7 +11,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 - [ ] **3. App Store Connect setup.** Bundle ID, subscription product + pricing, Paid Apps Agreement active, tax/banking.
 - [x] **4. Restore Purchases button + paywall disclosures.** Restore button, auto-renew disclosure, Terms + Privacy links, trial + price all already present. Fixed a 3.1.2 bug: the billing period vanished once the live product loaded (`displayPrice` is amount-only) — now always shows "<price> / month". *Still depends on: #6 (host the drafted legal pages + swap the placeholder URLs in `lib/legal.ts`) and #3 (App Store Connect product + 7-day trial config matching the paywall copy).*
 - [ ] **5. Privacy nutrition label = "No data collected"** + age-rating questionnaire.
-- [ ] **6. Privacy Policy + Terms at public URLs.**
+- [~] **6. Privacy Policy + Terms at public URLs.** Drafts audited as accurate (`docs/PRIVACY_POLICY.md`, `docs/TERMS.md`) and `[CONTACT EMAIL]` filled with support@growwell.app. *Left for you: fill DATE / DEVELOPER LEGAL NAME / JURISDICTION, host both at public URLs, swap the placeholders in `lib/legal.ts`.*
 - [x] **7. Medical disclaimer at point of use** — targets panel + About already had one; added an inline "screening estimate, not a diagnosis" caveat under the BMI classification badge (most sensitive output), and a consult-a-paediatrician line to the Compare footer. Growth has its own footer note.
 
 ## Tier 2 — quality (ship-blocking in practice)
