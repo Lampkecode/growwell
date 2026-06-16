@@ -373,36 +373,44 @@ export default function NutritionScreen() {
           subtitle={`${recos.length} idea${recos.length !== 1 ? 's' : ''} based on today's intake`}
           defaultOpen
         >
-          {recos.map((reco) => (
-            <View key={reco.template.id} style={styles.recoCard}>
-              <View style={styles.recoHeader}>
-                <Text style={styles.recoName}>{reco.template.name}</Text>
-                <View style={[styles.recoTimePill, { backgroundColor: colors.primarySoft }]}>
-                  <Text style={styles.recoTimeText}>
-                    {reco.template.time.charAt(0).toUpperCase() + reco.template.time.slice(1)}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.recoShelf}
+          >
+            {recos.map((reco) => (
+              <View key={reco.template.id} style={styles.recoCard}>
+                <View style={styles.recoHeader}>
+                  <Text style={styles.recoName} numberOfLines={1}>
+                    {reco.template.name}
                   </Text>
+                  <View style={[styles.recoTimePill, { backgroundColor: colors.primarySoft }]}>
+                    <Text style={styles.recoTimeText}>
+                      {reco.template.time.charAt(0).toUpperCase() + reco.template.time.slice(1)}
+                    </Text>
+                  </View>
                 </View>
+                <Text style={styles.recoIngredients} numberOfLines={2}>
+                  {reco.template.items
+                    .map((it) => FOOD_NAME.get(it.foodId))
+                    .filter(Boolean)
+                    .join(' · ')}
+                </Text>
+                <Text style={styles.recoMacros}>
+                  ~{reco.calories} kcal · {reco.protein}g protein
+                </Text>
+                <Pressable
+                  style={styles.recoLogBtn}
+                  onPress={() => handleLogMeal(reco)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Log ${reco.template.name}`}
+                >
+                  <Ionicons name="add-circle-outline" size={16} color={colors.primary} />
+                  <Text style={styles.recoLogBtnText}>Log this meal</Text>
+                </Pressable>
               </View>
-              <Text style={styles.recoIngredients} numberOfLines={2}>
-                {reco.template.items
-                  .map((it) => FOOD_NAME.get(it.foodId))
-                  .filter(Boolean)
-                  .join(' · ')}
-              </Text>
-              <Text style={styles.recoMacros}>
-                ~{reco.calories} kcal · {reco.protein}g protein
-              </Text>
-              <Pressable
-                style={styles.recoLogBtn}
-                onPress={() => handleLogMeal(reco)}
-                accessibilityRole="button"
-                accessibilityLabel={`Log ${reco.template.name}`}
-              >
-                <Ionicons name="add-circle-outline" size={16} color={colors.primary} />
-                <Text style={styles.recoLogBtnText}>Log this meal</Text>
-              </Pressable>
-            </View>
-          ))}
+            ))}
+          </ScrollView>
         </Collapsible>
       )}
 
@@ -560,11 +568,15 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   shareLinkText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
+  recoShelf: { paddingRight: 4 },
   recoCard: {
+    width: 250,
     backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
     borderRadius: 14,
     padding: 16,
-    marginBottom: 10,
+    marginRight: 12,
     ...shadow,
   },
   recoHeader: {
