@@ -36,6 +36,7 @@ import Display from '../../components/Display'
 import StatNumeral from '../../components/StatNumeral'
 import TickLabel from '../../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../../components/GrowthCurveHero'
+import ChildNavBar from '../../components/ChildNavBar'
 import { getIntake, addIntakeEntry } from '../../lib/intake'
 import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
@@ -98,20 +99,6 @@ const ACTIVITY_LABEL = {
 
 // Food id → display name, for spelling out what's in a suggested meal.
 const FOOD_NAME = new Map(FOODS.map((f) => [f.id, f.name]))
-
-function QuickAction({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
-  return (
-    <Pressable
-      style={styles.qaTile}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-    >
-      <Ionicons name={icon} size={22} color={colors.primary} />
-      <Text style={styles.qaLabel}>{label}</Text>
-    </Pressable>
-  )
-}
 
 function HeroPill({ label }: { label: string }) {
   return (
@@ -215,6 +202,7 @@ export default function NutritionScreen() {
   const av = avatarColors(child.name)
 
   return (
+    <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Growth-station hero — a "now playing" header glowing in the child's colour */}
       <LinearGradient
@@ -269,15 +257,6 @@ export default function NutritionScreen() {
           <HeroPill label={child.sex === 'male' ? 'Boy' : 'Girl'} />
         </View>
       </LinearGradient>
-
-      {/* Quick actions */}
-      <View style={styles.quickRow}>
-        <QuickAction icon="restaurant-outline" label="Log food" onPress={() => router.push(`/log-food/${id}`)} />
-        <QuickAction icon="fast-food-outline" label="Meals" onPress={() => router.push(`/meal-plan/${id}`)} />
-        <QuickAction icon="cart-outline" label="Shopping" onPress={() => router.push(`/shopping/${id}`)} />
-        <QuickAction icon="trending-up-outline" label="Growth" onPress={() => router.push(`/growth/${id}`)} />
-        <QuickAction icon="create-outline" label="Edit" onPress={() => router.push(`/edit-child/${id}`)} />
-      </View>
 
       {/* Today */}
       <View style={styles.todayCard}>
@@ -436,13 +415,16 @@ export default function NutritionScreen() {
         <Ionicons name="share-outline" size={16} color={colors.primary} />
         <Text style={styles.shareLinkText}>Share summary</Text>
       </Pressable>
-    </ScrollView>
+      </ScrollView>
+      <ChildNavBar childId={id} />
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: 20, paddingBottom: 40 },
+  content: { padding: 20, paddingBottom: 28 },
   center: {
     flex: 1,
     alignItems: 'center',
@@ -496,16 +478,6 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   heroPillText: { fontSize: 13, fontWeight: '700', color: colors.onInk },
-  quickRow: { flexDirection: 'row', gap: 10, marginBottom: 16 },
-  qaTile: {
-    flex: 1,
-    alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: 16,
-    paddingVertical: 12,
-    ...shadow,
-  },
-  qaLabel: { fontSize: 12, fontWeight: '600', color: colors.text, marginTop: 5 },
   todayCard: {
     backgroundColor: colors.surface,
     borderRadius: 16,
