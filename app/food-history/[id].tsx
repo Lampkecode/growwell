@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { FOODS, FoodNutrition } from '../../data/foodNutrition'
-import { getLoggedDates, getIntakeForDate, today, IntakeEntry } from '../../lib/intake'
+import { getLoggedDates, getIntakeForDate, today, yesterday, IntakeEntry } from '../../lib/intake'
 import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
@@ -74,6 +74,9 @@ export default function FoodHistoryScreen() {
     [customFoods]
   )
   const todayStr = today()
+  const yesterdayStr = yesterday()
+  const dayLabel = (date: string) =>
+    date === todayStr ? 'Today' : date === yesterdayStr ? 'Yesterday' : formatDate(date)
 
   return (
     <ScrollView
@@ -92,19 +95,17 @@ export default function FoodHistoryScreen() {
         const isOpen = expanded === day.date
         const over = calorieTarget != null && day.calories > calorieTarget
         return (
-          <View key={day.date} style={styles.card}>
+          <View key={day.date} style={[styles.card, day.date === todayStr && styles.cardToday]}>
             <Pressable
               style={styles.dayHead}
               onPress={() => setExpanded(isOpen ? null : day.date)}
               accessibilityRole="button"
-              accessibilityLabel={`${formatDate(day.date)}, ${day.calories} calories. Tap to ${
+              accessibilityLabel={`${dayLabel(day.date)}, ${day.calories} calories. Tap to ${
                 isOpen ? 'collapse' : 'expand'
               }.`}
             >
               <View style={styles.dayInfo}>
-                <Text style={styles.dayDate}>
-                  {day.date === todayStr ? 'Today' : formatDate(day.date)}
-                </Text>
+                <Text style={styles.dayDate}>{dayLabel(day.date)}</Text>
                 <Text style={styles.dayMeta}>
                   {day.entries.length} food{day.entries.length !== 1 ? 's' : ''}
                 </Text>
@@ -178,6 +179,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     ...shadow,
   },
+  cardToday: { borderLeftWidth: 3, borderLeftColor: colors.pop },
   dayHead: {
     flexDirection: 'row',
     alignItems: 'center',
