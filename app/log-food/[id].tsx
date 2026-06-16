@@ -34,7 +34,7 @@ import {
 import { FOOD_META, CATEGORY_ORDER, ShoppingCategory } from '../../lib/shopping'
 import { showToast } from '../../lib/toast'
 import ChildNavBar from '../../components/ChildNavBar'
-import { colors, shadow } from '../../lib/theme'
+import { colors, radius, shadow } from '../../lib/theme'
 
 const CATEGORY_ICON: Record<ShoppingCategory, string> = {
   Produce: '🥦',
@@ -568,14 +568,22 @@ const styles = StyleSheet.create({
   },
   clearText: { fontSize: 13, fontWeight: '700', color: colors.danger },
   track: {
-    height: 8,
-    borderRadius: 4,
+    height: 9,
+    borderRadius: radius.pill,
     backgroundColor: colors.primarySoft,
-    overflow: 'hidden',
   },
   trackOver: { backgroundColor: colors.popSoft },
-  fill: { height: 8, borderRadius: 4, backgroundColor: colors.accent },
-  fillOver: { backgroundColor: colors.pop },
+  fill: {
+    height: 9,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent,
+    shadowColor: colors.accent,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.55,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  fillOver: { backgroundColor: colors.pop, shadowColor: colors.pop },
   copyCard: {
     flexDirection: 'row',
     alignItems: 'center',
