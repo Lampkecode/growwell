@@ -9,6 +9,7 @@ import { ALLERGEN_OPTIONS } from '../data/allergens'
 import { ARTICLES, ARTICLE_TOPICS } from '../data/articles'
 import { FOOD_META, CATEGORY_ORDER } from './shopping'
 import { computeMealNutrition } from './mealRecommend'
+import { EXAMPLE_CHILDREN } from './sampleData'
 
 // Referential-integrity guards for the bundled content. These catch typos and
 // dangling references when meals, foods, or the shopping map are edited.
@@ -104,6 +105,58 @@ describe('learn articles', () => {
     for (const topic of ARTICLE_TOPICS) {
       expect(ARTICLES.some((a) => a.topic === topic)).toBe(true)
     }
+  })
+})
+
+describe('example children', () => {
+  it('reference only foods that exist in the food database', () => {
+    for (const spec of EXAMPLE_CHILDREN) {
+      for (const id of spec.foodPool) {
+        expect(foodIds.has(id)).toBe(true)
+      }
+    }
+  })
+
+  it('tag only known allergens', () => {
+    for (const spec of EXAMPLE_CHILDREN) {
+      for (const a of spec.allergens) {
+        expect(allergens.has(a)).toBe(true)
+      }
+    }
+  })
+
+  it('keep allergy-unsafe foods out of each pool', () => {
+    // A milk-allergic child shouldn't be seeded dairy, etc. (sanity guard).
+    const ALLERGEN_FOODS: Record<string, string[]> = {
+      milk: ['milk-whole', 'milk-2percent', 'yogurt-plain', 'greek-yogurt', 'cheddar', 'mozzarella', 'mac-cheese'],
+      fish: ['salmon', 'tuna'],
+      peanuts: ['peanut-butter'],
+      tree_nuts: ['almonds'],
+    }
+    for (const spec of EXAMPLE_CHILDREN) {
+      for (const a of spec.allergens) {
+        for (const banned of ALLERGEN_FOODS[a] ?? []) {
+          expect(spec.foodPool).not.toContain(banned)
+        }
+      }
+    }
+  })
+
+  it('have at least four foods in each pool', () => {
+    for (const spec of EXAMPLE_CHILDREN) {
+      expect(spec.foodPool.length).toBeGreaterThanOrEqual(4)
+    }
+  })
+
+  it('cover four distinct age bands and both sexes', () => {
+    const bandOf = (m: number) =>
+      MEAL_PLANS.find((p) => m >= p.minMonths && m <= p.maxMonths)?.minMonths ?? -1
+    const bands = EXAMPLE_CHILDREN.map((s) => bandOf(s.ageMonths))
+    expect(new Set(bands).size).toBe(EXAMPLE_CHILDREN.length)
+    expect(bands).not.toContain(-1)
+    const sexes = new Set(EXAMPLE_CHILDREN.map((s) => s.sex))
+    expect(sexes.has('male')).toBe(true)
+    expect(sexes.has('female')).toBe(true)
   })
 })
 

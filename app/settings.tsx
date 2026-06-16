@@ -24,7 +24,7 @@ import {
 } from '../lib/settings'
 import { syncReminders } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
-import { addTJTestChild, addMoreTestChildren } from '../lib/sampleData'
+import { addSampleChildren } from '../lib/sampleData'
 import { exportData, importData } from '../lib/backup'
 import { TERMS_URL, PRIVACY_URL } from '../lib/legal'
 import { useSubscription } from '../components/SubscriptionProvider'
@@ -138,13 +138,8 @@ export default function SettingsScreen() {
     await updateSettings({ sortBy: next })
   }
 
-  async function handleAddTJ() {
-    await addTJTestChild()
-    router.replace('/')
-  }
-
-  async function handleAddMoreTestKids() {
-    await addMoreTestChildren()
+  async function handleAddExamples() {
+    await addSampleChildren()
     router.replace('/')
   }
 
@@ -378,21 +373,12 @@ export default function SettingsScreen() {
         <Text style={styles.cardHint}>Save a backup file or restore from one.</Text>
         <Pressable
           style={styles.dataRow}
-          onPress={handleAddTJ}
+          onPress={handleAddExamples}
           accessibilityRole="button"
-          accessibilityLabel="Add TJ test child"
-        >
-          <Ionicons name="flask-outline" size={20} color={colors.primary} />
-          <Text style={styles.dataText}>Add TJ (test child)</Text>
-        </Pressable>
-        <Pressable
-          style={styles.dataRow}
-          onPress={handleAddMoreTestKids}
-          accessibilityRole="button"
-          accessibilityLabel="Add three more test children across different ages"
+          accessibilityLabel="Add example profiles across different ages"
         >
           <Ionicons name="people-outline" size={20} color={colors.primary} />
-          <Text style={styles.dataText}>Add 3 test kids (varied ages)</Text>
+          <Text style={styles.dataText}>Add example profiles</Text>
         </Pressable>
         <Pressable
           style={styles.dataRow}

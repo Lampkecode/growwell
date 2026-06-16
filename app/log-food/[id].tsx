@@ -222,6 +222,17 @@ export default function LogFoodScreen() {
         )
       })()}
 
+      <Pressable
+        style={styles.historyLink}
+        onPress={() => router.push(`/food-history/${id}`)}
+        accessibilityRole="button"
+        accessibilityLabel="View past days of food logs"
+      >
+        <Ionicons name="time-outline" size={18} color={colors.primary} />
+        <Text style={styles.historyLinkText}>View past days</Text>
+        <Ionicons name="chevron-forward" size={16} color={colors.primary} />
+      </Pressable>
+
       {entries.length === 0 && yesterdayCount > 0 && (
         <Pressable
           style={styles.copyCard}
@@ -570,6 +581,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     marginBottom: 16,
   },
+  historyLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    alignSelf: 'flex-start',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 999,
+    backgroundColor: colors.primarySofter,
+    marginBottom: 16,
+  },
+  historyLinkText: { fontSize: 13, fontWeight: '700', color: colors.primary },
   copyTextWrap: { flex: 1 },
   copyTitle: { fontSize: 15, fontWeight: '700', color: colors.primary },
   copySub: { fontSize: 13, color: colors.textMuted, marginTop: 2 },

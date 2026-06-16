@@ -14,7 +14,7 @@ import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildren, deleteChild } from '../lib/storage'
 import { getIntake } from '../lib/intake'
-import { addSampleChildren, addTJTestChild } from '../lib/sampleData'
+import { addSampleChildren } from '../lib/sampleData'
 import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings'
 import {
   buildAlerts,
@@ -127,11 +127,6 @@ export default function HomeScreen() {
 
   async function loadSamples() {
     await addSampleChildren()
-    await load()
-  }
-
-  async function loadTJ() {
-    await addTJTestChild()
     await load()
   }
 
@@ -323,14 +318,6 @@ export default function HomeScreen() {
               accessibilityLabel="Add example profiles"
             >
               <Text style={styles.sampleBtnText}>Add example profiles</Text>
-            </Pressable>
-            <Pressable
-              style={[styles.sampleBtn, { marginTop: 10 }]}
-              onPress={loadTJ}
-              accessibilityRole="button"
-              accessibilityLabel="Add TJ test child"
-            >
-              <Text style={styles.sampleBtnText}>Add TJ (test child)</Text>
             </Pressable>
           </View>
         }

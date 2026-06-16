@@ -1,51 +1,137 @@
 import { addChild, addMeasurement } from './storage'
+import { setIntakeForDate, addIntakeEntry, IntakeEntry } from './intake'
+import { setWaterCups } from './water'
+import { pushRecentFood } from './recentFoods'
+import { addCustomItem, ShoppingCategory } from './shopping'
+import { toggleFood } from './mealPlanner'
+import { getFoodGuide } from './foods'
 import { dateToString } from './utils'
 import { ActivityLevel, Allergen, Sex } from '../types'
 
-interface Sample {
+// A rich, varied demo set: 4 example children across age bands and both sexes,
+// each seeded with ~1 year of growth measurements, a year of food logs (viewable
+// in the food-history screen), a populated today, recents, water, a shopping
+// list, and a weekly meal plan. Exported so a test can validate the food ids.
+export interface ExampleSpec {
   name: string
-  months: number
-  weight_kg: number
-  height_cm?: number
+  ageMonths: number
   sex: Sex
   activity_level: ActivityLevel
   allergens: Allergen[]
+  weight_kg: number // current
+  height_cm: number // current
+  monthlyWeightKg: number // approx gain per month at this age
+  monthlyHeightCm: number
+  foodPool: string[] // age-appropriate, allergy-safe foodIds (from data/foodNutrition.ts)
+  waterCups: number
 }
 
-// A diverse set that demonstrates each age band, the sex differences, and
-// allergy filtering — useful for first-run users and for testing.
-const SAMPLES: Sample[] = [
-  { name: 'Mia', months: 4, weight_kg: 6, height_cm: 63, sex: 'female', activity_level: 'moderate', allergens: [] },
-  { name: 'Ava', months: 30, weight_kg: 13, height_cm: 91, sex: 'female', activity_level: 'active', allergens: ['milk'] },
-  { name: 'Noah', months: 78, weight_kg: 22, height_cm: 119, sex: 'male', activity_level: 'active', allergens: ['peanuts', 'tree_nuts'] },
-  { name: 'Maya', months: 190, weight_kg: 55, height_cm: 165, sex: 'female', activity_level: 'moderate', allergens: ['fish'] },
+export const EXAMPLE_CHILDREN: ExampleSpec[] = [
+  {
+    name: 'Theo',
+    ageMonths: 20, // toddler — under 2, so no BMI-for-age percentile
+    sex: 'male',
+    activity_level: 'moderate',
+    allergens: [],
+    weight_kg: 11.8,
+    height_cm: 84,
+    monthlyWeightKg: 0.18,
+    monthlyHeightCm: 0.8,
+    foodPool: ['banana', 'oatmeal', 'milk-whole', 'yogurt-plain', 'egg', 'sweet-potato', 'broccoli', 'apple', 'peas'],
+    waterCups: 3,
+  },
+  {
+    name: 'Mia',
+    ageMonths: 58, // preschool (4–8 band); milk allergy
+    sex: 'female',
+    activity_level: 'active',
+    allergens: ['milk'],
+    weight_kg: 18.5,
+    height_cm: 110,
+    monthlyWeightKg: 0.18,
+    monthlyHeightCm: 0.55,
+    foodPool: ['banana', 'oatmeal', 'egg', 'chicken-breast', 'rice-white', 'broccoli', 'apple', 'strawberries', 'bread-wheat', 'pasta'],
+    waterCups: 4,
+  },
+  {
+    name: 'Noah',
+    ageMonths: 120, // school-age (10y); peanut + tree-nut allergy
+    sex: 'male',
+    activity_level: 'active',
+    allergens: ['peanuts', 'tree_nuts'],
+    weight_kg: 31,
+    height_cm: 138,
+    monthlyWeightKg: 0.3,
+    monthlyHeightCm: 0.5,
+    foodPool: ['chicken-breast', 'rice-white', 'broccoli', 'milk-whole', 'egg', 'banana', 'apple', 'pasta', 'ground-beef', 'bread-wheat'],
+    waterCups: 5,
+  },
+  {
+    name: 'Ella',
+    ageMonths: 186, // teen (~15.5y); fish allergy; iron focus for girls
+    sex: 'female',
+    activity_level: 'moderate',
+    allergens: ['fish'],
+    weight_kg: 56,
+    height_cm: 163,
+    monthlyWeightKg: 0.4,
+    monthlyHeightCm: 0.35,
+    foodPool: ['chicken-breast', 'quinoa', 'spinach', 'milk-whole', 'egg', 'banana', 'apple', 'lentils', 'greek-yogurt', 'oat-cereal'],
+    waterCups: 6,
+  },
 ]
 
-function monthsAgo(n: number): string {
+// A small shopping list seeded for each child (allergy-neutral staples).
+const SHOPPING_SEED: { name: string; category: ShoppingCategory }[] = [
+  { name: 'Bananas', category: 'Produce' },
+  { name: 'Oats', category: 'Grains' },
+  { name: 'Chicken breast', category: 'Protein' },
+  { name: 'Broccoli', category: 'Produce' },
+]
+
+function round1(n: number): number {
+  return Math.round(n * 10) / 10
+}
+
+function daysAgo(n: number): string {
   const d = new Date()
-  d.setMonth(d.getMonth() - n)
+  d.setDate(d.getDate() - n)
   return dateToString(d)
 }
 
-interface MeasurePoint {
-  mo: number // months ago
-  weight_kg: number
-  height_cm: number
+// 12 monthly measurements ending today, generated backward from the current
+// values (never going before the child's own birth).
+function monthlyMeasurements(spec: ExampleSpec): { date: string; weight_kg: number; height_cm: number }[] {
+  const count = Math.min(12, spec.ageMonths)
+  const out: { date: string; weight_kg: number; height_cm: number }[] = []
+  for (let k = 0; k < count; k++) {
+    const d = new Date()
+    d.setMonth(d.getMonth() - k)
+    out.push({
+      date: dateToString(d),
+      weight_kg: round1(spec.weight_kg - k * spec.monthlyWeightKg),
+      height_cm: round1(spec.height_cm - k * spec.monthlyHeightCm),
+    })
+  }
+  return out
 }
 
-interface TestChildSpec {
-  name: string
-  ageMonths: number
-  weight_kg: number // current
-  height_cm: number // current
-  sex: Sex
-  activity_level: ActivityLevel
-  allergens: Allergen[]
-  history: MeasurePoint[]
+// A year of past food logs: daily for the last 6 weeks, then every 3rd day back
+// to ~52 weeks. Each day rotates through the child's food pool.
+function pastFoodDays(pool: string[]): { date: string; entries: IntakeEntry[] }[] {
+  const days: { date: string; entries: IntakeEntry[] }[] = []
+  const n = pool.length
+  for (let d = 1; d <= 364; d++) {
+    if (d > 42 && d % 3 !== 0) continue
+    const start = d % n
+    const entries: IntakeEntry[] = []
+    for (let i = 0; i < 4; i++) entries.push({ foodId: pool[(start + i) % n], servings: 1 })
+    days.push({ date: daysAgo(d), entries })
+  }
+  return days
 }
 
-// Adds one fully-populated test child plus its dated growth history.
-async function addTestChild(spec: TestChildSpec): Promise<void> {
+async function seedExampleChild(spec: ExampleSpec): Promise<void> {
   const dob = new Date()
   dob.setMonth(dob.getMonth() - spec.ageMonths)
   const child = await addChild({
@@ -57,109 +143,42 @@ async function addTestChild(spec: TestChildSpec): Promise<void> {
     activity_level: spec.activity_level,
     allergens: spec.allergens,
   })
-  for (const h of spec.history) {
-    const d = new Date()
-    d.setMonth(d.getMonth() - h.mo)
-    await addMeasurement(child.id, { date: dateToString(d), weight_kg: h.weight_kg, height_cm: h.height_cm })
+
+  // Growth — a year of monthly measurements.
+  for (const m of monthlyMeasurements(spec)) {
+    await addMeasurement(child.id, m)
+  }
+
+  // Food — a year of past days (written in parallel for speed).
+  await Promise.all(pastFoodDays(spec.foodPool).map((day) => setIntakeForDate(child.id, day.date, day.entries)))
+
+  // Today — log a few foods (also seeds recents) and set water.
+  const todayFoods = spec.foodPool.slice(0, 3)
+  for (const foodId of todayFoods) {
+    await addIntakeEntry(child.id, foodId, 1)
+    await pushRecentFood(child.id, foodId)
+  }
+  await setWaterCups(child.id, spec.waterCups)
+
+  // Shopping list.
+  for (const item of SHOPPING_SEED) {
+    await addCustomItem(child.id, item.name, item.category)
+  }
+
+  // Weekly meal plan — a few age-valid foods across the first two days. Each
+  // food is toggled on exactly once.
+  const guideFoods = getFoodGuide(dateToString(dob), spec.allergens).foods.map((f) => f.name)
+  for (const name of guideFoods.slice(0, 3)) {
+    await toggleFood(child.id, 0, name)
+  }
+  for (const name of guideFoods.slice(3, 5)) {
+    await toggleFood(child.id, 1, name)
   }
 }
 
-// TJ: fully-populated test child (~4y 2m) with 12 months of growth history.
-export async function addTJTestChild(): Promise<void> {
-  await addTestChild({
-    name: 'TJ',
-    ageMonths: 50,
-    weight_kg: 17.2,
-    height_cm: 103,
-    sex: 'male',
-    activity_level: 'active',
-    allergens: ['eggs', 'wheat'],
-    history: [
-      { mo: 12, weight_kg: 14.2, height_cm: 96.5 },
-      { mo: 10, weight_kg: 14.8, height_cm: 98.0 },
-      { mo: 8, weight_kg: 15.3, height_cm: 99.5 },
-      { mo: 6, weight_kg: 15.7, height_cm: 101.0 },
-      { mo: 4, weight_kg: 16.1, height_cm: 102.0 },
-      { mo: 2, weight_kg: 16.7, height_cm: 102.5 },
-    ],
-  })
-}
-
-// Three more test children, spread across age brackets so the app's
-// age-dependent output (targets, food suggestions, BMI-for-age) is exercised:
-// a toddler (<2 → no BMI percentile), a school-age girl, and a teen girl.
-// Each has six monthly measurements (~6 months of history).
-const MORE_TEST_CHILDREN: TestChildSpec[] = [
-  {
-    name: 'Leo',
-    ageMonths: 20, // toddler band (13–47 mo)
-    weight_kg: 11.6,
-    height_cm: 84,
-    sex: 'male',
-    activity_level: 'moderate',
-    allergens: [],
-    history: [
-      { mo: 6, weight_kg: 10.2, height_cm: 78.5 },
-      { mo: 5, weight_kg: 10.5, height_cm: 79.8 },
-      { mo: 4, weight_kg: 10.8, height_cm: 81.0 },
-      { mo: 3, weight_kg: 11.0, height_cm: 82.0 },
-      { mo: 2, weight_kg: 11.2, height_cm: 82.8 },
-      { mo: 1, weight_kg: 11.4, height_cm: 83.5 },
-    ],
-  },
-  {
-    name: 'Sofia',
-    ageMonths: 108, // school-age band (9 years)
-    weight_kg: 29.0,
-    height_cm: 134,
-    sex: 'female',
-    activity_level: 'active',
-    allergens: ['milk'],
-    history: [
-      { mo: 6, weight_kg: 27.2, height_cm: 131.0 },
-      { mo: 5, weight_kg: 27.6, height_cm: 131.6 },
-      { mo: 4, weight_kg: 28.0, height_cm: 132.2 },
-      { mo: 3, weight_kg: 28.3, height_cm: 132.8 },
-      { mo: 2, weight_kg: 28.6, height_cm: 133.4 },
-      { mo: 1, weight_kg: 28.8, height_cm: 133.7 },
-    ],
-  },
-  {
-    name: 'Aria',
-    ageMonths: 180, // teen band (15 years; iron focus for girls)
-    weight_kg: 55.0,
-    height_cm: 163,
-    sex: 'female',
-    activity_level: 'moderate',
-    allergens: ['tree_nuts'],
-    history: [
-      { mo: 6, weight_kg: 52.5, height_cm: 161.5 },
-      { mo: 5, weight_kg: 53.0, height_cm: 162.0 },
-      { mo: 4, weight_kg: 53.6, height_cm: 162.4 },
-      { mo: 3, weight_kg: 54.1, height_cm: 162.7 },
-      { mo: 2, weight_kg: 54.5, height_cm: 162.9 },
-      { mo: 1, weight_kg: 54.8, height_cm: 163.0 },
-    ],
-  },
-]
-
-// Adds Leo, Sofia, and Aria — three test kids across different age brackets.
-export async function addMoreTestChildren(): Promise<void> {
-  for (const spec of MORE_TEST_CHILDREN) {
-    await addTestChild(spec)
-  }
-}
-
+// Seeds the 4 example children (home empty state + Settings).
 export async function addSampleChildren(): Promise<void> {
-  for (const s of SAMPLES) {
-    await addChild({
-      name: s.name,
-      birth_date: monthsAgo(s.months),
-      weight_kg: s.weight_kg,
-      height_cm: s.height_cm,
-      sex: s.sex,
-      activity_level: s.activity_level,
-      allergens: s.allergens,
-    })
+  for (const spec of EXAMPLE_CHILDREN) {
+    await seedExampleChild(spec)
   }
 }

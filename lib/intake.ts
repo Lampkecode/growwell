@@ -40,6 +40,31 @@ async function save(childId: string, entries: IntakeEntry[]): Promise<void> {
   await AsyncStorage.setItem(key(childId, today()), JSON.stringify(entries))
 }
 
+// Writes a whole day's entries at once (any date). Used for seeding history and
+// available for a future "edit a past day" flow.
+export async function setIntakeForDate(
+  childId: string,
+  date: string,
+  entries: IntakeEntry[]
+): Promise<void> {
+  const clean = entries.filter((e) => e.servings > 0)
+  if (clean.length === 0) {
+    await AsyncStorage.removeItem(key(childId, date))
+  } else {
+    await AsyncStorage.setItem(key(childId, date), JSON.stringify(clean))
+  }
+}
+
+// Every date the child has a food log for, newest first (YYYY-MM-DD).
+export async function getLoggedDates(childId: string): Promise<string[]> {
+  const prefix = key(childId, '')
+  const keys = await AsyncStorage.getAllKeys()
+  return keys
+    .filter((k) => k.startsWith(prefix))
+    .map((k) => k.slice(prefix.length))
+    .sort((a, b) => b.localeCompare(a))
+}
+
 // Adds servings of a food, merging with an existing entry for the same food.
 export async function addIntakeEntry(
   childId: string,

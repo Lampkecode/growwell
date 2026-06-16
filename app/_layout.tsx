@@ -216,6 +216,15 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="food-history/[id]"
+          options={{
+            headerShown: true,
+            title: 'Food history',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
           name="meal-plan/[id]"
           options={{
             headerShown: true,

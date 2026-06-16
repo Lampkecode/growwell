@@ -1,0 +1,206 @@
+import { useCallback, useMemo, useState } from 'react'
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { useFocusEffect, useLocalSearchParams } from 'expo-router'
+import { Ionicons } from '@expo/vector-icons'
+import { FOODS, FoodNutrition } from '../../data/foodNutrition'
+import { getLoggedDates, getIntakeForDate, today, IntakeEntry } from '../../lib/intake'
+import { getChildById } from '../../lib/storage'
+import { getNutritionNeeds } from '../../lib/nutrition'
+import { sumIntake } from '../../lib/intakeTotals'
+import { getCustomFoods } from '../../lib/customFoods'
+import { colors, shadow } from '../../lib/theme'
+
+interface DayLog {
+  date: string
+  entries: IntakeEntry[]
+  calories: number
+}
+
+// "Mon 14 Apr 2026" — a friendly label from a YYYY-MM-DD string (parsed as local).
+function formatDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number)
+  const dt = new Date(y, m - 1, d)
+  return dt.toLocaleDateString(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+export default function FoodHistoryScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>()
+  const [days, setDays] = useState<DayLog[]>([])
+  const [calorieTarget, setCalorieTarget] = useState<number | null>(null)
+  const [customFoods, setCustomFoods] = useState<FoodNutrition[]>([])
+  const [loading, setLoading] = useState(true)
+  const [expanded, setExpanded] = useState<string | null>(null)
+
+  const load = useCallback(async () => {
+    const [dates, child, custom] = await Promise.all([
+      getLoggedDates(id),
+      getChildById(id),
+      getCustomFoods(),
+    ])
+    const allFoods = [...FOODS, ...custom]
+    const logs = await Promise.all(
+      dates.map(async (date) => {
+        const entries = await getIntakeForDate(id, date)
+        return { date, entries, calories: sumIntake(entries, allFoods).calories }
+      })
+    )
+    setCustomFoods(custom)
+    setDays(logs)
+    if (child) {
+      const needs = getNutritionNeeds(
+        child.birth_date,
+        child.weight_kg,
+        child.sex,
+        child.activity_level
+      )
+      setCalorieTarget(needs.calories)
+    }
+    setLoading(false)
+  }, [id])
+
+  useFocusEffect(
+    useCallback(() => {
+      load()
+    }, [load])
+  )
+
+  const foodsById = useMemo(
+    () => new Map([...FOODS, ...customFoods].map((f) => [f.id, f])),
+    [customFoods]
+  )
+  const todayStr = today()
+
+  return (
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+    >
+      {!loading && days.length === 0 && (
+        <View style={styles.card}>
+          <Text style={styles.empty}>
+            No food logged yet. Days you log food will show up here so you can look back.
+          </Text>
+        </View>
+      )}
+
+      {days.map((day) => {
+        const isOpen = expanded === day.date
+        const over = calorieTarget != null && day.calories > calorieTarget
+        return (
+          <View key={day.date} style={styles.card}>
+            <Pressable
+              style={styles.dayHead}
+              onPress={() => setExpanded(isOpen ? null : day.date)}
+              accessibilityRole="button"
+              accessibilityLabel={`${formatDate(day.date)}, ${day.calories} calories. Tap to ${
+                isOpen ? 'collapse' : 'expand'
+              }.`}
+            >
+              <View style={styles.dayInfo}>
+                <Text style={styles.dayDate}>
+                  {day.date === todayStr ? 'Today' : formatDate(day.date)}
+                </Text>
+                <Text style={styles.dayMeta}>
+                  {day.entries.length} food{day.entries.length !== 1 ? 's' : ''}
+                </Text>
+              </View>
+              <View style={styles.dayRight}>
+                <Text style={[styles.dayCals, over && styles.dayCalsOver]}>
+                  {Math.round(day.calories).toLocaleString()}
+                  {calorieTarget != null && (
+                    <Text style={styles.dayTarget}> / {calorieTarget.toLocaleString()}</Text>
+                  )}{' '}
+                  kcal
+                </Text>
+                <Ionicons
+                  name={isOpen ? 'chevron-up' : 'chevron-down'}
+                  size={18}
+                  color={colors.textMuted}
+                />
+              </View>
+            </Pressable>
+
+            {isOpen && (
+              <View style={styles.dayBody}>
+                {day.entries.map((e, i) => {
+                  const food = foodsById.get(e.foodId)
+                  return (
+                    <View
+                      key={e.foodId}
+                      style={[styles.foodRow, i === day.entries.length - 1 && styles.rowLast]}
+                    >
+                      <Text style={styles.foodName}>{food ? food.name : e.foodId}</Text>
+                      <Text style={styles.foodServing}>
+                        {e.servings} × {food ? food.serving : 'serving'}
+                      </Text>
+                    </View>
+                  )
+                })}
+              </View>
+            )}
+          </View>
+        )
+      })}
+
+      {days.length > 0 && (
+        <Text style={styles.note}>
+          Past days are read-only. Tap a day to see what was logged.
+        </Text>
+      )}
+    </ScrollView>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.bg },
+  content: { padding: 20, paddingBottom: 48 },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    ...shadow,
+  },
+  dayHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  dayInfo: { flex: 1 },
+  dayDate: { fontSize: 15, fontWeight: '700', color: colors.text },
+  dayMeta: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
+  dayRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  dayCals: { fontSize: 14, fontWeight: '700', color: colors.text },
+  dayCalsOver: { color: colors.pop },
+  dayTarget: { fontWeight: '600', color: colors.textMuted },
+  dayBody: {
+    marginTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    paddingTop: 4,
+  },
+  foodRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  rowLast: { borderBottomWidth: 0 },
+  foodName: { fontSize: 15, fontWeight: '600', color: colors.text, flex: 1 },
+  foodServing: { fontSize: 12, color: colors.textMuted, marginLeft: 12 },
+  empty: { fontSize: 14, color: colors.textMuted, lineHeight: 20, paddingVertical: 8 },
+  note: {
+    fontSize: 12,
+    color: colors.textFaint,
+    lineHeight: 17,
+    fontStyle: 'italic',
+    marginTop: 4,
+  },
+})

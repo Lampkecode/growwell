@@ -5,10 +5,13 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import {
   getIntake,
+  getIntakeForDate,
   addIntakeEntry,
   removeIntakeEntry,
   copyYesterdayIntake,
   clearIntake,
+  setIntakeForDate,
+  getLoggedDates,
 } from './intake'
 
 beforeAll(() => {
@@ -90,5 +93,31 @@ describe('copyYesterdayIntake', () => {
   it('returns 0 when there was nothing logged yesterday', async () => {
     expect(await copyYesterdayIntake('c1')).toBe(0)
     expect(await getIntake('c1')).toEqual([])
+  })
+})
+
+describe('setIntakeForDate / getLoggedDates', () => {
+  it('writes a day and reads it back', async () => {
+    await setIntakeForDate('c1', '2026-01-10', [{ foodId: 'banana', servings: 2 }])
+    expect(await getIntakeForDate('c1', '2026-01-10')).toEqual([
+      { foodId: 'banana', servings: 2 },
+    ])
+  })
+
+  it('removes the day when given an empty list', async () => {
+    await setIntakeForDate('c1', '2026-01-10', [{ foodId: 'banana', servings: 1 }])
+    await setIntakeForDate('c1', '2026-01-10', [])
+    expect(await getIntakeForDate('c1', '2026-01-10')).toEqual([])
+    expect(await getLoggedDates('c1')).not.toContain('2026-01-10')
+  })
+
+  it('lists a child\'s logged dates newest first, isolated per child', async () => {
+    await setIntakeForDate('c1', '2026-01-10', [{ foodId: 'egg', servings: 1 }])
+    await setIntakeForDate('c1', '2026-03-02', [{ foodId: 'egg', servings: 1 }])
+    await setIntakeForDate('c1', '2026-02-15', [{ foodId: 'egg', servings: 1 }])
+    await setIntakeForDate('c2', '2026-05-01', [{ foodId: 'egg', servings: 1 }])
+
+    expect(await getLoggedDates('c1')).toEqual(['2026-03-02', '2026-02-15', '2026-01-10'])
+    expect(await getLoggedDates('c2')).toEqual(['2026-05-01'])
   })
 })
