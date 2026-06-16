@@ -18,10 +18,10 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 - [x] **8. Top-level ErrorBoundary** — already implemented at `app/_layout.tsx` (Expo Router `ErrorBoundary` export): calm recovery screen + "Try again", wraps the whole app incl. providers.
 - [ ] **9. Backup/restore tested on device** — local-only = their data lives nowhere else.
 - [x] **10. AsyncStorage schema versioning** — added `lib/migrations.ts`: a stamped `kidnutri_schema_version` + ordered migration runner, run at startup before any screen reads data. Zero migrations today (the framework is the safety net); existing installs adopt v1 without data loss. 5 tests.
-- [ ] **11. First-run onboarding** — don't drop a fresh install into a blank dashboard.
+- [x] **11. First-run onboarding** — reviewed: a fresh install gets a full empty-state hero (value prop + "Add your first child" + example profiles + disclaimer), and a post-add welcome card explains what they get. Not a blank dashboard. A guided tour would be optional polish, not a blocker.
 - [x] **12. Food list perf** — not needed. The bundled food DB is only **46 curated items** (not the full USDA database), so ScrollView+map is fine; virtualizing would add risk for no gain. (Custom foods append a handful more — still trivial.)
 - [x] **13. Strip dead backend code + secrets** — removed dead `supabase/schema.sql` + `.env.example`, blanked `.env` (was shipping real Supabase creds), fixed stale Supabase docs in AGENTS/ROADMAP. Verified the built iOS bundle contains no Supabase URL/key.
-- [ ] **14. IAP edge cases** — offline, ask-to-buy (kids), already-owned, promo-code unlock.
+- [~] **14. IAP edge cases** — audited the code: offline (cached fallback), already-owned/restore, promo-code unlock, and error-vs-cancel are all handled. *One gap to verify in sandbox (#2): the "purchasing" spinner only clears on delivery/error, so an **ask-to-buy deferred** approval could leave it spinning — fixing the purchase lifecycle safely needs the sandbox to test against.*
 
 ## Tier 3 — launch quality + growth
 - [~] **15. App icon + launch screen, final** — `icon.png` verified **1024×1024, no alpha** (meets Apple's requirement; alpha gets auto-rejected); splash + adaptive-icon assets correctly formatted. *Left for you: confirm it looks right at every home-screen size on the device.*
