@@ -1,37 +1,85 @@
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import { ARTICLES, ARTICLE_TOPICS } from '../data/articles'
-import { colors, shadow } from '../lib/theme'
+import { ARTICLES, ARTICLE_TOPICS, ArticleTopic } from '../data/articles'
+import { colors, radius, shadow, space } from '../lib/theme'
+
+type IconName = keyof typeof Ionicons.glyphMap
+
+// Each topic gets its own colour + glyph so the sections read as distinct
+// "shelves" you can scan, the way a browse screen separates categories.
+const TOPIC_STYLE: Record<ArticleTopic, { icon: IconName; tint: string; bg: string }> = {
+  'Feeding by age': { icon: 'time-outline', tint: '#3FD89B', bg: '#16382A' },
+  'Healthy eating': { icon: 'leaf-outline', tint: '#34D199', bg: '#123431' },
+  'Picky eating & mealtimes': { icon: 'happy-outline', tint: '#F0C04C', bg: '#33280F' },
+  'Food safety & allergies': { icon: 'shield-checkmark-outline', tint: '#FF8A6B', bg: '#3A201A' },
+  'Growth & weight': { icon: 'trending-up-outline', tint: '#6FB3FF', bg: '#16294A' },
+}
+
+// A short, recognisable tag for the publishing body, shown as a round "source
+// avatar" so the authority behind each link is obvious at a glance.
+function sourceTag(source: string): string {
+  const known = ['NHS', 'CDC', 'AAP', 'WHO', 'NIH', 'USDA', 'HHS']
+  const upper = source.toUpperCase()
+  for (const k of known) {
+    if (upper.includes(k)) return k
+  }
+  return source.split(/\s+/)[0].slice(0, 4).toUpperCase()
+}
+
+// Stable colour per source tag so the same body always wears the same chip.
+const SOURCE_COLORS = ['#3FD89B', '#6FB3FF', '#FF8A6B', '#F0C04C', '#A98BFF', '#3FD6C6']
+function sourceColor(tag: string): string {
+  let hash = 0
+  for (let i = 0; i < tag.length; i++) hash = (hash * 31 + tag.charCodeAt(i)) >>> 0
+  return SOURCE_COLORS[hash % SOURCE_COLORS.length]
+}
 
 export default function LearnScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>
-        Trusted reading on children's nutrition, from public-health bodies and
-        paediatric experts. Tap any item to open it.
+        Trusted reading on children's nutrition, straight from public-health
+        bodies and paediatric experts. Tap any item to open it.
       </Text>
 
       {ARTICLE_TOPICS.map((topic) => {
         const items = ARTICLES.filter((a) => a.topic === topic)
         if (items.length === 0) return null
+        const ts = TOPIC_STYLE[topic]
         return (
-          <View key={topic} style={styles.card}>
-            <Text style={styles.cardTitle}>{topic}</Text>
-            {items.map((a, i) => (
-              <Pressable
-                key={a.url}
-                style={[styles.row, i === items.length - 1 && styles.rowLast]}
-                onPress={() => Linking.openURL(a.url)}
-                accessibilityRole="link"
-                accessibilityLabel={`${a.title}, ${a.source}. Opens in your browser.`}
-              >
-                <View style={styles.rowText}>
-                  <Text style={styles.rowTitle}>{a.title}</Text>
-                  <Text style={styles.rowSource}>{a.source}</Text>
-                </View>
-                <Ionicons name="open-outline" size={18} color={colors.primary} />
-              </Pressable>
-            ))}
+          <View key={topic} style={styles.section}>
+            <View style={styles.sectionHead}>
+              <View style={[styles.topicChip, { backgroundColor: ts.bg }]}>
+                <Ionicons name={ts.icon} size={18} color={ts.tint} />
+              </View>
+              <Text style={styles.sectionTitle}>{topic}</Text>
+              <Text style={styles.sectionCount}>{items.length}</Text>
+            </View>
+
+            <View style={styles.card}>
+              {items.map((a, i) => {
+                const tag = sourceTag(a.source)
+                const c = sourceColor(tag)
+                return (
+                  <Pressable
+                    key={a.url}
+                    style={[styles.row, i === items.length - 1 && styles.rowLast]}
+                    onPress={() => Linking.openURL(a.url)}
+                    accessibilityRole="link"
+                    accessibilityLabel={`${a.title}, ${a.source}. Opens in your browser.`}
+                  >
+                    <View style={[styles.sourceAvatar, { backgroundColor: c + '22' }]}>
+                      <Text style={[styles.sourceAvatarText, { color: c }]}>{tag}</Text>
+                    </View>
+                    <View style={styles.rowText}>
+                      <Text style={styles.rowTitle}>{a.title}</Text>
+                      <Text style={styles.rowSource}>{a.source}</Text>
+                    </View>
+                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
+                  </Pressable>
+                )
+              })}
+            </View>
           </View>
         )
       })}
@@ -48,31 +96,51 @@ export default function LearnScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
-  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 18 },
+  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 20 },
+  section: { marginBottom: 22 },
+  sectionHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    marginBottom: space.md,
+  },
+  topicChip: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sectionTitle: { flex: 1, fontSize: 17, fontWeight: '800', color: colors.text },
+  sectionCount: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textFaint,
+    fontVariant: ['tabular-nums'],
+  },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
-    padding: 18,
-    marginBottom: 14,
+    paddingHorizontal: 16,
     ...shadow,
-  },
-  cardTitle: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: 6,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingVertical: 12,
+    paddingVertical: 13,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
-  rowLast: { borderBottomWidth: 0, paddingBottom: 2 },
+  rowLast: { borderBottomWidth: 0 },
+  sourceAvatar: {
+    width: 42,
+    height: 42,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sourceAvatarText: { fontSize: 11, fontWeight: '800', letterSpacing: 0.3 },
   rowText: { flex: 1 },
   rowTitle: { fontSize: 15, fontWeight: '600', color: colors.text, lineHeight: 20 },
   rowSource: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
@@ -81,6 +149,6 @@ const styles = StyleSheet.create({
     color: colors.textFaint,
     lineHeight: 17,
     fontStyle: 'italic',
-    marginTop: 8,
+    marginTop: 4,
   },
 })
