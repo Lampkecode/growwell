@@ -33,6 +33,24 @@ describe('buildCustomFood', () => {
     expect(f.protein).toBe(0)
     expect(f.calories).toBe(0)
   })
+
+  it('carries optional macros (e.g. from a scan) and leaves other micros at 0', () => {
+    const f = buildCustomFood({
+      name: 'Cereal',
+      calories: 120,
+      protein: 3,
+      fat: 1.5,
+      carbs: 24,
+      fiber: 2,
+      sodium: 140,
+    })
+    expect(f.fat).toBe(1.5)
+    expect(f.carbs).toBe(24)
+    expect(f.fiber).toBe(2)
+    expect(f.sodium).toBe(140)
+    expect(f.calcium).toBe(0)
+    expect(f.vitaminD).toBe(0)
+  })
 })
 
 describe('storage', () => {

@@ -43,6 +43,13 @@ If you add a profile photo, the app requests permission to access your photo lib
 photo you pick is copied into the app's private storage **on your device** and is never
 uploaded.
 
+## Barcode scanning
+
+If you scan a food's barcode, the app uses your camera only to read the barcode number — no
+image is saved or transmitted. That barcode number is sent to **Open Food Facts** (an open,
+public food database) to look up the product's name and nutrition. No personal information
+about you or your children is sent. Open Food Facts' own privacy policy governs that request.
+
 ## Subscriptions and payments
 
 GrowWell is offered as an auto-renewing subscription with a free trial. Purchases are handled

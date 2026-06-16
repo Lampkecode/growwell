@@ -225,6 +225,20 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="scan-food/[id]"
+          options={{
+            headerShown: true,
+            presentation: 'modal',
+            title: 'Scan barcode',
+            ...baseHeader,
+            headerLeft: () => (
+              <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button">
+                <Text style={{ color: colors.primary, fontSize: 16, fontWeight: '600' }}>Cancel</Text>
+              </Pressable>
+            ),
+          }}
+        />
+        <Stack.Screen
           name="log-food/[id]"
           options={{
             headerShown: true,

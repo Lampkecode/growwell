@@ -7,7 +7,7 @@ import {
   TextInput,
   View,
 } from 'react-native'
-import { useFocusEffect, useLocalSearchParams } from 'expo-router'
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { Alert } from 'react-native'
 import { FOODS, FoodNutrition } from '../../data/foodNutrition'
@@ -45,6 +45,7 @@ const CATEGORY_ICON: Record<ShoppingCategory, string> = {
 
 export default function LogFoodScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
+  const router = useRouter()
   const [entries, setEntries] = useState<IntakeEntry[]>([])
   const [recent, setRecent] = useState<string[]>([])
   const [yesterdayCount, setYesterdayCount] = useState(0)
@@ -388,15 +389,26 @@ export default function LogFoodScreen() {
           </Text>
         </View>
       ) : (
-        <Pressable
-          style={styles.addCustomBtn}
-          onPress={openAddFood}
-          accessibilityRole="button"
-          accessibilityLabel="Add your own food"
-        >
-          <Ionicons name="add-circle-outline" size={20} color={colors.primary} />
-          <Text style={styles.addCustomText}>Can't find it? Add your own food</Text>
-        </Pressable>
+        <View style={styles.findRow}>
+          <Pressable
+            style={styles.findBtn}
+            onPress={() => router.push(`/scan-food/${id}`)}
+            accessibilityRole="button"
+            accessibilityLabel="Scan a barcode"
+          >
+            <Ionicons name="barcode-outline" size={20} color={colors.primary} />
+            <Text style={styles.findBtnText}>Scan barcode</Text>
+          </Pressable>
+          <Pressable
+            style={styles.findBtn}
+            onPress={openAddFood}
+            accessibilityRole="button"
+            accessibilityLabel="Add your own food"
+          >
+            <Ionicons name="create-outline" size={20} color={colors.primary} />
+            <Text style={styles.findBtnText}>Add manually</Text>
+          </Pressable>
+        </View>
       )}
 
       {customMatches.length > 0 && (
@@ -620,15 +632,20 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   empty: { fontSize: 14, color: colors.textMuted, paddingVertical: 8, lineHeight: 20 },
-  addCustomBtn: {
+  findRow: { flexDirection: 'row', gap: 10, marginBottom: 8 },
+  findBtn: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 8,
     paddingVertical: 12,
-    paddingHorizontal: 4,
-    marginBottom: 8,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-  addCustomText: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  findBtnText: { fontSize: 14, fontWeight: '700', color: colors.primary },
   formInput: {
     backgroundColor: colors.bg,
     borderRadius: 12,

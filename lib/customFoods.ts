@@ -12,6 +12,11 @@ export interface CustomFoodInput {
   calories: number
   protein?: number
   serving?: string
+  // Optional extra macros (e.g. from a barcode scan); default to 0.
+  fat?: number
+  carbs?: number
+  fiber?: number
+  sodium?: number
 }
 
 export function isCustomFood(id: string): boolean {
@@ -22,17 +27,22 @@ function newId(): string {
   return 'custom_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
 }
 
-// Pure: expands minimal user input into a full FoodNutrition (unknown fields 0).
+function nonNeg1dp(v: number | undefined): number {
+  return Math.max(0, Math.round((v ?? 0) * 10) / 10)
+}
+
+// Pure: expands minimal user input into a full FoodNutrition. Calories + protein
+// always; fat/carbs/fiber/sodium when provided (e.g. a scan); other micros 0.
 export function buildCustomFood(input: CustomFoodInput): FoodNutrition {
   return {
     id: newId(),
     name: input.name.trim(),
     serving: input.serving?.trim() || '1 serving',
     calories: Math.max(0, Math.round(input.calories)),
-    protein: Math.max(0, Math.round((input.protein ?? 0) * 10) / 10),
-    fat: 0,
-    carbs: 0,
-    fiber: 0,
+    protein: nonNeg1dp(input.protein),
+    fat: nonNeg1dp(input.fat),
+    carbs: nonNeg1dp(input.carbs),
+    fiber: nonNeg1dp(input.fiber),
     calcium: 0,
     iron: 0,
     vitaminA: 0,
@@ -40,7 +50,7 @@ export function buildCustomFood(input: CustomFoodInput): FoodNutrition {
     vitaminD: 0,
     zinc: 0,
     potassium: 0,
-    sodium: 0,
+    sodium: Math.max(0, Math.round(input.sodium ?? 0)),
   }
 }
 

@@ -44,6 +44,12 @@
         }
       ],
       [
+        "expo-camera",
+        {
+          "cameraPermission": "GrowWell uses the camera to scan a food's barcode."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
