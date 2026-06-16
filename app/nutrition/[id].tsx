@@ -30,6 +30,7 @@ import { Child, NutritionNeeds } from '../../types'
 import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
 import WaterTracker from '../../components/WaterTracker'
+import SugarTracker from '../../components/SugarTracker'
 import NutrientProgress from '../../components/NutrientProgress'
 import Collapsible from '../../components/Collapsible'
 import Display from '../../components/Display'
@@ -366,6 +367,10 @@ export default function NutritionScreen() {
       {months >= 12 && (
         <WaterTracker childId={child.id} targetCups={drinkWaterCups(needs.water)} />
       )}
+
+      {/* Added sugar — a manual day tally vs the daily limit, or a firm
+          "avoid entirely" warning for under-2s. */}
+      <SugarTracker childId={child.id} addedSugarMax={needs.addedSugarMax} />
 
       {/* Growth status */}
       {showGrowth && (

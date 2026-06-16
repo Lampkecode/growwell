@@ -1,0 +1,182 @@
+import { useEffect, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
+import { getSugarGrams, setSugarGrams, TSP_GRAMS } from '../lib/sugar'
+import { colors, radius, shadow } from '../lib/theme'
+
+interface Props {
+  childId: string
+  // Daily added-sugar limit in grams, or null for under-2s (avoid entirely).
+  addedSugarMax: number | null
+}
+
+// For under-2s the guidance isn't "stay under a number" — it's none at all. A
+// firm warning card replaces the tracker so the message can't be misread.
+function UnderTwoWarning() {
+  return (
+    <View style={styles.warnCard}>
+      <View style={styles.warnDisc}>
+        <Ionicons name="alert" size={20} color={colors.danger} />
+      </View>
+      <View style={styles.warnTextWrap}>
+        <Text style={styles.warnTitle}>No added sugar before age 2</Text>
+        <Text style={styles.warnBody}>
+          The Dietary Guidelines and the AAP advise avoiding added sugars entirely for the first
+          two years — naturally occurring sugars in fruit, milk, and plain yogurt are fine.
+        </Text>
+      </View>
+    </View>
+  )
+}
+
+export default function SugarTracker({ childId, addedSugarMax }: Props) {
+  const [grams, setGrams] = useState(0)
+
+  useEffect(() => {
+    getSugarGrams(childId).then(setGrams)
+  }, [childId])
+
+  if (addedSugarMax == null) return <UnderTwoWarning />
+
+  function update(next: number) {
+    const clamped = Math.max(0, next)
+    setGrams(clamped)
+    setSugarGrams(childId, clamped)
+  }
+
+  const limit = addedSugarMax
+  const over = grams > limit
+  const pct = limit > 0 ? Math.min(100, Math.round((grams / limit) * 100)) : 0
+  const teaspoons = Math.round((grams / TSP_GRAMS) * 10) / 10
+
+  return (
+    <View style={styles.card}>
+      <View style={styles.headRow}>
+        <Text style={styles.title}>🍬 Added sugar today</Text>
+        <Text style={[styles.count, over && styles.countOver]}>
+          {grams} / {limit} g
+        </Text>
+      </View>
+
+      <View style={[styles.track, over && styles.trackOver]}>
+        <View style={[styles.fill, { width: `${pct}%` }, over && styles.fillOver]} />
+      </View>
+
+      <Text style={styles.sub}>
+        ≈ {teaspoons} tsp · keep under ~{limit} g/day (under 10% of calories)
+      </Text>
+
+      <View style={styles.controls}>
+        <Pressable
+          style={styles.btn}
+          onPress={() => update(grams - TSP_GRAMS)}
+          accessibilityRole="button"
+          accessibilityLabel="Remove a teaspoon of added sugar"
+        >
+          <Text style={styles.btnText}>−</Text>
+        </Pressable>
+        <Pressable
+          style={[styles.btn, styles.btnPrimary]}
+          onPress={() => update(grams + TSP_GRAMS)}
+          accessibilityRole="button"
+          accessibilityLabel="Add a teaspoon of added sugar"
+        >
+          <Text style={[styles.btnText, styles.btnTextPrimary]}>＋ tsp</Text>
+        </Pressable>
+      </View>
+
+      {over && (
+        <View style={styles.overBadge}>
+          <Ionicons name="warning-outline" size={14} color={colors.pop} />
+          <Text style={styles.overText}>Over today's added-sugar limit</Text>
+        </View>
+      )}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 24,
+    ...shadow,
+  },
+  headRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  title: { fontSize: 15, fontWeight: '700', color: colors.text },
+  count: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
+  countOver: { color: colors.pop },
+  track: {
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.infoSoft,
+    overflow: 'hidden',
+  },
+  trackOver: { backgroundColor: colors.popSoft },
+  fill: {
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.info,
+    shadowColor: colors.info,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  fillOver: { backgroundColor: colors.pop, shadowColor: colors.pop },
+  sub: { fontSize: 12, color: colors.textMuted, marginTop: 8, marginBottom: 14 },
+  controls: { flexDirection: 'row', gap: 12 },
+  btn: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  btnPrimary: { backgroundColor: colors.primary, borderColor: colors.primary },
+  btnText: { fontSize: 16, fontWeight: '700', color: colors.textMuted },
+  btnTextPrimary: { color: '#FFFFFF' },
+  overBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'flex-start',
+    marginTop: 12,
+    backgroundColor: colors.popSoft,
+    borderRadius: radius.pill,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  overText: { fontSize: 13, fontWeight: '700', color: colors.pop },
+  // Under-2 warning
+  warnCard: {
+    flexDirection: 'row',
+    gap: 14,
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.danger + '55',
+    padding: 16,
+    marginBottom: 24,
+    ...shadow,
+  },
+  warnDisc: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.pill,
+    backgroundColor: colors.danger + '22',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  warnTextWrap: { flex: 1 },
+  warnTitle: { fontSize: 15, fontWeight: '800', color: colors.text, marginBottom: 4 },
+  warnBody: { fontSize: 13, color: colors.textMuted, lineHeight: 19 },
+})
