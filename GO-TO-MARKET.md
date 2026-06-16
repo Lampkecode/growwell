@@ -1,0 +1,32 @@
+# GrowWell — Go-to-Market checklist
+
+20 things to do before App Store launch, ranked by blocker-severity. Work top-down, one at a time.
+Status: `[ ]` todo · `[~]` in progress · `[x]` done.
+
+> Biggest single risk: the whole app has **never run on a physical device**. Item 1 unblocks the rest.
+
+## Tier 1 — hard blockers (no ship without)
+- [~] **1. Run on a physical iPhone.** Eyeball every screen on glass: contrast, spacing, tap targets, keyboard, scroll perf. Surfaces half the items below. *(User action — Expo Go.)*
+- [ ] **2. Test IAP end-to-end in sandbox.** Buy, trial, restore, cancel, re-subscribe, lapse. Needs a dev/TestFlight build (not Expo Go).
+- [ ] **3. App Store Connect setup.** Bundle ID, subscription product + pricing, Paid Apps Agreement active, tax/banking.
+- [ ] **4. Restore Purchases button + paywall disclosures.** Price, duration, auto-renew terms, Privacy + Terms links (Apple 3.1.2).
+- [ ] **5. Privacy nutrition label = "No data collected"** + age-rating questionnaire.
+- [ ] **6. Privacy Policy + Terms at public URLs.**
+- [ ] **7. Medical disclaimer at point of use** (targets + growth screens), not just README.
+
+## Tier 2 — quality (ship-blocking in practice)
+- [ ] **8. Top-level ErrorBoundary** — one throw shouldn't white-screen a local-only app.
+- [ ] **9. Backup/restore tested on device** — local-only = their data lives nowhere else.
+- [ ] **10. AsyncStorage schema versioning** — add `schemaVersion` + migration before launch, or future updates wipe users.
+- [ ] **11. First-run onboarding** — don't drop a fresh install into a blank dashboard.
+- [ ] **12. Food list perf** — log-food renders the whole USDA DB via ScrollView+map; virtualize.
+- [ ] **13. Strip dead backend code + secrets** — no Supabase/.env in the shipped bundle.
+- [ ] **14. IAP edge cases** — offline, ask-to-buy (kids), already-owned, promo-code unlock.
+
+## Tier 3 — launch quality + growth
+- [ ] **15. App icon + launch screen, final** — checked at every size on device.
+- [ ] **16. Screenshots + description + keywords (ASO).**
+- [ ] **17. Accessibility pass on device** — VoiceOver, Dynamic Type, contrast.
+- [ ] **18. In-app support/contact** — an email link.
+- [ ] **19. TestFlight external beta with real parents.**
+- [ ] **20. Marketing landing page** (doubles as privacy-policy host).
