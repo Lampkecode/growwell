@@ -14,7 +14,7 @@ import { fetchProductByBarcode, ScannedFood } from '../../lib/openFoodFacts'
 import { addCustomFood } from '../../lib/customFoods'
 import { addIntakeEntry } from '../../lib/intake'
 import { showToast } from '../../lib/toast'
-import { colors } from '../../lib/theme'
+import { colors, fabShadow, radius } from '../../lib/theme'
 
 type Phase = 'scanning' | 'loading' | 'found' | 'notfound'
 
@@ -28,6 +28,7 @@ export default function ScanFoodScreen() {
   const [name, setName] = useState('')
   const [calories, setCalories] = useState('')
   const [protein, setProtein] = useState('')
+  const [servings, setServings] = useState(1)
   const handled = useRef(false)
 
   function resetToScanning() {
@@ -70,7 +71,7 @@ export default function ScanFoodScreen() {
       fiber: product.fiber,
       sodium: product.sodium,
     })
-    await addIntakeEntry(id, food.id, 1)
+    await addIntakeEntry(id, food.id, servings)
     showToast(`Added ${food.name}`)
     router.back()
   }
@@ -100,9 +101,20 @@ export default function ScanFoodScreen() {
 
   // --- Confirm a found product ---
   if (phase === 'found' && product) {
+    const nutri = [
+      product.fat > 0 ? `Fat ${product.fat}g` : null,
+      product.carbs > 0 ? `Carbs ${product.carbs}g` : null,
+      product.fiber > 0 ? `Fibre ${product.fiber}g` : null,
+      product.sodium > 0 ? `Sodium ${product.sodium}mg` : null,
+    ].filter((x): x is string => x != null)
     return (
       <View style={styles.sheet}>
-        <Text style={styles.sheetTitle}>Found it</Text>
+        <View style={styles.foundHead}>
+          <View style={styles.foundIcon}>
+            <Ionicons name="checkmark-circle" size={20} color={colors.accent} />
+          </View>
+          <Text style={styles.sheetTitle}>Found it</Text>
+        </View>
         <TextInput
           style={styles.input}
           value={name}
@@ -129,8 +141,42 @@ export default function ScanFoodScreen() {
             keyboardType="decimal-pad"
           />
         </View>
-        <Pressable style={styles.primaryBtn} onPress={logIt} accessibilityRole="button">
-          <Text style={styles.primaryBtnText}>Log it</Text>
+
+        {nutri.length > 0 && (
+          <View style={styles.nutriRow}>
+            {nutri.map((n) => (
+              <View key={n} style={styles.nutriChip}>
+                <Text style={styles.nutriChipText}>{n}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        <View style={styles.servRow}>
+          <Text style={styles.servLabel}>Servings</Text>
+          <View style={styles.stepper}>
+            <Pressable
+              style={styles.stepBtn}
+              onPress={() => setServings((s) => Math.max(0.5, Math.round((s - 0.5) * 2) / 2))}
+              accessibilityRole="button"
+              accessibilityLabel="Fewer servings"
+            >
+              <Text style={styles.stepText}>−</Text>
+            </Pressable>
+            <Text style={styles.servVal}>{servings}</Text>
+            <Pressable
+              style={styles.stepBtn}
+              onPress={() => setServings((s) => Math.round((s + 0.5) * 2) / 2)}
+              accessibilityRole="button"
+              accessibilityLabel="More servings"
+            >
+              <Text style={styles.stepText}>＋</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        <Pressable style={styles.ctaPill} onPress={logIt} accessibilityRole="button">
+          <Text style={styles.ctaPillText}>Log it</Text>
         </Pressable>
         <Pressable style={styles.secondaryBtn} onPress={resetToScanning} accessibilityRole="button">
           <Text style={styles.secondaryBtnText}>Scan again</Text>
@@ -230,7 +276,57 @@ const styles = StyleSheet.create({
   },
   loadingText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
   sheet: { flex: 1, backgroundColor: colors.bg, padding: 24 },
-  sheetTitle: { fontSize: 22, fontWeight: '800', color: colors.text, marginBottom: 12 },
+  foundHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
+  foundIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sheetTitle: { fontSize: 22, fontWeight: '800', color: colors.text },
+  nutriRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12 },
+  nutriChip: {
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  nutriChipText: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
+  servRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 16,
+  },
+  servLabel: { fontSize: 15, fontWeight: '700', color: colors.text },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.pill,
+    paddingHorizontal: 6,
+  },
+  stepBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepText: { fontSize: 20, fontWeight: '700', color: colors.primary },
+  servVal: { fontSize: 16, fontWeight: '800', color: colors.text, minWidth: 24, textAlign: 'center' },
+  ctaPill: {
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: 16,
+    alignItems: 'center',
+    marginTop: 20,
+    ...fabShadow,
+  },
+  ctaPillText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
   servingNote: { fontSize: 13, color: colors.textMuted, marginTop: 8, marginBottom: 2 },
   input: {
     backgroundColor: colors.surface,
