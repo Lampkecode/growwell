@@ -16,6 +16,7 @@ import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { getIntake } from '../../lib/intake'
 import { sumIntake } from '../../lib/intakeTotals'
+import { getCustomFoods } from '../../lib/customFoods'
 import { getRecommendedMeals, MealReco } from '../../lib/mealRecommend'
 import {
   getShoppingList,
@@ -79,8 +80,8 @@ export default function ShoppingScreen() {
             child.sex,
             child.activity_level
           )
-          const entries = await getIntake(id)
-          const totals = sumIntake(entries, FOODS)
+          const [entries, custom] = await Promise.all([getIntake(id), getCustomFoods()])
+          const totals = sumIntake(entries, [...FOODS, ...custom])
           setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
         }
         setLoading(false)
