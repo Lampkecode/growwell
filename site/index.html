@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GrowWell — Child nutrition & growth, on your device</title>
+  <meta name="description" content="Daily nutrition targets, food logging, growth percentiles, and meal ideas for your child — based on official guidance, all stored privately on your device. No account, no ads." />
+  <meta property="og:title" content="GrowWell — Child nutrition & growth" />
+  <meta property="og:description" content="Evidence-based daily targets, growth percentiles, and meal ideas. Private by design — everything stays on your device." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand"><span class="dot"></span> GrowWell</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="privacy.html">Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">Garden after dark · for parents</span>
+      <h1 class="display">Feed them well. Watch them grow.</h1>
+      <p class="lead">
+        GrowWell gives you daily nutrition targets, food logging, growth
+        percentiles, and meal ideas for your child — based on official public-health
+        guidance, and kept entirely on your device.
+      </p>
+      <div class="cta-row">
+        <!-- Replace # with the App Store link once live -->
+        <a class="btn btn-primary" href="#">Download on the App Store</a>
+        <a class="btn btn-ghost" href="#features">See what's inside</a>
+      </div>
+      <div class="chips">
+        <span class="chip">On-device</span>
+        <span class="chip">No account</span>
+        <span class="chip">No ads, no tracking</span>
+        <span class="chip">Evidence-based</span>
+      </div>
+
+      <!-- Signature element: the app's growth-line motif -->
+      <svg class="curve" viewBox="0 0 1080 220" fill="none" aria-hidden="true">
+        <line x1="0" y1="150" x2="1080" y2="150" stroke="#24372c" stroke-dasharray="3 7" />
+        <path d="M20 178 C 220 168, 360 150, 520 120 S 840 70, 1060 44"
+              stroke="#34d199" stroke-width="3" fill="none" stroke-linecap="round" />
+        <circle cx="20" cy="178" r="5" fill="#34d199" />
+        <circle cx="520" cy="120" r="5" fill="#34d199" />
+        <circle cx="1060" cy="44" r="7" fill="#f4572e" stroke="#0b1711" stroke-width="3" />
+      </svg>
+    </section>
+
+    <section id="features" class="wrap">
+      <h2 class="display section-title">Everything in one calm place</h2>
+      <p class="section-sub">The day-to-day of feeding a young child, without the spreadsheet.</p>
+      <div class="grid">
+        <div class="card"><div class="ic">🎯</div><h3>Daily targets</h3><p>Calories, protein, vitamins, minerals, and daily limits — tailored to age, sex, weight, and activity.</p></div>
+        <div class="card"><div class="ic">🍽️</div><h3>Food logging</h3><p>Log from a built-in list or add your own, with calorie and protein progress through the day.</p></div>
+        <div class="card"><div class="ic">📷</div><h3>Barcode scanning</h3><p>Point the camera at a packaged food to look it up and log it. The camera only reads the barcode.</p></div>
+        <div class="card"><div class="ic">📈</div><h3>Growth percentiles</h3><p>Weight, height, and BMI-for-age against CDC charts, with plain-language trends over time.</p></div>
+        <div class="card"><div class="ic">🍬</div><h3>Added-sugar awareness</h3><p>A simple daily tally against the recommended limit — and a clear "avoid entirely" note for under-2s.</p></div>
+        <div class="card"><div class="ic">🛒</div><h3>Meals & shopping</h3><p>Age-appropriate meal ideas, a weekly planner, and a shopping list sorted by aisle.</p></div>
+      </div>
+    </section>
+
+    <section id="privacy" class="wrap">
+      <div class="band">
+        <span class="eyebrow">Private by design</span>
+        <h2 class="display section-title">Your child's data never leaves your phone</h2>
+        <p>
+          There's no account to create and no server to send anything to. GrowWell
+          has no analytics, no advertising, and no third-party tracking. You can back
+          your data up to a file or share a plain-text summary with your paediatrician
+          whenever <em>you</em> choose — and deleting the app removes its data.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="display section-title">Grounded in real guidance</h2>
+      <p class="section-sub">
+        Targets draw on the National Academies' Dietary Reference Intakes, the Dietary
+        Guidelines for Americans, and CDC growth charts — not arbitrary numbers.
+        GrowWell's figures are population estimates for general guidance, not medical
+        advice. Always consult your paediatrician.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <div class="brand"><span class="dot"></span> GrowWell</div>
+        <div class="foot-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="mailto:support@growwell.app">support@growwell.app</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        GrowWell provides general, educational estimates and is not a substitute for
+        professional medical care. © <span id="year">2026</span> GrowWell.
+      </p>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
