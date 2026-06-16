@@ -4,7 +4,7 @@ import { useFocusEffect } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getCustomFoods, removeCustomFood } from '../lib/customFoods'
 import { FoodNutrition } from '../data/foodNutrition'
-import { colors, shadow } from '../lib/theme'
+import { colors, radius, shadow } from '../lib/theme'
 
 export default function CustomFoodsScreen() {
   const [foods, setFoods] = useState<FoodNutrition[]>([])
@@ -33,30 +33,59 @@ export default function CustomFoodsScreen() {
       </Text>
 
       {foods.length === 0 ? (
-        <View style={styles.card}>
-          <Text style={styles.empty}>No custom foods yet.</Text>
+        <View style={styles.emptyWrap}>
+          <View style={styles.emptyIcon}>
+            <Ionicons name="star-outline" size={26} color={colors.textMuted} />
+          </View>
+          <Text style={styles.emptyTitle}>No custom foods yet</Text>
+          <Text style={styles.empty}>
+            Add your own from the food log with “Add your own food”.
+          </Text>
         </View>
       ) : (
-        <View style={styles.card}>
-          {foods.map((f, i) => (
-            <View key={f.id} style={[styles.row, i === foods.length - 1 && styles.rowLast]}>
-              <View style={styles.info}>
-                <Text style={styles.name}>{f.name}</Text>
-                <Text style={styles.sub}>
-                  {f.serving} · {f.calories} kcal{f.protein > 0 ? ` · ${f.protein}g protein` : ''}
-                </Text>
+        <>
+          <Text style={styles.count}>
+            {foods.length} custom food{foods.length !== 1 ? 's' : ''}
+          </Text>
+          <View style={styles.card}>
+            {foods.map((f, i) => (
+              <View key={f.id} style={[styles.row, i === foods.length - 1 && styles.rowLast]}>
+                <View style={styles.starChip}>
+                  <Ionicons name="star" size={15} color={colors.warn} />
+                </View>
+                <View style={styles.info}>
+                  <Text style={styles.name}>{f.name}</Text>
+                  <View style={styles.macroRow}>
+                    <View style={styles.macroPill}>
+                      <Text style={styles.macroPillText}>{f.serving}</Text>
+                    </View>
+                    <View style={[styles.macroPill, { backgroundColor: colors.successSoft }]}>
+                      <Text style={[styles.macroPillText, { color: colors.accent }]}>
+                        {f.calories} kcal
+                      </Text>
+                    </View>
+                    {f.protein > 0 && (
+                      <View style={[styles.macroPill, { backgroundColor: colors.infoSoft }]}>
+                        <Text style={[styles.macroPillText, { color: colors.info }]}>
+                          {f.protein}g protein
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                </View>
+                <Pressable
+                  onPress={() => confirmRemove(f)}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove ${f.name}`}
+                  style={styles.removeBtn}
+                >
+                  <Ionicons name="trash-outline" size={18} color={colors.danger} />
+                </Pressable>
               </View>
-              <Pressable
-                onPress={() => confirmRemove(f)}
-                hitSlop={10}
-                accessibilityRole="button"
-                accessibilityLabel={`Remove ${f.name}`}
-              >
-                <Ionicons name="trash-outline" size={20} color={colors.danger} />
-              </Pressable>
-            </View>
-          ))}
-        </View>
+            ))}
+          </View>
+        </>
       )}
     </ScrollView>
   )
@@ -72,7 +101,14 @@ const styles = StyleSheet.create({
     padding: 16,
     ...shadow,
   },
-  empty: { fontSize: 14, color: colors.textMuted, paddingVertical: 8 },
+  count: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 8,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -82,7 +118,42 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   rowLast: { borderBottomWidth: 0 },
+  starChip: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    backgroundColor: colors.warnSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   info: { flex: 1 },
   name: { fontSize: 15, fontWeight: '600', color: colors.text },
-  sub: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
+  macroRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
+  macroPill: {
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  macroPillText: { fontSize: 11, fontWeight: '700', color: colors.textMuted },
+  removeBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.pill,
+    backgroundColor: colors.dangerSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyWrap: { alignItems: 'center', paddingTop: 56, paddingHorizontal: 24 },
+  emptyIcon: {
+    width: 92,
+    height: 92,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySofter,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  emptyTitle: { fontSize: 18, fontWeight: '800', color: colors.text, marginBottom: 6 },
+  empty: { fontSize: 14, color: colors.textMuted, lineHeight: 20, textAlign: 'center' },
 })
