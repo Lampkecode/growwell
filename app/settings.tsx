@@ -201,7 +201,10 @@ export default function SettingsScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Subscription</Text>
+        <View style={styles.sectionHead}>
+          <Ionicons name="star-outline" size={15} color={colors.textMuted} />
+          <Text style={styles.cardTitle}>Subscription</Text>
+        </View>
         <View style={styles.subRow}>
           <View
             style={[styles.subBadge, { backgroundColor: isPremium ? colors.primarySoft : colors.dangerSoft }]}
@@ -223,7 +226,10 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Default weight unit</Text>
+        <View style={styles.sectionHead}>
+          <Ionicons name="scale-outline" size={15} color={colors.textMuted} />
+          <Text style={styles.cardTitle}>Default weight unit</Text>
+        </View>
         <Text style={styles.cardHint}>Used as the starting unit when adding a child.</Text>
         <Segmented<WeightUnit>
           value={unit}
@@ -236,7 +242,10 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Default height unit</Text>
+        <View style={styles.sectionHead}>
+          <Ionicons name="resize-outline" size={15} color={colors.textMuted} />
+          <Text style={styles.cardTitle}>Default height unit</Text>
+        </View>
         <Text style={styles.cardHint}>Used as the starting unit when adding a child.</Text>
         <Segmented<HeightUnit>
           value={heightUnit}
@@ -249,7 +258,10 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Sort profiles by</Text>
+        <View style={styles.sectionHead}>
+          <Ionicons name="swap-vertical-outline" size={15} color={colors.textMuted} />
+          <Text style={styles.cardTitle}>Sort profiles by</Text>
+        </View>
         <Text style={styles.cardHint}>Order children on the home screen.</Text>
         <Segmented<SortBy>
           value={sortBy}
@@ -282,7 +294,10 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Reminders</Text>
+        <View style={styles.sectionHead}>
+          <Ionicons name="notifications-outline" size={15} color={colors.textMuted} />
+          <Text style={styles.cardTitle}>Reminders</Text>
+        </View>
         <Text style={styles.cardHint}>Optional notifications. A development build may be needed for full reliability.</Text>
 
         <View style={styles.remRow}>
@@ -389,7 +404,10 @@ export default function SettingsScreen() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Data</Text>
+        <View style={styles.sectionHead}>
+          <Ionicons name="server-outline" size={15} color={colors.textMuted} />
+          <Text style={styles.cardTitle}>Data</Text>
+        </View>
         <Text style={styles.cardHint}>Save a backup file or restore from one.</Text>
         <Pressable
           style={styles.dataRow}
@@ -519,6 +537,7 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   cardTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 4 },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cardHint: { fontSize: 13, color: colors.textMuted, marginBottom: 14 },
   toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   toggleLabelWrap: { flex: 1 },
