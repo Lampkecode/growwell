@@ -1,12 +1,12 @@
 # GrowWell — Privacy Policy
 
-**Effective date: [DATE]**
+**Effective date: June 16, 2026**
 
 This is a draft tailored to how GrowWell actually works today (a local-only app that
 collects nothing on a server). Fill in the bracketed fields and have it reviewed before you
 publish it. Host it at a public URL and use that URL in App Store Connect and in the app.
 
-GrowWell ("the app", "we", "us") is published by **[DEVELOPER LEGAL NAME]**. We can be
+GrowWell ("the app", "we", "us") is published by **William Lampke**. We can be
 reached at **growwell.app.help@gmail.com**. This policy explains what happens to your information when you
 use GrowWell.
 

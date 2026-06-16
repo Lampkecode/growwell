@@ -19,7 +19,7 @@ Each step says what to do and points at the artifact already prepared for it.
 - [ ] **Accessibility (#17)** — turn on VoiceOver and large Dynamic Type for a minute; check labels read and nothing clips.
 
 ## Phase 2 — Fill in the content placeholders
-- [ ] **Legal docs** — fill `[DATE]`, `[DEVELOPER LEGAL NAME]`, `[JURISDICTION]` in `site/privacy.html` and `site/terms.html` (same fields in `docs/PRIVACY_POLICY.md` / `docs/TERMS.md`).
+- [x] **Legal docs** — filled: William Lampke · North Carolina, USA · dated June 16, 2026 (in `site/privacy.html`, `site/terms.html`, and the source docs). Re-deploy `site/` to Netlify to push them live.
 - [ ] **Landing page** — in `site/index.html`, replace the two `href="#"` download buttons with the real App Store URL once you have it (come back to this after Phase 4).
 - [ ] **Support mailbox (#18)** — make sure `growwell.app.help@gmail.com` actually receives mail (or change the address in `lib/legal.ts` + the docs).
 

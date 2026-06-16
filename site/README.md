@@ -13,9 +13,7 @@ site/
 ```
 
 ## Before publishing — fill these in
-1. **Legal placeholders** in `privacy.html` and `terms.html`:
-   `[DATE]`, `[DEVELOPER LEGAL NAME]`, and `[JURISDICTION]` (terms only). These are
-   the same fields still open in `docs/PRIVACY_POLICY.md` / `docs/TERMS.md`.
+1. ~~Legal placeholders~~ — done (William Lampke · North Carolina, USA · June 16, 2026).
 2. **App Store link** in `index.html` — replace the two `href="#"` download
    buttons with the real App Store URL once the app is live.
 3. **Support mailbox** — the pages link to `growwell.app.help@gmail.com`; make sure that

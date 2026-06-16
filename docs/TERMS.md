@@ -1,6 +1,6 @@
 # GrowWell — Terms of Use (EULA)
 
-**Effective date: [DATE]**
+**Effective date: June 16, 2026**
 
 This is a draft tailored to GrowWell. Fill in the bracketed fields and have it reviewed before
 publishing. Host it at a public URL and link to it from the app's paywall. Note: Apple also
@@ -9,7 +9,7 @@ lets you use the standard
 if you prefer that, you can link to it instead. This custom version includes the minimum terms
 Apple requires.
 
-These Terms of Use ("Terms") are a binding agreement between you and **[DEVELOPER LEGAL NAME]**
+These Terms of Use ("Terms") are a binding agreement between you and **William Lampke**
 ("we", "us") for your use of the GrowWell application ("the app"). By downloading or using the
 app, you agree to these Terms. If you do not agree, do not use the app.
 
@@ -93,7 +93,7 @@ against you.
 
 ## 12. Governing law
 
-These Terms are governed by the laws of **[JURISDICTION]**, without regard to conflict-of-laws
+These Terms are governed by the laws of **the State of North Carolina, United States**, without regard to conflict-of-laws
 rules, except where your local consumer-protection law provides otherwise.
 
 ## 13. Changes
