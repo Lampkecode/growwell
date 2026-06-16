@@ -75,6 +75,10 @@ export default function PlannerScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={styles.intro}>
+        Tap foods onto each day, then turn the week into a shopping list.
+      </Text>
+
       <View style={styles.dayRow}>
         {DAYS.map((d, i) => {
           const count = plan[i]?.length ?? 0
@@ -106,7 +110,12 @@ export default function PlannerScreen() {
         </View>
       ) : (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Tap foods for {DAYS[day]}</Text>
+          <View style={styles.cardHead}>
+            <View style={[styles.iconChip, { backgroundColor: colors.successSoft }]}>
+              <Ionicons name="restaurant" size={15} color={colors.accent} />
+            </View>
+            <Text style={styles.cardTitle}>Tap foods for {DAYS[day]}</Text>
+          </View>
           <View style={styles.chips}>
             {foods.map((f) => {
               const on = daySel.includes(f.name)
@@ -130,7 +139,12 @@ export default function PlannerScreen() {
       )}
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Shopping list</Text>
+        <View style={styles.cardHead}>
+          <View style={[styles.iconChip, { backgroundColor: colors.popSoft }]}>
+            <Ionicons name="cart" size={15} color={colors.pop} />
+          </View>
+          <Text style={styles.cardTitle}>Shopping list</Text>
+        </View>
         {shopping.length === 0 ? (
           <Text style={styles.muted}>Pick foods across the week to build a list.</Text>
         ) : (
@@ -155,6 +169,7 @@ const styles = StyleSheet.create({
   content: { padding: 20, paddingBottom: 48 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
   muted: { fontSize: 14, color: colors.textMuted },
+  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 21, marginBottom: 16 },
   dayRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 16 },
   dayTab: {
     flex: 1,
@@ -189,13 +204,20 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     ...shadow,
   },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
+  iconChip: {
+    width: 30,
+    height: 30,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   cardTitle: {
     fontSize: 13,
     fontWeight: '700',
     color: colors.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 12,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
