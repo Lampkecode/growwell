@@ -315,39 +315,47 @@ export default function LogFoodScreen() {
       {quickAdd.length > 0 && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Quick add</Text>
-          {quickAdd.map((foodId, i) => {
-            const food = foodsById.get(foodId)
-            if (!food) return null
-            return (
-              <View
-                key={foodId}
-                style={[styles.loggedRow, i === quickAdd.length - 1 && styles.rowLast]}
-              >
-                <View style={styles.loggedInfo}>
-                  <Text style={styles.foodName}>{food.name}</Text>
-                  <Text style={styles.foodServing}>{food.serving}</Text>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.qaShelf}
+            keyboardShouldPersistTaps="handled"
+          >
+            {quickAdd.map((foodId) => {
+              const food = foodsById.get(foodId)
+              if (!food) return null
+              return (
+                <View key={foodId} style={styles.qaTile}>
+                  <View style={styles.qaInfo}>
+                    <Text style={styles.qaName} numberOfLines={2}>
+                      {food.name}
+                    </Text>
+                    <Text style={styles.qaServing} numberOfLines={1}>
+                      {food.serving}
+                    </Text>
+                  </View>
+                  <View style={styles.qaBtns}>
+                    <Pressable
+                      style={styles.qaHalf}
+                      onPress={() => change(foodId, 0.5)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Add half a serving of ${food.name}`}
+                    >
+                      <Text style={styles.qaHalfText}>½</Text>
+                    </Pressable>
+                    <Pressable
+                      style={styles.qaAdd}
+                      onPress={() => change(foodId, 1)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Add one serving of ${food.name}`}
+                    >
+                      <Text style={styles.qaAddText}>＋1</Text>
+                    </Pressable>
+                  </View>
                 </View>
-                <View style={styles.stepper}>
-                  <Pressable
-                    style={styles.portionBtn}
-                    onPress={() => change(foodId, 0.5)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Add half a serving of ${food.name}`}
-                  >
-                    <Text style={styles.portionText}>½</Text>
-                  </Pressable>
-                  <Pressable
-                    style={styles.portionBtn}
-                    onPress={() => change(foodId, 1)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Add one serving of ${food.name}`}
-                  >
-                    <Text style={styles.portionText}>＋1</Text>
-                  </Pressable>
-                </View>
-              </View>
-            )
-          })}
+              )
+            })}
+          </ScrollView>
         </View>
       )}
 
@@ -656,6 +664,39 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySofter,
   },
   portionText: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  // "Recently logged" horizontal shelf (Spotify recents row).
+  qaShelf: { paddingTop: 10, paddingRight: 4, gap: 10 },
+  qaTile: {
+    width: 132,
+    backgroundColor: colors.bg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 14,
+    padding: 12,
+    justifyContent: 'space-between',
+  },
+  qaInfo: { minHeight: 52 },
+  qaName: { fontSize: 14, fontWeight: '700', color: colors.text, lineHeight: 18 },
+  qaServing: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
+  qaBtns: { flexDirection: 'row', gap: 6, marginTop: 10 },
+  qaHalf: {
+    width: 36,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.primarySofter,
+  },
+  qaHalfText: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  qaAdd: {
+    flex: 1,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.primary,
+  },
+  qaAddText: { fontSize: 14, fontWeight: '800', color: '#FFFFFF' },
   search: {
     backgroundColor: colors.surface,
     borderRadius: 12,
