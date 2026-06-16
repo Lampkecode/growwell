@@ -269,7 +269,9 @@ export default function ShoppingScreen() {
 
       {items.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyEmoji}>🛒</Text>
+          <View style={styles.emptyIcon}>
+            <Text style={styles.emptyEmoji}>🛒</Text>
+          </View>
           <Text style={styles.emptyTitle}>List is empty</Text>
           <Text style={styles.emptyText}>
             Tap the banner above to add ingredients from meal suggestions, or type something below.
@@ -630,9 +632,10 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   addBtn: {
+    width: 46,
+    height: 46,
     backgroundColor: colors.primary,
-    borderRadius: 12,
-    paddingHorizontal: 16,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -666,7 +669,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
     paddingBottom: 80,
   },
-  emptyEmoji: { fontSize: 56, marginBottom: 16 },
+  emptyIcon: {
+    width: 92,
+    height: 92,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySofter,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  emptyEmoji: { fontSize: 46 },
   emptyTitle: { fontSize: 20, fontWeight: '700', color: colors.text, marginBottom: 8 },
   emptyText: { fontSize: 14, color: colors.textMuted, textAlign: 'center', lineHeight: 21 },
 })
