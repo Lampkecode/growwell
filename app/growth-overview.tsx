@@ -179,14 +179,13 @@ export default function GrowthOverviewScreen() {
                     </Text>
                     <Text style={styles.childAge}>{shortAge(c.birth_date)}</Text>
                   </View>
-                  {wPct != null ? (
+                  {wPct != null && (
                     <View style={styles.pctlWrap}>
                       <Text style={styles.pctlValue}>{ordinal(wPct)}</Text>
                       <Text style={styles.pctlLabel}>weight pctl</Text>
                     </View>
-                  ) : (
-                    <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
                   )}
+                  <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
                 </View>
 
                 <View style={styles.chipRow}>
