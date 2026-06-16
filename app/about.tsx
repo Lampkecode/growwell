@@ -39,10 +39,23 @@ const SOURCES: Source[] = [
   },
 ]
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+function Card({
+  title,
+  icon,
+  children,
+}: {
+  title: string
+  icon: keyof typeof Ionicons.glyphMap
+  children: React.ReactNode
+}) {
   return (
     <View style={styles.card}>
-      <Text style={styles.cardTitle}>{title}</Text>
+      <View style={styles.cardHead}>
+        <View style={styles.cardIcon}>
+          <Ionicons name={icon} size={16} color={colors.accent} />
+        </View>
+        <Text style={styles.cardTitle}>{title}</Text>
+      </View>
       {children}
     </View>
   )
@@ -70,7 +83,7 @@ export default function AboutScreen() {
         ))}
       </View>
 
-      <Card title="How targets are calculated">
+      <Card title="How targets are calculated" icon="calculator-outline">
         <Text style={styles.body}>
           • <Text style={styles.b}>Calories</Text> use the Dietary Guidelines
           Estimated Energy Requirements by age, sex, and activity level. Infants
@@ -86,7 +99,7 @@ export default function AboutScreen() {
         </Text>
       </Card>
 
-      <Card title="Sources">
+      <Card title="Sources" icon="library-outline">
         {SOURCES.map((s) => (
           <Text key={s.url} style={styles.link} onPress={() => Linking.openURL(s.url)}>
             {s.name} ↗
@@ -94,7 +107,7 @@ export default function AboutScreen() {
         ))}
       </Card>
 
-      <Card title="Supplements">
+      <Card title="Supplements" icon="medkit-outline">
         <Text style={styles.body}>
           Many infants and children are advised to take a daily{' '}
           <Text style={styles.b}>vitamin D</Text> supplement — especially if
@@ -104,7 +117,7 @@ export default function AboutScreen() {
         </Text>
       </Card>
 
-      <Card title="Important">
+      <Card title="Important" icon="shield-checkmark-outline">
         <Text style={styles.body}>
           These figures are population estimates for general guidance. Every
           child is different — for medical concerns, allergies, growth worries,
@@ -141,13 +154,21 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     ...shadow,
   },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
+  cardIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: radius.sm,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   cardTitle: {
     fontSize: 13,
     fontWeight: '700',
     color: colors.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 10,
   },
   body: { fontSize: 15, color: colors.text, lineHeight: 22 },
   b: { fontWeight: '700', color: colors.primary },
