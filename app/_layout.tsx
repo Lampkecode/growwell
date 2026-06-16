@@ -219,6 +219,15 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="growth-overview"
+          options={{
+            headerShown: true,
+            title: 'Growing well',
+            headerBackTitle: 'Home',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
           name="growth/[id]"
           options={{
             headerShown: true,

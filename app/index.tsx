@@ -25,23 +25,15 @@ import {
   GrowthHighlight,
 } from '../lib/overview'
 import { Child } from '../types'
-import { weightForAgePercentile } from '../lib/growthStandards'
-import { ageInMonths } from '../lib/nutrition'
+import { buildHero } from '../lib/growthHero'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
 import Segmented from '../components/Segmented'
 import Display from '../components/Display'
 import TickLabel from '../components/TickLabel'
-import GrowthCurveHero, { CurveNode } from '../components/GrowthCurveHero'
+import GrowthCurveHero from '../components/GrowthCurveHero'
 import { LinearGradient } from 'expo-linear-gradient'
 import { brandGradient, colors, fabShadow, radius, shadow, space } from '../lib/theme'
-
-function ordinalLabel(p: number): string {
-  const n = Math.round(p)
-  const v = n % 100
-  const s = ['th', 'st', 'nd', 'rd']
-  return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`
-}
 
 // Greeting + a time-of-day glyph and tint, so the banner reads warm at any hour.
 function greetingInfo(): {
@@ -64,20 +56,6 @@ function todayLabel(): string {
   })
 }
 
-// "Mar 2026" — the reading's month, for a trajectory point's callout.
-function monthYear(iso: string): string {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
-    month: 'short',
-    year: 'numeric',
-  })
-}
-
-const TREND_WORD: Record<NonNullable<GrowthHighlight['trend']>, string> = {
-  up: 'rising',
-  down: 'easing',
-  flat: 'steady',
-}
-
 // Send each attention item straight to the screen that resolves it, rather than
 // the generic child hub — "no food logged" → log food, "time to weigh in" → log
 // a measurement. Alert ids are prefixed by type in buildAlerts.
@@ -85,93 +63,6 @@ function alertDestination(a: OverviewAlert): string {
   if (a.id.startsWith('log-')) return `/log-food/${a.childId}`
   if (a.id.startsWith('weigh-')) return `/log-measurement/${a.childId}`
   return `/nutrition/${a.childId}`
-}
-
-// Percentile 0–100 → a 0.12–0.88 vertical band so dots never sit flush to the
-// hero edges. The 50th (typical) lands dead-centre at 0.50.
-const band = (p: number) => 0.12 + (Math.min(99, Math.max(1, p)) / 100) * 0.76
-
-function monthsAtDate(birth: string, dateStr: string): number {
-  const b = new Date(`${birth}T00:00:00`)
-  const d = new Date(`${dateStr}T00:00:00`)
-  return Math.max(0, (d.getFullYear() - b.getFullYear()) * 12 + (d.getMonth() - b.getMonth()))
-}
-
-// One child's real weight-for-age percentile plotted over their own measurement
-// history — a true series (needs ≥2 plottable points). This is what the curve
-// belongs to: an actual trajectory, not a sorted gesture.
-function trajectoryNodes(child: Child): CurveNode[] | null {
-  const hist = [...child.measurements]
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map((m) => ({
-      date: m.date,
-      p: weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg),
-    }))
-    .filter((x): x is { date: string; p: number } => x.p != null)
-  if (hist.length < 2) return null
-  return hist.map((x, i) => ({
-    x: i / (hist.length - 1),
-    y: band(x.p),
-    emphasis: i === hist.length - 1,
-    topLabel: i === hist.length - 1 ? ordinalLabel(x.p) : undefined,
-    calloutTitle: monthYear(x.date),
-    calloutSubtitle: `${ordinalLabel(x.p)} percentile`,
-    childId: child.id,
-  }))
-}
-
-interface HeroData {
-  nodes: CurveNode[]
-  connect: boolean
-  referenceY?: number
-  referenceLabel?: string
-  caption: string
-}
-
-// Honest hero: a single child shows their actual trajectory over time; with
-// several (or a single child without enough history) each child is a standing
-// dot ordered by age, read against the dashed 50th-percentile line. No more
-// always-rising line connecting unrelated siblings.
-function buildHero(children: Child[], highlightById: Map<string, GrowthHighlight>): HeroData {
-  const ref = { referenceY: band(50), referenceLabel: '50th' }
-
-  if (children.length === 1) {
-    const traj = trajectoryNodes(children[0])
-    if (traj) {
-      return {
-        nodes: traj,
-        connect: true,
-        ...ref,
-        caption: `${children[0].name}'s weight-for-age percentile over time. Tap a point for details.`,
-      }
-    }
-  }
-
-  const standing = children
-    .map((c) => ({ c, p: weightForAgePercentile(ageInMonths(c.birth_date), c.sex, c.weight_kg) }))
-    .filter((x): x is { c: Child; p: number } => x.p != null)
-    .sort((a, b) => ageInMonths(a.c.birth_date) - ageInMonths(b.c.birth_date))
-
-  const nodes = standing.map((x, i) => {
-    const trend = highlightById.get(x.c.id)?.trend
-    const trendWord = trend ? TREND_WORD[trend] : null
-    return {
-      x: standing.length === 1 ? 0.5 : i / (standing.length - 1),
-      y: band(x.p),
-      topLabel: ordinalLabel(x.p),
-      bottomLabel: x.c.name,
-      calloutTitle: x.c.name,
-      calloutSubtitle: `${ordinalLabel(x.p)} percentile${trendWord ? ` · ${trendWord}` : ''}`,
-      childId: x.c.id,
-    }
-  })
-
-  const caption =
-    standing.length <= 1
-      ? `Where ${standing[0]?.c.name ?? 'your child'} sits on the weight-for-age scale. Tap for details.`
-      : 'Each child placed by age vs the 50th (typical). Tap a child for details.'
-
-  return { nodes, connect: false, ...ref, caption }
 }
 
 export default function HomeScreen() {
@@ -369,9 +260,19 @@ export default function HomeScreen() {
                     <Text style={styles.heroGreeting}>{greet.text}</Text>
                     <Text style={styles.heroDate}>· {todayLabel()}</Text>
                   </View>
-                  <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
-                    {children.length === 1 ? `${children[0].name} is growing well` : 'Growing well'}
-                  </Display>
+                  {/* The headline opens a full growth overview; the curve's dots
+                      still deep-link into each child's own chart. */}
+                  <Pressable
+                    style={styles.heroHeadlineRow}
+                    onPress={() => router.push('/growth-overview')}
+                    accessibilityRole="button"
+                    accessibilityLabel="Open growth overview"
+                  >
+                    <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
+                      {children.length === 1 ? `${children[0].name} is growing well` : 'Growing well'}
+                    </Display>
+                    <Ionicons name="chevron-forward" size={20} color={colors.onInkMuted} />
+                  </Pressable>
                 </Animated.View>
                 <View style={styles.heroCurve} onLayout={onHeroLayout}>
                   {heroWidth > 0 && (
@@ -388,7 +289,15 @@ export default function HomeScreen() {
                     />
                   )}
                 </View>
-                <Text style={styles.heroCaption}>{hero.caption}</Text>
+                <Pressable
+                  style={styles.heroCaptionRow}
+                  onPress={() => router.push('/growth-overview')}
+                  accessibilityRole="button"
+                  accessibilityLabel="Open growth overview"
+                >
+                  <Text style={styles.heroCaption}>{hero.caption}</Text>
+                  <Text style={styles.heroOverviewLink}>Overview</Text>
+                </Pressable>
               </LinearGradient>
               )
             })()}
@@ -598,17 +507,36 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     opacity: 0.65,
   },
+  heroHeadlineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.sm,
+  },
   heroHeadline: {
     marginTop: 2,
+    flexShrink: 1,
   },
   heroCurve: {
     marginTop: space.sm,
   },
+  heroCaptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+    marginTop: space.sm,
+  },
   heroCaption: {
+    flex: 1,
     color: colors.onInkMuted,
     fontSize: 12,
     lineHeight: 16,
-    marginTop: space.sm,
+  },
+  heroOverviewLink: {
+    color: colors.onInk,
+    fontSize: 12,
+    fontWeight: '800',
   },
   controls: {
     marginBottom: space.xs,
