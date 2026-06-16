@@ -35,7 +35,7 @@ import {
   CATEGORY_ORDER,
 } from '../../lib/shopping'
 import { FOODS } from '../../data/foodNutrition'
-import { colors, shadow } from '../../lib/theme'
+import { colors, radius, shadow } from '../../lib/theme'
 
 const CATEGORY_ICON: Record<ShoppingCategory, string> = {
   Produce: '🥦',
@@ -437,12 +437,20 @@ const styles = StyleSheet.create({
   progressWrap: { flex: 1 },
   progressText: { fontSize: 13, fontWeight: '600', color: colors.textMuted, marginBottom: 6 },
   progressTrack: {
-    height: 6,
-    borderRadius: 3,
+    height: 9,
+    borderRadius: radius.pill,
     backgroundColor: colors.primarySoft,
-    overflow: 'hidden',
   },
-  progressFill: { height: 6, borderRadius: 3, backgroundColor: colors.accent },
+  progressFill: {
+    height: 9,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent,
+    shadowColor: colors.accent,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.55,
+    shadowRadius: 5,
+    elevation: 3,
+  },
   actionBtns: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   iconBtn: { padding: 4 },
   shareBtn: { flexDirection: 'row', alignItems: 'center', gap: 5 },
