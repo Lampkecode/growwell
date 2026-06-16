@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { getChildById } from '../../lib/storage'
 import { getMealPlan } from '../../lib/meals'
 import ChildNavBar from '../../components/ChildNavBar'
+import Display from '../../components/Display'
 import { MealPlan } from '../../data/mealPlans'
 import { colors, fabShadow, radius, shadow } from '../../lib/theme'
 
@@ -58,6 +59,13 @@ export default function MealPlanScreen() {
   return (
     <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.header}>
+        <Display variant="l" weight="bold" color={colors.text} style={styles.headerTitle}>
+          {name}'s day
+        </Display>
+        <Text style={styles.headerSub}>A sample day of meals, sized for this age.</Text>
+      </View>
+
       <View style={styles.introCard}>
         <View style={[styles.mealChip, { backgroundColor: colors.primarySoft }]}>
           <Ionicons name="information-circle" size={18} color={colors.accent} />
@@ -119,6 +127,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   muted: { fontSize: 16, color: colors.textMuted },
+  header: { marginBottom: 16 },
+  headerTitle: {},
+  headerSub: { fontSize: 14, color: colors.textMuted, marginTop: 4, lineHeight: 20 },
   introCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
