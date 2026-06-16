@@ -20,7 +20,7 @@ import {
   buildShoppingList,
 } from '../../lib/mealPlanner'
 import { addFromPlan } from '../../lib/shopping'
-import { colors, shadow } from '../../lib/theme'
+import { colors, fabShadow, radius, shadow } from '../../lib/theme'
 
 export default function PlannerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -88,7 +88,13 @@ export default function PlannerScreen() {
               accessibilityLabel={`${d}${count > 0 ? `, ${count} food${count === 1 ? '' : 's'} planned` : ''}`}
             >
               <Text style={[styles.dayText, i === day && styles.dayTextActive]}>{d}</Text>
-              {count > 0 && <View style={styles.dot} />}
+              {count > 0 ? (
+                <View style={[styles.badge, i === day && styles.badgeActive]}>
+                  <Text style={[styles.badgeText, i === day && styles.badgeTextActive]}>{count}</Text>
+                </View>
+              ) : (
+                <View style={styles.badgeSpacer} />
+              )}
             </Pressable>
           )
         })}
@@ -161,7 +167,21 @@ const styles = StyleSheet.create({
   dayTabActive: { backgroundColor: colors.primary },
   dayText: { fontSize: 13, fontWeight: '700', color: colors.textMuted },
   dayTextActive: { color: '#FFFFFF' },
-  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.accent, marginTop: 3 },
+  // Count of foods planned that day — a glanceable badge under the weekday.
+  badge: {
+    minWidth: 16,
+    height: 16,
+    borderRadius: radius.pill,
+    paddingHorizontal: 4,
+    marginTop: 4,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeActive: { backgroundColor: 'rgba(255,255,255,0.3)' },
+  badgeText: { fontSize: 10, fontWeight: '800', color: colors.bg },
+  badgeTextActive: { color: '#FFFFFF' },
+  badgeSpacer: { height: 16, marginTop: 4 },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
@@ -195,10 +215,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    paddingVertical: 13,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: 14,
     paddingHorizontal: 16,
+    ...fabShadow,
   },
-  shopBtnText: { fontSize: 14, fontWeight: '700', color: '#FFFFFF' },
+  shopBtnText: { fontSize: 14, fontWeight: '800', color: '#FFFFFF' },
 })
