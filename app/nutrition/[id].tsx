@@ -56,32 +56,56 @@ function monthsAtDate(birth: string, dateStr: string): number {
 // Percentile → vertical band (0.15–0.85, so the 50th sits dead-centre at 0.50).
 const heroBand = (p: number) => 0.15 + (Math.min(99, Math.max(1, p)) / 100) * 0.7
 
+// "Mar 2026" — the reading's month, for a trajectory point's callout.
+function monthYear(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+}
+
 // The child's own weight-for-age trajectory as normalized curve nodes. With ≥2
 // plottable measurements it's a real connected series; otherwise it's a single
 // honest dot at the current percentile (no invented rise) — read against the
-// dashed 50th-percentile reference drawn in the hero.
+// dashed 50th-percentile reference drawn in the hero. Each node carries a
+// callout (month + percentile) so tapping it deep-links into the full chart.
 function trajectoryNodes(
   child: Child,
   currentPct: number | null
 ): { nodes: CurveNode[]; connect: boolean } {
   const history = [...child.measurements]
     .sort((a, b) => a.date.localeCompare(b.date))
-    .map((m) => weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg))
-    .filter((p): p is number => p != null)
+    .map((m) => ({
+      date: m.date,
+      p: weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg),
+    }))
+    .filter((x): x is { date: string; p: number } => x.p != null)
 
   if (history.length >= 2) {
     return {
       connect: true,
-      nodes: history.map((p, i) => ({
+      nodes: history.map((x, i) => ({
         x: i / (history.length - 1),
-        y: heroBand(p),
+        y: heroBand(x.p),
         emphasis: i === history.length - 1,
+        calloutTitle: monthYear(x.date),
+        calloutSubtitle: `${ordinal(x.p)} percentile`,
+        childId: child.id,
       })),
     }
   }
   if (currentPct == null) return { nodes: [], connect: false }
   // Not enough history for a line — just mark where they stand today.
-  return { nodes: [{ x: 0.5, y: heroBand(currentPct), emphasis: true }], connect: false }
+  return {
+    nodes: [
+      {
+        x: 0.5,
+        y: heroBand(currentPct),
+        emphasis: true,
+        calloutTitle: 'Today',
+        calloutSubtitle: `${ordinal(currentPct)} percentile`,
+        childId: child.id,
+      },
+    ],
+    connect: false,
+  }
 }
 
 type IconName = React.ComponentProps<typeof Ionicons>['name']
@@ -254,6 +278,8 @@ export default function NutritionScreen() {
                   referenceLabel="50th"
                   onLayoutWidth={heroWidth}
                   height={116}
+                  interactive
+                  onNodePress={() => router.push(`/growth/${id}`)}
                 />
               )
             })()}

@@ -48,6 +48,20 @@ function greeting(): string {
   return 'Good evening'
 }
 
+// "Mar 2026" — the reading's month, for a trajectory point's callout.
+function monthYear(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+const TREND_WORD: Record<NonNullable<GrowthHighlight['trend']>, string> = {
+  up: 'rising',
+  down: 'easing',
+  flat: 'steady',
+}
+
 // Send each attention item straight to the screen that resolves it, rather than
 // the generic child hub — "no food logged" → log food, "time to weigh in" → log
 // a measurement. Alert ids are prefixed by type in buildAlerts.
@@ -73,14 +87,20 @@ function monthsAtDate(birth: string, dateStr: string): number {
 function trajectoryNodes(child: Child): CurveNode[] | null {
   const hist = [...child.measurements]
     .sort((a, b) => a.date.localeCompare(b.date))
-    .map((m) => weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg))
-    .filter((p): p is number => p != null)
+    .map((m) => ({
+      date: m.date,
+      p: weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg),
+    }))
+    .filter((x): x is { date: string; p: number } => x.p != null)
   if (hist.length < 2) return null
-  return hist.map((p, i) => ({
+  return hist.map((x, i) => ({
     x: i / (hist.length - 1),
-    y: band(p),
+    y: band(x.p),
     emphasis: i === hist.length - 1,
-    topLabel: i === hist.length - 1 ? ordinalLabel(p) : undefined,
+    topLabel: i === hist.length - 1 ? ordinalLabel(x.p) : undefined,
+    calloutTitle: monthYear(x.date),
+    calloutSubtitle: `${ordinalLabel(x.p)} percentile`,
+    childId: child.id,
   }))
 }
 
@@ -96,7 +116,7 @@ interface HeroData {
 // several (or a single child without enough history) each child is a standing
 // dot ordered by age, read against the dashed 50th-percentile line. No more
 // always-rising line connecting unrelated siblings.
-function buildHero(children: Child[]): HeroData {
+function buildHero(children: Child[], highlightById: Map<string, GrowthHighlight>): HeroData {
   const ref = { referenceY: band(50), referenceLabel: '50th' }
 
   if (children.length === 1) {
@@ -106,7 +126,7 @@ function buildHero(children: Child[]): HeroData {
         nodes: traj,
         connect: true,
         ...ref,
-        caption: `${children[0].name}'s weight-for-age percentile over time.`,
+        caption: `${children[0].name}'s weight-for-age percentile over time. Tap a point for details.`,
       }
     }
   }
@@ -116,17 +136,24 @@ function buildHero(children: Child[]): HeroData {
     .filter((x): x is { c: Child; p: number } => x.p != null)
     .sort((a, b) => ageInMonths(a.c.birth_date) - ageInMonths(b.c.birth_date))
 
-  const nodes = standing.map((x, i) => ({
-    x: standing.length === 1 ? 0.5 : i / (standing.length - 1),
-    y: band(x.p),
-    topLabel: ordinalLabel(x.p),
-    bottomLabel: x.c.name,
-  }))
+  const nodes = standing.map((x, i) => {
+    const trend = highlightById.get(x.c.id)?.trend
+    const trendWord = trend ? TREND_WORD[trend] : null
+    return {
+      x: standing.length === 1 ? 0.5 : i / (standing.length - 1),
+      y: band(x.p),
+      topLabel: ordinalLabel(x.p),
+      bottomLabel: x.c.name,
+      calloutTitle: x.c.name,
+      calloutSubtitle: `${ordinalLabel(x.p)} percentile${trendWord ? ` · ${trendWord}` : ''}`,
+      childId: x.c.id,
+    }
+  })
 
   const caption =
     standing.length <= 1
-      ? `Where ${standing[0]?.c.name ?? 'your child'} sits on the weight-for-age scale — 50th is typical.`
-      : 'Each child placed by age; dot height is their weight-for-age percentile. Dashed line is the 50th (typical).'
+      ? `Where ${standing[0]?.c.name ?? 'your child'} sits on the weight-for-age scale. Tap for details.`
+      : 'Each child placed by age vs the 50th (typical). Tap a child for details.'
 
   return { nodes, connect: false, ...ref, caption }
 }
@@ -242,10 +269,10 @@ export default function HomeScreen() {
   }
 
   const hasChildren = children.length > 0
-  const hero = buildHero(children)
+  const highlightById = new Map(highlights.map((h) => [h.childId, h]))
+  const hero = buildHero(children, highlightById)
   const showHero = hasChildren && hero.nodes.length > 0
   const onHeroLayout = (e: LayoutChangeEvent) => setHeroWidth(e.nativeEvent.layout.width)
-  const highlightById = new Map(highlights.map((h) => [h.childId, h]))
 
   return (
     <View style={styles.container}>
@@ -307,6 +334,10 @@ export default function HomeScreen() {
                       referenceY={hero.referenceY}
                       referenceLabel={hero.referenceLabel}
                       onLayoutWidth={heroWidth}
+                      interactive
+                      onNodePress={(node) =>
+                        node.childId && router.push(`/growth/${node.childId}`)
+                      }
                     />
                   )}
                 </View>

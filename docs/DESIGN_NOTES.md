@@ -32,6 +32,12 @@ Bricolage Grotesque display, Hanken body. Layered surfaces, not shadows.
   off, read against a dashed **50th-percentile** reference. `GrowthCurveHero` gained `connect`,
   `referenceY`, `referenceLabel` props. Caption now states what the plot actually shows.
 
+- **"Growing well" hero is now interactive:** `GrowthCurveHero` gained `interactive` +
+  `onNodePress` props — enlarged transparent SVG hit-circles select a dot (it lifts/glows), a
+  card callout appears (child name+percentile+trend, or a reading's month+percentile), and
+  tapping it deep-links to `/growth/[childId]`. Tap-away `<Rect>` clears it. Pattern mirrors
+  `GrowthLineChart`. Wired on Home (`buildHero`/`trajectoryNodes`) and the child hub.
+
 ### Recurring motif
 Rounded chip/cover block behind icons (Home explore, Learn topics, Paywall benefits) +
 identity avatars (Compare, Hub, ChildCard). Coral pill = the one primary CTA per screen.
