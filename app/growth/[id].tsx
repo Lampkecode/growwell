@@ -146,7 +146,14 @@ export default function GrowthScreen() {
               { label: 'BMI', value: 'bmi' },
             ]}
           />
-          <Text style={styles.cardTitle}>{metricTitle}</Text>
+          <View style={styles.chartHead}>
+            <Text style={[styles.cardTitle, styles.noMargin]}>{metricTitle}</Text>
+            {series.length > 0 && (
+              <Text style={[styles.latestVal, { color: METRIC_COLOR[metric] }]}>
+                {Math.round(series[series.length - 1].value * 10) / 10} {unitLabel}
+              </Text>
+            )}
+          </View>
           <GrowthLineChart
             points={series}
             unitLabel={unitLabel}
@@ -273,6 +280,9 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   cardTitle: { fontSize: 13, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 },
+  noMargin: { marginBottom: 0 },
+  chartHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 10 },
+  latestVal: { fontSize: 18, fontWeight: '800', fontVariant: ['tabular-nums'] },
   emptyCard: {
     backgroundColor: colors.primarySofter,
     borderRadius: 16,
