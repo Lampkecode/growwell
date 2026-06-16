@@ -87,9 +87,13 @@ export default function FoodHistoryScreen() {
       contentContainerStyle={styles.content}
     >
       {!loading && days.length === 0 && (
-        <View style={styles.card}>
+        <View style={styles.emptyWrap}>
+          <View style={styles.emptyIcon}>
+            <Ionicons name="calendar-outline" size={26} color={colors.textMuted} />
+          </View>
+          <Text style={styles.emptyTitle}>Nothing logged yet</Text>
           <Text style={styles.empty}>
-            No food logged yet. Days you log food will show up here so you can look back.
+            Days you log food will show up here so you can look back.
           </Text>
         </View>
       )}
@@ -170,6 +174,7 @@ export default function FoodHistoryScreen() {
                       <Text style={styles.foodName}>{food ? food.name : e.foodId}</Text>
                       <Text style={styles.foodServing}>
                         {e.servings} × {food ? food.serving : 'serving'}
+                        {food ? ` · ${Math.round(e.servings * food.calories)} kcal` : ''}
                       </Text>
                     </View>
                   )
@@ -267,7 +272,18 @@ const styles = StyleSheet.create({
   rowLast: { borderBottomWidth: 0 },
   foodName: { fontSize: 15, fontWeight: '600', color: colors.text, flex: 1 },
   foodServing: { fontSize: 12, color: colors.textMuted, marginLeft: 12 },
-  empty: { fontSize: 14, color: colors.textMuted, lineHeight: 20, paddingVertical: 8 },
+  emptyWrap: { alignItems: 'center', paddingTop: 56, paddingHorizontal: 24 },
+  emptyIcon: {
+    width: 92,
+    height: 92,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySofter,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  emptyTitle: { fontSize: 18, fontWeight: '800', color: colors.text, marginBottom: 6 },
+  empty: { fontSize: 14, color: colors.textMuted, lineHeight: 20, textAlign: 'center' },
   note: {
     fontSize: 12,
     color: colors.textFaint,
