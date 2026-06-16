@@ -38,6 +38,14 @@ function longDate(iso: string): string {
   })
 }
 
+// Signed weight change from the previous reading, in the parent's unit.
+function deltaWeight(curKg: number, prevKg: number, unit: WeightUnit): { up: boolean; text: string } {
+  const factor = unit === 'lbs' ? 2.2046226 : 1
+  const d = Math.round((curKg - prevKg) * factor * 10) / 10
+  const up = d >= 0
+  return { up, text: `${up ? '+' : '−'}${Math.abs(d)} ${unit === 'lbs' ? 'lb' : 'kg'}` }
+}
+
 export default function GrowthScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
@@ -174,24 +182,40 @@ export default function GrowthScreen() {
       {history.length > 0 && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>History</Text>
-          {history.map((m, i) => (
-            <Pressable
-              key={`${m.date}-${i}`}
-              onLongPress={() => onDeleteMeasurement(m)}
-              style={[styles.row, i === history.length - 1 && styles.rowLast]}
-              accessibilityHint="Long-press to remove this measurement"
-            >
-              <Text style={styles.rowDate}>{longDate(m.date)}</Text>
-              <View style={styles.rowRight}>
-                <Text style={styles.rowWeight}>{formatWeight(m.weight_kg, weightUnit)}</Text>
-                {m.height_cm != null && (
-                  <Text style={styles.rowSub}>
-                    {m.height_cm} cm · BMI {bmi(m.weight_kg, m.height_cm)}
-                  </Text>
-                )}
-              </View>
-            </Pressable>
-          ))}
+          {history.map((m, i) => {
+            // history is newest-first, so the previous reading is the next item.
+            const prev = history[i + 1]
+            const delta = prev ? deltaWeight(m.weight_kg, prev.weight_kg, weightUnit) : null
+            return (
+              <Pressable
+                key={`${m.date}-${i}`}
+                onLongPress={() => onDeleteMeasurement(m)}
+                style={[styles.row, i === history.length - 1 && styles.rowLast]}
+                accessibilityHint="Long-press to remove this measurement"
+              >
+                <Text style={styles.rowDate}>{longDate(m.date)}</Text>
+                <View style={styles.rowRightWrap}>
+                  {delta && (
+                    <View style={[styles.deltaChip, delta.up ? styles.deltaUp : styles.deltaDown]}>
+                      <Text
+                        style={[styles.deltaText, { color: delta.up ? colors.accent : colors.info }]}
+                      >
+                        {delta.text}
+                      </Text>
+                    </View>
+                  )}
+                  <View style={styles.rowRight}>
+                    <Text style={styles.rowWeight}>{formatWeight(m.weight_kg, weightUnit)}</Text>
+                    {m.height_cm != null && (
+                      <Text style={styles.rowSub}>
+                        {m.height_cm} cm · BMI {bmi(m.weight_kg, m.height_cm)}
+                      </Text>
+                    )}
+                  </View>
+                </View>
+              </Pressable>
+            )
+          })}
           <Text style={styles.hint}>Long-press an entry to remove it.</Text>
         </View>
       )}
@@ -277,6 +301,11 @@ const styles = StyleSheet.create({
   },
   rowLast: { borderBottomWidth: 0, paddingBottom: 2 },
   rowDate: { fontSize: 15, color: colors.text },
+  rowRightWrap: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  deltaChip: { borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
+  deltaUp: { backgroundColor: colors.successSoft },
+  deltaDown: { backgroundColor: colors.infoSoft },
+  deltaText: { fontSize: 11, fontWeight: '800' },
   rowRight: { alignItems: 'flex-end' },
   rowWeight: { fontSize: 15, fontWeight: '700', color: colors.primary },
   rowSub: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
