@@ -18,7 +18,7 @@ site/
    the same fields still open in `docs/PRIVACY_POLICY.md` / `docs/TERMS.md`.
 2. **App Store link** in `index.html` — replace the two `href="#"` download
    buttons with the real App Store URL once the app is live.
-3. **Support mailbox** — the pages link to `support@growwell.app`; make sure that
+3. **Support mailbox** — the pages link to `growwell.app.help@gmail.com`; make sure that
    inbox exists (go-to-market #18).
 
 ## Hosting (pick one — all free for a static site)

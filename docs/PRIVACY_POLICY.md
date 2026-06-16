@@ -7,7 +7,7 @@ collects nothing on a server). Fill in the bracketed fields and have it reviewed
 publish it. Host it at a public URL and use that URL in App Store Connect and in the app.
 
 GrowWell ("the app", "we", "us") is published by **[DEVELOPER LEGAL NAME]**. We can be
-reached at **support@growwell.app**. This policy explains what happens to your information when you
+reached at **growwell.app.help@gmail.com**. This policy explains what happens to your information when you
 use GrowWell.
 
 ## The short version
@@ -75,7 +75,7 @@ GrowWell is designed for **parents and caregivers**, who enter information about
 children. Because all of that information stays on the adult's device and is never transmitted
 to us, we do not knowingly collect personal information from anyone, including children under
 13. If you believe data was somehow shared with us in error, contact us at
-**support@growwell.app**.
+**growwell.app.help@gmail.com**.
 
 ## Your control over your data
 
@@ -97,4 +97,4 @@ where appropriate note it in the app.
 
 ## Contact
 
-Questions about this policy: **support@growwell.app**.
+Questions about this policy: **growwell.app.help@gmail.com**.

@@ -1,13 +1,10 @@
-// Hosted legal pages, linked from the paywall and Settings.
-//
-// ⚠️ Before submitting to the App Store, host the drafted documents
-// (docs/PRIVACY_POLICY.md and docs/TERMS.md) at public URLs and replace the two
-// placeholders below with the live links. Apple rejects subscription apps that
-// link to non-existent legal pages.
-export const TERMS_URL = 'https://growwell.app/terms'
-export const PRIVACY_URL = 'https://growwell.app/privacy'
+// Hosted legal pages, linked from the paywall and Settings. Served from the
+// GitHub Pages site in site/ (deployed by .github/workflows/pages.yml). These
+// must resolve before App Store submission — Apple rejects subscription apps
+// that link to non-existent legal pages.
+export const TERMS_URL = 'https://lampkecode.github.io/kidnutri/terms.html'
+export const PRIVACY_URL = 'https://lampkecode.github.io/kidnutri/privacy.html'
 
 // Where in-app "Contact support" emails go. With no backend, this is the only
-// support channel — point it at a mailbox you actually read before launch
-// (set up support@growwell.app forwarding, or change this to your address).
-export const SUPPORT_EMAIL = 'support@growwell.app'
+// support channel — a dedicated Gmail read by the developer.
+export const SUPPORT_EMAIL = 'growwell.app.help@gmail.com'
