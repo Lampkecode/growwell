@@ -6,3 +6,8 @@
 // link to non-existent legal pages.
 export const TERMS_URL = 'https://growwell.app/terms'
 export const PRIVACY_URL = 'https://growwell.app/privacy'
+
+// Where in-app "Contact support" emails go. With no backend, this is the only
+// support channel — point it at a mailbox you actually read before launch
+// (set up support@growwell.app forwarding, or change this to your address).
+export const SUPPORT_EMAIL = 'support@growwell.app'

@@ -27,6 +27,6 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 - [ ] **15. App icon + launch screen, final** — checked at every size on device.
 - [ ] **16. Screenshots + description + keywords (ASO).**
 - [ ] **17. Accessibility pass on device** — VoiceOver, Dynamic Type, contrast.
-- [ ] **18. In-app support/contact** — an email link.
+- [x] **18. In-app support/contact** — "Contact support" row in Settings opens a pre-filled email (subject + diagnostics footer: app version, platform) to `SUPPORT_EMAIL` in `lib/legal.ts`, with a no-mail-app fallback. Version footer now reads the real app version. *Set up the `support@growwell.app` mailbox (or change the address) before launch.*
 - [ ] **19. TestFlight external beta with real parents.**
 - [ ] **20. Marketing landing page** (doubles as privacy-policy host).

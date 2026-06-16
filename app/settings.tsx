@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
+import Constants from 'expo-constants'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import Segmented from '../components/Segmented'
@@ -26,7 +27,7 @@ import { syncReminders, sendTestReminder } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
 import { exportData, importData } from '../lib/backup'
-import { TERMS_URL, PRIVACY_URL } from '../lib/legal'
+import { TERMS_URL, PRIVACY_URL, SUPPORT_EMAIL } from '../lib/legal'
 import { useSubscription } from '../components/SubscriptionProvider'
 import { colors, radius, shadow } from '../lib/theme'
 
@@ -74,6 +75,8 @@ function applyPickerChange(key: PickerKey, time: string, r: ReminderSettings): R
   if (key === 'lunch') return { ...r, lunchTime: time }
   return { ...r, dinnerTime: time }
 }
+
+const APP_VERSION = Constants.expoConfig?.version ?? '1.0'
 
 export default function SettingsScreen() {
   const router = useRouter()
@@ -149,6 +152,31 @@ export default function SettingsScreen() {
         ? 'You should get a notification in a moment.'
         : 'Allow notifications for GrowWell to test reminders.'
     )
+  }
+
+  // Open the user's mail app with a pre-filled support email. The diagnostics
+  // footer helps triage without asking the user for version/device details.
+  async function contactSupport() {
+    const subject = `GrowWell support (v${APP_VERSION})`
+    const body = [
+      'How can we help?',
+      '',
+      '',
+      '—',
+      `GrowWell v${APP_VERSION} · ${Platform.OS} ${Platform.Version}`,
+    ].join('\n')
+    const url = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`
+    const ok = await Linking.canOpenURL(url)
+    if (ok) {
+      await Linking.openURL(url)
+    } else {
+      Alert.alert(
+        'No mail app found',
+        `Email us at ${SUPPORT_EMAIL} and we'll get back to you.`
+      )
+    }
   }
 
   async function handleAddExamples() {
@@ -530,6 +558,19 @@ export default function SettingsScreen() {
       </Pressable>
 
       <Pressable
+        style={styles.linkRow}
+        onPress={contactSupport}
+        accessibilityRole="button"
+        accessibilityLabel="Contact support"
+      >
+        <View style={styles.rowIcon}>
+          <Ionicons name="mail-outline" size={18} color={colors.primary} />
+        </View>
+        <Text style={styles.linkText}>Contact support</Text>
+        <Ionicons name="open-outline" size={18} color={colors.textFaint} />
+      </Pressable>
+
+      <Pressable
         style={styles.dangerRow}
         onPress={confirmClear}
         accessibilityRole="button"
@@ -541,7 +582,7 @@ export default function SettingsScreen() {
         <Text style={styles.dangerText}>Remove all profiles</Text>
       </Pressable>
 
-      <Text style={styles.version}>GrowWell · v1.0</Text>
+      <Text style={styles.version}>GrowWell · v{APP_VERSION}</Text>
     </ScrollView>
   )
 }
