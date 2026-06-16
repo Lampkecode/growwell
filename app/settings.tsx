@@ -28,7 +28,7 @@ import { addSampleChildren } from '../lib/sampleData'
 import { exportData, importData } from '../lib/backup'
 import { TERMS_URL, PRIVACY_URL } from '../lib/legal'
 import { useSubscription } from '../components/SubscriptionProvider'
-import { colors, shadow } from '../lib/theme'
+import { colors, radius, shadow } from '../lib/theme'
 
 const DEFAULT_REMINDERS: ReminderSettings = {
   water: false,
@@ -382,7 +382,9 @@ export default function SettingsScreen() {
           accessibilityRole="button"
           accessibilityLabel="Add example profiles across different ages"
         >
-          <Ionicons name="people-outline" size={20} color={colors.primary} />
+          <View style={styles.rowIcon}>
+            <Ionicons name="people-outline" size={18} color={colors.primary} />
+          </View>
           <Text style={styles.dataText}>Add example profiles</Text>
         </Pressable>
         <Pressable
@@ -391,7 +393,9 @@ export default function SettingsScreen() {
           accessibilityRole="button"
           accessibilityLabel="Back up data"
         >
-          <Ionicons name="cloud-upload-outline" size={20} color={colors.primary} />
+          <View style={styles.rowIcon}>
+            <Ionicons name="cloud-upload-outline" size={18} color={colors.primary} />
+          </View>
           <Text style={styles.dataText}>Back up data</Text>
         </Pressable>
         <Pressable
@@ -400,7 +404,9 @@ export default function SettingsScreen() {
           accessibilityRole="button"
           accessibilityLabel="Restore from file"
         >
-          <Ionicons name="cloud-download-outline" size={20} color={colors.primary} />
+          <View style={styles.rowIcon}>
+            <Ionicons name="cloud-download-outline" size={18} color={colors.primary} />
+          </View>
           <Text style={styles.dataText}>Restore from file</Text>
         </Pressable>
       </View>
@@ -411,7 +417,9 @@ export default function SettingsScreen() {
         accessibilityRole="button"
         accessibilityLabel="Learn, trusted reading"
       >
-        <Ionicons name="newspaper-outline" size={20} color={colors.primary} />
+        <View style={styles.rowIcon}>
+          <Ionicons name="newspaper-outline" size={18} color={colors.primary} />
+        </View>
         <Text style={styles.linkText}>Learn — trusted reading</Text>
         <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
       </Pressable>
@@ -422,7 +430,9 @@ export default function SettingsScreen() {
         accessibilityRole="button"
         accessibilityLabel="Custom foods"
       >
-        <Ionicons name="restaurant-outline" size={20} color={colors.primary} />
+        <View style={styles.rowIcon}>
+          <Ionicons name="restaurant-outline" size={18} color={colors.primary} />
+        </View>
         <Text style={styles.linkText}>Custom foods</Text>
         <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
       </Pressable>
@@ -433,7 +443,9 @@ export default function SettingsScreen() {
         accessibilityRole="button"
         accessibilityLabel="About and data sources"
       >
-        <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
+        <View style={styles.rowIcon}>
+          <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
+        </View>
         <Text style={styles.linkText}>About & data sources</Text>
         <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
       </Pressable>
@@ -444,7 +456,9 @@ export default function SettingsScreen() {
         accessibilityRole="link"
         accessibilityLabel="Privacy Policy"
       >
-        <Ionicons name="lock-closed-outline" size={20} color={colors.primary} />
+        <View style={styles.rowIcon}>
+          <Ionicons name="lock-closed-outline" size={18} color={colors.primary} />
+        </View>
         <Text style={styles.linkText}>Privacy Policy</Text>
         <Ionicons name="open-outline" size={18} color={colors.textFaint} />
       </Pressable>
@@ -455,7 +469,9 @@ export default function SettingsScreen() {
         accessibilityRole="link"
         accessibilityLabel="Terms of Use"
       >
-        <Ionicons name="document-text-outline" size={20} color={colors.primary} />
+        <View style={styles.rowIcon}>
+          <Ionicons name="document-text-outline" size={18} color={colors.primary} />
+        </View>
         <Text style={styles.linkText}>Terms of Use</Text>
         <Ionicons name="open-outline" size={18} color={colors.textFaint} />
       </Pressable>
@@ -466,7 +482,9 @@ export default function SettingsScreen() {
         accessibilityRole="button"
         accessibilityLabel="Remove all profiles"
       >
-        <Ionicons name="trash-outline" size={20} color={colors.danger} />
+        <View style={[styles.rowIcon, styles.rowIconDanger]}>
+          <Ionicons name="trash-outline" size={18} color={colors.danger} />
+        </View>
         <Text style={styles.dangerText}>Remove all profiles</Text>
       </Pressable>
 
@@ -504,6 +522,15 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   linkText: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
+  rowIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.sm,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rowIconDanger: { backgroundColor: colors.dangerSoft },
   dataRow: {
     flexDirection: 'row',
     alignItems: 'center',
