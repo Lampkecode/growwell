@@ -282,7 +282,9 @@ export default function LogFoodScreen() {
       {entries.length > 0 && (
         <View style={styles.card}>
           <View style={styles.loggedHead}>
-            <Text style={styles.cardTitle}>Logged today</Text>
+            <Text style={styles.cardTitle}>
+              Logged today · {entries.length} food{entries.length === 1 ? '' : 's'}
+            </Text>
             <Pressable
               onPress={confirmClearToday}
               hitSlop={10}
