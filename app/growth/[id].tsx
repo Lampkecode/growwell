@@ -155,34 +155,37 @@ export default function GrowthScreen() {
         <View style={styles.emptyCard}>
           {trendNote && <Text style={styles.emptyInterpretation}>{trendNote}</Text>}
           <Text style={styles.emptyText}>
-            Log another measurement on a later date to see {child.name}'s growth
-            trend here.
+            {history.length === 0
+              ? `Log ${child.name}'s first measurement to start tracking growth.`
+              : `Log another measurement on a later date to see ${child.name}'s growth trend here.`}
           </Text>
         </View>
       )}
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>History</Text>
-        {history.map((m, i) => (
-          <Pressable
-            key={`${m.date}-${i}`}
-            onLongPress={() => onDeleteMeasurement(m)}
-            style={[styles.row, i === history.length - 1 && styles.rowLast]}
-            accessibilityHint="Long-press to remove this measurement"
-          >
-            <Text style={styles.rowDate}>{longDate(m.date)}</Text>
-            <View style={styles.rowRight}>
-              <Text style={styles.rowWeight}>{formatWeight(m.weight_kg, weightUnit)}</Text>
-              {m.height_cm != null && (
-                <Text style={styles.rowSub}>
-                  {m.height_cm} cm · BMI {bmi(m.weight_kg, m.height_cm)}
-                </Text>
-              )}
-            </View>
-          </Pressable>
-        ))}
-        <Text style={styles.hint}>Long-press an entry to remove it.</Text>
-      </View>
+      {history.length > 0 && (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>History</Text>
+          {history.map((m, i) => (
+            <Pressable
+              key={`${m.date}-${i}`}
+              onLongPress={() => onDeleteMeasurement(m)}
+              style={[styles.row, i === history.length - 1 && styles.rowLast]}
+              accessibilityHint="Long-press to remove this measurement"
+            >
+              <Text style={styles.rowDate}>{longDate(m.date)}</Text>
+              <View style={styles.rowRight}>
+                <Text style={styles.rowWeight}>{formatWeight(m.weight_kg, weightUnit)}</Text>
+                {m.height_cm != null && (
+                  <Text style={styles.rowSub}>
+                    {m.height_cm} cm · BMI {bmi(m.weight_kg, m.height_cm)}
+                  </Text>
+                )}
+              </View>
+            </Pressable>
+          ))}
+          <Text style={styles.hint}>Long-press an entry to remove it.</Text>
+        </View>
+      )}
 
       <Text style={styles.disclaimer}>
         Tracking your child's own trend over time is more meaningful than any
