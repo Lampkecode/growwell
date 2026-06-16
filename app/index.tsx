@@ -346,7 +346,7 @@ export default function HomeScreen() {
               <View style={styles.exploreRow}>
                 {children.length >= 2 && (
                   <Pressable
-                    style={styles.exploreTile}
+                    style={({ pressed }) => [styles.exploreTile, pressed && styles.tilePressed]}
                     onPress={() => router.push('/compare')}
                     accessibilityRole="button"
                     accessibilityLabel="Compare profiles"
@@ -359,7 +359,7 @@ export default function HomeScreen() {
                   </Pressable>
                 )}
                 <Pressable
-                  style={styles.exploreTile}
+                  style={({ pressed }) => [styles.exploreTile, pressed && styles.tilePressed]}
                   onPress={() => router.push('/learn')}
                   accessibilityRole="button"
                   accessibilityLabel="Learn, trusted reading"
@@ -558,6 +558,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     gap: 6,
   },
+  // Tactile press feedback so the cards feel responsive, not static.
+  tilePressed: { opacity: 0.6, borderColor: colors.primary },
   exploreChip: {
     width: 40,
     height: 40,
