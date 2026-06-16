@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById } from '../../lib/storage'
 import { getMealPlan } from '../../lib/meals'
+import ChildNavBar from '../../components/ChildNavBar'
 import { MealPlan } from '../../data/mealPlans'
 import { colors, shadow } from '../../lib/theme'
 
@@ -41,6 +42,7 @@ export default function MealPlanScreen() {
   }
 
   return (
+    <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>{plan.intro}</Text>
 
@@ -69,12 +71,15 @@ export default function MealPlanScreen() {
         and any allergies. Speak with your paediatrician about specific concerns.
       </Text>
     </ScrollView>
+      <ChildNavBar childId={id} />
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: 20, paddingBottom: 48 },
+  content: { padding: 20, paddingBottom: 40 },
   center: {
     flex: 1,
     alignItems: 'center',

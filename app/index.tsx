@@ -284,7 +284,9 @@ export default function HomeScreen() {
                     accessibilityRole="button"
                     accessibilityLabel="Compare profiles"
                   >
-                    <Ionicons name="swap-horizontal" size={22} color={colors.accent} />
+                    <View style={[styles.exploreChip, { backgroundColor: colors.successSoft }]}>
+                      <Ionicons name="swap-horizontal" size={20} color={colors.accent} />
+                    </View>
                     <Text style={styles.exploreTitle}>Compare</Text>
                     <Text style={styles.exploreSub}>Side by side</Text>
                   </Pressable>
@@ -295,7 +297,9 @@ export default function HomeScreen() {
                   accessibilityRole="button"
                   accessibilityLabel="Learn, trusted reading"
                 >
-                  <Ionicons name="newspaper-outline" size={22} color={colors.pop} />
+                  <View style={[styles.exploreChip, { backgroundColor: colors.popSoft }]}>
+                    <Ionicons name="newspaper-outline" size={20} color={colors.pop} />
+                  </View>
                   <Text style={styles.exploreTitle}>Learn</Text>
                   <Text style={styles.exploreSub}>Trusted reading</Text>
                 </Pressable>
@@ -419,6 +423,14 @@ const styles = StyleSheet.create({
     paddingVertical: space.lg,
     paddingHorizontal: space.lg,
     gap: 6,
+  },
+  exploreChip: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 2,
   },
   exploreTitle: { color: colors.text, fontSize: 16, fontWeight: '800', marginTop: 4 },
   exploreSub: { color: colors.textMuted, fontSize: 12 },

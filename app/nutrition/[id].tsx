@@ -424,7 +424,7 @@ export default function NutritionScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: 20, paddingBottom: 28 },
+  content: { padding: 20, paddingBottom: 40 },
   center: {
     flex: 1,
     alignItems: 'center',

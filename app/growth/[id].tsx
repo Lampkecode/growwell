@@ -16,6 +16,7 @@ import { Child } from '../../types'
 import { bmi, formatWeight } from '../../lib/utils'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
+import ChildNavBar from '../../components/ChildNavBar'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
 import { buildReferenceBands } from '../../lib/growthReference'
@@ -114,6 +115,7 @@ export default function GrowthScreen() {
   const trendNote = describeGrowthTrend(metric, child.sex, child.birth_date, child.measurements)
 
   return (
+    <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Pressable
         style={styles.logBtn}
@@ -192,12 +194,15 @@ export default function GrowthScreen() {
         single reading. Share these with your paediatrician at check-ups.
       </Text>
     </ScrollView>
+      <ChildNavBar childId={id} />
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: 20, paddingBottom: 48 },
+  content: { padding: 20, paddingBottom: 40 },
   center: {
     flex: 1,
     alignItems: 'center',

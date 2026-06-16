@@ -1,40 +1,61 @@
-import { useRouter } from 'expo-router'
+import { usePathname, useRouter } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons'
-import { colors } from '../lib/theme'
+import { colors, radius, space } from '../lib/theme'
 
-type NavItem = { icon: keyof typeof Ionicons.glyphMap; label: string; route: string }
+type NavItem = {
+  icon: keyof typeof Ionicons.glyphMap
+  iconActive: keyof typeof Ionicons.glyphMap
+  label: string
+  route: string
+}
 
-// The child's main sections, always reachable from a bar pinned to the bottom of
-// the child page.
+// The child's main sections, pinned to a tab bar at the bottom of every spoke.
+// The hub ("nutrition") is the home base; the rest are quick jumps. The bar
+// lights up the section you're in (Discord-style pill behind the active icon),
+// so it reads as a real tab bar even though navigation is hub-and-spoke.
 const ITEMS: NavItem[] = [
-  { icon: 'restaurant-outline', label: 'Log food', route: 'log-food' },
-  { icon: 'fast-food-outline', label: 'Meals', route: 'meal-plan' },
-  { icon: 'trending-up-outline', label: 'Growth', route: 'growth' },
-  { icon: 'cart-outline', label: 'Shopping', route: 'shopping' },
-  { icon: 'create-outline', label: 'Edit', route: 'edit-child' },
+  { icon: 'home-outline', iconActive: 'home', label: 'Hub', route: 'nutrition' },
+  { icon: 'restaurant-outline', iconActive: 'restaurant', label: 'Log', route: 'log-food' },
+  { icon: 'fast-food-outline', iconActive: 'fast-food', label: 'Meals', route: 'meal-plan' },
+  { icon: 'trending-up-outline', iconActive: 'trending-up', label: 'Growth', route: 'growth' },
+  { icon: 'cart-outline', iconActive: 'cart', label: 'Shop', route: 'shopping' },
 ]
 
 export default function ChildNavBar({ childId }: { childId: string }) {
   const router = useRouter()
   const insets = useSafeAreaInsets()
+  // Pathname looks like "/log-food/123"; the first segment is the section.
+  const section = usePathname().split('/')[1] ?? ''
 
   return (
     <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-      {ITEMS.map((item) => (
-        <Pressable
-          key={item.route}
-          style={styles.item}
-          onPress={() => router.push(`/${item.route}/${childId}`)}
-          accessibilityRole="button"
-          accessibilityLabel={item.label}
-          hitSlop={6}
-        >
-          <Ionicons name={item.icon} size={22} color={colors.textMuted} />
-          <Text style={styles.label}>{item.label}</Text>
-        </Pressable>
-      ))}
+      {ITEMS.map((item) => {
+        const active = item.route === section
+        return (
+          <Pressable
+            key={item.route}
+            style={styles.item}
+            onPress={() => {
+              if (!active) router.push(`/${item.route}/${childId}`)
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={item.label}
+            accessibilityState={{ selected: active }}
+            hitSlop={6}
+          >
+            <View style={[styles.iconWrap, active && styles.iconWrapActive]}>
+              <Ionicons
+                name={active ? item.iconActive : item.icon}
+                size={22}
+                color={active ? colors.pop : colors.textMuted}
+              />
+            </View>
+            <Text style={[styles.label, active && styles.labelActive]}>{item.label}</Text>
+          </Pressable>
+        )
+      })}
     </View>
   )
 }
@@ -45,9 +66,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    paddingTop: 10,
-    paddingHorizontal: 4,
+    paddingTop: space.sm,
+    paddingHorizontal: space.xs,
   },
   item: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 2 },
+  // Discord-style capsule that fills with the coral spark behind the active tab.
+  iconWrap: {
+    paddingHorizontal: 16,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
+    backgroundColor: 'transparent',
+  },
+  iconWrapActive: { backgroundColor: colors.popSoft },
   label: { fontSize: 11, fontWeight: '600', color: colors.textMuted },
+  labelActive: { color: colors.pop, fontWeight: '700' },
 })
