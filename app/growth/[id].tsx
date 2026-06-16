@@ -19,6 +19,7 @@ import GrowthLineChart from '../../components/GrowthLineChart'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
 import { buildReferenceBands } from '../../lib/growthReference'
+import { describeGrowthTrend } from '../../lib/growthInterpretation'
 import { colors, shadow, chartPalette } from '../../lib/theme'
 
 // Distinct line colour per metric (verdant / blue / violet from the chart set).
@@ -110,6 +111,7 @@ export default function GrowthScreen() {
     metric === 'weight' ? 'Weight over time' : metric === 'height' ? 'Height over time' : 'BMI over time'
   const gain =
     series.length > 1 ? Math.round((series[series.length - 1].value - series[0].value) * 10) / 10 : 0
+  const trendNote = describeGrowthTrend(metric, child.sex, child.birth_date, child.measurements)
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -147,6 +149,7 @@ export default function GrowthScreen() {
               {gain} {unitLabel} since first recorded
             </Text>
           )}
+          {trendNote && <Text style={styles.interpretation}>{trendNote}</Text>}
         </View>
       ) : (
         <View style={styles.emptyCard}>
@@ -225,6 +228,15 @@ const styles = StyleSheet.create({
   },
   emptyText: { fontSize: 14, color: colors.text, lineHeight: 20 },
   trend: { fontSize: 13, color: colors.textMuted, marginTop: 8 },
+  interpretation: {
+    fontSize: 14,
+    color: colors.text,
+    lineHeight: 20,
+    marginTop: 10,
+    backgroundColor: colors.primarySofter,
+    borderRadius: 12,
+    padding: 12,
+  },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
