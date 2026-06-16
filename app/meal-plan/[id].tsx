@@ -6,7 +6,20 @@ import { getChildById } from '../../lib/storage'
 import { getMealPlan } from '../../lib/meals'
 import ChildNavBar from '../../components/ChildNavBar'
 import { MealPlan } from '../../data/mealPlans'
-import { colors, shadow } from '../../lib/theme'
+import { colors, fabShadow, radius, shadow } from '../../lib/theme'
+
+// Colour-code each meal by time of day (the chip behind its emoji), so the day
+// reads at a glance. Coral is reserved for the primary CTA, so it's not used here.
+const MEAL_TINT: { match: string; bg: string }[] = [
+  { match: 'breakfast', bg: colors.warnSoft },
+  { match: 'lunch', bg: colors.primarySoft },
+  { match: 'dinner', bg: colors.infoSoft },
+  { match: 'snack', bg: colors.successSoft },
+]
+function mealTint(name: string): string {
+  const n = name.toLowerCase()
+  return (MEAL_TINT.find((m) => n.includes(m.match)) ?? { bg: colors.primarySoft }).bg
+}
 
 export default function MealPlanScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -54,7 +67,9 @@ export default function MealPlanScreen() {
       {plan.meals.map((meal) => (
         <View key={meal.name} style={styles.card}>
           <View style={styles.cardHead}>
-            <Text style={styles.emoji}>{meal.emoji}</Text>
+            <View style={[styles.mealChip, { backgroundColor: mealTint(meal.name) }]}>
+              <Text style={styles.emoji}>{meal.emoji}</Text>
+            </View>
             <Text style={styles.mealName}>{meal.name}</Text>
           </View>
           <Text style={styles.idea}>{meal.idea}</Text>
@@ -93,12 +108,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: colors.primary,
-    borderRadius: 14,
-    paddingVertical: 14,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: 15,
     marginBottom: 18,
+    ...fabShadow,
   },
-  planBtnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
+  planBtnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
@@ -106,7 +122,14 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     ...shadow,
   },
-  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 },
+  mealChip: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   emoji: { fontSize: 22 },
   mealName: { fontSize: 16, fontWeight: '700', color: colors.text },
   idea: { fontSize: 15, color: colors.textMuted, lineHeight: 22 },
