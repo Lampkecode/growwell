@@ -1,6 +1,8 @@
 import {
+  AccessibilityInfo,
   ActivityIndicator,
   Alert,
+  Animated,
   FlatList,
   LayoutChangeEvent,
   Pressable,
@@ -9,7 +11,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildren, deleteChild } from '../lib/storage'
@@ -212,6 +214,27 @@ export default function HomeScreen() {
     }, [load])
   )
 
+  // Gentle one-time entrance for the banner text: fade + slight rise on mount.
+  const intro = useRef(new Animated.Value(0)).current
+  useEffect(() => {
+    let active = true
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (!active) return
+      if (reduce) {
+        intro.setValue(1)
+      } else {
+        Animated.timing(intro, { toValue: 1, duration: 480, useNativeDriver: true }).start()
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [intro])
+  const introStyle = {
+    opacity: intro,
+    transform: [{ translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }],
+  }
+
   const sorted = [...children].sort((a, b) => {
     if (sortBy === 'name') return a.name.localeCompare(b.name)
     if (sortBy === 'age') return b.birth_date.localeCompare(a.birth_date) // youngest first
@@ -336,19 +359,21 @@ export default function HomeScreen() {
                 end={{ x: 1, y: 1 }}
                 style={styles.hero}
               >
-                {(() => {
-                  const greet = greetingInfo()
-                  return (
-                    <View style={styles.heroGreetRow}>
-                      <Ionicons name={greet.icon} size={15} color={greet.tint} />
-                      <Text style={styles.heroGreeting}>{greet.text}</Text>
-                      <Text style={styles.heroDate}>· {todayLabel()}</Text>
-                    </View>
-                  )
-                })()}
-                <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
-                  {children.length === 1 ? `${children[0].name} is growing well` : 'Growing well'}
-                </Display>
+                <Animated.View style={introStyle}>
+                  {(() => {
+                    const greet = greetingInfo()
+                    return (
+                      <View style={styles.heroGreetRow}>
+                        <Ionicons name={greet.icon} size={15} color={greet.tint} />
+                        <Text style={styles.heroGreeting}>{greet.text}</Text>
+                        <Text style={styles.heroDate}>· {todayLabel()}</Text>
+                      </View>
+                    )
+                  })()}
+                  <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
+                    {children.length === 1 ? `${children[0].name} is growing well` : 'Growing well'}
+                  </Display>
+                </Animated.View>
                 <View style={styles.heroCurve} onLayout={onHeroLayout}>
                   {heroWidth > 0 && (
                     <GrowthCurveHero
