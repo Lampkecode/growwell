@@ -34,11 +34,13 @@ export default function Paywall() {
   const [code, setCode] = useState('')
   const [codeError, setCodeError] = useState<string | null>(null)
 
-  // displayPrice is the localized amount only (e.g. "$4.99"); pair it with the
+  // displayPrice is the localized amount only (e.g. "$9.99"); pair it with the
   // billing period so the renewal terms are always shown — Apple 3.1.2 requires
   // the price AND duration, and the period would otherwise vanish once the live
-  // product loads. The SKU (growwell_premium_monthly) is monthly.
-  const priceLabel = `${product?.displayPrice ?? '$4.99'} / month`
+  // product loads. The SKU (growwell_premium_monthly) is monthly. NOTE: the real
+  // charged price is the one set on the App Store Connect / Play product — this
+  // fallback only shows before the live product loads (Expo Go, offline).
+  const priceLabel = `${product?.displayPrice ?? '$9.99'} / month`
 
   async function applyCode() {
     setCodeError(null)

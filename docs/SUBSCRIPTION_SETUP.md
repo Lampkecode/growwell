@@ -53,7 +53,7 @@ Host and link real pages, then update the two URLs in [components/Paywall.tsx](.
 The paywall already shows the required auto-renew disclosure and a **Restore purchases** button.
 
 ## 5. Test matrix (on a physical device, dev client)
-- [ ] Fresh install → paywall appears, price shows the store value (not the `$4.99` fallback).
+- [ ] Fresh install → paywall appears, price shows the store value (not the `$9.99` fallback).
 - [ ] Start trial → purchase sheet → completes → app unlocks; toast "Welcome to GrowWell Premium".
 - [ ] Kill & relaunch → still unlocked (entitlement cached + re-verified).
 - [ ] Delete & reinstall → **Restore purchases** unlocks without paying again.
