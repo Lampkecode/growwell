@@ -12,7 +12,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 - [ ] **4. Restore Purchases button + paywall disclosures.** Price, duration, auto-renew terms, Privacy + Terms links (Apple 3.1.2).
 - [ ] **5. Privacy nutrition label = "No data collected"** + age-rating questionnaire.
 - [ ] **6. Privacy Policy + Terms at public URLs.**
-- [ ] **7. Medical disclaimer at point of use** (targets + growth screens), not just README.
+- [x] **7. Medical disclaimer at point of use** — targets panel + About already had one; added an inline "screening estimate, not a diagnosis" caveat under the BMI classification badge (most sensitive output), and a consult-a-paediatrician line to the Compare footer. Growth has its own footer note.
 
 ## Tier 2 — quality (ship-blocking in practice)
 - [x] **8. Top-level ErrorBoundary** — already implemented at `app/_layout.tsx` (Expo Router `ErrorBoundary` export): calm recovery screen + "Try again", wraps the whole app incl. providers.

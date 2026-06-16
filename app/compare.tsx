@@ -140,6 +140,8 @@ export default function CompareScreen() {
 
       <Text style={styles.disclaimer}>
         Differences reflect each child's age, sex, weight, and activity level.
+        These are population estimates for general guidance — always consult a
+        paediatrician for personalised advice.
       </Text>
     </ScrollView>
   )

@@ -166,11 +166,17 @@ export default function GrowthScreen() {
               )
               if (bmiPct == null) return null
               return (
-                <View style={styles.bmiBadge}>
-                  <Text style={styles.bmiBadgeText}>
-                    {classifyBmiPercentile(bmiPct)} · {ordinal(bmiPct)} percentile
+                <>
+                  <View style={styles.bmiBadge}>
+                    <Text style={styles.bmiBadgeText}>
+                      {classifyBmiPercentile(bmiPct)} · {ordinal(bmiPct)} percentile
+                    </Text>
+                  </View>
+                  <Text style={styles.bmiCaveat}>
+                    A screening estimate from CDC charts — not a diagnosis. Only a
+                    paediatrician can assess your child's weight.
                   </Text>
-                </View>
+                </>
               )
             })()}
           <GrowthLineChart
@@ -322,6 +328,13 @@ const styles = StyleSheet.create({
     marginTop: -2,
   },
   bmiBadgeText: { fontSize: 12, fontWeight: '700', color: colors.info },
+  bmiCaveat: {
+    fontSize: 12,
+    color: colors.textMuted,
+    lineHeight: 17,
+    marginTop: -4,
+    marginBottom: 12,
+  },
   emptyCard: {
     backgroundColor: colors.primarySofter,
     borderRadius: 16,
