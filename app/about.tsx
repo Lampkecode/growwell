@@ -1,6 +1,15 @@
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import Logo from '../components/Logo'
-import { colors, shadow } from '../lib/theme'
+import Display from '../components/Display'
+import { colors, radius, shadow } from '../lib/theme'
+
+// GrowWell's privacy stance, as glanceable trust chips under the tagline.
+const TRUST: { icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
+  { icon: 'phone-portrait-outline', label: 'On-device' },
+  { icon: 'person-outline', label: 'No account' },
+  { icon: 'ban-outline', label: 'No ads' },
+]
 
 interface Source {
   name: string
@@ -44,12 +53,22 @@ export default function AboutScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.heroRow}>
         <Logo size={44} />
-        <Text style={styles.hero}>GrowWell</Text>
+        <Display variant="l" weight="bold" color={colors.text}>
+          GrowWell
+        </Display>
       </View>
       <Text style={styles.tagline}>
         Trustworthy daily nutrition targets for your children, based on official
         public-health guidance.
       </Text>
+      <View style={styles.trustRow}>
+        {TRUST.map((t) => (
+          <View key={t.label} style={styles.trustChip}>
+            <Ionicons name={t.icon} size={13} color={colors.accent} />
+            <Text style={styles.trustChipText}>{t.label}</Text>
+          </View>
+        ))}
+      </View>
 
       <Card title="How targets are calculated">
         <Text style={styles.body}>
@@ -103,8 +122,18 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
-  hero: { fontSize: 30, fontWeight: '800', color: colors.primary },
-  tagline: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 20 },
+  tagline: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 14 },
+  trustRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 20 },
+  trustChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: colors.primarySofter,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  trustChipText: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
