@@ -44,6 +44,15 @@ const CATEGORY_ICON: Record<ShoppingCategory, string> = {
   Other: '🛒',
 }
 
+// Tinted chip behind each aisle icon — matches the shopping list's aisle colours.
+const CATEGORY_TINT: Record<ShoppingCategory, string> = {
+  Produce: colors.successSoft,
+  Protein: colors.popSoft,
+  Dairy: colors.infoSoft,
+  Grains: colors.warnSoft,
+  Other: colors.primarySoft,
+}
+
 export default function LogFoodScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
@@ -435,7 +444,9 @@ export default function LogFoodScreen() {
       {customMatches.length > 0 && (
         <View style={styles.card}>
           <View style={styles.groupHead}>
-            <Text style={styles.groupEmoji}>⭐</Text>
+            <View style={[styles.groupChip, { backgroundColor: colors.warnSoft }]}>
+              <Text style={styles.groupEmoji}>⭐</Text>
+            </View>
             <Text style={styles.groupLabel}>My foods</Text>
           </View>
           {customMatches.map((food, i) => (
@@ -486,7 +497,9 @@ export default function LogFoodScreen() {
         groupedFoods.map(({ cat, foods }) => (
           <View key={cat} style={styles.card}>
             <View style={styles.groupHead}>
-              <Text style={styles.groupEmoji}>{CATEGORY_ICON[cat]}</Text>
+              <View style={[styles.groupChip, { backgroundColor: CATEGORY_TINT[cat] }]}>
+                <Text style={styles.groupEmoji}>{CATEGORY_ICON[cat]}</Text>
+              </View>
               <Text style={styles.groupLabel}>{cat}</Text>
             </View>
             {foods.map((food, i) => (
@@ -760,6 +773,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     marginBottom: 4,
+  },
+  groupChip: {
+    width: 28,
+    height: 28,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   groupEmoji: { fontSize: 15 },
   groupLabel: {
