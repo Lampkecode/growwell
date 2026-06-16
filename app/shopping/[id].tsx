@@ -45,6 +45,15 @@ const CATEGORY_ICON: Record<ShoppingCategory, string> = {
   Other: '🛒',
 }
 
+// A tinted chip behind each aisle's icon, so the list scans by colour.
+const CATEGORY_TINT: Record<ShoppingCategory, string> = {
+  Produce: colors.successSoft,
+  Protein: colors.popSoft,
+  Dairy: colors.infoSoft,
+  Grains: colors.warnSoft,
+  Other: colors.primarySoft,
+}
+
 type RowData =
   | { type: 'header'; cat: ShoppingCategory }
   | { type: 'item'; item: ShoppingItem }
@@ -278,7 +287,9 @@ export default function ShoppingScreen() {
             if (row.type === 'header') {
               return (
                 <View style={styles.categoryHeader}>
-                  <Text style={styles.categoryEmoji}>{CATEGORY_ICON[row.cat]}</Text>
+                  <View style={[styles.categoryChip, { backgroundColor: CATEGORY_TINT[row.cat] }]}>
+                    <Text style={styles.categoryEmoji}>{CATEGORY_ICON[row.cat]}</Text>
+                  </View>
                   <Text style={styles.categoryLabel}>{row.cat}</Text>
                 </View>
               )
@@ -475,7 +486,14 @@ const styles = StyleSheet.create({
     marginBottom: 6,
     paddingHorizontal: 2,
   },
-  categoryEmoji: { fontSize: 16 },
+  categoryChip: {
+    width: 28,
+    height: 28,
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  categoryEmoji: { fontSize: 15 },
   categoryLabel: {
     fontSize: 13,
     fontWeight: '700',
