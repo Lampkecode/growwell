@@ -10,8 +10,10 @@ Bricolage Grotesque display, Hanken body. Layered surfaces, not shadows.
 - Home + Child Hub: gradient "now playing" heroes, Growth Line signature, child-as-content tiles.
 - **Bottom tab bar (ChildNavBar):** active-aware (usePathname), Discord-style pill behind the
   active icon + filled Ionicon, coral spark on active, muted outline on the rest. Persisted on
-  the browse spokes (Hub/Meals/Growth). Kept OFF the data-entry screens (log-food, shopping,
-  edit) so it never fights the keyboard / their own action bars — still reachable via Log/Shop tabs.
+  the spokes Hub/Log/Meals/Growth. Kept OFF shopping (it owns the bottom with its own add-item
+  toolbar) and the edit form. On log-food the keyboard just covers the bar (standard) — added it
+  there so the bar doesn't vanish on the most-tapped tab. Shop is the one tab whose screen has no
+  bar; acceptable since shopping is a deep, toolbar-owning screen.
 
 ## Deliberately skipped (blind-build risk)
 - Full expo-router Tabs route group (real persistent tabs) — needs a (child)/[id] refactor.

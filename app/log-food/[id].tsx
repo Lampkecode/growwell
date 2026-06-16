@@ -33,6 +33,7 @@ import {
 } from '../../lib/customFoods'
 import { FOOD_META, CATEGORY_ORDER, ShoppingCategory } from '../../lib/shopping'
 import { showToast } from '../../lib/toast'
+import ChildNavBar from '../../components/ChildNavBar'
 import { colors, shadow } from '../../lib/theme'
 
 const CATEGORY_ICON: Record<ShoppingCategory, string> = {
@@ -187,6 +188,7 @@ export default function LogFoodScreen() {
   }
 
   return (
+    <View style={styles.screen}>
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
@@ -519,10 +521,13 @@ export default function LogFoodScreen() {
         the calories you enter.
       </Text>
     </ScrollView>
+      <ChildNavBar childId={id} />
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
   summary: {

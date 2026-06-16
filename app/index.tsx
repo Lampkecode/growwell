@@ -30,7 +30,7 @@ import Display from '../components/Display'
 import TickLabel from '../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../components/GrowthCurveHero'
 import { LinearGradient } from 'expo-linear-gradient'
-import { brandGradient, colors, radius, shadow, space } from '../lib/theme'
+import { brandGradient, colors, fabShadow, radius, shadow, space } from '../lib/theme'
 
 function ordinalLabel(p: number): string {
   const n = Math.round(p)
@@ -193,7 +193,7 @@ export default function HomeScreen() {
         }
         ListHeaderComponent={
           <View>
-            {showWelcome && (
+            {showWelcome && hasChildren && (
               <View style={styles.welcome}>
                 <Text style={styles.welcomeTitle}>👋 Welcome to GrowWell</Text>
                 <Text style={styles.welcomeText}>
@@ -308,21 +308,45 @@ export default function HomeScreen() {
           ) : null
         }
         ListEmptyComponent={
-          <View style={styles.empty}>
-            <Text style={styles.emptyEmoji}>👶</Text>
-            <Text style={styles.emptyTitle}>No children yet</Text>
-            <Text style={styles.emptyText}>
-              Tap <Text style={styles.emptyBold}>＋ Add child</Text> to create your first profile and
-              get personalised nutrition guidance.
-            </Text>
+          <View style={styles.emptyWrap}>
+            <LinearGradient
+              colors={[...brandGradient]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.emptyHero}
+            >
+              <Text style={styles.emptyKicker}>Welcome to GrowWell</Text>
+              <Display variant="l" weight="bold" color={colors.onInk} style={styles.emptyTitle}>
+                Let's get started
+              </Display>
+              <Text style={styles.emptyHeroText}>
+                Add your child to get daily nutrition targets, growth percentiles, and food ideas
+                from official guidance.
+              </Text>
+              <Pressable
+                style={styles.emptyCta}
+                onPress={() => router.push('/add-child')}
+                accessibilityRole="button"
+                accessibilityLabel="Add your first child"
+              >
+                <Ionicons name="add" size={20} color="#FFFFFF" />
+                <Text style={styles.emptyCtaText}>Add your first child</Text>
+              </Pressable>
+            </LinearGradient>
+
             <Pressable
               style={styles.sampleBtn}
               onPress={loadSamples}
               accessibilityRole="button"
-              accessibilityLabel="Add example profiles"
+              accessibilityLabel="Explore with example profiles"
             >
-              <Text style={styles.sampleBtnText}>Add example profiles</Text>
+              <Ionicons name="people-outline" size={18} color={colors.primary} />
+              <Text style={styles.sampleBtnText}>Or explore with example profiles</Text>
             </Pressable>
+
+            <Text style={styles.emptyFootnote}>
+              These are general estimates — always consult your paediatrician for advice.
+            </Text>
           </View>
         }
       />
@@ -449,36 +473,58 @@ const styles = StyleSheet.create({
   },
   attnDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.primarySoft, borderWidth: 1.5, borderColor: colors.primary },
   attnText: { flex: 1, fontSize: 14, color: colors.text, fontWeight: '600' },
-  empty: {
+  emptyWrap: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 60,
+    paddingTop: space.xxl,
     paddingBottom: 80,
   },
-  emptyEmoji: {
-    fontSize: 64,
-    marginBottom: space.lg,
+  emptyHero: {
+    backgroundColor: colors.inkVerdant,
+    borderRadius: radius.xl,
+    padding: space.xxl,
+    overflow: 'hidden',
+  },
+  emptyKicker: {
+    color: colors.onInkMuted,
+    fontSize: 14,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
   },
   emptyTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: colors.text,
-    marginBottom: space.sm,
+    marginTop: space.xs,
   },
-  emptyText: {
+  emptyHeroText: {
     fontSize: 15,
-    color: colors.textMuted,
-    textAlign: 'center',
+    color: colors.onInkMuted,
     lineHeight: 22,
-    paddingHorizontal: space.xxl,
+    marginTop: space.md,
+    marginBottom: space.xl,
   },
-  emptyBold: {
-    fontWeight: '700',
-    color: colors.primary,
+  emptyCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    alignSelf: 'flex-start',
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: space.md,
+    paddingHorizontal: space.xl,
+    ...fabShadow,
+  },
+  emptyCtaText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '800',
   },
   sampleBtn: {
-    marginTop: space.xxl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: space.lg,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
@@ -490,5 +536,13 @@ const styles = StyleSheet.create({
     color: colors.primary,
     fontSize: 15,
     fontWeight: '700',
+  },
+  emptyFootnote: {
+    fontSize: 12,
+    color: colors.textFaint,
+    lineHeight: 17,
+    textAlign: 'center',
+    marginTop: space.lg,
+    paddingHorizontal: space.md,
   },
 })

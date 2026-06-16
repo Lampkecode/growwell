@@ -6,7 +6,7 @@ import { getSettings, WeightUnit } from '../lib/settings'
 import { formatWeight } from '../lib/utils'
 import { weightForAgePercentile, ordinal } from '../lib/growthStandards'
 import { Child, NutritionNeeds } from '../types'
-import { colors, shadow, chartPalette } from '../lib/theme'
+import { avatarColors, colors, radius, shadow } from '../lib/theme'
 
 interface Row {
   label: string
@@ -63,23 +63,27 @@ export default function CompareScreen() {
       <View style={styles.card}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           <View>
-            {/* Header row */}
-            <View style={styles.row}>
+            {/* Header row — each child as a coloured identity, matching Home/Hub */}
+            <View style={styles.headRow}>
               <View style={styles.labelCell} />
-              {children.map((c, i) => (
-                <View key={c.id} style={styles.headCell}>
-                  <Text style={styles.headName} numberOfLines={1}>
-                    {c.name}
-                  </Text>
-                  <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
-                  <View
-                    style={[
-                      styles.headAccent,
-                      { backgroundColor: chartPalette[i % chartPalette.length] },
-                    ]}
-                  />
-                </View>
-              ))}
+              {children.map((c) => {
+                const av = avatarColors(c.name)
+                return (
+                  <View key={c.id} style={styles.headCell}>
+                    <View
+                      style={[styles.headAvatar, { backgroundColor: av.bg, borderColor: av.fg }]}
+                    >
+                      <Text style={[styles.headAvatarText, { color: av.fg }]}>
+                        {c.name.charAt(0).toUpperCase()}
+                      </Text>
+                    </View>
+                    <Text style={styles.headName} numberOfLines={1}>
+                      {c.name}
+                    </Text>
+                    <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
+                  </View>
+                )
+              })}
             </View>
 
             {/* Weight row (from the profile, in the preferred unit) */}
@@ -97,7 +101,7 @@ export default function CompareScreen() {
             </View>
 
             {/* Weight-for-age percentile, for growth context across siblings */}
-            <View style={styles.row}>
+            <View style={[styles.row, styles.rowAlt]}>
               <View style={styles.labelCell}>
                 <Text style={styles.labelText}>Weight %ile</Text>
               </View>
@@ -114,7 +118,11 @@ export default function CompareScreen() {
             {ROWS.map((r, ri) => (
               <View
                 key={r.label}
-                style={[styles.row, ri === ROWS.length - 1 && styles.rowLast]}
+                style={[
+                  styles.row,
+                  ri % 2 === 0 && styles.rowAlt,
+                  ri === ROWS.length - 1 && styles.rowLast,
+                ]}
               >
                 <View style={styles.labelCell}>
                   <Text style={styles.labelText}>{r.label}</Text>
@@ -153,19 +161,33 @@ const styles = StyleSheet.create({
     padding: 12,
     ...shadow,
   },
-  row: {
+  headRow: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.borderStrong,
+    marginBottom: 2,
   },
-  rowLast: { borderBottomWidth: 0 },
-  labelCell: { width: 96, paddingVertical: 12, justifyContent: 'center' },
+  row: {
+    flexDirection: 'row',
+    borderRadius: radius.sm,
+  },
+  rowAlt: { backgroundColor: colors.primarySofter },
+  rowLast: {},
+  labelCell: { width: 104, paddingVertical: 11, paddingLeft: 8, justifyContent: 'center' },
   labelText: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
-  headCell: { width: 90, paddingVertical: 12, alignItems: 'center' },
+  headCell: { width: 90, paddingVertical: 10, alignItems: 'center', gap: 4 },
+  headAvatar: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.pill,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headAvatarText: { fontSize: 17, fontWeight: '800' },
   headName: { fontSize: 14, fontWeight: '700', color: colors.text },
-  headAge: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
-  headAccent: { height: 3, width: 22, borderRadius: 2, marginTop: 6 },
-  valueCell: { width: 90, paddingVertical: 12, alignItems: 'center' },
+  headAge: { fontSize: 12, color: colors.textMuted, marginTop: -2 },
+  valueCell: { width: 90, paddingVertical: 11, alignItems: 'center' },
   valueText: { fontSize: 15, fontWeight: '700', color: colors.primary },
   valueMuted: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
   disclaimer: {
