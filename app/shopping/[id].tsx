@@ -55,7 +55,7 @@ const CATEGORY_TINT: Record<ShoppingCategory, string> = {
 }
 
 type RowData =
-  | { type: 'header'; cat: ShoppingCategory }
+  | { type: 'header'; cat: ShoppingCategory; count: number }
   | { type: 'item'; item: ShoppingItem }
   | { type: 'collected-header'; count: number }
 
@@ -205,7 +205,7 @@ export default function ShoppingScreen() {
     const catItems = unchecked.filter((i) => i.category === cat)
     if (catItems.length === 0) return []
     return [
-      { type: 'header' as const, cat },
+      { type: 'header' as const, cat, count: catItems.length },
       ...catItems.map((item) => ({ type: 'item' as const, item })),
     ]
   })
@@ -296,6 +296,7 @@ export default function ShoppingScreen() {
                     <Text style={styles.categoryEmoji}>{CATEGORY_ICON[row.cat]}</Text>
                   </View>
                   <Text style={styles.categoryLabel}>{row.cat}</Text>
+                  <Text style={styles.categoryCount}>{row.count}</Text>
                 </View>
               )
             }
@@ -528,6 +529,13 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     letterSpacing: 0.5,
     textTransform: 'uppercase',
+  },
+  categoryCount: {
+    marginLeft: 'auto',
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.textFaint,
+    fontVariant: ['tabular-nums'],
   },
   collectedHeader: {
     flexDirection: 'row',
