@@ -78,7 +78,7 @@ export default function MealPlanScreen() {
               <View style={[styles.mealChip, { backgroundColor: tint.bg }]}>
                 <Text style={styles.emoji}>{meal.emoji}</Text>
               </View>
-              <Text style={styles.mealName}>{meal.name}</Text>
+              <Text style={[styles.mealName, { color: tint.fg }]}>{meal.name}</Text>
             </View>
             <Text style={styles.idea}>{meal.idea}</Text>
           </View>
