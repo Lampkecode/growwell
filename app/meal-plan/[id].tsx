@@ -95,10 +95,13 @@ export default function MealPlanScreen() {
         <Text style={styles.portionsText}>{plan.portions}</Text>
       </View>
 
-      <Text style={styles.disclaimer}>
-        Example ideas for {name} — adapt portions and foods to appetite, culture,
-        and any allergies. Speak with your paediatrician about specific concerns.
-      </Text>
+      <View style={styles.note}>
+        <Ionicons name="shield-checkmark-outline" size={14} color={colors.textFaint} />
+        <Text style={styles.disclaimer}>
+          Example ideas for {name} — adapt portions and foods to appetite, culture,
+          and any allergies. Speak with your paediatrician about specific concerns.
+        </Text>
+      </View>
     </ScrollView>
       <ChildNavBar childId={id} />
     </View>
@@ -166,11 +169,12 @@ const styles = StyleSheet.create({
   portionsHead: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 },
   portionsTitle: { fontSize: 15, fontWeight: '700', color: colors.primary },
   portionsText: { fontSize: 14, color: colors.text, lineHeight: 21 },
+  note: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 6 },
   disclaimer: {
+    flex: 1,
     fontSize: 12,
     color: colors.textFaint,
     lineHeight: 17,
     fontStyle: 'italic',
-    marginTop: 6,
   },
 })
