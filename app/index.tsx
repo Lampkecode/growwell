@@ -352,24 +352,23 @@ export default function HomeScreen() {
             )}
 
             {/* Signature hero — the Growth Line, on a soft verdant glow */}
-            {showHero && (
+            {showHero && (() => {
+              const greet = greetingInfo()
+              return (
               <LinearGradient
                 colors={[...brandGradient]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.hero}
               >
+                {/* Ambient time-of-day glow (gold at dawn, violet at night). */}
+                <View pointerEvents="none" style={[styles.heroGlow, { backgroundColor: greet.tint }]} />
                 <Animated.View style={introStyle}>
-                  {(() => {
-                    const greet = greetingInfo()
-                    return (
-                      <View style={styles.heroGreetRow}>
-                        <Ionicons name={greet.icon} size={15} color={greet.tint} />
-                        <Text style={styles.heroGreeting}>{greet.text}</Text>
-                        <Text style={styles.heroDate}>· {todayLabel()}</Text>
-                      </View>
-                    )
-                  })()}
+                  <View style={styles.heroGreetRow}>
+                    <Ionicons name={greet.icon} size={15} color={greet.tint} />
+                    <Text style={styles.heroGreeting}>{greet.text}</Text>
+                    <Text style={styles.heroDate}>· {todayLabel()}</Text>
+                  </View>
                   <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
                     {children.length === 1 ? `${children[0].name} is growing well` : 'Growing well'}
                   </Display>
@@ -391,7 +390,8 @@ export default function HomeScreen() {
                 </View>
                 <Text style={styles.heroCaption}>{hero.caption}</Text>
               </LinearGradient>
-            )}
+              )
+            })()}
 
             {hasChildren && showReminders && alerts.length > 0 && (
               <View style={styles.attnCard}>
@@ -576,6 +576,15 @@ const styles = StyleSheet.create({
     paddingBottom: space.lg,
     marginBottom: space.lg,
     overflow: 'hidden',
+  },
+  heroGlow: {
+    position: 'absolute',
+    top: -55,
+    right: -45,
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    opacity: 0.14,
   },
   heroGreetRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   heroGreeting: {
