@@ -376,7 +376,10 @@ export default function NutritionScreen() {
           accessibilityLabel="Open growth chart and history"
         >
           <View style={styles.growthHead}>
-            <TickLabel>Growth percentiles</TickLabel>
+            <View style={styles.growthTitleRow}>
+              <Ionicons name="stats-chart" size={15} color={colors.accent} />
+              <TickLabel>Growth percentiles</TickLabel>
+            </View>
             <View style={styles.growthLink}>
               <Text style={styles.growthLinkText}>Chart</Text>
               <Ionicons name="chevron-forward" size={14} color={colors.primary} />
@@ -606,6 +609,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  growthTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   growthLink: { flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: 12 },
   growthLinkText: { fontSize: 13, fontWeight: '700', color: colors.primary },
   paceBadge: {
@@ -630,7 +634,16 @@ const styles = StyleSheet.create({
   },
   growthRowLast: { borderBottomWidth: 0 },
   growthLabel: { fontSize: 15, color: colors.text },
-  growthValue: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  growthValue: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: colors.primary,
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    overflow: 'hidden',
+  },
   growthNote: { fontSize: 12, color: colors.textMuted, lineHeight: 17, marginTop: 10 },
   ageCard: {
     backgroundColor: colors.primarySofter,
