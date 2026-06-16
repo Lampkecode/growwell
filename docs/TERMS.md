@@ -103,4 +103,4 @@ a change means you accept the updated Terms.
 
 ## 14. Contact
 
-**[CONTACT EMAIL]**
+**support@growwell.app**
