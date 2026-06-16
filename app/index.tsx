@@ -9,7 +9,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildren, deleteChild } from '../lib/storage'
@@ -188,9 +188,21 @@ export default function HomeScreen() {
     setRefreshing(false)
   }
 
+  // Guard against double-taps: seeding is async (many writes), so without this a
+  // second tap before it finishes would add a second set of example children.
+  const seedingRef = useRef(false)
+  const [seeding, setSeeding] = useState(false)
   async function loadSamples() {
-    await addSampleChildren()
-    await load()
+    if (seedingRef.current) return
+    seedingRef.current = true
+    setSeeding(true)
+    try {
+      await addSampleChildren()
+      await load()
+    } finally {
+      seedingRef.current = false
+      setSeeding(false)
+    }
   }
 
   async function changeSort(value: SortBy) {
@@ -402,13 +414,21 @@ export default function HomeScreen() {
             </LinearGradient>
 
             <Pressable
-              style={styles.sampleBtn}
+              style={[styles.sampleBtn, seeding && styles.sampleBtnDisabled]}
               onPress={loadSamples}
+              disabled={seeding}
               accessibilityRole="button"
+              accessibilityState={{ disabled: seeding, busy: seeding }}
               accessibilityLabel="Explore with example profiles"
             >
-              <Ionicons name="people-outline" size={18} color={colors.primary} />
-              <Text style={styles.sampleBtnText}>Or explore with example profiles</Text>
+              {seeding ? (
+                <ActivityIndicator size="small" color={colors.primary} />
+              ) : (
+                <Ionicons name="people-outline" size={18} color={colors.primary} />
+              )}
+              <Text style={styles.sampleBtnText}>
+                {seeding ? 'Adding…' : 'Or explore with example profiles'}
+              </Text>
             </Pressable>
 
             <Text style={styles.emptyFootnote}>
@@ -599,6 +619,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.md,
     paddingHorizontal: space.xl,
   },
+  sampleBtnDisabled: { opacity: 0.6 },
   sampleBtnText: {
     color: colors.primary,
     fontSize: 15,

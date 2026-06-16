@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import {
   Alert,
   Linking,
@@ -138,7 +138,12 @@ export default function SettingsScreen() {
     await updateSettings({ sortBy: next })
   }
 
+  // Ref guard so a quick double-tap can't seed two sets of example children
+  // before we navigate away.
+  const seedingRef = useRef(false)
   async function handleAddExamples() {
+    if (seedingRef.current) return
+    seedingRef.current = true
     await addSampleChildren()
     router.replace('/')
   }
