@@ -1,6 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
+  AccessibilityInfo,
   ActivityIndicator,
+  Animated,
   Pressable,
   StyleSheet,
   Text,
@@ -18,6 +20,9 @@ import { colors, fabShadow, radius } from '../../lib/theme'
 
 type Phase = 'scanning' | 'loading' | 'found' | 'notfound'
 
+const FRAME_W = 260
+const FRAME_H = 160
+
 export default function ScanFoodScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
@@ -30,6 +35,24 @@ export default function ScanFoodScreen() {
   const [protein, setProtein] = useState('')
   const [servings, setServings] = useState(1)
   const handled = useRef(false)
+
+  // Looping scan line inside the frame (skipped when reduced motion is on).
+  const scanY = useRef(new Animated.Value(0)).current
+  useEffect(() => {
+    let active = true
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (!active || reduce) return
+      Animated.loop(
+        Animated.sequence([
+          Animated.timing(scanY, { toValue: FRAME_H - 4, duration: 1600, useNativeDriver: true }),
+          Animated.timing(scanY, { toValue: 0, duration: 1600, useNativeDriver: true }),
+        ])
+      ).start()
+    })
+    return () => {
+      active = false
+    }
+  }, [scanY])
 
   function resetToScanning() {
     handled.current = false
@@ -217,7 +240,15 @@ export default function ScanFoodScreen() {
         />
       )}
       <View style={styles.overlay} pointerEvents="none">
-        <View style={styles.frame} />
+        <View style={styles.frame}>
+          <View style={[styles.corner, styles.cornerTL]} />
+          <View style={[styles.corner, styles.cornerTR]} />
+          <View style={[styles.corner, styles.cornerBL]} />
+          <View style={[styles.corner, styles.cornerBR]} />
+          {phase === 'scanning' && (
+            <Animated.View style={[styles.scanLine, { transform: [{ translateY: scanY }] }]} />
+          )}
+        </View>
         {phase === 'loading' ? (
           <View style={styles.loadingPill}>
             <ActivityIndicator color="#FFFFFF" />
@@ -250,11 +281,27 @@ const styles = StyleSheet.create({
   cameraWrap: { flex: 1, backgroundColor: '#000000' },
   overlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   frame: {
-    width: 260,
-    height: 160,
+    width: FRAME_W,
+    height: FRAME_H,
     borderRadius: 16,
-    borderWidth: 3,
-    borderColor: 'rgba(255,255,255,0.9)',
+    overflow: 'hidden',
+  },
+  corner: { position: 'absolute', width: 28, height: 28, borderColor: colors.pop },
+  cornerTL: { top: 0, left: 0, borderTopWidth: 3, borderLeftWidth: 3, borderTopLeftRadius: 14 },
+  cornerTR: { top: 0, right: 0, borderTopWidth: 3, borderRightWidth: 3, borderTopRightRadius: 14 },
+  cornerBL: { bottom: 0, left: 0, borderBottomWidth: 3, borderLeftWidth: 3, borderBottomLeftRadius: 14 },
+  cornerBR: { bottom: 0, right: 0, borderBottomWidth: 3, borderRightWidth: 3, borderBottomRightRadius: 14 },
+  scanLine: {
+    position: 'absolute',
+    left: 10,
+    right: 10,
+    height: 2,
+    borderRadius: 1,
+    backgroundColor: colors.pop,
+    shadowColor: colors.pop,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.9,
+    shadowRadius: 6,
   },
   hint: {
     color: '#FFFFFF',
