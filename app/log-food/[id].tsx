@@ -25,6 +25,7 @@ import { getRecentFoods, pushRecentFood } from '../../lib/recentFoods'
 import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
+import { getCalorieProjection } from '../../lib/calorieProjection'
 import {
   getCustomFoods,
   addCustomFood,
@@ -229,6 +230,22 @@ export default function LogFoodScreen() {
                 </Text>
               )}
             </View>
+            {(() => {
+              const proj = getCalorieProjection(loggedCalories, calorieTarget, new Date().getHours())
+              if (!proj || loggedCalories === 0) return null
+              const badgeColor =
+                proj.status === 'behind'
+                  ? colors.warn
+                  : proj.status === 'over'
+                    ? colors.primary
+                    : colors.accent
+              return (
+                <View style={[styles.paceBadge, { backgroundColor: badgeColor + '22' }]}>
+                  <View style={[styles.paceDot, { backgroundColor: badgeColor }]} />
+                  <Text style={[styles.paceText, { color: badgeColor }]}>{proj.message}</Text>
+                </View>
+              )
+            })()}
           </View>
         )
       })()}
@@ -590,6 +607,18 @@ const styles = StyleSheet.create({
   },
   summaryRemaining: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
   summaryProtein: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
+  paceBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 20,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    alignSelf: 'flex-start',
+    marginTop: 10,
+  },
+  paceDot: { width: 7, height: 7, borderRadius: 4 },
+  paceText: { fontSize: 13, fontWeight: '600' },
   loggedHead: {
     flexDirection: 'row',
     justifyContent: 'space-between',
