@@ -20,7 +20,7 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 - [ ] **10. AsyncStorage schema versioning** — add `schemaVersion` + migration before launch, or future updates wipe users.
 - [ ] **11. First-run onboarding** — don't drop a fresh install into a blank dashboard.
 - [ ] **12. Food list perf** — log-food renders the whole USDA DB via ScrollView+map; virtualize.
-- [ ] **13. Strip dead backend code + secrets** — no Supabase/.env in the shipped bundle.
+- [x] **13. Strip dead backend code + secrets** — removed dead `supabase/schema.sql` + `.env.example`, blanked `.env` (was shipping real Supabase creds), fixed stale Supabase docs in AGENTS/ROADMAP. Verified the built iOS bundle contains no Supabase URL/key.
 - [ ] **14. IAP edge cases** — offline, ask-to-buy (kids), already-owned, promo-code unlock.
 
 ## Tier 3 — launch quality + growth

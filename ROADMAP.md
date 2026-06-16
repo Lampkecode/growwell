@@ -36,10 +36,11 @@ bar trend), and add **WHO** standards for under-2 / weight-for-length.
 - Default weight unit (kg/lbs) and measurement system.
 - Light/dark theme (tokens already centralised in `lib/theme.ts`).
 
-### 6. Cloud sync (re-enable Supabase)
-- The Supabase client and auth screens are already scaffolded. Re-enabling
-  gives multi-device sync and backup. Schema is in `supabase/schema.sql`;
-  it would need `sex`, `activity_level`, and any new fields added.
+### 6. Optional cloud sync (future)
+- The app is deliberately local-only today (no backend, no accounts). If
+  multi-device sync or off-device backup is ever wanted, it would be built
+  fresh as an **opt-in** feature — keeping the no-account default — rather than
+  required infrastructure. (The earlier Supabase scaffolding has been removed.)
 
 ### 7. Share / export a nutrition summary
 - Export a child's daily targets as a PDF or shareable image to bring to a

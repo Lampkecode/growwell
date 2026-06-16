@@ -5,9 +5,9 @@ for their children, by age, sex, weight, and activity level.
 
 ## Stack
 - React Native + **Expo SDK 54** + TypeScript, **Expo Router** (file-based routing).
-- **Local-only** storage via AsyncStorage — no backend/auth currently. The
-  Supabase client (`lib/supabase.ts`) and `app/(auth)/` screens are scaffolded
-  but unused; keep them for possible future cloud sync.
+- **Local-only** storage via AsyncStorage — no backend, no auth, no network sync.
+  There is intentionally no server code or runtime environment config; the app
+  ships nothing to a backend.
 
 ## Commands
 - `npm run start` — Expo dev server (use `--tunnel` if a device can't connect).
