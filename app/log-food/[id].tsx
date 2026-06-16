@@ -408,12 +408,10 @@ export default function LogFoodScreen() {
           {customMatches.map((food, i) => (
             <Pressable
               key={food.id}
-              style={[styles.addRow, i === customMatches.length - 1 && styles.rowLast]}
-              onPress={() => change(food.id, 1)}
+              style={[styles.loggedRow, i === customMatches.length - 1 && styles.rowLast]}
               onLongPress={() => confirmRemoveCustom(food)}
               delayLongPress={350}
-              accessibilityRole="button"
-              accessibilityLabel={`Add ${food.name}`}
+              accessibilityLabel={food.name}
               accessibilityHint="Long-press to remove this custom food"
             >
               <View style={styles.loggedInfo}>
@@ -422,7 +420,24 @@ export default function LogFoodScreen() {
                   {food.serving} · {food.calories} kcal
                 </Text>
               </View>
-              <Ionicons name="add-circle" size={26} color={colors.primary} />
+              <View style={styles.stepper}>
+                <Pressable
+                  style={styles.portionBtn}
+                  onPress={() => change(food.id, 0.5)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Add half a serving of ${food.name}`}
+                >
+                  <Text style={styles.portionText}>½</Text>
+                </Pressable>
+                <Pressable
+                  style={styles.portionBtn}
+                  onPress={() => change(food.id, 1)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Add one serving of ${food.name}`}
+                >
+                  <Text style={styles.portionText}>＋1</Text>
+                </Pressable>
+              </View>
             </Pressable>
           ))}
         </View>
@@ -442,12 +457,9 @@ export default function LogFoodScreen() {
               <Text style={styles.groupLabel}>{cat}</Text>
             </View>
             {foods.map((food, i) => (
-              <Pressable
+              <View
                 key={food.id}
-                style={[styles.addRow, i === foods.length - 1 && styles.rowLast]}
-                onPress={() => change(food.id, 1)}
-                accessibilityRole="button"
-                accessibilityLabel={`Add ${food.name}`}
+                style={[styles.loggedRow, i === foods.length - 1 && styles.rowLast]}
               >
                 <View style={styles.loggedInfo}>
                   <Text style={styles.foodName}>{food.name}</Text>
@@ -455,8 +467,25 @@ export default function LogFoodScreen() {
                     {food.serving} · {food.calories} kcal
                   </Text>
                 </View>
-                <Ionicons name="add-circle" size={26} color={colors.primary} />
-              </Pressable>
+                <View style={styles.stepper}>
+                  <Pressable
+                    style={styles.portionBtn}
+                    onPress={() => change(food.id, 0.5)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add half a serving of ${food.name}`}
+                  >
+                    <Text style={styles.portionText}>½</Text>
+                  </Pressable>
+                  <Pressable
+                    style={styles.portionBtn}
+                    onPress={() => change(food.id, 1)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add one serving of ${food.name}`}
+                  >
+                    <Text style={styles.portionText}>＋1</Text>
+                  </Pressable>
+                </View>
+              </View>
             ))}
           </View>
         ))
@@ -552,14 +581,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  addRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 11,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
