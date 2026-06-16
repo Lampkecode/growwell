@@ -416,9 +416,14 @@ export default function NutritionScreen() {
 
       {/* For this age */}
       <View style={styles.ageCard}>
-        <Text style={styles.ageText}>
-          <Text style={styles.ageBold}>Focus: {focus.nutrient}</Text> — {focus.reason}
-        </Text>
+        <View style={styles.ageHead}>
+          <View style={styles.ageIcon}>
+            <Ionicons name="flag" size={16} color={colors.accent} />
+          </View>
+          <Text style={styles.ageText}>
+            <Text style={styles.ageBold}>Focus: {focus.nutrient}</Text> — {focus.reason}
+          </Text>
+        </View>
         {!!tip && <Text style={styles.ageTip}>💡 {tip}</Text>}
       </View>
 
@@ -651,7 +656,16 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 16,
   },
-  ageText: { fontSize: 14, color: colors.text, lineHeight: 20 },
+  ageHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  ageIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ageText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   ageBold: { fontWeight: '700', color: colors.primary },
   ageTip: { fontSize: 13, color: colors.textMuted, lineHeight: 19, marginTop: 8 },
   shareLink: {
