@@ -21,7 +21,7 @@ import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
 import { buildReferenceBands } from '../../lib/growthReference'
 import { describeGrowthTrend } from '../../lib/growthInterpretation'
-import { colors, shadow, chartPalette } from '../../lib/theme'
+import { colors, fabShadow, radius, shadow, chartPalette } from '../../lib/theme'
 
 // Distinct line colour per metric (verdant / blue / violet from the chart set).
 const METRIC_COLOR: Record<GrowthMetric, string> = {
@@ -146,10 +146,17 @@ export default function GrowthScreen() {
             bands={bands}
           />
           {series.length > 1 && (
-            <Text style={styles.trend}>
-              {gain >= 0 ? '+' : ''}
-              {gain} {unitLabel} since first recorded
-            </Text>
+            <View style={styles.trendBadge}>
+              <Ionicons
+                name={gain >= 0 ? 'trending-up' : 'trending-down'}
+                size={13}
+                color={colors.accent}
+              />
+              <Text style={styles.trendBadgeText}>
+                {gain >= 0 ? '+' : ''}
+                {gain} {unitLabel} since first recorded
+              </Text>
+            </View>
           )}
           {trendNote && <Text style={styles.interpretation}>{trendNote}</Text>}
         </View>
@@ -215,12 +222,25 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: colors.primary,
-    borderRadius: 14,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
     paddingVertical: 15,
     marginBottom: 18,
+    ...fabShadow,
   },
-  logBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  logBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
+  trendBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 5,
+    backgroundColor: colors.successSoft,
+    borderRadius: radius.pill,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    marginTop: 10,
+  },
+  trendBadgeText: { fontSize: 12, fontWeight: '700', color: colors.accent },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
