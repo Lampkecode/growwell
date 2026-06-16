@@ -1,4 +1,4 @@
-import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import Logo from '../components/Logo'
 import Display from '../components/Display'
@@ -14,30 +14,44 @@ const TRUST: { icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
 interface Source {
   name: string
   url: string
+  tag: string
 }
 
 const SOURCES: Source[] = [
   {
     name: 'National Academies — Dietary Reference Intakes (DRI)',
     url: 'https://www.ncbi.nlm.nih.gov/books/NBK545442/',
+    tag: 'DRI',
   },
   {
     name: 'NIH Office of Dietary Supplements',
     url: 'https://ods.od.nih.gov/HealthInformation/nutrientrecommendations.aspx',
+    tag: 'NIH',
   },
   {
     name: 'Dietary Guidelines for Americans 2020–2025',
     url: 'https://www.dietaryguidelines.gov',
+    tag: 'DGA',
   },
   {
     name: 'CDC Growth Charts (percentiles)',
     url: 'https://www.cdc.gov/growthcharts/',
+    tag: 'CDC',
   },
   {
     name: 'USDA FoodData Central (food logging)',
     url: 'https://fdc.nal.usda.gov',
+    tag: 'USDA',
   },
 ]
+
+// Stable colour per source tag, so each body wears the same chip (mirrors Learn).
+const SRC_COLORS = ['#3FD89B', '#6FB3FF', '#FF8A6B', '#F0C04C', '#A98BFF', '#3FD6C6']
+function srcColor(tag: string): string {
+  let hash = 0
+  for (let i = 0; i < tag.length; i++) hash = (hash * 31 + tag.charCodeAt(i)) >>> 0
+  return SRC_COLORS[hash % SRC_COLORS.length]
+}
 
 function Card({
   title,
@@ -100,11 +114,24 @@ export default function AboutScreen() {
       </Card>
 
       <Card title="Sources" icon="library-outline">
-        {SOURCES.map((s) => (
-          <Text key={s.url} style={styles.link} onPress={() => Linking.openURL(s.url)}>
-            {s.name} ↗
-          </Text>
-        ))}
+        {SOURCES.map((s, i) => {
+          const c = srcColor(s.tag)
+          return (
+            <Pressable
+              key={s.url}
+              style={[styles.srcRow, i === SOURCES.length - 1 && styles.srcRowLast]}
+              onPress={() => Linking.openURL(s.url)}
+              accessibilityRole="link"
+              accessibilityLabel={`${s.name}. Opens in your browser.`}
+            >
+              <View style={[styles.srcAvatar, { backgroundColor: c + '22' }]}>
+                <Text style={[styles.srcAvatarText, { color: c }]}>{s.tag}</Text>
+              </View>
+              <Text style={styles.srcName}>{s.name}</Text>
+              <Ionicons name="open-outline" size={18} color={colors.textMuted} />
+            </Pressable>
+          )
+        })}
       </Card>
 
       <Card title="Supplements" icon="medkit-outline">
@@ -172,13 +199,24 @@ const styles = StyleSheet.create({
   },
   body: { fontSize: 15, color: colors.text, lineHeight: 22 },
   b: { fontWeight: '700', color: colors.primary },
-  link: {
-    fontSize: 15,
-    color: colors.primary,
-    fontWeight: '600',
-    lineHeight: 24,
-    marginBottom: 8,
+  srcRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
+  srcRowLast: { borderBottomWidth: 0 },
+  srcAvatar: {
+    width: 42,
+    height: 42,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  srcAvatarText: { fontSize: 11, fontWeight: '800', letterSpacing: 0.3 },
+  srcName: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text, lineHeight: 19 },
   version: {
     textAlign: 'center',
     color: colors.textFaint,
