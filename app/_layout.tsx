@@ -1,5 +1,5 @@
-import { Stack, useRouter } from 'expo-router'
-import { Pressable, Text, View } from 'react-native'
+import { Stack, useRouter, type ErrorBoundaryProps } from 'expo-router'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { Ionicons } from '@expo/vector-icons'
 import * as Notifications from 'expo-notifications'
@@ -39,6 +39,57 @@ const baseHeader = {
   headerTitleStyle: { fontWeight: '700' as const, fontFamily: FONT_FAMILY.bold },
   headerShadowVisible: false,
 }
+
+// App-wide error boundary (Expo Router picks up this named export). Instead of a
+// blank crash, a parent sees a calm recovery screen with a Try again button.
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return (
+    <View style={errStyles.container}>
+      <Logo size={72} />
+      <Text style={errStyles.title}>Something went wrong</Text>
+      <Text style={errStyles.body}>
+        GrowWell hit an unexpected error. Your data is safe on your device — try again, or
+        reopen the app.
+      </Text>
+      <Pressable
+        style={errStyles.btn}
+        onPress={retry}
+        accessibilityRole="button"
+        accessibilityLabel="Try again"
+      >
+        <Text style={errStyles.btnText}>Try again</Text>
+      </Pressable>
+      {!!error?.message && <Text style={errStyles.detail}>{error.message}</Text>}
+    </View>
+  )
+}
+
+const errStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.bg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 32,
+  },
+  title: { fontSize: 22, fontWeight: '800', color: colors.text, marginTop: 16 },
+  body: {
+    fontSize: 15,
+    color: colors.textMuted,
+    textAlign: 'center',
+    lineHeight: 22,
+    marginTop: 8,
+  },
+  btn: {
+    marginTop: 24,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 28,
+  },
+  btnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  detail: { fontSize: 12, color: colors.textFaint, marginTop: 24, textAlign: 'center' },
+})
 
 export default function RootLayout() {
   const router = useRouter()
