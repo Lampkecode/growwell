@@ -110,13 +110,19 @@ export default function ScanFoodScreen() {
   if (!permission.granted) {
     return (
       <View style={styles.centered}>
-        <Ionicons name="camera-outline" size={48} color={colors.textMuted} />
+        <View style={styles.stateIcon}>
+          <Ionicons name="camera-outline" size={32} color={colors.accent} />
+        </View>
         <Text style={styles.permTitle}>Camera access needed</Text>
         <Text style={styles.permBody}>
           GrowWell uses the camera only to read a food's barcode — nothing is recorded.
         </Text>
-        <Pressable style={styles.primaryBtn} onPress={requestPermission} accessibilityRole="button">
-          <Text style={styles.primaryBtnText}>Allow camera</Text>
+        <Pressable
+          style={[styles.ctaPill, styles.ctaWide]}
+          onPress={requestPermission}
+          accessibilityRole="button"
+        >
+          <Text style={styles.ctaPillText}>Allow camera</Text>
         </Pressable>
       </View>
     )
@@ -212,14 +218,20 @@ export default function ScanFoodScreen() {
   if (phase === 'notfound') {
     return (
       <View style={styles.centered}>
-        <Ionicons name="help-circle-outline" size={48} color={colors.textMuted} />
+        <View style={styles.stateIcon}>
+          <Ionicons name="help-circle-outline" size={32} color={colors.warn} />
+        </View>
         <Text style={styles.permTitle}>Couldn't find that barcode</Text>
         <Text style={styles.permBody}>
           It might not be in the database, or you're offline. You can add it by hand from the
           food log instead.
         </Text>
-        <Pressable style={styles.primaryBtn} onPress={resetToScanning} accessibilityRole="button">
-          <Text style={styles.primaryBtnText}>Scan again</Text>
+        <Pressable
+          style={[styles.ctaPill, styles.ctaWide]}
+          onPress={resetToScanning}
+          accessibilityRole="button"
+        >
+          <Text style={styles.ctaPillText}>Scan again</Text>
         </Pressable>
         <Pressable style={styles.secondaryBtn} onPress={() => router.back()} accessibilityRole="button">
           <Text style={styles.secondaryBtnText}>Add it by hand</Text>
@@ -270,6 +282,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 32,
   },
+  stateIcon: {
+    width: 92,
+    height: 92,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySofter,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ctaWide: { alignSelf: 'stretch', paddingHorizontal: 24 },
   permTitle: { fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 16 },
   permBody: {
     fontSize: 15,
