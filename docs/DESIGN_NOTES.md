@@ -25,6 +25,13 @@ Bricolage Grotesque display, Hanken body. Layered surfaces, not shadows.
 - **Paywall:** full-bleed gradient hero (Bricolage "Premium"), benefit icons in mint chips,
   coral pill CTA with glow.
 
+- **Home "Growing well" hero (honesty fix):** was sorting children ascending by percentile, so
+  the signature line *always* rose (meaningless x-axis, implied a sibling trend). Now: a single
+  child shows their **real weight-for-age trajectory over time** (connected line); multiple kids
+  (or one without ≥2 measurements) show **standing dots ordered by age** with the connecting line
+  off, read against a dashed **50th-percentile** reference. `GrowthCurveHero` gained `connect`,
+  `referenceY`, `referenceLabel` props. Caption now states what the plot actually shows.
+
 ### Recurring motif
 Rounded chip/cover block behind icons (Home explore, Learn topics, Paywall benefits) +
 identity avatars (Compare, Hub, ChildCard). Coral pill = the one primary CTA per screen.

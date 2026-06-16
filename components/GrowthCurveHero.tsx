@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AccessibilityInfo, Animated, StyleSheet, Text, View } from 'react-native'
-import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg'
+import Svg, { Circle, Defs, Line, LinearGradient, Path, Stop } from 'react-native-svg'
 import Display from './Display'
 import { colors } from '../lib/theme'
 
@@ -21,6 +21,9 @@ interface Props {
   dotColor?: string // dot fill
   labelColor?: string // text colour for labels
   onLayoutWidth: number // measured width the hero gives us
+  connect?: boolean // draw the spline through the dots (a real series) vs. dots only
+  referenceY?: number // 0..1: draw a dashed reference line (e.g. the 50th percentile)
+  referenceLabel?: string // small caption at the reference line (e.g. "50th")
 }
 
 const PAD = { left: 24, right: 24, top: 30, bottom: 28 }
@@ -79,6 +82,9 @@ export default function GrowthCurveHero({
   dotColor = colors.onInk,
   labelColor = colors.onInk,
   onLayoutWidth,
+  connect = true,
+  referenceY,
+  referenceLabel,
 }: Props) {
   const draw = useRef(new Animated.Value(0)).current
   const [reduceMotion, setReduceMotion] = useState(false)
@@ -93,6 +99,7 @@ export default function GrowthCurveHero({
   })
 
   const pxNodes = nodes.map(toPx)
+  const refPxY = referenceY != null ? PAD.top + (1 - referenceY) * plotH : null
   const samples = sampleSpline(pxNodes)
   const pathD = samples.length
     ? 'M ' + samples.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')
@@ -141,9 +148,22 @@ export default function GrowthCurveHero({
           </LinearGradient>
         </Defs>
 
-        {areaD ? <Path d={areaD} fill="url(#growthArea)" /> : null}
+        {refPxY != null ? (
+          <Line
+            x1={PAD.left}
+            y1={refPxY}
+            x2={width - PAD.right}
+            y2={refPxY}
+            stroke={labelColor}
+            strokeWidth={1}
+            strokeOpacity={0.28}
+            strokeDasharray={[4, 5]}
+          />
+        ) : null}
 
-        {pathD ? (
+        {connect && areaD ? <Path d={areaD} fill="url(#growthArea)" /> : null}
+
+        {connect && pathD ? (
           <AnimatedPath
             d={pathD}
             fill="none"
@@ -168,6 +188,12 @@ export default function GrowthCurveHero({
           />
         ))}
       </Svg>
+
+      {refPxY != null && referenceLabel ? (
+        <View style={[styles.refLabel, { top: refPxY - 8 }]} pointerEvents="none">
+          <Text style={[styles.refLabelText, { color: labelColor }]}>{referenceLabel}</Text>
+        </View>
+      ) : null}
 
       {/* Labels as RN overlay so they use Fraunces/Hanken, not SvgText. */}
       {pxNodes.map((p, i) => {
@@ -199,4 +225,6 @@ const styles = StyleSheet.create({
   labelWrap: { position: 'absolute', alignItems: 'center' },
   topLabel: { fontSize: 18, lineHeight: 22 },
   bottomLabel: { fontSize: 12, fontWeight: '700', opacity: 0.85 },
+  refLabel: { position: 'absolute', right: 6 },
+  refLabelText: { fontSize: 10, fontWeight: '700', opacity: 0.5, letterSpacing: 0.3 },
 })

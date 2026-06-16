@@ -23,6 +23,8 @@ import {
   GrowthHighlight,
 } from '../lib/overview'
 import { Child } from '../types'
+import { weightForAgePercentile } from '../lib/growthStandards'
+import { ageInMonths } from '../lib/nutrition'
 import ChildCard from '../components/ChildCard'
 import Fab from '../components/Fab'
 import Segmented from '../components/Segmented'
@@ -55,17 +57,78 @@ function alertDestination(a: OverviewAlert): string {
   return `/nutrition/${a.childId}`
 }
 
-// Map each child's weight-for-age percentile to a normalized node, ordered so
-// the signature line rises left→right (the "growing well" gesture). Percentile
-// 0–100 maps into a 0.12–0.88 band so dots never sit flush to the hero edges.
-function heroNodesFrom(highlights: GrowthHighlight[]): CurveNode[] {
-  const sorted = [...highlights].sort((a, b) => a.percentile - b.percentile)
-  return sorted.map((h, i) => ({
-    x: sorted.length === 1 ? 0.5 : i / (sorted.length - 1),
-    y: 0.12 + (Math.min(99, Math.max(1, h.percentile)) / 100) * 0.76,
-    topLabel: ordinalLabel(h.percentile),
-    bottomLabel: h.name,
+// Percentile 0–100 → a 0.12–0.88 vertical band so dots never sit flush to the
+// hero edges. The 50th (typical) lands dead-centre at 0.50.
+const band = (p: number) => 0.12 + (Math.min(99, Math.max(1, p)) / 100) * 0.76
+
+function monthsAtDate(birth: string, dateStr: string): number {
+  const b = new Date(`${birth}T00:00:00`)
+  const d = new Date(`${dateStr}T00:00:00`)
+  return Math.max(0, (d.getFullYear() - b.getFullYear()) * 12 + (d.getMonth() - b.getMonth()))
+}
+
+// One child's real weight-for-age percentile plotted over their own measurement
+// history — a true series (needs ≥2 plottable points). This is what the curve
+// belongs to: an actual trajectory, not a sorted gesture.
+function trajectoryNodes(child: Child): CurveNode[] | null {
+  const hist = [...child.measurements]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((m) => weightForAgePercentile(monthsAtDate(child.birth_date, m.date), child.sex, m.weight_kg))
+    .filter((p): p is number => p != null)
+  if (hist.length < 2) return null
+  return hist.map((p, i) => ({
+    x: i / (hist.length - 1),
+    y: band(p),
+    emphasis: i === hist.length - 1,
+    topLabel: i === hist.length - 1 ? ordinalLabel(p) : undefined,
   }))
+}
+
+interface HeroData {
+  nodes: CurveNode[]
+  connect: boolean
+  referenceY?: number
+  referenceLabel?: string
+  caption: string
+}
+
+// Honest hero: a single child shows their actual trajectory over time; with
+// several (or a single child without enough history) each child is a standing
+// dot ordered by age, read against the dashed 50th-percentile line. No more
+// always-rising line connecting unrelated siblings.
+function buildHero(children: Child[]): HeroData {
+  const ref = { referenceY: band(50), referenceLabel: '50th' }
+
+  if (children.length === 1) {
+    const traj = trajectoryNodes(children[0])
+    if (traj) {
+      return {
+        nodes: traj,
+        connect: true,
+        ...ref,
+        caption: `${children[0].name}'s weight-for-age percentile over time.`,
+      }
+    }
+  }
+
+  const standing = children
+    .map((c) => ({ c, p: weightForAgePercentile(ageInMonths(c.birth_date), c.sex, c.weight_kg) }))
+    .filter((x): x is { c: Child; p: number } => x.p != null)
+    .sort((a, b) => ageInMonths(a.c.birth_date) - ageInMonths(b.c.birth_date))
+
+  const nodes = standing.map((x, i) => ({
+    x: standing.length === 1 ? 0.5 : i / (standing.length - 1),
+    y: band(x.p),
+    topLabel: ordinalLabel(x.p),
+    bottomLabel: x.c.name,
+  }))
+
+  const caption =
+    standing.length <= 1
+      ? `Where ${standing[0]?.c.name ?? 'your child'} sits on the weight-for-age scale — 50th is typical.`
+      : 'Each child placed by age; dot height is their weight-for-age percentile. Dashed line is the 50th (typical).'
+
+  return { nodes, connect: false, ...ref, caption }
 }
 
 export default function HomeScreen() {
@@ -167,8 +230,8 @@ export default function HomeScreen() {
   }
 
   const hasChildren = children.length > 0
-  const heroNodes = heroNodesFrom(highlights)
-  const showHero = hasChildren && heroNodes.length > 0
+  const hero = buildHero(children)
+  const showHero = hasChildren && hero.nodes.length > 0
   const onHeroLayout = (e: LayoutChangeEvent) => setHeroWidth(e.nativeEvent.layout.width)
   const highlightById = new Map(highlights.map((h) => [h.childId, h]))
 
@@ -226,12 +289,16 @@ export default function HomeScreen() {
                 </Display>
                 <View style={styles.heroCurve} onLayout={onHeroLayout}>
                   {heroWidth > 0 && (
-                    <GrowthCurveHero nodes={heroNodes} onLayoutWidth={heroWidth} />
+                    <GrowthCurveHero
+                      nodes={hero.nodes}
+                      connect={hero.connect}
+                      referenceY={hero.referenceY}
+                      referenceLabel={hero.referenceLabel}
+                      onLayoutWidth={heroWidth}
+                    />
                   )}
                 </View>
-                <Text style={styles.heroCaption}>
-                  Each point is a child's weight-for-age percentile.
-                </Text>
+                <Text style={styles.heroCaption}>{hero.caption}</Text>
               </LinearGradient>
             )}
 
