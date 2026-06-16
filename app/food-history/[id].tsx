@@ -8,7 +8,7 @@ import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
-import { colors, shadow } from '../../lib/theme'
+import { colors, radius, shadow } from '../../lib/theme'
 
 interface DayLog {
   date: string
@@ -125,6 +125,18 @@ export default function FoodHistoryScreen() {
               </View>
             </Pressable>
 
+            {calorieTarget != null && (
+              <View style={styles.dayTrack}>
+                <View
+                  style={[
+                    styles.dayFill,
+                    { width: `${Math.min(100, Math.round((day.calories / calorieTarget) * 100))}%` },
+                    over && styles.dayFillOver,
+                  ]}
+                />
+              </View>
+            )}
+
             {isOpen && (
               <View style={styles.dayBody}>
                 {day.entries.map((e, i) => {
@@ -178,6 +190,23 @@ const styles = StyleSheet.create({
   dayCals: { fontSize: 14, fontWeight: '700', color: colors.text },
   dayCalsOver: { color: colors.pop },
   dayTarget: { fontWeight: '600', color: colors.textMuted },
+  dayTrack: {
+    height: 6,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySoft,
+    marginTop: 10,
+  },
+  dayFill: {
+    height: 6,
+    borderRadius: radius.pill,
+    backgroundColor: colors.accent,
+    shadowColor: colors.accent,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.55,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  dayFillOver: { backgroundColor: colors.pop, shadowColor: colors.pop },
   dayBody: {
     marginTop: 12,
     borderTopWidth: 1,
