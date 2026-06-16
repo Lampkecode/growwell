@@ -428,11 +428,11 @@ export default function NutritionScreen() {
       </View>
 
       {/* Reference (one tap away, out of the way) */}
-      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" defaultOpen>
+      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" icon="list-outline" defaultOpen>
         <NutritionPanel needs={needs} />
       </Collapsible>
 
-      <Collapsible title="Suggested foods" subtitle={foodsSubtitle} defaultOpen>
+      <Collapsible title="Suggested foods" subtitle={foodsSubtitle} icon="restaurant-outline" defaultOpen>
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} hideHeading />
       </Collapsible>
 
@@ -440,6 +440,7 @@ export default function NutritionScreen() {
         <Collapsible
           title="What to make next?"
           subtitle={`${recos.length} idea${recos.length !== 1 ? 's' : ''} based on today's intake`}
+          icon="sparkles-outline"
           defaultOpen
         >
           <ScrollView
@@ -670,11 +671,16 @@ const styles = StyleSheet.create({
   ageTip: { fontSize: 13, color: colors.textMuted, lineHeight: 19, marginTop: 8 },
   shareLink: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    alignSelf: 'center',
     alignItems: 'center',
-    gap: 6,
-    paddingVertical: 12,
-    marginTop: 4,
+    gap: 8,
+    paddingVertical: 11,
+    paddingHorizontal: 20,
+    marginTop: 6,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   shareLinkText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
   recoShelf: { paddingRight: 4 },

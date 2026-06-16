@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { LayoutAnimation, Platform, Pressable, StyleSheet, Text, UIManager, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import { colors, shadow } from '../lib/theme'
+import { colors, radius, shadow } from '../lib/theme'
 
 // LayoutAnimation needs this flag on Android (Expo Go + dev/prod builds).
 if (Platform.OS === 'android') {
@@ -12,12 +12,19 @@ interface Props {
   title: string
   subtitle?: string
   defaultOpen?: boolean
+  icon?: keyof typeof Ionicons.glyphMap
   children: React.ReactNode
 }
 
 // A tappable section header that reveals its content. The header is a card; the
 // body renders below it so content with its own cards doesn't nest awkwardly.
-export default function Collapsible({ title, subtitle, defaultOpen = false, children }: Props) {
+export default function Collapsible({
+  title,
+  subtitle,
+  defaultOpen = false,
+  icon,
+  children,
+}: Props) {
   const [open, setOpen] = useState(defaultOpen)
   return (
     <View style={styles.wrap}>
@@ -31,6 +38,11 @@ export default function Collapsible({ title, subtitle, defaultOpen = false, chil
         accessibilityState={{ expanded: open }}
         accessibilityLabel={title}
       >
+        {icon ? (
+          <View style={styles.iconChip}>
+            <Ionicons name={icon} size={16} color={colors.accent} />
+          </View>
+        ) : null}
         <View style={styles.headerText}>
           <Text style={styles.title}>{title}</Text>
           {!open && subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
@@ -47,11 +59,20 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 12,
     backgroundColor: colors.surface,
     borderRadius: 16,
     paddingVertical: 16,
     paddingHorizontal: 18,
     ...shadow,
+  },
+  iconChip: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headerText: { flex: 1 },
   title: { fontSize: 16, fontWeight: '700', color: colors.text },
