@@ -427,6 +427,17 @@ export default function SettingsScreen() {
 
       <Pressable
         style={styles.linkRow}
+        onPress={() => router.push('/custom-foods')}
+        accessibilityRole="button"
+        accessibilityLabel="Custom foods"
+      >
+        <Ionicons name="restaurant-outline" size={20} color={colors.primary} />
+        <Text style={styles.linkText}>Custom foods</Text>
+        <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+      </Pressable>
+
+      <Pressable
+        style={styles.linkRow}
         onPress={() => router.push('/about')}
         accessibilityRole="button"
         accessibilityLabel="About and data sources"

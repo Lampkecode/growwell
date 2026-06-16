@@ -189,6 +189,15 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
+          name="custom-foods"
+          options={{
+            headerShown: true,
+            title: 'Custom foods',
+            headerBackTitle: 'Back',
+            ...baseHeader,
+          }}
+        />
+        <Stack.Screen
           name="settings"
           options={{
             headerShown: true,
