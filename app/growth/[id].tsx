@@ -182,6 +182,9 @@ export default function GrowthScreen() {
         </View>
       ) : (
         <View style={styles.emptyCard}>
+          <View style={styles.emptyIcon}>
+            <Ionicons name="trending-up" size={24} color={colors.accent} />
+          </View>
           {trendNote && <Text style={styles.emptyInterpretation}>{trendNote}</Text>}
           <Text style={styles.emptyText}>
             {history.length === 0
@@ -295,6 +298,15 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 18,
     marginBottom: 16,
+  },
+  emptyIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.pill,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
   },
   emptyText: { fontSize: 14, color: colors.text, lineHeight: 20 },
   emptyInterpretation: { fontSize: 14, color: colors.text, fontWeight: '600', lineHeight: 20, marginBottom: 8 },
