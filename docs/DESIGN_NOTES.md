@@ -15,6 +15,20 @@ Bricolage Grotesque display, Hanken body. Layered surfaces, not shadows.
   there so the bar doesn't vanish on the most-tapped tab. Shop is the one tab whose screen has no
   bar; acceptable since shopping is a deep, toolbar-owning screen.
 
+## Done (later iteration pass)
+- **Learn:** Spotify "browse" — coloured topic icon chips + per-article round source avatars
+  (NHS/CDC/AAP/WHO/NIH/USDA), so authority reads at a glance.
+- **Compare:** child columns lead with their stable identity avatar (matches Home/Hub); data
+  rows zebra-stripe instead of hairline rules.
+- **Home empty state:** verdant gradient hero ("Let's get started") + coral pill primary CTA;
+  example profiles demoted to quiet secondary; welcome card now only after a child exists.
+- **Paywall:** full-bleed gradient hero (Bricolage "Premium"), benefit icons in mint chips,
+  coral pill CTA with glow.
+
+### Recurring motif
+Rounded chip/cover block behind icons (Home explore, Learn topics, Paywall benefits) +
+identity avatars (Compare, Hub, ChildCard). Coral pill = the one primary CTA per screen.
+
 ## Deliberately skipped (blind-build risk)
 - Full expo-router Tabs route group (real persistent tabs) — needs a (child)/[id] refactor.
 - Bottom bar on text-entry screens (keyboard overlap) and shopping (has its own action bar).
