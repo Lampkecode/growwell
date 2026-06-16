@@ -286,6 +286,9 @@ export default function SettingsScreen() {
         <Text style={styles.cardHint}>Optional notifications. A development build may be needed for full reliability.</Text>
 
         <View style={styles.remRow}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="water-outline" size={18} color={colors.primary} />
+          </View>
           <View style={styles.remLabelWrap}>
             <Text style={styles.remLabel}>Water reminder</Text>
             {reminders.water && (
@@ -302,6 +305,9 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.remRow}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="sunny-outline" size={18} color={colors.primary} />
+          </View>
           <View style={styles.remLabelWrap}>
             <Text style={styles.remLabel}>Vitamin D reminder</Text>
             {reminders.vitaminD && (
@@ -318,6 +324,9 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.remRow}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="scale-outline" size={18} color={colors.primary} />
+          </View>
           <View style={styles.remLabelWrap}>
             <Text style={styles.remLabel}>Monthly weigh-in</Text>
           </View>
@@ -329,6 +338,9 @@ export default function SettingsScreen() {
         </View>
 
         <View style={[styles.remRow, styles.remRowLast]}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="restaurant-outline" size={18} color={colors.primary} />
+          </View>
           <View style={styles.remLabelWrap}>
             <Text style={styles.remLabel}>Meal-time reminders</Text>
             <Text style={styles.remSubLabel}>Breakfast · Lunch · Dinner</Text>
@@ -547,7 +559,7 @@ const styles = StyleSheet.create({
   remRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: 12,
     paddingVertical: 10,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
@@ -556,7 +568,18 @@ const styles = StyleSheet.create({
   remLabelWrap: { flex: 1 },
   remLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
   remSubLabel: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
-  remTime: { fontSize: 13, color: colors.primary, fontWeight: '600', marginTop: 2 },
+  remTime: {
+    fontSize: 12,
+    color: colors.primary,
+    fontWeight: '700',
+    marginTop: 4,
+    alignSelf: 'flex-start',
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    overflow: 'hidden',
+  },
   mealTimes: {
     marginTop: 10,
     backgroundColor: colors.primarySofter,
