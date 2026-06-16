@@ -53,6 +53,15 @@ function greetingInfo(): {
   return { text: 'Good evening', icon: 'moon', tint: '#A98BFF' }
 }
 
+// "Tue, Jun 16" — the day, for the banner's daily-check-in feel.
+function todayLabel(): string {
+  return new Date().toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  })
+}
+
 // "Mar 2026" — the reading's month, for a trajectory point's callout.
 function monthYear(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
@@ -333,6 +342,7 @@ export default function HomeScreen() {
                     <View style={styles.heroGreetRow}>
                       <Ionicons name={greet.icon} size={15} color={greet.tint} />
                       <Text style={styles.heroGreeting}>{greet.text}</Text>
+                      <Text style={styles.heroDate}>· {todayLabel()}</Text>
                     </View>
                   )
                 })()}
@@ -547,6 +557,12 @@ const styles = StyleSheet.create({
     color: colors.onInkMuted,
     fontSize: 14,
     fontWeight: '600',
+  },
+  heroDate: {
+    color: colors.onInkMuted,
+    fontSize: 14,
+    fontWeight: '500',
+    opacity: 0.65,
   },
   heroHeadline: {
     marginTop: 2,
