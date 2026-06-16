@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { ProgressRow } from '../lib/intakeTotals'
-import { colors } from '../lib/theme'
+import { colors, radius } from '../lib/theme'
 
 interface Props {
   rows: ProgressRow[]
@@ -23,7 +23,7 @@ export default function NutrientProgress({ rows }: Props) {
               <View
                 style={[
                   styles.fill,
-                  { width: `${Math.min(r.pct, 100)}%` },
+                  { width: `${Math.max(2, Math.min(r.pct, 100))}%` },
                   over && styles.fillOver,
                 ]}
               />
@@ -47,16 +47,21 @@ const styles = StyleSheet.create({
   amount: { fontSize: 12, color: colors.textMuted },
   amountOver: { color: colors.pop, fontWeight: '700' },
   track: {
-    height: 8,
-    borderRadius: 4,
+    height: 9,
+    borderRadius: radius.pill,
     backgroundColor: colors.primarySoft,
-    overflow: 'hidden',
   },
   trackOver: { backgroundColor: colors.popSoft },
+  // Pill fill with a soft same-hue glow at its head — matches the WaterTracker.
   fill: {
-    height: 8,
-    borderRadius: 4,
+    height: 9,
+    borderRadius: radius.pill,
     backgroundColor: colors.accent,
+    shadowColor: colors.accent,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.55,
+    shadowRadius: 5,
+    elevation: 3,
   },
-  fillOver: { backgroundColor: colors.pop },
+  fillOver: { backgroundColor: colors.pop, shadowColor: colors.pop },
 })
