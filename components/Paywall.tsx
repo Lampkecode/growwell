@@ -11,10 +11,12 @@ import {
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons'
+import { LinearGradient } from 'expo-linear-gradient'
 import { useSubscription } from './SubscriptionProvider'
 import Logo from './Logo'
+import Display from './Display'
 import { TERMS_URL, PRIVACY_URL } from '../lib/legal'
-import { colors, shadow } from '../lib/theme'
+import { brandGradient, colors, fabShadow, radius, shadow, space } from '../lib/theme'
 
 const BENEFITS = [
   { icon: 'people-outline', text: 'Unlimited child profiles' },
@@ -46,44 +48,57 @@ export default function Paywall() {
       style={styles.container}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 },
+        { paddingBottom: insets.bottom + 24 },
       ]}
     >
-      <View style={styles.logoWrap}>
-        <Logo size={64} />
-      </View>
-      <Text style={styles.title}>GrowWell Premium</Text>
-      <Text style={styles.subtitle}>
-        Everything you need to track and support your child's nutrition.
-      </Text>
-
-      <View style={styles.card}>
-        {BENEFITS.map((b) => (
-          <View key={b.text} style={styles.benefitRow}>
-            <Ionicons name={b.icon} size={20} color={colors.primary} />
-            <Text style={styles.benefitText}>{b.text}</Text>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.priceWrap}>
-        <Text style={styles.trialLine}>7 days free, then {priceLabel}</Text>
-        <Text style={styles.priceSub}>Cancel anytime before the trial ends and you won't be charged.</Text>
-      </View>
-
-      <Pressable
-        style={[styles.cta, purchasing && styles.ctaDisabled]}
-        onPress={purchase}
-        disabled={purchasing}
-        accessibilityRole="button"
-        accessibilityLabel="Start 7 day free trial"
+      <LinearGradient
+        colors={[...brandGradient]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={[styles.hero, { paddingTop: insets.top + 32 }]}
       >
-        {purchasing ? (
-          <ActivityIndicator color="#FFFFFF" />
-        ) : (
-          <Text style={styles.ctaText}>Start 7-day free trial</Text>
-        )}
-      </Pressable>
+        <View style={styles.logoWrap}>
+          <Logo size={56} />
+        </View>
+        <Text style={styles.kicker}>GrowWell</Text>
+        <Display variant="l" weight="bold" color={colors.onInk} style={styles.title}>
+          Premium
+        </Display>
+        <Text style={styles.subtitle}>
+          Everything you need to track and support your child's nutrition.
+        </Text>
+      </LinearGradient>
+
+      <View style={styles.body}>
+        <View style={styles.card}>
+          {BENEFITS.map((b) => (
+            <View key={b.text} style={styles.benefitRow}>
+              <View style={styles.benefitChip}>
+                <Ionicons name={b.icon} size={18} color={colors.accent} />
+              </View>
+              <Text style={styles.benefitText}>{b.text}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.priceWrap}>
+          <Text style={styles.trialLine}>7 days free, then {priceLabel}</Text>
+          <Text style={styles.priceSub}>Cancel anytime before the trial ends and you won't be charged.</Text>
+        </View>
+
+        <Pressable
+          style={[styles.cta, purchasing && styles.ctaDisabled]}
+          onPress={purchase}
+          disabled={purchasing}
+          accessibilityRole="button"
+          accessibilityLabel="Start 7 day free trial"
+        >
+          {purchasing ? (
+            <ActivityIndicator color="#FFFFFF" />
+          ) : (
+            <Text style={styles.ctaText}>Start 7-day free trial</Text>
+          )}
+        </Pressable>
 
       <Pressable
         style={styles.restoreBtn}
@@ -149,23 +164,40 @@ export default function Paywall() {
           <Text style={styles.legalLink}>Privacy Policy</Text>
         </Pressable>
       </View>
+      </View>
     </ScrollView>
   )
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
-  content: { paddingHorizontal: 24, alignItems: 'center' },
-  logoWrap: { marginBottom: 8 },
-  title: { fontSize: 28, fontWeight: '800', color: colors.primary, marginBottom: 6 },
+  content: { alignItems: 'stretch' },
+  hero: {
+    backgroundColor: colors.inkVerdant,
+    alignItems: 'center',
+    paddingHorizontal: space.xxl,
+    paddingBottom: space.xxxl,
+    borderBottomLeftRadius: radius.xl,
+    borderBottomRightRadius: radius.xl,
+  },
+  logoWrap: { marginBottom: space.md },
+  kicker: {
+    color: colors.onInkMuted,
+    fontSize: 14,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+  title: { marginTop: 2 },
   subtitle: {
     fontSize: 15,
-    color: colors.textMuted,
+    color: colors.onInkMuted,
     textAlign: 'center',
     lineHeight: 21,
-    marginBottom: 22,
+    marginTop: space.sm,
     paddingHorizontal: 8,
   },
+  body: { paddingHorizontal: 24, paddingTop: space.xl, alignItems: 'center' },
   card: {
     alignSelf: 'stretch',
     backgroundColor: colors.surface,
@@ -176,6 +208,14 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   benefitRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  benefitChip: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   benefitText: { flex: 1, fontSize: 15, color: colors.text, fontWeight: '600' },
   priceWrap: { alignItems: 'center', marginBottom: 16 },
   trialLine: { fontSize: 18, fontWeight: '800', color: colors.text },
@@ -188,15 +228,16 @@ const styles = StyleSheet.create({
   },
   cta: {
     alignSelf: 'stretch',
-    backgroundColor: colors.primary,
-    borderRadius: 14,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
     paddingVertical: 17,
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 56,
+    ...fabShadow,
   },
   ctaDisabled: { opacity: 0.6 },
-  ctaText: { color: '#FFFFFF', fontSize: 17, fontWeight: '700' },
+  ctaText: { color: '#FFFFFF', fontSize: 17, fontWeight: '800' },
   restoreBtn: { paddingVertical: 14 },
   restoreText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
   codeLinkBtn: { paddingVertical: 8 },
