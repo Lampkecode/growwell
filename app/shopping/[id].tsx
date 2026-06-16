@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import {
   Alert,
   FlatList,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   Share,
   StyleSheet,
@@ -10,6 +12,7 @@ import {
   View,
 } from 'react-native'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
+import { useHeaderHeight } from '@react-navigation/elements'
 import { Ionicons } from '@expo/vector-icons'
 import * as Clipboard from 'expo-clipboard'
 import { getChildById } from '../../lib/storage'
@@ -68,8 +71,12 @@ export default function ShoppingScreen() {
   const [addText, setAddText] = useState('')
   const [addCategory, setAddCategory] = useState<ShoppingCategory>('Produce')
   const [loading, setLoading] = useState(true)
-  const [collectedOpen, setCollectedOpen] = useState(false)
+  // Open by default so ticked items stay visible — and untickable — rather than
+  // vanishing into a collapsed section.
+  const [collectedOpen, setCollectedOpen] = useState(true)
+  const [addFocused, setAddFocused] = useState(false)
   const [staples, setStaples] = useState<{ name: string; category: ShoppingCategory; unit: string }[]>([])
+  const headerHeight = useHeaderHeight()
 
   const loadStaples = useCallback(async (currentItems: ShoppingItem[]) => {
     setStaples(await getStapleQuickAdd(id, currentItems))
@@ -231,7 +238,11 @@ export default function ShoppingScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      keyboardVerticalOffset={headerHeight}
+    >
       {/* Progress bar + share / copy */}
       {totalCount > 0 && (
         <View style={styles.actionBar}>
@@ -422,20 +433,23 @@ export default function ShoppingScreen() {
         {/* Add row */}
         <View style={styles.addRow}>
           <TextInput
-            style={styles.addInput}
+            style={[styles.addInput, addFocused && styles.addInputFocused]}
             placeholder="Add item…"
             placeholderTextColor={colors.placeholder}
             value={addText}
             onChangeText={setAddText}
             onSubmitEditing={handleAdd}
+            onFocus={() => setAddFocused(true)}
+            onBlur={() => setAddFocused(false)}
             returnKeyType="done"
+            blurOnSubmit={false}
           />
           <Pressable style={styles.addBtn} onPress={handleAdd}>
             <Ionicons name="add" size={22} color="#FFFFFF" />
           </Pressable>
         </View>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   )
 }
 
@@ -641,6 +655,7 @@ const styles = StyleSheet.create({
   catChipTextOn: { color: '#FFFFFF' },
   addRow: {
     flexDirection: 'row',
+    alignItems: 'center',
     gap: 10,
   },
   addInput: {
@@ -653,6 +668,15 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 15,
     color: colors.text,
+  },
+  // While typing, the field grows and highlights so it's clearly active above
+  // the keyboard.
+  addInputFocused: {
+    backgroundColor: colors.surfaceAlt,
+    borderColor: colors.primary,
+    borderWidth: 2,
+    paddingVertical: 15,
+    fontSize: 17,
   },
   addBtn: {
     width: 46,
