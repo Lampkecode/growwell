@@ -8,17 +8,18 @@ import ChildNavBar from '../../components/ChildNavBar'
 import { MealPlan } from '../../data/mealPlans'
 import { colors, fabShadow, radius, shadow } from '../../lib/theme'
 
-// Colour-code each meal by time of day (the chip behind its emoji), so the day
-// reads at a glance. Coral is reserved for the primary CTA, so it's not used here.
-const MEAL_TINT: { match: string; bg: string }[] = [
-  { match: 'breakfast', bg: colors.warnSoft },
-  { match: 'lunch', bg: colors.primarySoft },
-  { match: 'dinner', bg: colors.infoSoft },
-  { match: 'snack', bg: colors.successSoft },
+// Colour-code each meal by time of day (the chip behind its emoji + a left edge
+// on the card), so the day reads at a glance. Coral is reserved for the primary
+// CTA, so it's not used here.
+const MEAL_TINT: { match: string; bg: string; fg: string }[] = [
+  { match: 'breakfast', bg: colors.warnSoft, fg: colors.warn },
+  { match: 'lunch', bg: colors.primarySoft, fg: colors.accent },
+  { match: 'dinner', bg: colors.infoSoft, fg: colors.info },
+  { match: 'snack', bg: colors.successSoft, fg: colors.success },
 ]
-function mealTint(name: string): string {
+function mealTint(name: string): { bg: string; fg: string } {
   const n = name.toLowerCase()
-  return (MEAL_TINT.find((m) => n.includes(m.match)) ?? { bg: colors.primarySoft }).bg
+  return MEAL_TINT.find((m) => n.includes(m.match)) ?? { bg: colors.primarySoft, fg: colors.primary }
 }
 
 export default function MealPlanScreen() {
@@ -64,17 +65,20 @@ export default function MealPlanScreen() {
         <Text style={styles.planBtnText}>Plan the week &amp; make a shopping list</Text>
       </Pressable>
 
-      {plan.meals.map((meal) => (
-        <View key={meal.name} style={styles.card}>
-          <View style={styles.cardHead}>
-            <View style={[styles.mealChip, { backgroundColor: mealTint(meal.name) }]}>
-              <Text style={styles.emoji}>{meal.emoji}</Text>
+      {plan.meals.map((meal) => {
+        const tint = mealTint(meal.name)
+        return (
+          <View key={meal.name} style={[styles.card, { borderLeftWidth: 3, borderLeftColor: tint.fg }]}>
+            <View style={styles.cardHead}>
+              <View style={[styles.mealChip, { backgroundColor: tint.bg }]}>
+                <Text style={styles.emoji}>{meal.emoji}</Text>
+              </View>
+              <Text style={styles.mealName}>{meal.name}</Text>
             </View>
-            <Text style={styles.mealName}>{meal.name}</Text>
+            <Text style={styles.idea}>{meal.idea}</Text>
           </View>
-          <Text style={styles.idea}>{meal.idea}</Text>
-        </View>
-      ))}
+        )
+      })}
 
       <View style={styles.portions}>
         <View style={styles.portionsHead}>
