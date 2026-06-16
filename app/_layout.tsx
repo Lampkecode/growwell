@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Stack, useRouter, type ErrorBoundaryProps } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
@@ -5,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons'
 import * as Notifications from 'expo-notifications'
 import { colors } from '../lib/theme'
 import { useAppFonts, FONT_FAMILY } from '../lib/fonts'
+import { runMigrations } from '../lib/migrations'
 import Toast from '../components/Toast'
 import KeyboardDoneBar from '../components/KeyboardDoneBar'
 import BootSplash from '../components/BootSplash'
@@ -95,7 +97,17 @@ export default function RootLayout() {
   const router = useRouter()
   const [fontsLoaded] = useAppFonts()
 
-  if (!fontsLoaded) return <BootSplash />
+  // Bring stored data up to the current schema before any screen reads it. If a
+  // migration fails we still let the app open rather than locking the user out;
+  // the ErrorBoundary catches anything fatal downstream.
+  const [migrated, setMigrated] = useState(false)
+  useEffect(() => {
+    runMigrations()
+      .catch(() => {})
+      .finally(() => setMigrated(true))
+  }, [])
+
+  if (!fontsLoaded || !migrated) return <BootSplash />
 
   return (
     <SubscriptionProvider>

@@ -15,9 +15,9 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 - [ ] **7. Medical disclaimer at point of use** (targets + growth screens), not just README.
 
 ## Tier 2 — quality (ship-blocking in practice)
-- [ ] **8. Top-level ErrorBoundary** — one throw shouldn't white-screen a local-only app.
+- [x] **8. Top-level ErrorBoundary** — already implemented at `app/_layout.tsx` (Expo Router `ErrorBoundary` export): calm recovery screen + "Try again", wraps the whole app incl. providers.
 - [ ] **9. Backup/restore tested on device** — local-only = their data lives nowhere else.
-- [ ] **10. AsyncStorage schema versioning** — add `schemaVersion` + migration before launch, or future updates wipe users.
+- [x] **10. AsyncStorage schema versioning** — added `lib/migrations.ts`: a stamped `kidnutri_schema_version` + ordered migration runner, run at startup before any screen reads data. Zero migrations today (the framework is the safety net); existing installs adopt v1 without data loss. 5 tests.
 - [ ] **11. First-run onboarding** — don't drop a fresh install into a blank dashboard.
 - [ ] **12. Food list perf** — log-food renders the whole USDA DB via ScrollView+map; virtualize.
 - [x] **13. Strip dead backend code + secrets** — removed dead `supabase/schema.sql` + `.env.example`, blanked `.env` (was shipping real Supabase creds), fixed stale Supabase docs in AGENTS/ROADMAP. Verified the built iOS bundle contains no Supabase URL/key.
