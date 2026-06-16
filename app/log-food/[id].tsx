@@ -368,14 +368,22 @@ export default function LogFoodScreen() {
         </View>
       )}
 
-      <TextInput
-        style={styles.search}
-        placeholder="Search foods…"
-        placeholderTextColor={colors.placeholder}
-        value={query}
-        onChangeText={setQuery}
-        autoCorrect={false}
-      />
+      <View style={styles.searchWrap}>
+        <Ionicons name="search" size={18} color={colors.textMuted} />
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search foods…"
+          placeholderTextColor={colors.placeholder}
+          value={query}
+          onChangeText={setQuery}
+          autoCorrect={false}
+        />
+        {query.length > 0 && (
+          <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="Clear search">
+            <Ionicons name="close-circle" size={18} color={colors.textFaint} />
+          </Pressable>
+        )}
+      </View>
 
       {adding ? (
         <View style={styles.card}>
@@ -710,16 +718,22 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   qaAddText: { fontSize: 14, fontWeight: '800', color: '#FFFFFF' },
-  search: {
+  searchWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: colors.border,
-    paddingHorizontal: 16,
+    paddingHorizontal: 14,
+    marginBottom: 16,
+  },
+  searchInput: {
+    flex: 1,
     paddingVertical: 12,
     fontSize: 16,
     color: colors.text,
-    marginBottom: 16,
   },
   empty: { fontSize: 14, color: colors.textMuted, paddingVertical: 8, lineHeight: 20 },
   findRow: { flexDirection: 'row', gap: 10, marginBottom: 8 },
