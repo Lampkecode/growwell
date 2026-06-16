@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { getSugarGrams, setSugarGrams, TSP_GRAMS } from '../lib/sugar'
 import { colors, radius, shadow } from '../lib/theme'
@@ -31,9 +31,13 @@ function UnderTwoWarning() {
 
 export default function SugarTracker({ childId, addedSugarMax }: Props) {
   const [grams, setGrams] = useState(0)
+  const [text, setText] = useState('0') // editable mirror, so the field can be typed
 
   useEffect(() => {
-    getSugarGrams(childId).then(setGrams)
+    getSugarGrams(childId).then((g) => {
+      setGrams(g)
+      setText(String(g))
+    })
   }, [childId])
 
   if (addedSugarMax == null) return <UnderTwoWarning />
@@ -41,7 +45,18 @@ export default function SugarTracker({ childId, addedSugarMax }: Props) {
   function update(next: number) {
     const clamped = Math.max(0, next)
     setGrams(clamped)
+    setText(String(clamped))
     setSugarGrams(childId, clamped)
+  }
+
+  // Let a parent type the grams straight in (a 30 g dessert shouldn't be eight
+  // taps). Digits only; empty reads as zero.
+  function onType(t: string) {
+    const digits = t.replace(/[^0-9]/g, '').slice(0, 3)
+    setText(digits)
+    const n = digits === '' ? 0 : parseInt(digits, 10)
+    setGrams(n)
+    setSugarGrams(childId, n)
   }
 
   const limit = addedSugarMax
@@ -53,9 +68,18 @@ export default function SugarTracker({ childId, addedSugarMax }: Props) {
     <View style={styles.card}>
       <View style={styles.headRow}>
         <Text style={styles.title}>🍬 Added sugar today</Text>
-        <Text style={[styles.count, over && styles.countOver]}>
-          {grams} / {limit} g
-        </Text>
+        <View style={styles.countWrap}>
+          <TextInput
+            style={[styles.countInput, over && styles.countOver]}
+            value={text}
+            onChangeText={onType}
+            keyboardType="number-pad"
+            selectTextOnFocus
+            maxLength={3}
+            accessibilityLabel="Grams of added sugar logged today"
+          />
+          <Text style={[styles.count, over && styles.countOver]}> / {limit} g</Text>
+        </View>
       </View>
 
       <View style={[styles.track, over && styles.trackOver]}>
@@ -110,6 +134,18 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: { fontSize: 15, fontWeight: '700', color: colors.text },
+  countWrap: { flexDirection: 'row', alignItems: 'center' },
+  countInput: {
+    minWidth: 44,
+    textAlign: 'right',
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: radius.sm,
+    backgroundColor: colors.surfaceAlt,
+    fontSize: 15,
+    fontWeight: '800',
+    color: colors.text,
+  },
   count: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
   countOver: { color: colors.pop },
   track: {

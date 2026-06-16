@@ -38,6 +38,7 @@ import {
   CATEGORY_ORDER,
 } from '../../lib/shopping'
 import { FOODS } from '../../data/foodNutrition'
+import ChildNavBar from '../../components/ChildNavBar'
 import { colors, radius, shadow } from '../../lib/theme'
 
 const CATEGORY_ICON: Record<ShoppingCategory, string> = {
@@ -238,6 +239,7 @@ export default function ShoppingScreen() {
   }
 
   return (
+    <View style={styles.screen}>
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -450,10 +452,13 @@ export default function ShoppingScreen() {
         </View>
       </View>
     </KeyboardAvoidingView>
+    <ChildNavBar childId={id} />
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.bg },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: { color: colors.textMuted, fontSize: 15 },
@@ -619,7 +624,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.border,
     paddingTop: 10,
-    paddingBottom: 16,
+    paddingBottom: 10,
     paddingHorizontal: 16,
     gap: 10,
   },

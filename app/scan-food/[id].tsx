@@ -3,7 +3,10 @@ import {
   AccessibilityInfo,
   ActivityIndicator,
   Animated,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -16,6 +19,7 @@ import { fetchProductByBarcode, ScannedFood } from '../../lib/openFoodFacts'
 import { addCustomFood } from '../../lib/customFoods'
 import { addIntakeEntry } from '../../lib/intake'
 import { showToast } from '../../lib/toast'
+import DoneAccessory, { INPUT_ACCESSORY_ID } from '../../components/DoneAccessory'
 import { colors, fabShadow, radius } from '../../lib/theme'
 
 type Phase = 'scanning' | 'loading' | 'found' | 'notfound'
@@ -137,80 +141,92 @@ export default function ScanFoodScreen() {
       product.sodium > 0 ? `Sodium ${product.sodium}mg` : null,
     ].filter((x): x is string => x != null)
     return (
-      <View style={styles.sheet}>
-        <View style={styles.foundHead}>
-          <View style={styles.foundIcon}>
-            <Ionicons name="checkmark-circle" size={20} color={colors.accent} />
+      <KeyboardAvoidingView
+        style={styles.sheet}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView
+          contentContainerStyle={styles.sheetContent}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.foundHead}>
+            <View style={styles.foundIcon}>
+              <Ionicons name="checkmark-circle" size={20} color={colors.accent} />
+            </View>
+            <Text style={styles.sheetTitle}>Found it</Text>
           </View>
-          <Text style={styles.sheetTitle}>Found it</Text>
-        </View>
-        <TextInput
-          style={styles.input}
-          value={name}
-          onChangeText={setName}
-          placeholder="Name"
-          placeholderTextColor={colors.placeholder}
-        />
-        <Text style={styles.servingNote}>Per {product.serving}</Text>
-        <View style={styles.row}>
           <TextInput
-            style={[styles.input, styles.inputHalf]}
-            value={calories}
-            onChangeText={setCalories}
-            placeholder="Calories"
+            style={styles.input}
+            value={name}
+            onChangeText={setName}
+            placeholder="Name"
             placeholderTextColor={colors.placeholder}
-            keyboardType="number-pad"
+            inputAccessoryViewID={INPUT_ACCESSORY_ID}
           />
-          <TextInput
-            style={[styles.input, styles.inputHalf]}
-            value={protein}
-            onChangeText={setProtein}
-            placeholder="Protein g"
-            placeholderTextColor={colors.placeholder}
-            keyboardType="decimal-pad"
-          />
-        </View>
-
-        {nutri.length > 0 && (
-          <View style={styles.nutriRow}>
-            {nutri.map((n) => (
-              <View key={n} style={styles.nutriChip}>
-                <Text style={styles.nutriChipText}>{n}</Text>
-              </View>
-            ))}
+          <Text style={styles.servingNote}>Per {product.serving}</Text>
+          <View style={styles.row}>
+            <TextInput
+              style={[styles.input, styles.inputHalf]}
+              value={calories}
+              onChangeText={setCalories}
+              placeholder="Calories"
+              placeholderTextColor={colors.placeholder}
+              keyboardType="number-pad"
+              inputAccessoryViewID={INPUT_ACCESSORY_ID}
+            />
+            <TextInput
+              style={[styles.input, styles.inputHalf]}
+              value={protein}
+              onChangeText={setProtein}
+              placeholder="Protein g"
+              placeholderTextColor={colors.placeholder}
+              keyboardType="decimal-pad"
+              inputAccessoryViewID={INPUT_ACCESSORY_ID}
+            />
           </View>
-        )}
 
-        <View style={styles.servRow}>
-          <Text style={styles.servLabel}>Servings</Text>
-          <View style={styles.stepper}>
-            <Pressable
-              style={styles.stepBtn}
-              onPress={() => setServings((s) => Math.max(0.5, Math.round((s - 0.5) * 2) / 2))}
-              accessibilityRole="button"
-              accessibilityLabel="Fewer servings"
-            >
-              <Text style={styles.stepText}>−</Text>
-            </Pressable>
-            <Text style={styles.servVal}>{servings}</Text>
-            <Pressable
-              style={styles.stepBtn}
-              onPress={() => setServings((s) => Math.round((s + 0.5) * 2) / 2)}
-              accessibilityRole="button"
-              accessibilityLabel="More servings"
-            >
-              <Text style={styles.stepText}>＋</Text>
-            </Pressable>
+          {nutri.length > 0 && (
+            <View style={styles.nutriRow}>
+              {nutri.map((n) => (
+                <View key={n} style={styles.nutriChip}>
+                  <Text style={styles.nutriChipText}>{n}</Text>
+                </View>
+              ))}
+            </View>
+          )}
+
+          <View style={styles.servRow}>
+            <Text style={styles.servLabel}>Servings</Text>
+            <View style={styles.stepper}>
+              <Pressable
+                style={styles.stepBtn}
+                onPress={() => setServings((s) => Math.max(0.5, Math.round((s - 0.5) * 2) / 2))}
+                accessibilityRole="button"
+                accessibilityLabel="Fewer servings"
+              >
+                <Text style={styles.stepText}>−</Text>
+              </Pressable>
+              <Text style={styles.servVal}>{servings}</Text>
+              <Pressable
+                style={styles.stepBtn}
+                onPress={() => setServings((s) => Math.round((s + 0.5) * 2) / 2)}
+                accessibilityRole="button"
+                accessibilityLabel="More servings"
+              >
+                <Text style={styles.stepText}>＋</Text>
+              </Pressable>
+            </View>
           </View>
-        </View>
 
-        <Pressable style={styles.ctaPill} onPress={logIt} accessibilityRole="button">
-          <Text style={styles.ctaPillText}>Log it</Text>
-        </Pressable>
-        <Pressable style={styles.secondaryBtn} onPress={resetToScanning} accessibilityRole="button">
-          <Text style={styles.secondaryBtnText}>Scan again</Text>
-        </Pressable>
-      </View>
+          <Pressable style={styles.ctaPill} onPress={logIt} accessibilityRole="button">
+            <Text style={styles.ctaPillText}>Log it</Text>
+          </Pressable>
+          <Pressable style={styles.secondaryBtn} onPress={resetToScanning} accessibilityRole="button">
+            <Text style={styles.secondaryBtnText}>Scan again</Text>
+          </Pressable>
+        </ScrollView>
+        <DoneAccessory />
+      </KeyboardAvoidingView>
     )
   }
 
@@ -343,7 +359,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
   },
   loadingText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
-  sheet: { flex: 1, backgroundColor: colors.bg, padding: 24 },
+  sheet: { flex: 1, backgroundColor: colors.bg },
+  sheetContent: { padding: 24, paddingBottom: 40 },
   foundHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
   foundIcon: {
     width: 34,

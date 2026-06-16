@@ -88,7 +88,10 @@ export default function AddChildScreen() {
 
   async function pickPhoto() {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync()
-    if (status !== 'granted') return
+    if (status !== 'granted') {
+      showToast('Allow photo access in Settings to add a photo.')
+      return
+    }
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: true,
