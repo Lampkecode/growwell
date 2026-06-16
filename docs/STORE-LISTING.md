@@ -90,12 +90,12 @@ percentiles, meal ideas, and a shopping list, all on your device.
 
 ---
 
-## URLs (hosted on GitHub Pages from `site/`)
-- Support URL: `https://lampkecode.github.io/kidnutri/support.html`
-- Marketing URL: `https://lampkecode.github.io/kidnutri/`
-- Privacy Policy URL: `https://lampkecode.github.io/kidnutri/privacy.html`
+## URLs (hosted on Netlify from `site/`)
+- Support URL: `https://growwellnutrition.netlify.app/support.html`
+- Marketing URL: `https://growwellnutrition.netlify.app/`
+- Privacy Policy URL: `https://growwellnutrition.netlify.app/privacy.html`
 
-*(These resolve once GitHub Pages is enabled — repo Settings → Pages → Source → GitHub Actions. If you later add a `growwell.app` custom domain, update these + `lib/legal.ts`.)*
+*(Live on Netlify. If you later add a `growwell.app` custom domain, update these + `lib/legal.ts`.)*
 
 ---
 
