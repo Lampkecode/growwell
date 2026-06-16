@@ -4,6 +4,8 @@
 Status: `[ ]` todo · `[~]` in progress · `[x]` done.
 
 > Biggest single risk: the whole app has **never run on a physical device**. Item 1 unblocks the rest.
+>
+> 👉 **To execute the remaining (device + Apple/web) steps in order, follow [docs/LAUNCH-RUNBOOK.md](docs/LAUNCH-RUNBOOK.md).** This file is the status board; the runbook is the do-list.
 
 ## Tier 1 — hard blockers (no ship without)
 - [~] **1. Run on a physical iPhone.** Eyeball every screen on glass: contrast, spacing, tap targets, keyboard, scroll perf. Surfaces half the items below. *(User action — Expo Go.)*
