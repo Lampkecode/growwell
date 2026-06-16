@@ -58,7 +58,12 @@ export default function MealPlanScreen() {
   return (
     <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.intro}>{plan.intro}</Text>
+      <View style={styles.introCard}>
+        <View style={[styles.mealChip, { backgroundColor: colors.primarySoft }]}>
+          <Ionicons name="information-circle" size={18} color={colors.accent} />
+        </View>
+        <Text style={styles.introText}>{plan.intro}</Text>
+      </View>
 
       <Pressable style={styles.planBtn} onPress={() => router.push(`/planner/${id}`)}>
         <Ionicons name="calendar-outline" size={18} color="#FFFFFF" />
@@ -111,7 +116,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   muted: { fontSize: 16, color: colors.textMuted },
-  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 14 },
+  introCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    backgroundColor: colors.primarySofter,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+  },
+  introText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 21 },
   planBtn: {
     flexDirection: 'row',
     justifyContent: 'center',
