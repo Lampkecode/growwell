@@ -173,7 +173,12 @@ export default function GrowthScreen() {
               </Text>
             </View>
           )}
-          {trendNote && <Text style={styles.interpretation}>{trendNote}</Text>}
+          {trendNote && (
+            <View style={styles.insight}>
+              <Ionicons name="pulse" size={16} color={colors.accent} />
+              <Text style={styles.insightText}>{trendNote}</Text>
+            </View>
+          )}
         </View>
       ) : (
         <View style={styles.emptyCard}>
@@ -292,15 +297,16 @@ const styles = StyleSheet.create({
   emptyText: { fontSize: 14, color: colors.text, lineHeight: 20 },
   emptyInterpretation: { fontSize: 14, color: colors.text, fontWeight: '600', lineHeight: 20, marginBottom: 8 },
   trend: { fontSize: 13, color: colors.textMuted, marginTop: 8 },
-  interpretation: {
-    fontSize: 14,
-    color: colors.text,
-    lineHeight: 20,
+  insight: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
     marginTop: 10,
     backgroundColor: colors.primarySofter,
     borderRadius: 12,
     padding: 12,
   },
+  insightText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
