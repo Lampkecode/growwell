@@ -240,11 +240,6 @@ export default function ShoppingScreen() {
 
   return (
     <View style={styles.screen}>
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      keyboardVerticalOffset={headerHeight}
-    >
       {/* Progress bar + share / copy */}
       {totalCount > 0 && (
         <View style={styles.actionBar}>
@@ -268,6 +263,45 @@ export default function ShoppingScreen() {
           </View>
         </View>
       )}
+
+      {/* Add an item — pinned at the top so the keyboard never covers it */}
+      <View style={styles.addArea}>
+        <View style={styles.addRow}>
+          <TextInput
+            style={[styles.addInput, addFocused && styles.addInputFocused]}
+            placeholder="Add item…"
+            placeholderTextColor={colors.placeholder}
+            value={addText}
+            onChangeText={setAddText}
+            onSubmitEditing={handleAdd}
+            onFocus={() => setAddFocused(true)}
+            onBlur={() => setAddFocused(false)}
+            returnKeyType="done"
+            blurOnSubmit={false}
+          />
+          <Pressable style={styles.addBtn} onPress={handleAdd} accessibilityLabel="Add item">
+            <Ionicons name="add" size={22} color="#FFFFFF" />
+          </Pressable>
+        </View>
+        {(addFocused || addText.length > 0) && (
+          <View style={styles.catPicker}>
+            {CATEGORY_ORDER.map((cat) => (
+              <Pressable
+                key={cat}
+                style={[styles.catChip, addCategory === cat && styles.catChipOn]}
+                onPress={() => setAddCategory(cat)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: addCategory === cat }}
+                accessibilityLabel={`Category: ${cat}`}
+              >
+                <Text style={[styles.catChipText, addCategory === cat && styles.catChipTextOn]}>
+                  {cat}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+      </View>
 
       {/* Generate from recommendations banner */}
       <Pressable style={styles.recoBanner} onPress={handleAddFromRecos}>
@@ -374,85 +408,46 @@ export default function ShoppingScreen() {
               </View>
             )
           }}
+          ListFooterComponent={
+            <View style={styles.listFooter}>
+              {staples.length > 0 && (
+                <View style={styles.staplesBlock}>
+                  <Text style={styles.staplesLabel}>Frequently added</Text>
+                  <View style={styles.staplesRow}>
+                    {staples.map((s) => (
+                      <Pressable
+                        key={s.name}
+                        style={styles.stapleChip}
+                        onPress={() => handleAddStaple(s)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Add ${s.name}`}
+                      >
+                        <Ionicons name="add" size={13} color={colors.primary} />
+                        <Text style={styles.stapleChipText}>{s.name}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+              )}
+              {checkedCount > 0 && (
+                <View style={styles.footer}>
+                  <Pressable style={styles.clearCheckedBtn} onPress={confirmClearChecked}>
+                    <Ionicons name="trash-outline" size={16} color={colors.danger} />
+                    <Text style={styles.clearCheckedText}>Clear checked ({checkedCount})</Text>
+                  </Pressable>
+                  {items.length > checkedCount && (
+                    <Pressable style={styles.clearAllBtn} onPress={confirmClearAll}>
+                      <Text style={styles.clearAllText}>Clear all</Text>
+                    </Pressable>
+                  )}
+                </View>
+              )}
+            </View>
+          }
         />
       )}
 
-      {/* Bottom bar: clear actions, staples, category picker, add row */}
-      <View style={styles.bottomBar}>
-        {checkedCount > 0 && (
-          <View style={styles.footer}>
-            <Pressable style={styles.clearCheckedBtn} onPress={confirmClearChecked}>
-              <Ionicons name="trash-outline" size={16} color={colors.danger} />
-              <Text style={styles.clearCheckedText}>Clear checked ({checkedCount})</Text>
-            </Pressable>
-            {items.length > checkedCount && (
-              <Pressable style={styles.clearAllBtn} onPress={confirmClearAll}>
-                <Text style={styles.clearAllText}>Clear all</Text>
-              </Pressable>
-            )}
-          </View>
-        )}
-
-        {/* Frequently added quick-add strip */}
-        {staples.length > 0 && (
-          <View>
-            <Text style={styles.staplesLabel}>Frequently added</Text>
-            <View style={styles.staplesRow}>
-              {staples.map((s) => (
-                <Pressable
-                  key={s.name}
-                  style={styles.stapleChip}
-                  onPress={() => handleAddStaple(s)}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Add ${s.name}`}
-                >
-                  <Ionicons name="add" size={13} color={colors.primary} />
-                  <Text style={styles.stapleChipText}>{s.name}</Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-        )}
-
-        {/* Category picker */}
-        <View style={styles.catPicker}>
-          {CATEGORY_ORDER.map((cat) => (
-            <Pressable
-              key={cat}
-              style={[styles.catChip, addCategory === cat && styles.catChipOn]}
-              onPress={() => setAddCategory(cat)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: addCategory === cat }}
-              accessibilityLabel={`Category: ${cat}`}
-            >
-              <Text style={[styles.catChipText, addCategory === cat && styles.catChipTextOn]}>
-                {cat}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-
-        {/* Add row */}
-        <View style={styles.addRow}>
-          <TextInput
-            style={[styles.addInput, addFocused && styles.addInputFocused]}
-            placeholder="Add item…"
-            placeholderTextColor={colors.placeholder}
-            value={addText}
-            onChangeText={setAddText}
-            onSubmitEditing={handleAdd}
-            onFocus={() => setAddFocused(true)}
-            onBlur={() => setAddFocused(false)}
-            returnKeyType="done"
-            blurOnSubmit={false}
-          />
-          <Pressable style={styles.addBtn} onPress={handleAdd}>
-            <Ionicons name="add" size={22} color="#FFFFFF" />
-          </Pressable>
-        </View>
-      </View>
-    </KeyboardAvoidingView>
-    <ChildNavBar childId={id} />
+      <ChildNavBar childId={id} />
     </View>
   )
 }
@@ -460,6 +455,17 @@ export default function ShoppingScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.bg },
+  addArea: {
+    backgroundColor: colors.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 10,
+    gap: 10,
+  },
+  listFooter: { paddingTop: 10, gap: 16 },
+  staplesBlock: {},
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: { color: colors.textMuted, fontSize: 15 },
   listFlex: { flex: 1 },

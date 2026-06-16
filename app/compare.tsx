@@ -30,12 +30,14 @@ const NUTRITION_ROWS: MetricRow[] = [
 ]
 
 // Fixed heights so the pinned label column lines up cell-for-cell with the
-// horizontally scrolling values beside it.
+// values beside it. Up to 3 children the value columns flex to fill the width
+// (no awkward sideways scroll); beyond that they take a fixed width and scroll.
 const HEAD_H = 84
 const SEC_H = 36
 const ROW_H = 48
-const LABEL_W = 132
-const CELL_W = 94
+const LABEL_W = 112
+const CELL_W = 96
+const FIT_CHILDREN = 3
 
 interface RenderRow {
   label: string
@@ -80,8 +82,12 @@ export default function CompareScreen() {
     getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level)
   )
 
+  // A few children fill the width; many scroll sideways at a fixed width.
+  const scroll = children.length > FIT_CHILDREN
+  const cellStyle = scroll ? { width: CELL_W } : styles.cellFlex
+
   // Build the flat render list (section headers + zebra-striped data rows) once,
-  // so the pinned labels and the scrolling values iterate it identically.
+  // so the pinned labels and the values iterate it identically.
   const growthRows: Omit<RenderRow, 'alt'>[] = [
     {
       label: 'Weight',
@@ -121,6 +127,52 @@ export default function CompareScreen() {
     }
   }
 
+  const valuesContent = (
+    <View style={scroll ? undefined : styles.valuesFill}>
+      {/* Header — each child as a coloured identity */}
+      <View style={[styles.headRow, { height: HEAD_H }]}>
+        {children.map((c) => {
+          const av = avatarColors(c.name)
+          return (
+            <View key={c.id} style={[styles.headCell, cellStyle]}>
+              <View style={[styles.headAvatar, { backgroundColor: av.bg, borderColor: av.fg }]}>
+                <Text style={[styles.headAvatarText, { color: av.fg }]}>
+                  {c.name.charAt(0).toUpperCase()}
+                </Text>
+              </View>
+              <Text style={styles.headName} numberOfLines={1}>
+                {c.name}
+              </Text>
+              <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
+            </View>
+          )
+        })}
+      </View>
+
+      {items.map((it, i) =>
+        it.kind === 'section' ? (
+          <View key={`ss-${i}`} style={[styles.secSpacer, { height: SEC_H }]} />
+        ) : (
+          <View key={`v-${i}`} style={[styles.valueRow, { height: ROW_H }, it.alt && styles.rowAlt]}>
+            {it.values.map((v, ci) => (
+              <View key={ci} style={[styles.valueCell, cellStyle]}>
+                <Text
+                  style={[
+                    styles.valueText,
+                    it.strong && styles.valueStrong,
+                    it.muted && styles.valueMuted,
+                  ]}
+                >
+                  {v}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )
+      )}
+    </View>
+  )
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>
@@ -154,55 +206,14 @@ export default function CompareScreen() {
             )}
           </View>
 
-          {/* Scrolling values */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <View>
-              {/* Header — each child as a coloured identity */}
-              <View style={[styles.headRow, { height: HEAD_H }]}>
-                {children.map((c) => {
-                  const av = avatarColors(c.name)
-                  return (
-                    <View key={c.id} style={[styles.headCell, { width: CELL_W }]}>
-                      <View style={[styles.headAvatar, { backgroundColor: av.bg, borderColor: av.fg }]}>
-                        <Text style={[styles.headAvatarText, { color: av.fg }]}>
-                          {c.name.charAt(0).toUpperCase()}
-                        </Text>
-                      </View>
-                      <Text style={styles.headName} numberOfLines={1}>
-                        {c.name}
-                      </Text>
-                      <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
-                    </View>
-                  )
-                })}
-              </View>
-
-              {items.map((it, i) =>
-                it.kind === 'section' ? (
-                  <View key={`ss-${i}`} style={[styles.secSpacer, { height: SEC_H }]} />
-                ) : (
-                  <View
-                    key={`v-${i}`}
-                    style={[styles.valueRow, { height: ROW_H }, it.alt && styles.rowAlt]}
-                  >
-                    {it.values.map((v, ci) => (
-                      <View key={ci} style={[styles.valueCell, { width: CELL_W }]}>
-                        <Text
-                          style={[
-                            styles.valueText,
-                            it.strong && styles.valueStrong,
-                            it.muted && styles.valueMuted,
-                          ]}
-                        >
-                          {v}
-                        </Text>
-                      </View>
-                    ))}
-                  </View>
-                )
-              )}
-            </View>
-          </ScrollView>
+          {/* Values — flex to fill for a few children, scroll for many */}
+          {scroll ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              {valuesContent}
+            </ScrollView>
+          ) : (
+            <View style={styles.valuesFill}>{valuesContent}</View>
+          )}
         </View>
       </View>
 
@@ -236,6 +247,8 @@ const styles = StyleSheet.create({
     borderRightWidth: 1,
     borderRightColor: colors.border,
   },
+  valuesFill: { flex: 1 },
+  cellFlex: { flex: 1 },
   corner: { justifyContent: 'flex-end' },
   secCell: {
     flexDirection: 'row',
