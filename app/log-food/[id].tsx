@@ -197,6 +197,8 @@ export default function LogFoodScreen() {
     ])
   }
 
+  const searching = query.trim().length > 0
+
   return (
     <View style={styles.screen}>
     <ScrollView
@@ -204,6 +206,29 @@ export default function LogFoodScreen() {
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
+      {/* Search is the first thing you reach — no scrolling past the day's log. */}
+      <View style={styles.searchWrap}>
+        <Ionicons name="search" size={18} color={colors.textMuted} />
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search foods…"
+          placeholderTextColor={colors.placeholder}
+          value={query}
+          onChangeText={setQuery}
+          autoCorrect={false}
+          autoCapitalize="none"
+          returnKeyType="search"
+        />
+        {query.length > 0 && (
+          <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="Clear search">
+            <Ionicons name="close-circle" size={18} color={colors.textFaint} />
+          </Pressable>
+        )}
+      </View>
+
+      {/* The day's dashboard hides while searching so results show immediately. */}
+      {!searching && (
+        <>
       {calorieTarget != null && (() => {
         const over = loggedCalories > calorieTarget
         const pct = Math.min(100, Math.round((loggedCalories / calorieTarget) * 100))
@@ -399,23 +424,8 @@ export default function LogFoodScreen() {
           </ScrollView>
         </View>
       )}
-
-      <View style={styles.searchWrap}>
-        <Ionicons name="search" size={18} color={colors.textMuted} />
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Search foods…"
-          placeholderTextColor={colors.placeholder}
-          value={query}
-          onChangeText={setQuery}
-          autoCorrect={false}
-        />
-        {query.length > 0 && (
-          <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="Clear search">
-            <Ionicons name="close-circle" size={18} color={colors.textFaint} />
-          </Pressable>
-        )}
-      </View>
+        </>
+      )}
 
       {adding ? (
         <View style={styles.card}>
