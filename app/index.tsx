@@ -41,11 +41,16 @@ function ordinalLabel(p: number): string {
   return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`
 }
 
-function greeting(): string {
+// Greeting + a time-of-day glyph and tint, so the banner reads warm at any hour.
+function greetingInfo(): {
+  text: string
+  icon: keyof typeof Ionicons.glyphMap
+  tint: string
+} {
   const h = new Date().getHours()
-  if (h < 12) return 'Good morning'
-  if (h < 18) return 'Good afternoon'
-  return 'Good evening'
+  if (h < 12) return { text: 'Good morning', icon: 'sunny', tint: '#F0C04C' }
+  if (h < 18) return { text: 'Good afternoon', icon: 'partly-sunny', tint: '#FF8A6B' }
+  return { text: 'Good evening', icon: 'moon', tint: '#A98BFF' }
 }
 
 // "Mar 2026" — the reading's month, for a trajectory point's callout.
@@ -322,7 +327,15 @@ export default function HomeScreen() {
                 end={{ x: 1, y: 1 }}
                 style={styles.hero}
               >
-                <Text style={styles.heroGreeting}>{greeting()}</Text>
+                {(() => {
+                  const greet = greetingInfo()
+                  return (
+                    <View style={styles.heroGreetRow}>
+                      <Ionicons name={greet.icon} size={15} color={greet.tint} />
+                      <Text style={styles.heroGreeting}>{greet.text}</Text>
+                    </View>
+                  )
+                })()}
                 <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
                   Growing well
                 </Display>
@@ -529,6 +542,7 @@ const styles = StyleSheet.create({
     marginBottom: space.lg,
     overflow: 'hidden',
   },
+  heroGreetRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   heroGreeting: {
     color: colors.onInkMuted,
     fontSize: 14,
