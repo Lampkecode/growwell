@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
+import { Ionicons } from '@expo/vector-icons'
 import * as ImagePicker from 'expo-image-picker'
 import * as FileSystem from 'expo-file-system/legacy'
 import { useFocusEffect, useRouter } from 'expo-router'
@@ -30,7 +31,7 @@ import ChipToggleGroup from '../components/ChipToggleGroup'
 import DoneAccessory, { INPUT_ACCESSORY_ID } from '../components/DoneAccessory'
 import { ALLERGEN_OPTIONS } from '../data/allergens'
 import { ActivityLevel, Allergen, Sex } from '../types'
-import { colors } from '../lib/theme'
+import { colors, fabShadow, radius } from '../lib/theme'
 
 type WeightUnit = 'kg' | 'lbs'
 
@@ -179,10 +180,13 @@ export default function AddChildScreen() {
             <Image source={{ uri: photoUri }} style={styles.avatarPickerImg} />
           ) : (
             <View style={styles.avatarPickerPlaceholder}>
-              <Text style={styles.avatarPickerEmoji}>📷</Text>
+              <Ionicons name="camera-outline" size={26} color={colors.primary} />
               <Text style={styles.avatarPickerHint}>Add photo</Text>
             </View>
           )}
+          <View style={styles.avatarBadge}>
+            <Ionicons name={photoUri ? 'pencil' : 'add'} size={15} color="#FFFFFF" />
+          </View>
         </Pressable>
 
         <Text style={styles.label}>Child's name</Text>
@@ -390,16 +394,23 @@ const styles = StyleSheet.create({
   unitText: { fontSize: 15, fontWeight: '600', color: colors.textMuted },
   unitTextActive: { color: '#FFFFFF' },
   button: {
-    backgroundColor: colors.primary,
-    borderRadius: 14,
-    paddingVertical: 16,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: 17,
     alignItems: 'center',
     marginTop: 8,
+    ...fabShadow,
   },
   buttonDisabled: { opacity: 0.6 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
-  avatarPicker: { alignSelf: 'center', marginBottom: 24 },
-  avatarPickerImg: { width: 88, height: 88, borderRadius: 44 },
+  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
+  avatarPicker: { alignSelf: 'center', marginBottom: 24, width: 88, height: 88 },
+  avatarPickerImg: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    borderWidth: 2,
+    borderColor: colors.pop,
+  },
   avatarPickerPlaceholder: {
     width: 88,
     height: 88,
@@ -408,9 +419,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
     borderStyle: 'dashed',
   },
-  avatarPickerEmoji: { fontSize: 26 },
   avatarPickerHint: { fontSize: 11, color: colors.textMuted, marginTop: 2, fontWeight: '600' },
+  avatarBadge: {
+    position: 'absolute',
+    right: -2,
+    bottom: -2,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.pop,
+    borderWidth: 2,
+    borderColor: colors.bg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...fabShadow,
+  },
 })
