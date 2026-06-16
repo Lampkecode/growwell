@@ -347,7 +347,7 @@ export default function HomeScreen() {
                   )
                 })()}
                 <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
-                  Growing well
+                  {children.length === 1 ? `${children[0].name} is growing well` : 'Growing well'}
                 </Display>
                 <View style={styles.heroCurve} onLayout={onHeroLayout}>
                   {heroWidth > 0 && (
