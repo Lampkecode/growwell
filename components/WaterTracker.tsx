@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { getWaterCups, setWaterCups } from '../lib/water'
-import { colors, shadow } from '../lib/theme'
+import { colors, radius, shadow } from '../lib/theme'
 
 interface Props {
   childId: string
@@ -43,17 +43,21 @@ export default function WaterTracker({ childId, targetCups }: Props) {
         </Text>
       </View>
 
-      <View style={styles.dots}>
-        {Array.from({ length: dots }).map((_, i) => (
-          <Pressable
-            key={i}
-            onPress={() => tapDot(i)}
-            hitSlop={6}
-            accessibilityRole="button"
-            accessibilityLabel={`Set water to ${i + 1} cup${i === 0 ? '' : 's'}`}
-            style={[styles.dot, i < cups && styles.dotFull]}
-          />
-        ))}
+      <View style={styles.segments}>
+        {Array.from({ length: dots }).map((_, i) => {
+          const filled = i < cups
+          const head = filled && i === cups - 1 // the most-recently-filled segment
+          return (
+            <Pressable
+              key={i}
+              onPress={() => tapDot(i)}
+              hitSlop={{ top: 12, bottom: 12 }}
+              accessibilityRole="button"
+              accessibilityLabel={`Set water to ${i + 1} cup${i === 0 ? '' : 's'}`}
+              style={[styles.seg, filled && styles.segFull, head && styles.segHead]}
+            />
+          )
+        })}
       </View>
 
       <View style={styles.controls}>
@@ -97,15 +101,22 @@ const styles = StyleSheet.create({
   title: { fontSize: 15, fontWeight: '700', color: colors.text },
   count: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
   countDone: { color: colors.primary },
-  dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
-  dot: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    borderWidth: 2,
-    borderColor: colors.border,
+  segments: { flexDirection: 'row', gap: 5, marginBottom: 16 },
+  seg: {
+    flex: 1,
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surfaceAlt,
   },
-  dotFull: { backgroundColor: colors.accent, borderColor: colors.accent },
+  segFull: { backgroundColor: colors.accent },
+  // The leading filled segment glows a touch brighter — a "now playing" head.
+  segHead: {
+    shadowColor: colors.accent,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.7,
+    shadowRadius: 6,
+    elevation: 4,
+  },
   controls: { flexDirection: 'row', gap: 12 },
   btn: {
     flex: 1,
