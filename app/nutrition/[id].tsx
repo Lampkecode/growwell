@@ -38,6 +38,7 @@ import TickLabel from '../../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../../components/GrowthCurveHero'
 import { getIntake, addIntakeEntry } from '../../lib/intake'
 import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
+import { getCustomFoods } from '../../lib/customFoods'
 import { getCalorieProjection } from '../../lib/calorieProjection'
 import { getRecommendedMeals, MealReco } from '../../lib/mealRecommend'
 import { FOODS } from '../../data/foodNutrition'
@@ -136,8 +137,8 @@ export default function NutritionScreen() {
   useFocusEffect(
     useCallback(() => {
       if (!needs || !child) return
-      getIntake(id).then((entries) => {
-        const totals = sumIntake(entries, FOODS)
+      Promise.all([getIntake(id), getCustomFoods()]).then(([entries, custom]) => {
+        const totals = sumIntake(entries, [...FOODS, ...custom])
         setProgress(buildProgress(totals, needs))
         setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
       })
@@ -165,11 +166,12 @@ export default function NutritionScreen() {
     }
     // Refresh progress and recos after logging
     if (needs && child) {
-      const entries = await getIntake(id)
-      const totals = sumIntake(entries, FOODS)
+      const [entries, custom] = await Promise.all([getIntake(id), getCustomFoods()])
+      const totals = sumIntake(entries, [...FOODS, ...custom])
       setProgress(buildProgress(totals, needs))
       setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
     }
+
   }
 
   async function handleShare() {

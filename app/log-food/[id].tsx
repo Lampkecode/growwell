@@ -9,7 +9,8 @@ import {
 } from 'react-native'
 import { useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
-import { FOODS } from '../../data/foodNutrition'
+import { Alert } from 'react-native'
+import { FOODS, FoodNutrition } from '../../data/foodNutrition'
 import {
   getIntake,
   getIntakeForDate,
@@ -23,6 +24,12 @@ import { getRecentFoods, pushRecentFood } from '../../lib/recentFoods'
 import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
+import {
+  getCustomFoods,
+  addCustomFood,
+  removeCustomFood,
+  isCustomFood,
+} from '../../lib/customFoods'
 import { FOOD_META, CATEGORY_ORDER, ShoppingCategory } from '../../lib/shopping'
 import { showToast } from '../../lib/toast'
 import { colors, shadow } from '../../lib/theme'
@@ -41,18 +48,26 @@ export default function LogFoodScreen() {
   const [recent, setRecent] = useState<string[]>([])
   const [yesterdayCount, setYesterdayCount] = useState(0)
   const [calorieTarget, setCalorieTarget] = useState<number | null>(null)
+  const [customFoods, setCustomFoods] = useState<FoodNutrition[]>([])
   const [query, setQuery] = useState('')
+  // Inline "add a custom food" form.
+  const [adding, setAdding] = useState(false)
+  const [newName, setNewName] = useState('')
+  const [newCalories, setNewCalories] = useState('')
+  const [newProtein, setNewProtein] = useState('')
 
   const load = useCallback(async () => {
-    const [e, r, prev, child] = await Promise.all([
+    const [e, r, prev, child, custom] = await Promise.all([
       getIntake(id),
       getRecentFoods(id),
       getIntakeForDate(id, yesterday()),
       getChildById(id),
+      getCustomFoods(),
     ])
     setEntries(e)
     setRecent(r)
     setYesterdayCount(prev.length)
+    setCustomFoods(custom)
     if (child) {
       const needs = getNutritionNeeds(child.birth_date, child.weight_kg, child.sex, child.activity_level)
       setCalorieTarget(needs.calories)
@@ -64,26 +79,30 @@ export default function LogFoodScreen() {
     }, [load])
   )
 
-  const foodsById = useMemo(() => new Map(FOODS.map((f) => [f.id, f])), [])
+  // The full catalogue = built-in foods + the parent's own custom foods.
+  const allFoods = useMemo(() => [...FOODS, ...customFoods], [customFoods])
+  const foodsById = useMemo(() => new Map(allFoods.map((f) => [f.id, f])), [allFoods])
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return q ? FOODS.filter((f) => f.name.toLowerCase().includes(q)) : FOODS
-  }, [query])
+    return q ? allFoods.filter((f) => f.name.toLowerCase().includes(q)) : allFoods
+  }, [query, allFoods])
 
-  // Group the browsable list by food group (same aisles as the shopping list)
-  // so it's scannable instead of one long dump.
+  // Custom foods get their own "My foods" section; the rest group by food aisle.
+  const customMatches = useMemo(() => filtered.filter((f) => isCustomFood(f.id)), [filtered])
   const groupedFoods = useMemo(
     () =>
       CATEGORY_ORDER.map((cat) => ({
         cat,
-        foods: filtered.filter((f) => (FOOD_META[f.id]?.category ?? 'Other') === cat),
+        foods: filtered.filter(
+          (f) => !isCustomFood(f.id) && (FOOD_META[f.id]?.category ?? 'Other') === cat
+        ),
       })).filter((g) => g.foods.length > 0),
     [filtered]
   )
 
   // Running calorie total for the day's log, so progress is visible without
   // leaving this screen.
-  const loggedCalories = useMemo(() => sumIntake(entries, FOODS).calories, [entries])
+  const loggedCalories = useMemo(() => sumIntake(entries, allFoods).calories, [entries, allFoods])
 
   // Recent foods the parent hasn't already logged today — the quick-add list.
   const loggedIds = useMemo(() => new Set(entries.map((e) => e.foodId)), [entries])
@@ -106,6 +125,46 @@ export default function LogFoodScreen() {
     const n = await copyYesterdayIntake(id)
     await load()
     showToast(n === 1 ? 'Added 1 food from yesterday' : `Added ${n} foods from yesterday`)
+  }
+
+  function openAddFood() {
+    setNewName(query.trim()) // prefill with whatever they searched
+    setNewCalories('')
+    setNewProtein('')
+    setAdding(true)
+  }
+
+  async function saveCustomFood() {
+    const name = newName.trim()
+    const calories = parseFloat(newCalories)
+    if (!name || isNaN(calories) || calories <= 0) {
+      showToast('Enter a name and calories.')
+      return
+    }
+    const protein = parseFloat(newProtein)
+    const food = await addCustomFood({
+      name,
+      calories,
+      protein: isNaN(protein) ? 0 : protein,
+    })
+    setAdding(false)
+    setQuery('')
+    await change(food.id, 1) // log it straight away (also reloads custom foods)
+    showToast(`Added ${name}`)
+  }
+
+  function confirmRemoveCustom(food: FoodNutrition) {
+    Alert.alert('Remove food', `Remove "${food.name}" from your custom foods?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: async () => {
+          await removeCustomFood(food.id)
+          await load()
+        },
+      },
+    ])
   }
 
   return (
@@ -252,9 +311,93 @@ export default function LogFoodScreen() {
         autoCorrect={false}
       />
 
-      {groupedFoods.length === 0 ? (
+      {adding ? (
         <View style={styles.card}>
-          <Text style={styles.empty}>No foods match “{query}”.</Text>
+          <Text style={styles.cardTitle}>Add a custom food</Text>
+          <TextInput
+            style={styles.formInput}
+            placeholder="Name (e.g. Grandma's stew)"
+            placeholderTextColor={colors.placeholder}
+            value={newName}
+            onChangeText={setNewName}
+            autoFocus
+          />
+          <View style={styles.formRow}>
+            <TextInput
+              style={[styles.formInput, styles.formInputHalf]}
+              placeholder="Calories"
+              placeholderTextColor={colors.placeholder}
+              value={newCalories}
+              onChangeText={setNewCalories}
+              keyboardType="number-pad"
+            />
+            <TextInput
+              style={[styles.formInput, styles.formInputHalf]}
+              placeholder="Protein g (optional)"
+              placeholderTextColor={colors.placeholder}
+              value={newProtein}
+              onChangeText={setNewProtein}
+              keyboardType="decimal-pad"
+            />
+          </View>
+          <View style={styles.formBtns}>
+            <Pressable style={styles.formCancel} onPress={() => setAdding(false)}>
+              <Text style={styles.formCancelText}>Cancel</Text>
+            </Pressable>
+            <Pressable style={styles.formSave} onPress={saveCustomFood} accessibilityRole="button">
+              <Text style={styles.formSaveText}>Save & log</Text>
+            </Pressable>
+          </View>
+          <Text style={styles.formHint}>
+            Counts toward calories (and protein, if you add it). Other nutrients aren't tracked.
+          </Text>
+        </View>
+      ) : (
+        <Pressable
+          style={styles.addCustomBtn}
+          onPress={openAddFood}
+          accessibilityRole="button"
+          accessibilityLabel="Add your own food"
+        >
+          <Ionicons name="add-circle-outline" size={20} color={colors.primary} />
+          <Text style={styles.addCustomText}>Can't find it? Add your own food</Text>
+        </Pressable>
+      )}
+
+      {customMatches.length > 0 && (
+        <View style={styles.card}>
+          <View style={styles.groupHead}>
+            <Text style={styles.groupEmoji}>⭐</Text>
+            <Text style={styles.groupLabel}>My foods</Text>
+          </View>
+          {customMatches.map((food, i) => (
+            <Pressable
+              key={food.id}
+              style={[styles.addRow, i === customMatches.length - 1 && styles.rowLast]}
+              onPress={() => change(food.id, 1)}
+              onLongPress={() => confirmRemoveCustom(food)}
+              delayLongPress={350}
+              accessibilityRole="button"
+              accessibilityLabel={`Add ${food.name}`}
+              accessibilityHint="Long-press to remove this custom food"
+            >
+              <View style={styles.loggedInfo}>
+                <Text style={styles.foodName}>{food.name}</Text>
+                <Text style={styles.foodServing}>
+                  {food.serving} · {food.calories} kcal
+                </Text>
+              </View>
+              <Ionicons name="add-circle" size={26} color={colors.primary} />
+            </Pressable>
+          ))}
+        </View>
+      )}
+
+      {groupedFoods.length === 0 && customMatches.length === 0 ? (
+        <View style={styles.card}>
+          <Text style={styles.empty}>
+            No foods match “{query}”. Use “Add your own food” above to log it.
+          </Text>
         </View>
       ) : (
         groupedFoods.map(({ cat, foods }) => (
@@ -285,8 +428,8 @@ export default function LogFoodScreen() {
       )}
 
       <Text style={styles.note}>
-        Values are per the listed serving (USDA FoodData Central). A starter set —
-        expandable with the bundled build script.
+        Built-in values are per the listed serving (USDA FoodData Central). Custom foods use
+        the calories you enter.
       </Text>
     </ScrollView>
   )
@@ -407,7 +550,48 @@ const styles = StyleSheet.create({
     color: colors.text,
     marginBottom: 16,
   },
-  empty: { fontSize: 14, color: colors.textMuted, paddingVertical: 8 },
+  empty: { fontSize: 14, color: colors.textMuted, paddingVertical: 8, lineHeight: 20 },
+  addCustomBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 4,
+    marginBottom: 8,
+  },
+  addCustomText: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  formInput: {
+    backgroundColor: colors.bg,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    fontSize: 15,
+    color: colors.text,
+    marginTop: 10,
+  },
+  formRow: { flexDirection: 'row', gap: 10 },
+  formInputHalf: { flex: 1 },
+  formBtns: { flexDirection: 'row', gap: 10, marginTop: 12 },
+  formCancel: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  formCancelText: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
+  formSave: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderRadius: 12,
+    backgroundColor: colors.primary,
+  },
+  formSaveText: { fontSize: 15, fontWeight: '700', color: '#FFFFFF' },
+  formHint: { fontSize: 12, color: colors.textFaint, lineHeight: 17, marginTop: 10 },
   groupHead: {
     flexDirection: 'row',
     alignItems: 'center',
