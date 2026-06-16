@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import { getChildren } from '../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
 import { getSettings, WeightUnit } from '../lib/settings'
@@ -8,20 +9,45 @@ import { weightForAgePercentile, ordinal } from '../lib/growthStandards'
 import { Child, NutritionNeeds } from '../types'
 import { avatarColors, colors, radius, shadow } from '../lib/theme'
 
-interface Row {
+type IconName = keyof typeof Ionicons.glyphMap
+
+// A target row, valued per child from their computed needs.
+interface MetricRow {
   label: string
+  icon: IconName
   get: (n: NutritionNeeds) => string
+  strong?: boolean // emphasise the value (calories — the headline number)
 }
 
-const ROWS: Row[] = [
-  { label: 'Calories', get: (n) => `${n.calories}` },
-  { label: 'Protein', get: (n) => `${n.protein} g` },
-  { label: 'Iron', get: (n) => `${n.iron} mg` },
-  { label: 'Calcium', get: (n) => `${n.calcium} mg` },
-  { label: 'Vitamin D', get: (n) => `${n.vitaminD} IU` },
-  { label: 'Fiber', get: (n) => (n.fiber != null ? `${n.fiber} g` : '—') },
-  { label: 'Water', get: (n) => `${n.water.toFixed(1)} L` },
+const NUTRITION_ROWS: MetricRow[] = [
+  { label: 'Calories', icon: 'flame-outline', get: (n) => `${n.calories}`, strong: true },
+  { label: 'Protein', icon: 'barbell-outline', get: (n) => `${n.protein} g` },
+  { label: 'Fiber', icon: 'leaf-outline', get: (n) => (n.fiber != null ? `${n.fiber} g` : '—') },
+  { label: 'Calcium', icon: 'nutrition-outline', get: (n) => `${n.calcium} mg` },
+  { label: 'Iron', icon: 'magnet-outline', get: (n) => `${n.iron} mg` },
+  { label: 'Vitamin D', icon: 'sunny-outline', get: (n) => `${n.vitaminD} IU` },
+  { label: 'Water', icon: 'water-outline', get: (n) => `${n.water.toFixed(1)} L` },
 ]
+
+// Fixed heights so the pinned label column lines up cell-for-cell with the
+// horizontally scrolling values beside it.
+const HEAD_H = 84
+const SEC_H = 36
+const ROW_H = 48
+const LABEL_W = 132
+const CELL_W = 94
+
+interface RenderRow {
+  label: string
+  icon: IconName
+  values: string[] // one per child, in display order
+  strong?: boolean
+  muted?: boolean // growth facts read quieter than the nutrition targets
+  alt: boolean // zebra striping
+}
+type RenderItem =
+  | { kind: 'section'; title: string; icon: IconName }
+  | ({ kind: 'row' } & RenderRow)
 
 function shortAge(birthDate: string): string {
   const m = ageInMonths(birthDate)
@@ -37,9 +63,7 @@ export default function CompareScreen() {
   useEffect(() => {
     getSettings().then((s) => setWeightUnit(s.weightUnit))
     getChildren().then((data) => {
-      setChildren(
-        [...data].sort((a, b) => a.birth_date.localeCompare(b.birth_date))
-      )
+      setChildren([...data].sort((a, b) => a.birth_date.localeCompare(b.birth_date)))
       setLoading(false)
     })
   }, [])
@@ -56,92 +80,135 @@ export default function CompareScreen() {
     getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level)
   )
 
+  // Build the flat render list (section headers + zebra-striped data rows) once,
+  // so the pinned labels and the scrolling values iterate it identically.
+  const growthRows: Omit<RenderRow, 'alt'>[] = [
+    {
+      label: 'Weight',
+      icon: 'speedometer-outline',
+      values: children.map((c) => formatWeight(c.weight_kg, weightUnit)),
+      muted: true,
+    },
+    {
+      label: 'Weight %ile',
+      icon: 'stats-chart-outline',
+      values: children.map((c) => {
+        const p = weightForAgePercentile(ageInMonths(c.birth_date), c.sex, c.weight_kg)
+        return p != null ? `${ordinal(p)} pct` : '—'
+      }),
+      muted: true,
+    },
+  ]
+  const nutritionRows: Omit<RenderRow, 'alt'>[] = NUTRITION_ROWS.map((r) => ({
+    label: r.label,
+    icon: r.icon,
+    values: needs.map(r.get),
+    strong: r.strong,
+  }))
+
+  const sections: { title: string; icon: IconName; rows: Omit<RenderRow, 'alt'>[] }[] = [
+    { title: 'Growth', icon: 'trending-up-outline', rows: growthRows },
+    { title: 'Daily targets', icon: 'restaurant-outline', rows: nutritionRows },
+  ]
+
+  const items: RenderItem[] = []
+  let dataIdx = 0
+  for (const s of sections) {
+    items.push({ kind: 'section', title: s.title, icon: s.icon })
+    for (const r of s.rows) {
+      items.push({ kind: 'row', ...r, alt: dataIdx % 2 === 1 })
+      dataIdx++
+    }
+  }
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.intro}>Daily targets side by side.</Text>
+      <Text style={styles.intro}>
+        {children.length === 1
+          ? 'Daily targets for your child.'
+          : `Daily targets for your ${children.length} children, side by side.`}
+      </Text>
 
       <View style={styles.card}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View>
-            {/* Header row — each child as a coloured identity, matching Home/Hub */}
-            <View style={styles.headRow}>
-              <View style={styles.labelCell} />
-              {children.map((c) => {
-                const av = avatarColors(c.name)
-                return (
-                  <View key={c.id} style={styles.headCell}>
-                    <View
-                      style={[styles.headAvatar, { backgroundColor: av.bg, borderColor: av.fg }]}
-                    >
-                      <Text style={[styles.headAvatarText, { color: av.fg }]}>
-                        {c.name.charAt(0).toUpperCase()}
-                      </Text>
-                    </View>
-                    <Text style={styles.headName} numberOfLines={1}>
-                      {c.name}
-                    </Text>
-                    <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
-                  </View>
-                )
-              })}
-            </View>
-
-            {/* Weight row (from the profile, in the preferred unit) */}
-            <View style={styles.row}>
-              <View style={styles.labelCell}>
-                <Text style={styles.labelText}>Weight</Text>
-              </View>
-              {children.map((c) => (
-                <View key={c.id} style={styles.valueCell}>
-                  <Text style={styles.valueMuted}>
-                    {formatWeight(c.weight_kg, weightUnit)}
+        <View style={styles.grid}>
+          {/* Pinned label column */}
+          <View style={styles.labelCol}>
+            <View style={[styles.corner, { height: HEAD_H }]} />
+            {items.map((it, i) =>
+              it.kind === 'section' ? (
+                <View key={`s-${i}`} style={[styles.secCell, { height: SEC_H }]}>
+                  <Ionicons name={it.icon} size={13} color={colors.accent} />
+                  <Text style={styles.secText}>{it.title}</Text>
+                </View>
+              ) : (
+                <View
+                  key={`l-${i}`}
+                  style={[styles.labelCell, { height: ROW_H }, it.alt && styles.rowAlt]}
+                >
+                  <Ionicons name={it.icon} size={15} color={colors.textMuted} />
+                  <Text style={styles.labelText} numberOfLines={1}>
+                    {it.label}
                   </Text>
                 </View>
-              ))}
-            </View>
+              )
+            )}
+          </View>
 
-            {/* Weight-for-age percentile, for growth context across siblings */}
-            <View style={[styles.row, styles.rowAlt]}>
-              <View style={styles.labelCell}>
-                <Text style={styles.labelText}>Weight %ile</Text>
+          {/* Scrolling values */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <View>
+              {/* Header — each child as a coloured identity */}
+              <View style={[styles.headRow, { height: HEAD_H }]}>
+                {children.map((c) => {
+                  const av = avatarColors(c.name)
+                  return (
+                    <View key={c.id} style={[styles.headCell, { width: CELL_W }]}>
+                      <View style={[styles.headAvatar, { backgroundColor: av.bg, borderColor: av.fg }]}>
+                        <Text style={[styles.headAvatarText, { color: av.fg }]}>
+                          {c.name.charAt(0).toUpperCase()}
+                        </Text>
+                      </View>
+                      <Text style={styles.headName} numberOfLines={1}>
+                        {c.name}
+                      </Text>
+                      <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
+                    </View>
+                  )
+                })}
               </View>
-              {children.map((c) => {
-                const p = weightForAgePercentile(ageInMonths(c.birth_date), c.sex, c.weight_kg)
-                return (
-                  <View key={c.id} style={styles.valueCell}>
-                    <Text style={styles.valueMuted}>{p != null ? `${ordinal(p)} pct` : '—'}</Text>
+
+              {items.map((it, i) =>
+                it.kind === 'section' ? (
+                  <View key={`ss-${i}`} style={[styles.secSpacer, { height: SEC_H }]} />
+                ) : (
+                  <View
+                    key={`v-${i}`}
+                    style={[styles.valueRow, { height: ROW_H }, it.alt && styles.rowAlt]}
+                  >
+                    {it.values.map((v, ci) => (
+                      <View key={ci} style={[styles.valueCell, { width: CELL_W }]}>
+                        <Text
+                          style={[
+                            styles.valueText,
+                            it.strong && styles.valueStrong,
+                            it.muted && styles.valueMuted,
+                          ]}
+                        >
+                          {v}
+                        </Text>
+                      </View>
+                    ))}
                   </View>
                 )
-              })}
+              )}
             </View>
-
-            {ROWS.map((r, ri) => (
-              <View
-                key={r.label}
-                style={[
-                  styles.row,
-                  ri % 2 === 0 && styles.rowAlt,
-                  ri === ROWS.length - 1 && styles.rowLast,
-                ]}
-              >
-                <View style={styles.labelCell}>
-                  <Text style={styles.labelText}>{r.label}</Text>
-                </View>
-                {needs.map((n, i) => (
-                  <View key={children[i].id} style={styles.valueCell}>
-                    <Text style={styles.valueText}>{r.get(n)}</Text>
-                  </View>
-                ))}
-              </View>
-            ))}
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </View>
       </View>
 
       <Text style={styles.disclaimer}>
-        Differences reflect each child's age, sex, weight, and activity level.
-        These are population estimates for general guidance — always consult a
-        paediatrician for personalised advice.
+        Differences reflect each child's age, sex, weight, and activity level. These are population
+        estimates for general guidance — always consult a paediatrician for personalised advice.
       </Text>
     </ScrollView>
   )
@@ -160,24 +227,43 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,
-    padding: 12,
+    padding: 10,
     ...shadow,
   },
-  headRow: {
-    flexDirection: 'row',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.borderStrong,
-    marginBottom: 2,
+  grid: { flexDirection: 'row' },
+  labelCol: {
+    width: LABEL_W,
+    borderRightWidth: 1,
+    borderRightColor: colors.border,
   },
-  row: {
+  corner: { justifyContent: 'flex-end' },
+  secCell: {
     flexDirection: 'row',
-    borderRadius: radius.sm,
+    alignItems: 'center',
+    gap: 6,
+    paddingLeft: 6,
+    paddingTop: 10,
   },
+  secText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.accent,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  secSpacer: {},
+  labelCell: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingLeft: 6,
+    borderTopLeftRadius: radius.sm,
+    borderBottomLeftRadius: radius.sm,
+  },
+  labelText: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text },
   rowAlt: { backgroundColor: colors.primarySofter },
-  rowLast: {},
-  labelCell: { width: 104, paddingVertical: 11, paddingLeft: 8, justifyContent: 'center' },
-  labelText: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
-  headCell: { width: 90, paddingVertical: 10, alignItems: 'center', gap: 4 },
+  headRow: { flexDirection: 'row', alignItems: 'flex-end' },
+  headCell: { alignItems: 'center', gap: 3, paddingBottom: 4 },
   headAvatar: {
     width: 40,
     height: 40,
@@ -189,8 +275,10 @@ const styles = StyleSheet.create({
   headAvatarText: { fontSize: 17, fontWeight: '800' },
   headName: { fontSize: 14, fontWeight: '700', color: colors.text },
   headAge: { fontSize: 12, color: colors.textMuted, marginTop: -2 },
-  valueCell: { width: 90, paddingVertical: 11, alignItems: 'center' },
+  valueRow: { flexDirection: 'row', alignItems: 'center' },
+  valueCell: { alignItems: 'center', justifyContent: 'center' },
   valueText: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  valueStrong: { fontSize: 17, fontWeight: '900' },
   valueMuted: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
   disclaimer: {
     fontSize: 12,
