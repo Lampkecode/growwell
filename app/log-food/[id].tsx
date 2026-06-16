@@ -448,12 +448,12 @@ export default function LogFoodScreen() {
       ) : (
         <View style={styles.findRow}>
           <Pressable
-            style={styles.findBtn}
+            style={[styles.findBtn, styles.findBtnPrimary]}
             onPress={() => router.push(`/scan-food/${id}`)}
             accessibilityRole="button"
             accessibilityLabel="Scan a barcode"
           >
-            <Ionicons name="barcode-outline" size={20} color={colors.primary} />
+            <Ionicons name="barcode" size={20} color={colors.primary} />
             <Text style={styles.findBtnText}>Scan barcode</Text>
           </Pressable>
           <Pressable
@@ -780,6 +780,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
+  findBtnPrimary: { backgroundColor: colors.primarySoft, borderColor: colors.primarySoft },
   findBtnText: { fontSize: 14, fontWeight: '700', color: colors.primary },
   formInput: {
     backgroundColor: colors.bg,
