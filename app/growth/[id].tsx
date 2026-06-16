@@ -193,7 +193,9 @@ export default function GrowthScreen() {
 
       {history.length > 0 && (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>History</Text>
+          <Text style={styles.cardTitle}>
+            History · {history.length} reading{history.length === 1 ? '' : 's'}
+          </Text>
           {history.map((m, i) => {
             // history is newest-first, so the previous reading is the next item.
             const prev = history[i + 1]
