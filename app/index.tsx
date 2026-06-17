@@ -678,7 +678,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepNumText: { color: colors.primary, fontSize: 14, fontWeight: '800' },
+  stepNumText: { color: colors.accent, fontSize: 14, fontWeight: '800' },
   stepText: { flex: 1 },
   stepTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
   stepSub: { fontSize: 13, color: colors.textMuted, marginTop: 1, lineHeight: 18 },
