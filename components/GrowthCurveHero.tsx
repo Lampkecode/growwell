@@ -34,7 +34,7 @@ interface Props {
   onNodePress?: (node: CurveNode, index: number) => void // callout tapped (caller navigates)
 }
 
-const PAD = { left: 24, right: 24, top: 34, bottom: 36 }
+const PAD = { left: 24, right: 24, top: 30, bottom: 28 }
 // Width of a label box; labels are clamped to stay fully inside the component.
 const LABEL_W = 80
 
@@ -87,7 +87,7 @@ function polyLength(pts: { x: number; y: number }[]): number {
 // into normalized 0..1 nodes.
 export default function GrowthCurveHero({
   nodes,
-  height = 204,
+  height = 188,
   lineColor = colors.pop,
   dotColor = colors.onInk,
   labelColor = colors.onInk,
@@ -316,7 +316,7 @@ export default function GrowthCurveHero({
 
 const styles = StyleSheet.create({
   labelWrap: { position: 'absolute', alignItems: 'center' },
-  topLabel: { fontSize: 18, lineHeight: 22 },
+  topLabel: { fontSize: 18, lineHeight: 26, paddingBottom: 2 },
   bottomLabel: { fontSize: 12, fontWeight: '700', opacity: 0.85 },
   refLabel: { position: 'absolute', right: 6 },
   refLabelText: { fontSize: 10, fontWeight: '700', opacity: 0.5, letterSpacing: 0.3 },
