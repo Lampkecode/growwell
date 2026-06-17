@@ -3,20 +3,29 @@ import type { Measurement } from '../../types'
 import {
   ActivityIndicator,
   Alert,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native'
+import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById, removeMeasurement, addMeasurement } from '../../lib/storage'
+import { getGoal, setGoal as saveGoal, clearGoal, WeightGoal } from '../../lib/goals'
 import { showToast } from '../../lib/toast'
 import { Child } from '../../types'
-import { bmi, formatWeight } from '../../lib/utils'
+import { bmi, formatWeight, lbsToKg, dateToString, MIN_WEIGHT_KG, MAX_WEIGHT_KG } from '../../lib/utils'
 import { ageInMonths } from '../../lib/nutrition'
-import { bmiForAgePercentile, classifyBmiPercentile, ordinal } from '../../lib/growthStandards'
+import {
+  bmiForAgePercentile,
+  classifyBmiPercentile,
+  ordinal,
+  suggestedHealthyWeight,
+} from '../../lib/growthStandards'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
 import ChildNavBar from '../../components/ChildNavBar'
@@ -57,12 +66,20 @@ export default function GrowthScreen() {
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [metric, setMetric] = useState<GrowthMetric>('weight')
   const [loading, setLoading] = useState(true)
+  const [goal, setGoalState] = useState<WeightGoal | null>(null)
+  const [editingGoal, setEditingGoal] = useState(false)
+  const [goalInput, setGoalInput] = useState('')
+  const [goalDateOn, setGoalDateOn] = useState(false)
+  const [goalDate, setGoalDate] = useState(new Date())
+  const [showGoalPicker, setShowGoalPicker] = useState(false)
+  const [goalError, setGoalError] = useState<string | null>(null)
 
   const load = useCallback(() => {
     getSettings().then((s) => {
       setWeightUnit(s.weightUnit)
       setHeightUnit(s.heightUnit)
     })
+    getGoal(id).then(setGoalState)
     return getChildById(id).then((c) => {
       setChild(c)
       setLoading(false)
@@ -96,6 +113,55 @@ export default function GrowthScreen() {
         },
       },
     ])
+  }
+
+  function openGoalForm() {
+    const factor = weightUnit === 'lbs' ? 2.2046226 : 1
+    setGoalInput(goal ? String(Math.round(goal.targetWeightKg * factor * 10) / 10) : '')
+    if (goal?.targetDate) {
+      setGoalDateOn(true)
+      setGoalDate(new Date(`${goal.targetDate}T00:00:00`))
+    } else {
+      setGoalDateOn(false)
+    }
+    setGoalError(null)
+    setEditingGoal(true)
+  }
+
+  async function handleSaveGoal() {
+    if (!child) return
+    setGoalError(null)
+    const raw = parseFloat(goalInput)
+    if (isNaN(raw) || raw <= 0) {
+      setGoalError('Enter a target weight.')
+      return
+    }
+    const kg = weightUnit === 'lbs' ? lbsToKg(raw) : raw
+    if (kg < MIN_WEIGHT_KG || kg > MAX_WEIGHT_KG) {
+      setGoalError(`Target should be between ${MIN_WEIGHT_KG}–${MAX_WEIGHT_KG} kg.`)
+      return
+    }
+    await saveGoal(id, {
+      targetWeightKg: kg,
+      startWeightKg: goal?.startWeightKg ?? child.weight_kg,
+      targetDate: goalDateOn ? dateToString(goalDate) : undefined,
+      createdAt: goal?.createdAt ?? new Date().toISOString(),
+    })
+    setEditingGoal(false)
+    setGoalState(await getGoal(id))
+    showToast('Goal saved')
+  }
+
+  async function handleRemoveGoal() {
+    await clearGoal(id)
+    setGoalState(null)
+    setEditingGoal(false)
+    showToast('Goal removed')
+  }
+
+  function onGoalDateChange(_e: DateTimePickerEvent, selected?: Date) {
+    if (Platform.OS === 'android') setShowGoalPicker(false)
+    if (selected) setGoalDate(selected)
   }
 
   if (loading) {
@@ -132,6 +198,12 @@ export default function GrowthScreen() {
     series.length > 1 ? Math.round((series[series.length - 1].value - series[0].value) * 10) / 10 : 0
   const trendNote = describeGrowthTrend(metric, child.sex, child.birth_date, child.measurements)
 
+  const months = ageInMonths(child.birth_date)
+  const suggestion = suggestedHealthyWeight(months, child.sex)
+  const wFactor = weightUnit === 'lbs' ? 2.2046226 : 1
+  const wUnit = weightUnit === 'lbs' ? 'lbs' : 'kg'
+  const toDisp = (kg: number) => Math.round(kg * wFactor * 10) / 10
+
   return (
     <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -144,6 +216,144 @@ export default function GrowthScreen() {
         <Ionicons name="add" size={20} color="#FFFFFF" />
         <Text style={styles.logBtnText}>Log a measurement</Text>
       </Pressable>
+
+      {/* Weight goal */}
+      <View style={styles.goalCard}>
+        <View style={styles.goalHead}>
+          <View style={styles.goalIconChip}>
+            <Ionicons name="flag" size={15} color={colors.pop} />
+          </View>
+          <Text style={styles.goalTitle}>Weight goal</Text>
+          {goal && !editingGoal && (
+            <Pressable onPress={openGoalForm} hitSlop={8} accessibilityRole="button" accessibilityLabel="Edit weight goal">
+              <Text style={styles.goalEdit}>Edit</Text>
+            </Pressable>
+          )}
+        </View>
+
+        {suggestion && (
+          <Text style={styles.goalSuggest}>
+            Typical for this age: about{' '}
+            <Text style={styles.goalSuggestStrong}>{formatWeight(suggestion.typical, weightUnit)}</Text> —
+            most children are around {toDisp(suggestion.low)}–{toDisp(suggestion.high)} {wUnit}. {child.name} is{' '}
+            {formatWeight(child.weight_kg, weightUnit)}.
+          </Text>
+        )}
+
+        {!editingGoal ? (
+          goal ? (
+            (() => {
+              const remainingKg = goal.targetWeightKg - child.weight_kg
+              const reached =
+                (goal.targetWeightKg >= goal.startWeightKg && child.weight_kg >= goal.targetWeightKg) ||
+                (goal.targetWeightKg <= goal.startWeightKg && child.weight_kg <= goal.targetWeightKg)
+              const denom = goal.targetWeightKg - goal.startWeightKg
+              const progress = denom === 0 ? 1 : Math.min(1, Math.max(0, (child.weight_kg - goal.startWeightKg) / denom))
+              return (
+                <>
+                  <View style={styles.goalRow}>
+                    <Text style={styles.goalTarget}>Target {formatWeight(goal.targetWeightKg, weightUnit)}</Text>
+                    <Text style={[styles.goalRemaining, reached && styles.goalReached]}>
+                      {reached ? 'Reached 🎉' : `${toDisp(Math.abs(remainingKg))} ${wUnit} to go`}
+                    </Text>
+                  </View>
+                  <View style={styles.goalTrack}>
+                    <View style={[styles.goalFill, { width: `${Math.round(progress * 100)}%` }]} />
+                  </View>
+                  {goal.targetDate && <Text style={styles.goalDate}>by {longDate(goal.targetDate)}</Text>}
+                </>
+              )
+            })()
+          ) : (
+            <Pressable
+              style={styles.goalAddBtn}
+              onPress={openGoalForm}
+              accessibilityRole="button"
+              accessibilityLabel="Set a weight goal"
+            >
+              <Ionicons name="add" size={16} color={colors.pop} />
+              <Text style={styles.goalAddText}>Set a weight goal</Text>
+            </Pressable>
+          )
+        ) : (
+          <View style={styles.goalForm}>
+            {goalError && <Text style={styles.goalErrorText}>{goalError}</Text>}
+            {suggestion && (
+              <Pressable
+                style={styles.goalUseChip}
+                onPress={() => setGoalInput(String(toDisp(suggestion.typical)))}
+                accessibilityRole="button"
+                accessibilityLabel={`Use a typical healthy weight of about ${formatWeight(suggestion.typical, weightUnit)}`}
+              >
+                <Ionicons name="sparkles-outline" size={13} color={colors.accent} />
+                <Text style={styles.goalUseChipText}>Use ~{formatWeight(suggestion.typical, weightUnit)}</Text>
+              </Pressable>
+            )}
+            <TextInput
+              style={styles.goalFormInput}
+              placeholder={`Target weight (${wUnit})`}
+              placeholderTextColor={colors.placeholder}
+              value={goalInput}
+              onChangeText={setGoalInput}
+              keyboardType="decimal-pad"
+            />
+            {!goalDateOn ? (
+              <Pressable style={styles.goalDateToggle} onPress={() => setGoalDateOn(true)} accessibilityRole="button">
+                <Ionicons name="calendar-outline" size={15} color={colors.primary} />
+                <Text style={styles.goalDateToggleText}>Set a target date (optional)</Text>
+              </Pressable>
+            ) : (
+              <>
+                <View style={styles.goalDateBtn}>
+                  <Text style={styles.goalDateBtnText}>
+                    By {goalDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </Text>
+                  <View style={styles.goalDateBtnActions}>
+                    <Pressable onPress={() => setShowGoalPicker(true)} hitSlop={8}>
+                      <Text style={styles.goalDateChange}>Change</Text>
+                    </Pressable>
+                    <Pressable onPress={() => setGoalDateOn(false)} hitSlop={8} accessibilityLabel="Remove target date">
+                      <Ionicons name="close-circle" size={16} color={colors.textFaint} />
+                    </Pressable>
+                  </View>
+                </View>
+                {showGoalPicker && (
+                  <DateTimePicker
+                    value={goalDate}
+                    mode="date"
+                    display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                    minimumDate={new Date()}
+                    onChange={onGoalDateChange}
+                  />
+                )}
+                {Platform.OS === 'ios' && showGoalPicker && (
+                  <Pressable style={styles.goalDoneBtn} onPress={() => setShowGoalPicker(false)}>
+                    <Text style={styles.goalDoneText}>Done</Text>
+                  </Pressable>
+                )}
+              </>
+            )}
+            <View style={styles.goalFormBtns}>
+              <Pressable style={styles.goalCancel} onPress={() => setEditingGoal(false)}>
+                <Text style={styles.goalCancelText}>Cancel</Text>
+              </Pressable>
+              <Pressable style={styles.goalSave} onPress={handleSaveGoal} accessibilityRole="button">
+                <Text style={styles.goalSaveText}>Save goal</Text>
+              </Pressable>
+            </View>
+            {goal && (
+              <Pressable onPress={handleRemoveGoal} style={styles.goalRemove} accessibilityRole="button">
+                <Text style={styles.goalRemoveText}>Remove goal</Text>
+              </Pressable>
+            )}
+          </View>
+        )}
+
+        <Text style={styles.goalDisclaimer}>
+          Anywhere in the healthy range is fine — children grow at their own pace. Set any target
+          with your paediatrician.
+        </Text>
+      </View>
 
       {child.measurements.length > 1 ? (
         <View style={styles.card}>
@@ -192,6 +402,7 @@ export default function GrowthScreen() {
             unitLabel={unitLabel}
             color={METRIC_COLOR[metric]}
             bands={bands}
+            target={metric === 'weight' && goal ? toDisp(goal.targetWeightKg) : undefined}
           />
           {series.length > 1 && (
             <View style={styles.trendBadge}>
@@ -303,6 +514,121 @@ const styles = StyleSheet.create({
     ...fabShadow,
   },
   logBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
+  goalCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+    ...shadow,
+  },
+  goalHead: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
+  goalIconChip: {
+    width: 30,
+    height: 30,
+    borderRadius: radius.sm,
+    backgroundColor: colors.popSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  goalTitle: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
+  goalEdit: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  goalSuggest: { fontSize: 13, color: colors.textMuted, lineHeight: 19, marginBottom: 12 },
+  goalSuggestStrong: { color: colors.text, fontWeight: '700' },
+  goalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
+  goalTarget: { fontSize: 15, fontWeight: '700', color: colors.text },
+  goalRemaining: { fontSize: 14, fontWeight: '700', color: colors.pop },
+  goalReached: { color: colors.accent },
+  goalTrack: {
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.popSoft,
+    overflow: 'hidden',
+  },
+  goalFill: {
+    height: 10,
+    borderRadius: radius.pill,
+    backgroundColor: colors.pop,
+    shadowColor: colors.pop,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  goalDate: { fontSize: 12, color: colors.textMuted, marginTop: 8 },
+  goalAddBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    borderWidth: 1.5,
+    borderColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: 11,
+  },
+  goalAddText: { fontSize: 14, fontWeight: '800', color: colors.pop },
+  goalForm: { gap: 10 },
+  goalErrorText: { fontSize: 13, color: colors.danger },
+  goalUseChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    alignSelf: 'flex-start',
+    backgroundColor: colors.successSoft,
+    borderRadius: radius.pill,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  goalUseChipText: { fontSize: 13, fontWeight: '700', color: colors.accent },
+  goalFormInput: {
+    backgroundColor: colors.bg,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 16,
+    color: colors.text,
+  },
+  goalDateToggle: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 2 },
+  goalDateToggleText: { fontSize: 14, fontWeight: '600', color: colors.primary },
+  goalDateBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.bg,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  goalDateBtnText: { fontSize: 15, color: colors.text },
+  goalDateBtnActions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  goalDateChange: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  goalDoneBtn: { alignSelf: 'flex-end', paddingVertical: 4 },
+  goalDoneText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
+  goalFormBtns: { flexDirection: 'row', gap: 10 },
+  goalCancel: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 13,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  goalCancelText: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
+  goalSave: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 13,
+    borderRadius: radius.pill,
+    backgroundColor: colors.pop,
+    ...fabShadow,
+  },
+  goalSaveText: { fontSize: 15, fontWeight: '800', color: '#FFFFFF' },
+  goalRemove: { alignSelf: 'center', paddingVertical: 6 },
+  goalRemoveText: { fontSize: 14, fontWeight: '600', color: colors.danger },
+  goalDisclaimer: { fontSize: 12, color: colors.textFaint, lineHeight: 17, marginTop: 12 },
   trendBadge: {
     flexDirection: 'row',
     alignItems: 'center',

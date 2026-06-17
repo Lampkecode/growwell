@@ -5,6 +5,7 @@ import {
   bmiForAgePercentile,
   classifyBmiPercentile,
   ordinal,
+  suggestedHealthyWeight,
 } from './growthStandards'
 import { BMI_FOR_AGE, WEIGHT_FOR_AGE } from '../data/growthLms'
 import { WHO_WEIGHT_FOR_AGE } from '../data/whoLms'
@@ -41,6 +42,21 @@ describe('percentiles against the real reference tables', () => {
   })
   it('has no BMI-for-age below 2 years', () => {
     expect(bmiForAgePercentile(12, 'male', 17)).toBeNull()
+  })
+})
+
+describe('suggestedHealthyWeight', () => {
+  it('returns a typical weight between the low and high bounds', () => {
+    const s = suggestedHealthyWeight(48, 'female') // 4 years
+    expect(s).not.toBeNull()
+    if (s) {
+      expect(s.low).toBeLessThan(s.typical)
+      expect(s.typical).toBeLessThan(s.high)
+      expect(s.typical).toBeGreaterThan(0)
+    }
+  })
+  it('is null outside the standards range', () => {
+    expect(suggestedHealthyWeight(300, 'male')).toBeNull() // beyond 20 years
   })
 })
 

@@ -146,6 +146,21 @@ export function referenceValue(
   return L === 0 ? M * Math.exp(S * z) : M * Math.pow(1 + L * S * z, 1 / L)
 }
 
+// A typical healthy weight (the median) and an estimated healthy range (5th–95th
+// percentile) for an age/sex, in kg — used as a gentle reference for goal-setting.
+// Percentiles stay internal; only the weights are shown to the parent. A child
+// steadily tracking their own healthy line needn't chase the middle.
+export function suggestedHealthyWeight(
+  months: number,
+  sex: Sex
+): { typical: number; low: number; high: number } | null {
+  const typical = referenceValue('weight', sex, months, 50)
+  const low = referenceValue('weight', sex, months, 5)
+  const high = referenceValue('weight', sex, months, 95)
+  if (typical == null || low == null || high == null) return null
+  return { typical, low, high }
+}
+
 export function weightForAgePercentile(months: number, sex: Sex, kg: number) {
   return percentileFor(tableFor('weight', months), sex, months, kg)
 }

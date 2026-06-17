@@ -10,6 +10,7 @@ interface Props {
   unitLabel: string
   color?: string // line/point colour (defaults to the positive accent green)
   bands?: ReferenceBand[] // CDC percentile reference curves drawn behind the line
+  target?: number // optional weight goal, in display units — drawn as a dashed line
 }
 
 // Outer padding the chart sits inside: screen content (20) + card (18) per side.
@@ -46,6 +47,7 @@ export default function GrowthLineChart({
   unitLabel,
   color = colors.accent,
   bands = [],
+  target,
 }: Props) {
   const { width: winWidth } = useWindowDimensions()
   const [selected, setSelected] = useState<number | null>(null)
@@ -86,8 +88,10 @@ export default function GrowthLineChart({
   const values = points.map((p) => p.value)
   // Reference bands share the y-axis so the child sits in the population range.
   const bandValues = bands.flatMap((b) => b.points.map((p) => p.value))
-  let min = Math.min(...values, ...bandValues)
-  let max = Math.max(...values, ...bandValues)
+  // Keep the goal line on-screen by folding it into the y-range.
+  const targetVals = target != null ? [target] : []
+  let min = Math.min(...values, ...bandValues, ...targetVals)
+  let max = Math.max(...values, ...bandValues, ...targetVals)
   const span = max - min || Math.max(1, max * 0.1)
   min -= span * 0.08
   max += span * 0.08
@@ -209,6 +213,24 @@ export default function GrowthLineChart({
             {fmt(gv)}
           </SvgText>
         ))}
+
+        {/* Weight goal — a dashed coral line across the plot. */}
+        {target != null ? (
+          <>
+            <Line
+              x1={PAD.left}
+              y1={y(target)}
+              x2={width - PAD.right}
+              y2={y(target)}
+              stroke={colors.pop}
+              strokeWidth={1.5}
+              strokeDasharray={[5, 4]}
+            />
+            <SvgText x={PAD.left + 3} y={y(target) - 4} fontSize={10} fontWeight="bold" fill={colors.pop}>
+              Goal
+            </SvgText>
+          </>
+        ) : null}
 
         <Polyline
           points={polyPoints}
