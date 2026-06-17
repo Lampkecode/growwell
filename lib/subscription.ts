@@ -90,7 +90,9 @@ export async function openManageSubscriptions(): Promise<void> {
 
 export interface PurchaseHandlers {
   onPurchase: (purchase: Purchase) => void
-  onError: (message: string, isUserCancel: boolean) => void
+  // isDeferred = an ask-to-buy / Family Sharing purchase awaiting a parent's
+  // approval (StoreKit DeferredPayment) — pending, not a failure.
+  onError: (message: string, isUserCancel: boolean, isDeferred: boolean) => void
 }
 
 // Registers the purchase/error listeners and returns a cleanup function.
@@ -102,7 +104,11 @@ export async function addPurchaseListeners(
   const { purchaseUpdatedListener, purchaseErrorListener, ErrorCode } = await iap()
   const updateSub = purchaseUpdatedListener((p) => handlers.onPurchase(p))
   const errorSub = purchaseErrorListener((e) =>
-    handlers.onError(e.message, e.code === ErrorCode.UserCancelled)
+    handlers.onError(
+      e.message,
+      e.code === ErrorCode.UserCancelled,
+      e.code === ErrorCode.DeferredPayment
+    )
   )
   return () => {
     updateSub.remove()

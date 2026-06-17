@@ -100,9 +100,13 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
               setPurchasing(false)
             }
           },
-          onError: (_message, isUserCancel) => {
+          onError: (_message, isUserCancel, isDeferred) => {
             setPurchasing(false)
-            if (!isUserCancel) showToast('Purchase could not be completed.')
+            if (isDeferred) {
+              showToast('Waiting for approval to finish the purchase.')
+            } else if (!isUserCancel) {
+              showToast('Purchase could not be completed.')
+            }
           },
         })
 
@@ -136,8 +140,13 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
     try {
       await buyPremium(product)
     } catch {
-      setPurchasing(false)
       showToast('Could not start the purchase.')
+    } finally {
+      // Clear the spinner once the request is handed to StoreKit. The outcome —
+      // including an ask-to-buy "deferred" approval that can arrive much later —
+      // is delivered asynchronously via the purchase listeners (which unlock the
+      // app), so we must never keep spinning while waiting on it.
+      setPurchasing(false)
     }
   }, [product])
 
