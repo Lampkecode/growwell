@@ -1,17 +1,23 @@
 import { addChild, addMeasurement } from './storage'
 import { setIntakeForDate, addIntakeEntry, IntakeEntry } from './intake'
 import { setWaterCups } from './water'
+import { setSugarGrams } from './sugar'
 import { pushRecentFood } from './recentFoods'
-import { addCustomItem, ShoppingCategory } from './shopping'
+import { addCustomItem, toggleItem, ShoppingCategory } from './shopping'
 import { toggleFood } from './mealPlanner'
 import { getFoodGuide } from './foods'
+import { addCustomFood, CustomFoodInput } from './customFoods'
+import { setGoal } from './goals'
 import { dateToString } from './utils'
-import { ActivityLevel, Allergen, Sex } from '../types'
+import { ActivityLevel, Allergen, Measurement, Sex } from '../types'
 
 // A rich, varied demo set: 4 example children across age bands and both sexes,
-// each seeded with ~1 year of growth measurements, a year of food logs (viewable
-// in the food-history screen), a populated today, recents, water, a shopping
-// list, and a weekly meal plan. Exported so a test can validate the food ids.
+// each seeded with a full year of growth measurements, a year of detailed food
+// logs (viewable in the food-history screen), a populated today, recents, water,
+// added-sugar, parent-added custom foods, a shopping list with items already
+// ticked off, and a multi-day meal plan. One school-age boy (Dennis) is
+// deliberately overweight with a parent-set weight goal, to show off that
+// feature. Exported so a test can validate the food ids and age coverage.
 export interface ExampleSpec {
   name: string
   ageMonths: number
@@ -24,6 +30,10 @@ export interface ExampleSpec {
   monthlyHeightCm: number
   foodPool: string[] // age-appropriate, allergy-safe foodIds (from data/foodNutrition.ts)
   waterCups: number
+  sugarGrams?: number // today's added sugar in grams (omitted under 2)
+  customFoods?: CustomFoodInput[] // parent-added foods, also logged
+  shopping?: { name: string; category: ShoppingCategory }[] // per-child grocery list
+  goal?: { targetWeightKg: number; startWeightKg: number } // optional weight goal
 }
 
 export const EXAMPLE_CHILDREN: ExampleSpec[] = [
@@ -37,8 +47,25 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
     height_cm: 84,
     monthlyWeightKg: 0.18,
     monthlyHeightCm: 0.8,
-    foodPool: ['banana', 'oatmeal', 'milk-whole', 'yogurt-plain', 'egg', 'sweet-potato', 'broccoli', 'apple', 'peas'],
+    foodPool: [
+      'banana', 'oatmeal', 'milk-whole', 'yogurt-plain', 'egg', 'sweet-potato',
+      'broccoli', 'apple', 'peas', 'avocado', 'carrot', 'pear', 'blueberries',
+      'applesauce', 'oat-cereal', 'cheddar', 'pasta', 'cottage-cheese',
+    ],
     waterCups: 3,
+    // No sugar entry under 2 — the app nudges away from added sugar at this age.
+    customFoods: [
+      { name: 'Banana oat muffin', calories: 95, protein: 2, serving: '1 muffin' },
+      { name: 'Veggie purée pouch', calories: 70, protein: 1, serving: '1 pouch' },
+    ],
+    shopping: [
+      { name: 'Bananas', category: 'Produce' },
+      { name: 'Whole milk', category: 'Dairy' },
+      { name: 'Oats', category: 'Grains' },
+      { name: 'Sweet potatoes', category: 'Produce' },
+      { name: 'Plain yogurt', category: 'Dairy' },
+      { name: 'Eggs', category: 'Protein' },
+    ],
   },
   {
     name: 'Mia',
@@ -50,21 +77,61 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
     height_cm: 110,
     monthlyWeightKg: 0.18,
     monthlyHeightCm: 0.55,
-    foodPool: ['banana', 'oatmeal', 'egg', 'chicken-breast', 'rice-white', 'broccoli', 'apple', 'strawberries', 'bread-wheat', 'pasta'],
+    foodPool: [
+      'banana', 'oatmeal', 'egg', 'chicken-breast', 'rice-white', 'broccoli',
+      'apple', 'strawberries', 'bread-wheat', 'pasta', 'carrot', 'peas', 'orange',
+      'hummus', 'chickpeas', 'sweet-potato', 'blueberries', 'grapes', 'edamame',
+      'tofu',
+    ],
     waterCups: 4,
+    sugarGrams: 22,
+    customFoods: [
+      { name: 'Oat & berry smoothie', calories: 150, protein: 4, serving: '1 cup' },
+      { name: "Mom's veggie nuggets", calories: 180, protein: 9, serving: '5 pieces' },
+    ],
+    shopping: [
+      { name: 'Strawberries', category: 'Produce' },
+      { name: 'Chicken breast', category: 'Protein' },
+      { name: 'Hummus', category: 'Other' },
+      { name: 'Whole wheat bread', category: 'Grains' },
+      { name: 'Oat milk', category: 'Dairy' },
+      { name: 'Broccoli', category: 'Produce' },
+      { name: 'Eggs', category: 'Protein' },
+    ],
   },
   {
-    name: 'Noah',
-    ageMonths: 120, // school-age (10y); peanut + tree-nut allergy
+    name: 'Dennis',
+    ageMonths: 120, // school-age (10y); peanut + tree-nut allergy; OVERWEIGHT demo
     sex: 'male',
-    activity_level: 'active',
+    activity_level: 'moderate',
     allergens: ['peanuts', 'tree_nuts'],
-    weight_kg: 31,
-    height_cm: 138,
-    monthlyWeightKg: 0.3,
+    weight_kg: 39, // BMI ~19.9 at 140 cm → ~88th percentile (Overweight)
+    height_cm: 140,
+    monthlyWeightKg: 0.42,
     monthlyHeightCm: 0.5,
-    foodPool: ['chicken-breast', 'rice-white', 'broccoli', 'milk-whole', 'egg', 'banana', 'apple', 'pasta', 'ground-beef', 'bread-wheat'],
+    foodPool: [
+      'chicken-breast', 'rice-white', 'broccoli', 'milk-whole', 'egg', 'banana',
+      'apple', 'pasta', 'ground-beef', 'bread-wheat', 'turkey', 'brown-rice',
+      'green-beans', 'corn', 'greek-yogurt', 'cheddar', 'black-beans', 'oatmeal',
+      'grapes', 'carrot', 'sweet-potato', 'salmon',
+    ],
     waterCups: 5,
+    sugarGrams: 46, // on the high side — part of the overweight story
+    customFoods: [
+      { name: "Grandma's turkey chili", calories: 320, protein: 24, serving: '1 bowl' },
+      { name: 'Turkey & cheese wrap', calories: 280, protein: 18, serving: '1 wrap' },
+    ],
+    shopping: [
+      { name: 'Chicken breast', category: 'Protein' },
+      { name: 'Ground turkey', category: 'Protein' },
+      { name: 'Brown rice', category: 'Grains' },
+      { name: 'Green beans', category: 'Produce' },
+      { name: 'Greek yogurt', category: 'Dairy' },
+      { name: 'Apples', category: 'Produce' },
+      { name: 'Black beans', category: 'Other' },
+    ],
+    // Paediatrician-guided: ease toward a healthier weight as he grows taller.
+    goal: { targetWeightKg: 37.5, startWeightKg: 39.5 },
   },
   {
     name: 'Ella',
@@ -76,18 +143,39 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
     height_cm: 163,
     monthlyWeightKg: 0.4,
     monthlyHeightCm: 0.35,
-    foodPool: ['chicken-breast', 'quinoa', 'spinach', 'milk-whole', 'egg', 'banana', 'apple', 'lentils', 'greek-yogurt', 'oat-cereal'],
+    foodPool: [
+      'chicken-breast', 'quinoa', 'spinach', 'milk-whole', 'egg', 'banana',
+      'apple', 'lentils', 'greek-yogurt', 'oat-cereal', 'chickpeas', 'brown-rice',
+      'broccoli', 'strawberries', 'almonds', 'hummus', 'edamame', 'tofu',
+      'black-beans', 'avocado',
+    ],
     waterCups: 6,
+    sugarGrams: 28,
+    customFoods: [
+      { name: 'Spinach & lentil power bowl', calories: 340, protein: 19, serving: '1 bowl' },
+      { name: 'Greek yogurt protein shake', calories: 220, protein: 25, serving: '1 shake' },
+    ],
+    shopping: [
+      { name: 'Baby spinach', category: 'Produce' },
+      { name: 'Lentils', category: 'Other' },
+      { name: 'Greek yogurt', category: 'Dairy' },
+      { name: 'Chicken breast', category: 'Protein' },
+      { name: 'Quinoa', category: 'Grains' },
+      { name: 'Almonds', category: 'Other' },
+      { name: 'Strawberries', category: 'Produce' },
+    ],
   },
 ]
 
-// A small shopping list seeded for each child (allergy-neutral staples).
-const SHOPPING_SEED: { name: string; category: ShoppingCategory }[] = [
+// Fallback grocery list if a spec doesn't supply its own (allergy-neutral staples).
+const DEFAULT_SHOPPING: { name: string; category: ShoppingCategory }[] = [
   { name: 'Bananas', category: 'Produce' },
   { name: 'Oats', category: 'Grains' },
   { name: 'Chicken breast', category: 'Protein' },
   { name: 'Broccoli', category: 'Produce' },
 ]
+
+const DAYS_PER_MONTH = 30.44
 
 function round1(n: number): number {
   return Math.round(n * 10) / 10
@@ -99,33 +187,51 @@ function daysAgo(n: number): string {
   return dateToString(d)
 }
 
-// 12 monthly measurements ending today, generated backward from the current
-// values (never going before the child's own birth).
-function monthlyMeasurements(spec: ExampleSpec): { date: string; weight_kg: number; height_cm: number }[] {
-  const count = Math.min(12, spec.ageMonths)
-  const out: { date: string; weight_kg: number; height_cm: number }[] = []
-  for (let k = 0; k < count; k++) {
-    const d = new Date()
-    d.setMonth(d.getMonth() - k)
-    out.push({
-      date: dateToString(d),
-      weight_kg: round1(spec.weight_kg - k * spec.monthlyWeightKg),
-      height_cm: round1(spec.height_cm - k * spec.monthlyHeightCm),
-    })
-  }
-  return out
+function plusDays(n: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() + n)
+  return dateToString(d)
 }
 
-// A year of past food logs: daily for the last 6 weeks, then every 3rd day back
-// to ~52 weeks. Each day rotates through the child's food pool.
-function pastFoodDays(pool: string[]): { date: string; entries: IntakeEntry[] }[] {
+// A year of growth measurements: fortnightly for the recent ~2 months then
+// monthly back to ~12 months, generated backward along a steady trajectory from
+// the current values (never before the child's own birth). The denser recent
+// points make the trend line read richly on the growth screen.
+function measurementSchedule(spec: ExampleSpec): Measurement[] {
+  const maxDays = spec.ageMonths * DAYS_PER_MONTH
+  const daysList = [0, 14, 28, 42, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 364]
+  return daysList
+    .filter((d) => d <= maxDays)
+    .map((d) => {
+      const months = d / DAYS_PER_MONTH
+      return {
+        date: daysAgo(d),
+        weight_kg: round1(spec.weight_kg - months * spec.monthlyWeightKg),
+        height_cm: round1(spec.height_cm - months * spec.monthlyHeightCm),
+      }
+    })
+}
+
+// A detailed year of past food logs: every day for the last 7 weeks, then every
+// other day back to ~52 weeks. Each day logs 3–5 foods at varied servings (some
+// half, some double) and occasionally a parent-added custom food, so the history
+// screen and weekly calorie view show real depth and variety.
+function pastFoodDays(pool: string[], customIds: string[]): { date: string; entries: IntakeEntry[] }[] {
   const days: { date: string; entries: IntakeEntry[] }[] = []
   const n = pool.length
   for (let d = 1; d <= 364; d++) {
-    if (d > 42 && d % 3 !== 0) continue
-    const start = d % n
+    if (d > 49 && d % 2 !== 0) continue
+    const start = (d * 2) % n
+    const count = 3 + (d % 3) // 3–5 foods that day
     const entries: IntakeEntry[] = []
-    for (let i = 0; i < 4; i++) entries.push({ foodId: pool[(start + i) % n], servings: 1 })
+    for (let i = 0; i < count; i++) {
+      const servings = i === 0 ? 1 : d % 4 === 0 ? 0.5 : d % 5 === 0 ? 2 : 1
+      entries.push({ foodId: pool[(start + i) % n], servings })
+    }
+    // Sprinkle a custom food into roughly every tenth recent day.
+    if (customIds.length > 0 && d % 10 === 0) {
+      entries.push({ foodId: customIds[(d / 10) % customIds.length], servings: 1 })
+    }
     days.push({ date: daysAgo(d), entries })
   }
   return days
@@ -144,35 +250,62 @@ async function seedExampleChild(spec: ExampleSpec): Promise<void> {
     allergens: spec.allergens,
   })
 
-  // Growth — a year of monthly measurements.
-  for (const m of monthlyMeasurements(spec)) {
+  // Growth — a year of measurements (dense recent, monthly back to a year).
+  for (const m of measurementSchedule(spec)) {
     await addMeasurement(child.id, m)
   }
 
-  // Food — a year of past days (written in parallel for speed).
-  await Promise.all(pastFoodDays(spec.foodPool).map((day) => setIntakeForDate(child.id, day.date, day.entries)))
+  // Parent-added custom foods — created first so they can appear in the logs.
+  const customIds: string[] = []
+  for (const input of spec.customFoods ?? []) {
+    const food = await addCustomFood(input)
+    customIds.push(food.id)
+  }
 
-  // Today — log a few foods (also seeds recents) and set water.
-  const todayFoods = spec.foodPool.slice(0, 3)
+  // Food — a detailed year of past days (written in parallel for speed).
+  await Promise.all(
+    pastFoodDays(spec.foodPool, customIds).map((day) => setIntakeForDate(child.id, day.date, day.entries))
+  )
+
+  // Today — log a handful of foods plus a custom one, seeding recents too.
+  const todayFoods = [...spec.foodPool.slice(0, 4), ...customIds.slice(0, 1)]
   for (const foodId of todayFoods) {
     await addIntakeEntry(child.id, foodId, 1)
     await pushRecentFood(child.id, foodId)
   }
   await setWaterCups(child.id, spec.waterCups)
-
-  // Shopping list.
-  for (const item of SHOPPING_SEED) {
-    await addCustomItem(child.id, item.name, item.category)
+  if (spec.sugarGrams != null) {
+    await setSugarGrams(child.id, spec.sugarGrams)
   }
 
-  // Weekly meal plan — a few age-valid foods across the first two days. Each
-  // food is toggled on exactly once.
+  // Shopping list — per-child items; tick a couple off to show progress.
+  const list = spec.shopping ?? DEFAULT_SHOPPING
+  let items: Awaited<ReturnType<typeof addCustomItem>> = []
+  for (const item of list) {
+    items = await addCustomItem(child.id, item.name, item.category)
+  }
+  for (const item of items.slice(0, 2)) {
+    await toggleItem(child.id, item.id)
+  }
+
+  // Weekly meal plan — fill the first four days with age-valid, allergy-safe
+  // foods. Each food is toggled on exactly once per day.
   const guideFoods = getFoodGuide(dateToString(dob), spec.allergens).foods.map((f) => f.name)
-  for (const name of guideFoods.slice(0, 3)) {
-    await toggleFood(child.id, 0, name)
+  const perDay = 3
+  for (let day = 0; day < 4; day++) {
+    for (const name of guideFoods.slice(day * perDay, day * perDay + perDay)) {
+      await toggleFood(child.id, day, name)
+    }
   }
-  for (const name of guideFoods.slice(3, 5)) {
-    await toggleFood(child.id, 1, name)
+
+  // Optional parent-set weight goal (Dennis, to show off the goal feature).
+  if (spec.goal) {
+    await setGoal(child.id, {
+      targetWeightKg: spec.goal.targetWeightKg,
+      startWeightKg: spec.goal.startWeightKg,
+      targetDate: plusDays(180),
+      createdAt: new Date().toISOString(),
+    })
   }
 }
 
