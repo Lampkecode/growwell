@@ -12,6 +12,9 @@
       "bundleIdentifier": "com.lampkecode.kidnutri",
       "config": {
         "usesNonExemptEncryption": false
+      },
+      "runtimeVersion": {
+        "policy": "appVersion"
       }
     },
     "android": {
@@ -25,7 +28,10 @@
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -63,6 +69,9 @@
       "eas": {
         "projectId": "c93c843f-3531-4dd8-a270-1e3331b57588"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c93c843f-3531-4dd8-a270-1e3331b57588"
     }
   }
 }
