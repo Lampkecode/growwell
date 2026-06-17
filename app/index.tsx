@@ -261,17 +261,22 @@ export default function HomeScreen() {
                     <Text style={styles.heroDate}>· {todayLabel()}</Text>
                   </View>
                   {/* The headline opens a full growth overview; the curve's dots
-                      still deep-link into each child's own chart. */}
+                      still deep-link into each child's own chart. Full width on
+                      its own line so it never gets squeezed or descender-clipped;
+                      the "Overview" caption link is the visible affordance. */}
                   <Pressable
-                    style={styles.heroHeadlineRow}
                     onPress={() => router.push('/growth-overview')}
                     accessibilityRole="button"
                     accessibilityLabel="Open growth overview"
                   >
-                    <Display variant="l" weight="bold" color={colors.onInk} style={styles.heroHeadline}>
+                    <Display
+                      variant="l"
+                      weight="bold"
+                      color={colors.onInk}
+                      style={styles.heroHeadline}
+                    >
                       {children.length === 1 ? `${children[0].name} is growing well` : 'Growing well'}
                     </Display>
-                    <Ionicons name="chevron-forward" size={20} color={colors.onInkMuted} />
                   </Pressable>
                 </Animated.View>
                 <View style={styles.heroCurve} onLayout={onHeroLayout}>
@@ -507,15 +512,12 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     opacity: 0.65,
   },
-  heroHeadlineRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space.sm,
-  },
   heroHeadline: {
-    marginTop: 2,
-    flexShrink: 1,
+    marginTop: 4,
+    // Explicit, generous line-height + a little bottom room so the display
+    // face's descenders ("growing") never clip, regardless of the theme scale.
+    lineHeight: 44,
+    paddingBottom: 3,
   },
   heroCurve: {
     marginTop: space.sm,

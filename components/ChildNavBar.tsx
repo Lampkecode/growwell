@@ -38,10 +38,15 @@ export default function ChildNavBar({ childId }: { childId: string }) {
             key={item.route}
             style={styles.item}
             onPress={() => {
-              // replace (not push/navigate) so switching tabs swaps the current
-              // spoke in place instead of stacking — the back button then always
-              // returns to Home in one press, like a real tab bar.
-              if (!active) router.replace(`/${item.route}/${childId}`)
+              if (active) return
+              const target = `/${item.route}/${childId}`
+              // The hub (nutrition) is the child's base screen. Hub → spoke
+              // PUSHES (so Back returns to the hub); spoke → spoke REPLACES (so
+              // tabs don't stack); the Hub tab NAVIGATES back to the existing
+              // hub rather than stacking a new one.
+              if (item.route === 'nutrition') router.navigate(target)
+              else if (section === 'nutrition') router.push(target)
+              else router.replace(target)
             }}
             accessibilityRole="button"
             accessibilityLabel={item.label}
