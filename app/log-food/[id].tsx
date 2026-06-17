@@ -18,6 +18,8 @@ import {
   removeIntakeEntry,
   copyYesterdayIntake,
   clearIntake,
+  setIntakeForDate,
+  today,
   yesterday,
   IntakeEntry,
 } from '../../lib/intake'
@@ -176,8 +178,16 @@ export default function LogFoodScreen() {
         text: 'Clear',
         style: 'destructive',
         onPress: async () => {
+          const restore = entries // snapshot of today's log before clearing
           await clearIntake(id)
           await load()
+          showToast("Cleared today's log", {
+            label: 'Undo',
+            onPress: async () => {
+              await setIntakeForDate(id, today(), restore)
+              await load()
+            },
+          })
         },
       },
     ])

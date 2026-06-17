@@ -22,7 +22,7 @@ import {
 } from '../../lib/utils'
 import DoneAccessory, { INPUT_ACCESSORY_ID } from '../../components/DoneAccessory'
 import { showToast } from '../../lib/toast'
-import { colors } from '../../lib/theme'
+import { colors, fabShadow, radius } from '../../lib/theme'
 
 type WeightUnit = 'kg' | 'lbs'
 
@@ -294,12 +294,13 @@ const styles = StyleSheet.create({
   unitText: { fontSize: 15, fontWeight: '600', color: colors.textMuted },
   unitTextActive: { color: '#FFFFFF' },
   button: {
-    backgroundColor: colors.primary,
-    borderRadius: 14,
-    paddingVertical: 16,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: 17,
     alignItems: 'center',
     marginTop: 8,
+    ...fabShadow,
   },
   buttonDisabled: { opacity: 0.6 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
 })

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import { useRouter } from 'expo-router'
 import { getChildren } from '../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
 import { getSettings, WeightUnit } from '../lib/settings'
@@ -58,6 +59,7 @@ function shortAge(birthDate: string): string {
 }
 
 export default function CompareScreen() {
+  const router = useRouter()
   const [children, setChildren] = useState<Child[]>([])
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [loading, setLoading] = useState(true)
@@ -74,6 +76,26 @@ export default function CompareScreen() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    )
+  }
+
+  if (children.length === 0) {
+    return (
+      <View style={styles.center}>
+        <View style={styles.emptyDisc}>
+          <Ionicons name="people-outline" size={26} color={colors.accent} />
+        </View>
+        <Text style={styles.emptyTitle}>Nothing to compare yet</Text>
+        <Pressable
+          style={styles.emptyCta}
+          onPress={() => router.push('/add-child')}
+          accessibilityRole="button"
+          accessibilityLabel="Add a child"
+        >
+          <Ionicons name="add" size={18} color="#FFFFFF" />
+          <Text style={styles.emptyCtaText}>Add a child</Text>
+        </Pressable>
       </View>
     )
   }
@@ -177,9 +199,24 @@ export default function CompareScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>
         {children.length === 1
-          ? 'Daily targets for your child.'
+          ? `${children[0].name}'s daily targets.`
           : `Daily targets for your ${children.length} children, side by side.`}
       </Text>
+
+      {children.length === 1 && (
+        <Pressable
+          style={styles.addHint}
+          onPress={() => router.push('/add-child')}
+          accessibilityRole="button"
+          accessibilityLabel="Add another child to compare"
+        >
+          <View style={styles.addHintIcon}>
+            <Ionicons name="people-outline" size={16} color={colors.accent} />
+          </View>
+          <Text style={styles.addHintText}>Add another child to compare them side by side.</Text>
+          <Ionicons name="chevron-forward" size={16} color={colors.primary} />
+        </Pressable>
+      )}
 
       <View style={styles.card}>
         <View style={styles.grid}>
@@ -235,6 +272,44 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   intro: { fontSize: 15, color: colors.textMuted, marginBottom: 16 },
+  emptyDisc: {
+    width: 88,
+    height: 88,
+    borderRadius: radius.pill,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+  emptyTitle: { fontSize: 18, fontWeight: '800', color: colors.text, marginBottom: 18 },
+  emptyCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingVertical: 13,
+    paddingHorizontal: 22,
+  },
+  emptyCtaText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
+  addHint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: colors.primarySofter,
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 16,
+  },
+  addHintIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: radius.sm,
+    backgroundColor: colors.successSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addHintText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 19 },
   card: {
     backgroundColor: colors.surface,
     borderRadius: 16,

@@ -11,7 +11,8 @@ import {
 } from 'react-native'
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
-import { getChildById, removeMeasurement } from '../../lib/storage'
+import { getChildById, removeMeasurement, addMeasurement } from '../../lib/storage'
+import { showToast } from '../../lib/toast'
 import { Child } from '../../types'
 import { bmi, formatWeight } from '../../lib/utils'
 import { ageInMonths } from '../../lib/nutrition'
@@ -85,6 +86,13 @@ export default function GrowthScreen() {
         onPress: async () => {
           await removeMeasurement(id, index)
           await load()
+          showToast('Measurement removed', {
+            label: 'Undo',
+            onPress: async () => {
+              await addMeasurement(id, m)
+              await load()
+            },
+          })
         },
       },
     ])
