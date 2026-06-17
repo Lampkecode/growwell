@@ -34,7 +34,9 @@ interface Props {
   onNodePress?: (node: CurveNode, index: number) => void // callout tapped (caller navigates)
 }
 
-const PAD = { left: 24, right: 24, top: 30, bottom: 28 }
+const PAD = { left: 24, right: 24, top: 34, bottom: 36 }
+// Width of a label box; labels are clamped to stay fully inside the component.
+const LABEL_W = 80
 
 // Catmull-Rom sampled into a dense polyline — gives a smooth curve AND an
 // accurate length for the stroke-draw animation (no native path measuring).
@@ -85,7 +87,7 @@ function polyLength(pts: { x: number; y: number }[]): number {
 // into normalized 0..1 nodes.
 export default function GrowthCurveHero({
   nodes,
-  height = 188,
+  height = 204,
   lineColor = colors.pop,
   dotColor = colors.onInk,
   labelColor = colors.onInk,
@@ -243,17 +245,20 @@ export default function GrowthCurveHero({
       {pxNodes.map((p, i) => {
         const node = nodes[i]
         if (sel === i) return null
+        // Keep labels fully inside the box — centred on the dot, but nudged in
+        // at the edges so an end dot's number never clips.
+        const left = Math.min(Math.max(p.x - LABEL_W / 2, 2), width - LABEL_W - 2)
         return (
           <View key={`lbl-${i}`} pointerEvents="none">
             {node.topLabel ? (
-              <View style={[styles.labelWrap, { left: p.x - 40, top: p.y - 38, width: 80 }]}>
+              <View style={[styles.labelWrap, { left, top: Math.max(2, p.y - 38), width: LABEL_W }]}>
                 <Display variant="headline" weight="semibold" tabular color={labelColor} style={styles.topLabel}>
                   {node.topLabel}
                 </Display>
               </View>
             ) : null}
             {node.bottomLabel ? (
-              <View style={[styles.labelWrap, { left: p.x - 40, top: p.y + 10, width: 80 }]}>
+              <View style={[styles.labelWrap, { left, top: Math.min(p.y + 10, height - 20), width: LABEL_W }]}>
                 <Text style={[styles.bottomLabel, { color: labelColor }]} numberOfLines={1}>
                   {node.bottomLabel}
                 </Text>

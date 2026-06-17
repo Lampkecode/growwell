@@ -144,7 +144,7 @@ export const radius = {
 // rest are Hanken sizes documented here so screens reference one source of truth.
 export const type = {
   displayXL: { fontSize: 56, lineHeight: 58 }, // the single hero numeral
-  displayL: { fontSize: 32, lineHeight: 42 }, // hero headline (roomy so descenders never clip)
+  displayL: { fontSize: 32, lineHeight: 36 }, // hero headline
   headline: { fontSize: 22, lineHeight: 28 }, // section / card headline
   title: { fontSize: 18, lineHeight: 24 },
   body: { fontSize: 15, lineHeight: 22 },
