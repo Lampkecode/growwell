@@ -44,8 +44,11 @@ Log what your child eats and watch the day fill in.
   day in one tap.
 - Each logged item shows its own **calorie contribution**.
 - **Custom foods** — add your own by hand (name + calories + optional protein).
+- **Added-sugar tracker** — a quick daily tally (teaspoons / grams) against the age-based limit,
+  since packaged sugar figures aren't in the food database.
 - **Food history** — browse past days, each with its calories vs target and an expandable food list,
-  topped by a summary of days logged and average kcal/day.
+  topped by a summary of days logged and average kcal/day, plus a **weekly calorie view** that rolls
+  the days up into per-week averages.
 
 ### 📷 Barcode scanning
 - Point the camera at a packaged food's barcode → it's looked up in **Open Food Facts** → a confirm
@@ -55,10 +58,13 @@ Log what your child eats and watch the day fill in.
 ### 📈 Growth tracking
 Track how your child grows over time, against the official charts.
 - Log **dated weight** (and optional height) measurements.
-- Charts for **weight / height / BMI** over time, drawn against **CDC percentile reference bands**;
-  tap any point for its value.
+- Charts for **weight / height / BMI** over time, drawn against **percentile reference bands** —
+  **WHO** standards for ages 0–24 months, **CDC** charts thereafter; tap any point for its value.
 - **Weight-for-age, height-for-age, BMI-for-age percentiles** and a BMI classification
   (e.g. "Healthy weight").
+- **Weight goal** — an age-based **typical healthy weight range** for reference, plus an optional
+  parent-set **target weight** (with progress bar and a dashed goal line on the weight chart),
+  framed as paediatrician-guided.
 - Plain-language **trend interpretation**, and per-reading **change chips** (+0.4 kg since last
   reading) in the history list.
 
@@ -115,7 +121,8 @@ Targets are based on authoritative public guidance — not arbitrary values:
 - **Infants / toddlers (<3 yr)** — IOM Estimated Energy Requirement equation (weight-based)
 - **Daily limits** — saturated fat & added sugars at <10% of calories; sodium per the 2019 Chronic
   Disease Risk Reduction values
-- **Growth percentiles** — [CDC growth charts](https://www.cdc.gov/growthcharts/)
+- **Growth percentiles** — [WHO Child Growth Standards](https://www.who.int/tools/child-growth-standards)
+  (0–24 months) and [CDC growth charts](https://www.cdc.gov/growthcharts/) (2–20 years)
 - **Packaged-food lookup** — [Open Food Facts](https://world.openfoodfacts.org) (barcode scanning) ·
   built-in foods from [USDA FoodData Central](https://fdc.nal.usda.gov)
 
