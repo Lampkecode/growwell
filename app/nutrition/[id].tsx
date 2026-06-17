@@ -31,6 +31,8 @@ import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
 import WaterTracker from '../../components/WaterTracker'
 import SugarTracker from '../../components/SugarTracker'
+import WeeklyCalories from '../../components/WeeklyCalories'
+import { getWeeklySummary, WeeklySummary } from '../../lib/weeklyIntake'
 import NutrientProgress from '../../components/NutrientProgress'
 import Collapsible from '../../components/Collapsible'
 import Display from '../../components/Display'
@@ -147,6 +149,7 @@ export default function NutritionScreen() {
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [progress, setProgress] = useState<ProgressRow[]>([])
+  const [weekly, setWeekly] = useState<WeeklySummary | null>(null)
   const [recos, setRecos] = useState<MealReco[]>([])
   const [loading, setLoading] = useState(true)
   const [heroWidth, setHeroWidth] = useState(0)
@@ -155,9 +158,11 @@ export default function NutritionScreen() {
     useCallback(() => {
       if (!needs || !child) return
       Promise.all([getIntake(id), getCustomFoods()]).then(([entries, custom]) => {
-        const totals = sumIntake(entries, [...FOODS, ...custom])
+        const allFoods = [...FOODS, ...custom]
+        const totals = sumIntake(entries, allFoods)
         setProgress(buildProgress(totals, needs))
         setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
+        getWeeklySummary(id, allFoods).then(setWeekly)
       })
     }, [id, needs, child])
   )
@@ -184,9 +189,11 @@ export default function NutritionScreen() {
     // Refresh progress and recos after logging
     if (needs && child) {
       const [entries, custom] = await Promise.all([getIntake(id), getCustomFoods()])
-      const totals = sumIntake(entries, [...FOODS, ...custom])
+      const allFoods = [...FOODS, ...custom]
+      const totals = sumIntake(entries, allFoods)
       setProgress(buildProgress(totals, needs))
       setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
+      setWeekly(await getWeeklySummary(id, allFoods))
     }
 
   }
@@ -363,6 +370,10 @@ export default function NutritionScreen() {
             </Text>
           ))}
       </View>
+
+      {weekly && weekly.loggedDays >= 1 && (
+        <WeeklyCalories summary={weekly} target={needs.calories} />
+      )}
 
       {months >= 12 && (
         <WaterTracker childId={child.id} targetCups={drinkWaterCups(needs.water)} />
