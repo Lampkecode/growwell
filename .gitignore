@@ -43,3 +43,5 @@ yarn-error.*
 
 # temp icon render toolchain (not committed)
 .iconbuild/
+screenshots-build/
+screenshots-store/
