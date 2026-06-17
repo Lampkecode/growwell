@@ -38,10 +38,10 @@ export default function ChildNavBar({ childId }: { childId: string }) {
             key={item.route}
             style={styles.item}
             onPress={() => {
-              // navigate (not push) so re-visiting a section pops back to the
-              // existing screen instead of stacking duplicate copies — the back
-              // button then behaves like a real tab bar.
-              if (!active) router.navigate(`/${item.route}/${childId}`)
+              // replace (not push/navigate) so switching tabs swaps the current
+              // spoke in place instead of stacking — the back button then always
+              // returns to Home in one press, like a real tab bar.
+              if (!active) router.replace(`/${item.route}/${childId}`)
             }}
             accessibilityRole="button"
             accessibilityLabel={item.label}
