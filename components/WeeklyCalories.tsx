@@ -26,7 +26,11 @@ export default function WeeklyCalories({ summary, target }: Props) {
         <Text style={styles.avg}>{summary.avgCalories.toLocaleString()} avg kcal/day</Text>
       </View>
 
-      <View style={styles.chart}>
+      <View
+        style={styles.chart}
+        accessible
+        accessibilityLabel={`Calories by day this week. ${summary.loggedDays} of 7 days logged, averaging ${summary.avgCalories.toLocaleString()} kilocalories per day.`}
+      >
         {summary.days.map((d) => {
           const h = d.logged ? Math.max(6, Math.round((d.calories / max) * H)) : 3
           const over = target > 0 && d.calories > target

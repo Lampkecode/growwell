@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { FOODS, FoodNutrition } from '../../data/foodNutrition'
@@ -81,116 +81,126 @@ export default function FoodHistoryScreen() {
     ? Math.round(days.reduce((s, d) => s + d.calories, 0) / days.length)
     : 0
 
+  // One day card. Rendered by the FlatList, so a year of logged days virtualizes
+  // instead of all mounting at once.
+  const renderDay = ({ item: day }: { item: DayLog }) => {
+    const isOpen = expanded === day.date
+    const over = calorieTarget != null && day.calories > calorieTarget
+    return (
+      <View style={[styles.card, day.date === todayStr && styles.cardToday]}>
+        <Pressable
+          style={styles.dayHead}
+          onPress={() => setExpanded(isOpen ? null : day.date)}
+          accessibilityRole="button"
+          accessibilityLabel={`${dayLabel(day.date)}, ${day.calories} calories. Tap to ${
+            isOpen ? 'collapse' : 'expand'
+          }.`}
+        >
+          <View style={styles.dayInfo}>
+            <Text style={styles.dayDate}>{dayLabel(day.date)}</Text>
+            <Text style={styles.dayMeta}>
+              {day.entries.length} food{day.entries.length !== 1 ? 's' : ''}
+            </Text>
+          </View>
+          <View style={styles.dayRight}>
+            <Text style={[styles.dayCals, over && styles.dayCalsOver]}>
+              {Math.round(day.calories).toLocaleString()}
+              {calorieTarget != null && (
+                <Text style={styles.dayTarget}> / {calorieTarget.toLocaleString()}</Text>
+              )}{' '}
+              kcal
+            </Text>
+            <Ionicons
+              name={isOpen ? 'chevron-up' : 'chevron-down'}
+              size={18}
+              color={colors.textMuted}
+            />
+          </View>
+        </Pressable>
+
+        {calorieTarget != null && (
+          <View style={styles.dayTrack}>
+            <View
+              style={[
+                styles.dayFill,
+                { width: `${Math.min(100, Math.round((day.calories / calorieTarget) * 100))}%` },
+                over && styles.dayFillOver,
+              ]}
+            />
+          </View>
+        )}
+
+        {isOpen && (
+          <View style={styles.dayBody}>
+            {day.entries.map((e, i) => {
+              const food = foodsById.get(e.foodId)
+              return (
+                <View
+                  key={e.foodId}
+                  style={[styles.foodRow, i === day.entries.length - 1 && styles.rowLast]}
+                >
+                  <Text style={styles.foodName}>{food ? food.name : e.foodId}</Text>
+                  <Text style={styles.foodServing}>
+                    {e.servings} × {food ? food.serving : 'serving'}
+                    {food ? ` · ${Math.round(e.servings * food.calories)} kcal` : ''}
+                  </Text>
+                </View>
+              )
+            })}
+          </View>
+        )}
+      </View>
+    )
+  }
+
   return (
-    <ScrollView
+    <FlatList
       style={styles.container}
       contentContainerStyle={styles.content}
-    >
-      {!loading && days.length === 0 && (
-        <View style={styles.emptyWrap}>
-          <View style={styles.emptyIcon}>
-            <Ionicons name="calendar-outline" size={26} color={colors.textMuted} />
+      data={days}
+      keyExtractor={(d) => d.date}
+      extraData={`${expanded}|${calorieTarget}`}
+      renderItem={renderDay}
+      initialNumToRender={12}
+      windowSize={11}
+      removeClippedSubviews
+      ListHeaderComponent={
+        days.length > 0 ? (
+          <View style={styles.summaryCard}>
+            <View style={styles.summaryIcon}>
+              <Ionicons name="stats-chart" size={18} color={colors.accent} />
+            </View>
+            <View style={styles.summaryText}>
+              <Text style={styles.summaryStat}>
+                {days.length} day{days.length !== 1 ? 's' : ''} logged
+              </Text>
+              <Text style={styles.summarySub}>
+                Avg {avgCals.toLocaleString()} kcal/day
+                {calorieTarget != null ? ` · target ${calorieTarget.toLocaleString()}` : ''}
+              </Text>
+            </View>
           </View>
-          <Text style={styles.emptyTitle}>Nothing logged yet</Text>
-          <Text style={styles.empty}>
-            Days you log food will show up here so you can look back.
-          </Text>
-        </View>
-      )}
-
-      {days.length > 0 && (
-        <View style={styles.summaryCard}>
-          <View style={styles.summaryIcon}>
-            <Ionicons name="stats-chart" size={18} color={colors.accent} />
-          </View>
-          <View style={styles.summaryText}>
-            <Text style={styles.summaryStat}>
-              {days.length} day{days.length !== 1 ? 's' : ''} logged
+        ) : null
+      }
+      ListFooterComponent={
+        days.length > 0 ? (
+          <Text style={styles.note}>Past days are read-only. Tap a day to see what was logged.</Text>
+        ) : null
+      }
+      ListEmptyComponent={
+        loading ? null : (
+          <View style={styles.emptyWrap}>
+            <View style={styles.emptyIcon}>
+              <Ionicons name="calendar-outline" size={26} color={colors.textMuted} />
+            </View>
+            <Text style={styles.emptyTitle}>Nothing logged yet</Text>
+            <Text style={styles.empty}>
+              Days you log food will show up here so you can look back.
             </Text>
-            <Text style={styles.summarySub}>
-              Avg {avgCals.toLocaleString()} kcal/day
-              {calorieTarget != null ? ` · target ${calorieTarget.toLocaleString()}` : ''}
-            </Text>
-          </View>
-        </View>
-      )}
-
-      {days.map((day) => {
-        const isOpen = expanded === day.date
-        const over = calorieTarget != null && day.calories > calorieTarget
-        return (
-          <View key={day.date} style={[styles.card, day.date === todayStr && styles.cardToday]}>
-            <Pressable
-              style={styles.dayHead}
-              onPress={() => setExpanded(isOpen ? null : day.date)}
-              accessibilityRole="button"
-              accessibilityLabel={`${dayLabel(day.date)}, ${day.calories} calories. Tap to ${
-                isOpen ? 'collapse' : 'expand'
-              }.`}
-            >
-              <View style={styles.dayInfo}>
-                <Text style={styles.dayDate}>{dayLabel(day.date)}</Text>
-                <Text style={styles.dayMeta}>
-                  {day.entries.length} food{day.entries.length !== 1 ? 's' : ''}
-                </Text>
-              </View>
-              <View style={styles.dayRight}>
-                <Text style={[styles.dayCals, over && styles.dayCalsOver]}>
-                  {Math.round(day.calories).toLocaleString()}
-                  {calorieTarget != null && (
-                    <Text style={styles.dayTarget}> / {calorieTarget.toLocaleString()}</Text>
-                  )}{' '}
-                  kcal
-                </Text>
-                <Ionicons
-                  name={isOpen ? 'chevron-up' : 'chevron-down'}
-                  size={18}
-                  color={colors.textMuted}
-                />
-              </View>
-            </Pressable>
-
-            {calorieTarget != null && (
-              <View style={styles.dayTrack}>
-                <View
-                  style={[
-                    styles.dayFill,
-                    { width: `${Math.min(100, Math.round((day.calories / calorieTarget) * 100))}%` },
-                    over && styles.dayFillOver,
-                  ]}
-                />
-              </View>
-            )}
-
-            {isOpen && (
-              <View style={styles.dayBody}>
-                {day.entries.map((e, i) => {
-                  const food = foodsById.get(e.foodId)
-                  return (
-                    <View
-                      key={e.foodId}
-                      style={[styles.foodRow, i === day.entries.length - 1 && styles.rowLast]}
-                    >
-                      <Text style={styles.foodName}>{food ? food.name : e.foodId}</Text>
-                      <Text style={styles.foodServing}>
-                        {e.servings} × {food ? food.serving : 'serving'}
-                        {food ? ` · ${Math.round(e.servings * food.calories)} kcal` : ''}
-                      </Text>
-                    </View>
-                  )
-                })}
-              </View>
-            )}
           </View>
         )
-      })}
-
-      {days.length > 0 && (
-        <Text style={styles.note}>
-          Past days are read-only. Tap a day to see what was logged.
-        </Text>
-      )}
-    </ScrollView>
+      }
+    />
   )
 }
 
