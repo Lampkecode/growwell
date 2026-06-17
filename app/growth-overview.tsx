@@ -233,7 +233,8 @@ export default function GrowthOverviewScreen() {
       )}
 
       <Text style={styles.disclaimer}>
-        Percentiles compare with CDC growth charts — population estimates for general guidance.
+        Percentiles compare with the WHO (under 2) and CDC growth charts — population estimates
+        for general guidance.
         Your paediatrician interprets them alongside your child's own trend.
       </Text>
     </ScrollView>

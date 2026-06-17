@@ -5,6 +5,7 @@ import {
   LmsRow,
   LmsTable,
 } from '../data/growthLms'
+import { WHO_WEIGHT_FOR_AGE, WHO_HEIGHT_FOR_AGE } from '../data/whoLms'
 import { Sex } from '../types'
 
 interface Lms {
@@ -113,10 +114,18 @@ export function zForPercentile(p: number): number {
   )
 }
 
-const REFERENCE_TABLES: Record<'weight' | 'height' | 'bmi', LmsTable> = {
-  weight: WEIGHT_FOR_AGE,
-  height: HEIGHT_FOR_AGE,
-  bmi: BMI_FOR_AGE,
+// CDC recommends the WHO growth standards for ages 0–24 months, then its own
+// charts for 2–20 years. Weight- and height-for-age switch source at 24 months;
+// BMI-for-age is CDC only (it isn't defined under 2). Keeping the same LMS shape
+// means the z-score / percentile maths is identical for both sources.
+const WHO_MAX_MONTHS = 24
+
+function tableFor(metric: 'weight' | 'height' | 'bmi', months: number): LmsTable {
+  if (metric === 'bmi') return BMI_FOR_AGE
+  if (months < WHO_MAX_MONTHS) {
+    return metric === 'weight' ? WHO_WEIGHT_FOR_AGE : WHO_HEIGHT_FOR_AGE
+  }
+  return metric === 'weight' ? WEIGHT_FOR_AGE : HEIGHT_FOR_AGE
 }
 
 // The reference measurement (native units: kg / cm / BMI) at a given age and
@@ -129,7 +138,7 @@ export function referenceValue(
 ): number | null {
   if (metric === 'bmi' && months < 24) return null
   if (months > 240) return null
-  const lms = lmsAt(REFERENCE_TABLES[metric][sex], months)
+  const lms = lmsAt(tableFor(metric, months)[sex], months)
   if (!lms) return null
   const { L, M, S } = lms
   const z = zForPercentile(percentile / 100)
@@ -138,11 +147,11 @@ export function referenceValue(
 }
 
 export function weightForAgePercentile(months: number, sex: Sex, kg: number) {
-  return percentileFor(WEIGHT_FOR_AGE, sex, months, kg)
+  return percentileFor(tableFor('weight', months), sex, months, kg)
 }
 
 export function heightForAgePercentile(months: number, sex: Sex, cm: number) {
-  return percentileFor(HEIGHT_FOR_AGE, sex, months, cm)
+  return percentileFor(tableFor('height', months), sex, months, cm)
 }
 
 // BMI-for-age is only defined for ages 2–20 (CDC).

@@ -7,6 +7,7 @@ import {
   ordinal,
 } from './growthStandards'
 import { BMI_FOR_AGE, WEIGHT_FOR_AGE } from '../data/growthLms'
+import { WHO_WEIGHT_FOR_AGE } from '../data/whoLms'
 
 describe('zToPercentile', () => {
   it('maps the median to the 50th percentile', () => {
@@ -25,10 +26,14 @@ describe('lmsZScore', () => {
   })
 })
 
-describe('percentiles against the real CDC tables', () => {
-  it('returns ~50th when a child is exactly at the median weight', () => {
-    const [months, , M] = WEIGHT_FOR_AGE.male[40]
+describe('percentiles against the real reference tables', () => {
+  it('returns ~50th at the WHO median weight for an infant (under 2)', () => {
+    const [months, , M] = WHO_WEIGHT_FOR_AGE.male[6] // 6 months → WHO source
     expect(weightForAgePercentile(months, 'male', M)).toBeCloseTo(50, 0)
+  })
+  it('returns ~50th at the CDC median weight for a child (2+)', () => {
+    const row = WEIGHT_FOR_AGE.male.find((r) => r[0] >= 60)! // ~5 years → CDC source
+    expect(weightForAgePercentile(row[0], 'male', row[2])).toBeCloseTo(50, 0)
   })
   it('returns ~50th when BMI equals the median for age', () => {
     const [months, , M] = BMI_FOR_AGE.female[30]

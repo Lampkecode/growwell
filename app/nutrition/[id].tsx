@@ -425,7 +425,8 @@ export default function NutritionScreen() {
             </View>
           )}
           <Text style={styles.growthNote}>
-            Compared with CDC growth charts — your paediatrician interprets these with the trend.
+            Compared with WHO (under 2) & CDC growth charts — your paediatrician interprets these
+            with the trend.
           </Text>
         </Pressable>
       )}

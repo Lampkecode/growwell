@@ -34,7 +34,12 @@ const SOURCES: Source[] = [
     tag: 'DGA',
   },
   {
-    name: 'CDC Growth Charts (percentiles)',
+    name: 'WHO Child Growth Standards (under 2)',
+    url: 'https://www.cdc.gov/growthcharts/who-data-files.htm',
+    tag: 'WHO',
+  },
+  {
+    name: 'CDC Growth Charts (ages 2–20)',
     url: 'https://www.cdc.gov/growthcharts/',
     tag: 'CDC',
   },
