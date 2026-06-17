@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13291D"/>
+      <stop offset="0.46" stop-color="#0B1711"/>
+      <stop offset="1" stop-color="#060E09"/>
+    </linearGradient>
+    <radialGradient id="bloom" cx="0.49" cy="0.42" r="0.48">
+      <stop offset="0" stop-color="#34D199" stop-opacity="0.40"/>
+      <stop offset="0.5" stop-color="#34D199" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#34D199" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stem" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#46E0A6"/>
+      <stop offset="1" stop-color="#138B5E"/>
+    </linearGradient>
+    <linearGradient id="leafGreen" x1="0.1" y1="0.2" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#5BEDB4"/>
+      <stop offset="1" stop-color="#168F5E"/>
+    </linearGradient>
+    <linearGradient id="leafCoral" x1="0.9" y1="0.1" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FF9670"/>
+      <stop offset="1" stop-color="#E0471E"/>
+    </linearGradient>
+    <radialGradient id="seed" cx="0.38" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#FF8E68"/>
+      <stop offset="0.55" stop-color="#F4572E"/>
+      <stop offset="1" stop-color="#CF3C19"/>
+    </radialGradient>
+  </defs>
+
+  <!-- night-garden field (full bleed; iOS rounds the corners) -->
+  <rect width="1024" height="1024" fill="url(#field)"/>
+  <rect width="1024" height="1024" fill="url(#bloom)"/>
+
+  <g transform="translate(512 500) scale(1.08) translate(-512 -500)">
+    <!-- stem — the original's near-vertical, gently bowed shoot; ends inside the
+         seed so the coral disk fully caps it (no green peeking below) -->
+    <path d="M 512 836 C 490 720 488 612 508 528"
+          fill="none" stroke="url(#stem)" stroke-width="52" stroke-linecap="round"/>
+
+    <!-- left leaf (verdant) — attaches lower, slim curved blade up to the left -->
+    <path d="M 512 642 C 393 616 273 514 196 369 C 350 420 470 505 512 642 Z" fill="url(#leafGreen)"/>
+
+    <!-- right leaf (coral) — attaches higher, slim curved blade up to the right -->
+    <path d="M 512 531 C 640 497 777 386 853 223 C 683 275 563 386 512 531 Z" fill="url(#leafCoral)"/>
+
+    <!-- faint veins for depth (the upgrade) -->
+    <path d="M 498 612 C 392 556 300 480 232 392" fill="none" stroke="#0C2017" stroke-width="7" stroke-linecap="round" opacity="0.22"/>
+    <path d="M 528 506 C 626 452 724 360 818 256" fill="none" stroke="#3A1207" stroke-width="7" stroke-linecap="round" opacity="0.26"/>
+
+    <!-- coral seed at the root (caps the stem) -->
+    <circle cx="512" cy="844" r="39" fill="url(#seed)"/>
+  </g>
+</svg>

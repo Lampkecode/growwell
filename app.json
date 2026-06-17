@@ -18,7 +18,7 @@
       "package": "com.lampkecode.kidnutri",
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
-        "backgroundColor": "#D8F3DC",
+        "backgroundColor": "#0B1711",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
