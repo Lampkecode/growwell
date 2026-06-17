@@ -19,7 +19,7 @@ entry with a meal slot and group the day's log + the "Today" card by meal.
 - **Touches:** `lib/intake.ts` (add `meal` to the entry), `log-food`, the hub
   Today card, `mealRecommend`.
 
-### 2. Weekly view / rolling averages  · M
+### 2. Weekly view / rolling averages  · M  ✅ DONE
 Kids don't eat balanced every single day — a daily-only view over-reports
 "failure." Add a 7-day rolling average for calories + key nutrients, and a small
 weekly strip on the hub.
@@ -27,7 +27,7 @@ weekly strip on the hub.
   judged over days, not one day); a genuinely differentiating view.
 - **Touches:** new `lib/weeklyIntake.ts` (read last 7 day-keys), a hub card.
 
-### 3. WHO growth standards for 0–24 months  · M
+### 3. WHO growth standards for 0–24 months  · M  ✅ DONE
 The app uses **CDC** LMS for all ages. The CDC itself recommends the **WHO**
 growth standards for children **under 2**. Switch the source to WHO for 0–24mo
 (then CDC for 2–20yr).
@@ -37,7 +37,7 @@ growth standards for children **under 2**. Switch the source to WHO for 0–24mo
   switch in `lib/growthStandards.ts` keyed on age. Update the in-app "compared
   with CDC charts" copy to "WHO (under 2) / CDC".
 
-### 4. Expand the food database  · M (data)
+### 4. Expand the food database  · M (data)  ✅ DONE (46 → 73)
 Only **46 foods** ship today — the main limiter on logging usefulness. Grow the
 curated USDA set to a few hundred common kid foods (re-run `scripts/build-food-db.mjs`
 with more FDC ids), keeping the per-aisle categories.
