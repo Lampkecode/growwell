@@ -12,7 +12,12 @@ export default function NutrientProgress({ rows }: Props) {
       {rows.map((r) => {
         const over = r.pct >= 100
         return (
-          <View key={r.label} style={styles.row}>
+          <View
+            key={r.label}
+            style={styles.row}
+            accessible
+            accessibilityLabel={`${r.label}: ${r.total} of ${r.target} ${r.unit}${over ? ', over target' : ''}`}
+          >
             <View style={styles.head}>
               <Text style={styles.label}>{r.label}</Text>
               <Text style={[styles.amount, over && styles.amountOver]}>

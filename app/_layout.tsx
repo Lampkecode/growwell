@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Stack, useRouter, type ErrorBoundaryProps } from 'expo-router'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { Ionicons } from '@expo/vector-icons'
 import * as Notifications from 'expo-notifications'
@@ -24,6 +24,16 @@ function HomeHeaderTitle() {
     </View>
   )
 }
+
+// Honour the system Dynamic Type setting, but cap how far text can grow so the
+// largest accessibility sizes still enlarge the UI without shattering dense rows,
+// chips, and number-heavy cards. Applies app-wide via the component defaults.
+function capFontScaling(Comp: typeof Text | typeof TextInput, cap: number) {
+  const c = Comp as unknown as { defaultProps?: Record<string, unknown> }
+  c.defaultProps = { ...(c.defaultProps ?? {}), maxFontSizeMultiplier: cap }
+}
+capFontScaling(Text, 1.3)
+capFontScaling(TextInput, 1.3)
 
 // Show reminders even while the app is foregrounded.
 Notifications.setNotificationHandler({

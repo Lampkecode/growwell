@@ -7,9 +7,9 @@ export default function NotFoundScreen() {
     <>
       <Stack.Screen options={{ title: 'Not found' }} />
       <View style={styles.container}>
-        <Text style={styles.emoji}>🍃</Text>
+        <Text style={styles.emoji} accessibilityElementsHidden importantForAccessibility="no">🍃</Text>
         <Text style={styles.title}>This page doesn't exist</Text>
-        <Link href="/" style={styles.link}>
+        <Link href="/" style={styles.link} accessibilityRole="link" accessibilityLabel="Go to home">
           Go to home
         </Link>
       </View>

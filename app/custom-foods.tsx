@@ -9,10 +9,14 @@ import { colors, radius, shadow } from '../lib/theme'
 export default function CustomFoodsScreen() {
   const router = useRouter()
   const [foods, setFoods] = useState<FoodNutrition[]>([])
+  const [loaded, setLoaded] = useState(false)
 
   useFocusEffect(
     useCallback(() => {
-      getCustomFoods().then(setFoods)
+      getCustomFoods().then((f) => {
+        setFoods(f)
+        setLoaded(true)
+      })
     }, [])
   )
 
@@ -33,7 +37,7 @@ export default function CustomFoodsScreen() {
         Foods you've added yourself. Add new ones from the food log with “Add your own food”.
       </Text>
 
-      {foods.length === 0 ? (
+      {!loaded ? null : foods.length === 0 ? (
         <View style={styles.emptyWrap}>
           <View style={styles.emptyIcon}>
             <Ionicons name="star-outline" size={26} color={colors.textMuted} />
