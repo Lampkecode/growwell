@@ -249,7 +249,7 @@ export default function GrowthCurveHero({
         // at the edges so an end dot's number never clips.
         const left = Math.min(Math.max(p.x - LABEL_W / 2, 2), width - LABEL_W - 2)
         return (
-          <View key={`lbl-${i}`} pointerEvents="none">
+          <View key={`lbl-${i}`} style={StyleSheet.absoluteFill} pointerEvents="none">
             {node.topLabel ? (
               <View style={[styles.labelWrap, { left, top: Math.max(2, p.y - 38), width: LABEL_W }]}>
                 <Display variant="headline" weight="semibold" tabular color={labelColor} style={styles.topLabel}>
