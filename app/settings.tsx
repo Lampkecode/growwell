@@ -87,6 +87,9 @@ export default function SettingsScreen() {
   const [showHomeReminders, setShowHomeReminders] = useState(true)
   const [reminders, setReminders] = useState<ReminderSettings>(DEFAULT_REMINDERS)
   const [picker, setPicker] = useState<PickerKey | null>(null)
+  // True once the OS reports notifications are blocked, so reminders silently
+  // won't fire — we surface a one-tap route into system Settings.
+  const [notifBlocked, setNotifBlocked] = useState(false)
 
   useFocusEffect(
     useCallback(() => {
@@ -105,15 +108,25 @@ export default function SettingsScreen() {
     await updateSettings({ showHomeReminders: next })
   }
 
+  // Notifications are blocked at the OS level: offer a one-tap jump to Settings
+  // instead of leaving the parent at a dead end.
+  function notificationsBlockedAlert(title: string) {
+    setNotifBlocked(true)
+    Alert.alert(title, 'Allow notifications for GrowWell in Settings to receive reminders.', [
+      { text: 'Not now', style: 'cancel' },
+      { text: 'Open Settings', onPress: () => Linking.openSettings() },
+    ])
+  }
+
   async function applyReminders(next: ReminderSettings) {
     setReminders(next)
     await updateSettings({ reminders: next })
+    const anyOn = next.water || next.vitaminD || next.weighIn || next.mealtime
     const ok = await syncReminders(next)
-    if (!ok) {
-      Alert.alert(
-        'Notifications off',
-        'Enable notifications for GrowWell in your device settings to receive reminders.'
-      )
+    if (!ok && anyOn) {
+      notificationsBlockedAlert('Notifications are off')
+    } else if (ok) {
+      setNotifBlocked(false)
     }
   }
 
@@ -146,12 +159,12 @@ export default function SettingsScreen() {
   const seedingRef = useRef(false)
   async function handleTestReminder() {
     const ok = await sendTestReminder()
-    Alert.alert(
-      ok ? 'Test reminder sent' : 'Notifications are off',
-      ok
-        ? 'You should get a notification in a moment.'
-        : 'Allow notifications for GrowWell to test reminders.'
-    )
+    if (ok) {
+      setNotifBlocked(false)
+      Alert.alert('Test reminder sent', 'You should get a notification in a moment.')
+    } else {
+      notificationsBlockedAlert('Notifications are off')
+    }
   }
 
   // Open the user's mail app with a pre-filled support email. The diagnostics
@@ -337,6 +350,18 @@ export default function SettingsScreen() {
           <Text style={styles.cardTitle}>Reminders</Text>
         </View>
         <Text style={styles.cardHint}>Gentle reminders for water, vitamin D, meals, and monthly weigh-ins. Turn on any you'd like.</Text>
+
+        {notifBlocked && (
+          <Pressable
+            style={styles.blockedBanner}
+            onPress={() => Linking.openSettings()}
+            accessibilityRole="button"
+            accessibilityLabel="Notifications are blocked. Open Settings to allow them."
+          >
+            <Ionicons name="notifications-off-outline" size={15} color={colors.warn} />
+            <Text style={styles.blockedText}>Notifications are blocked. Tap to open Settings.</Text>
+          </Pressable>
+        )}
 
         <View style={styles.remRow}>
           <View style={styles.rowIcon}>
@@ -600,6 +625,18 @@ const styles = StyleSheet.create({
   cardTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 4 },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cardHint: { fontSize: 13, color: colors.textMuted, marginBottom: 14 },
+  blockedBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.warnSoft,
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    marginTop: -4,
+    marginBottom: 14,
+  },
+  blockedText: { flex: 1, fontSize: 13, color: colors.warn, fontWeight: '600' },
   toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   toggleLabelWrap: { flex: 1 },
   toggleHint: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
