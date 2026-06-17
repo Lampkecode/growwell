@@ -419,6 +419,24 @@ export default function HomeScreen() {
               </Text>
             </Pressable>
 
+            <View style={styles.steps}>
+              {[
+                { title: 'Add your child', sub: 'Name, birthday, and weight — takes a few seconds.' },
+                { title: 'Log meals & weigh-ins', sub: 'Tap foods and measurements as the day goes.' },
+                { title: 'See targets & growth', sub: 'Personalized from CDC & WHO guidance.' },
+              ].map((s, i) => (
+                <View key={s.title} style={styles.step}>
+                  <View style={styles.stepNum}>
+                    <Text style={styles.stepNumText}>{i + 1}</Text>
+                  </View>
+                  <View style={styles.stepText}>
+                    <Text style={styles.stepTitle}>{s.title}</Text>
+                    <Text style={styles.stepSub}>{s.sub}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
+
             <Text style={styles.emptyFootnote}>
               These are general estimates — always consult your paediatrician for advice.
             </Text>
@@ -650,6 +668,20 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
   },
+  steps: { alignSelf: 'stretch', marginTop: space.xl, gap: 14, paddingHorizontal: space.xs },
+  step: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  stepNum: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepNumText: { color: colors.primary, fontSize: 14, fontWeight: '800' },
+  stepText: { flex: 1 },
+  stepTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
+  stepSub: { fontSize: 13, color: colors.textMuted, marginTop: 1, lineHeight: 18 },
   emptyFootnote: {
     fontSize: 12,
     color: colors.textFaint,
