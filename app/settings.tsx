@@ -197,7 +197,7 @@ export default function SettingsScreen() {
   function handleRestore() {
     Alert.alert(
       'Restore from file',
-      'This replaces all current profiles with the contents of the backup file. Continue?',
+      'This replaces everything on this device — every profile and its full history — with the contents of the backup file. Continue?',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -336,7 +336,7 @@ export default function SettingsScreen() {
           <Ionicons name="notifications-outline" size={15} color={colors.textMuted} />
           <Text style={styles.cardTitle}>Reminders</Text>
         </View>
-        <Text style={styles.cardHint}>Optional notifications. A development build may be needed for full reliability.</Text>
+        <Text style={styles.cardHint}>Gentle reminders for water, vitamin D, meals, and monthly weigh-ins. Turn on any you'd like.</Text>
 
         <View style={styles.remRow}>
           <View style={styles.rowIcon}>
@@ -456,7 +456,7 @@ export default function SettingsScreen() {
           <Ionicons name="server-outline" size={15} color={colors.textMuted} />
           <Text style={styles.cardTitle}>Data</Text>
         </View>
-        <Text style={styles.cardHint}>Save a backup file or restore from one.</Text>
+        <Text style={styles.cardHint}>Back up everything — profiles, food logs, growth, goals — to a file, or restore from one.</Text>
         <Pressable
           style={styles.dataRow}
           onPress={handleAddExamples}

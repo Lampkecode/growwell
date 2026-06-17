@@ -1,45 +1,87 @@
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as FileSystem from 'expo-file-system/legacy'
 import * as Sharing from 'expo-sharing'
 import * as DocumentPicker from 'expo-document-picker'
 import { Child } from '../types'
-import { getChildren, replaceAllChildren, normalizeChild } from './storage'
-import { getSettings, updateSettings, Settings } from './settings'
+import { normalizeChild } from './storage'
 
-const VERSION = 1
+// A backup is a snapshot of every GrowWell key in storage — profiles AND all the
+// day-keyed history (food logs, water, sugar, weight goals, shopping, meal plans,
+// recents, custom foods). Earlier versions saved only children + settings, which
+// silently dropped that history on restore; this format carries everything so a
+// restore (or a move to a new phone) is lossless.
+const VERSION = 2
+const PREFIX = 'kidnutri_'
+const CHILDREN_KEY = 'kidnutri_children'
+const SETTINGS_KEY = 'kidnutri_settings'
+
+// Entitlement keys never travel in a backup: a file shared between people must
+// not unlock Premium for someone who didn't buy it, and the store reconciles the
+// real entitlement on launch anyway.
+const EXCLUDE = new Set(['kidnutri_premium', 'kidnutri_comp_access'])
+
+const backupKey = (k: string) => k.startsWith(PREFIX) && !EXCLUDE.has(k)
 
 export interface BackupFile {
   version: number
   exportedAt: string
-  children: Child[]
-  settings: Settings
+  storage: Record<string, string>
 }
 
 // --- Pure (tested) ---
 
-export function serializeBackup(children: Child[], settings: Settings): string {
+export function serializeBackup(storage: Record<string, string>): string {
   const data: BackupFile = {
     version: VERSION,
     exportedAt: new Date().toISOString(),
-    children,
-    settings,
+    storage,
   }
   return JSON.stringify(data, null, 2)
 }
 
+// Returns the key/value map to restore plus the profile count. Handles both the
+// current full-snapshot format and older (v1) children+settings files.
 export function parseBackup(json: string): {
-  children: Child[]
-  settings: Partial<Settings>
+  storage: Record<string, string>
+  childCount: number
 } {
   const data = JSON.parse(json)
-  if (!data || typeof data !== 'object' || !Array.isArray(data.children)) {
+  if (!data || typeof data !== 'object') {
     throw new Error('This file is not a valid GrowWell backup.')
   }
-  return {
-    children: (data.children as Partial<Child>[]).map(normalizeChild),
-    settings:
-      data.settings && typeof data.settings === 'object'
-        ? (data.settings as Partial<Settings>)
-        : {},
+
+  let storage: Record<string, string>
+  if (data.storage && typeof data.storage === 'object') {
+    // Current format — keep only our own keys, never entitlement.
+    storage = {}
+    for (const [k, v] of Object.entries(data.storage)) {
+      if (typeof v === 'string' && backupKey(k)) storage[k] = v
+    }
+    if (!storage[CHILDREN_KEY]) {
+      throw new Error('This file is not a valid GrowWell backup.')
+    }
+  } else if (Array.isArray(data.children)) {
+    // Legacy v1 — children + settings only. Backfill missing child fields so an
+    // old export still imports cleanly.
+    const children = (data.children as Partial<Child>[]).map(normalizeChild)
+    storage = { [CHILDREN_KEY]: JSON.stringify(children) }
+    if (data.settings && typeof data.settings === 'object') {
+      storage[SETTINGS_KEY] = JSON.stringify(data.settings)
+    }
+  } else {
+    throw new Error('This file is not a valid GrowWell backup.')
+  }
+
+  return { storage, childCount: countChildren(storage[CHILDREN_KEY]) }
+}
+
+function countChildren(raw: string | undefined): number {
+  if (!raw) return 0
+  try {
+    const arr = JSON.parse(raw)
+    return Array.isArray(arr) ? arr.length : 0
+  } catch {
+    return 0
   }
 }
 
@@ -47,8 +89,11 @@ export function parseBackup(json: string): {
 
 // Writes a backup file and opens the system share sheet.
 export async function exportData(): Promise<void> {
-  const [children, settings] = await Promise.all([getChildren(), getSettings()])
-  const json = serializeBackup(children, settings)
+  const keys = (await AsyncStorage.getAllKeys()).filter(backupKey)
+  const pairs = await AsyncStorage.multiGet(keys)
+  const storage: Record<string, string> = {}
+  for (const [k, v] of pairs) if (v != null) storage[k] = v
+  const json = serializeBackup(storage)
   const uri = `${FileSystem.cacheDirectory}growwell-backup-${Date.now()}.json`
   await FileSystem.writeAsStringAsync(uri, json)
   if (await Sharing.isAvailableAsync()) {
@@ -61,7 +106,7 @@ export async function exportData(): Promise<void> {
 }
 
 // Picks a backup file and replaces all data. Returns the number of profiles
-// restored, or -1 if the user cancelled.
+// restored, or -1 if the user cancelled. Entitlement keys are left untouched.
 export async function importData(): Promise<number> {
   const result = await DocumentPicker.getDocumentAsync({
     type: 'application/json',
@@ -70,8 +115,13 @@ export async function importData(): Promise<number> {
   if (result.canceled || !result.assets?.[0]) return -1
 
   const json = await FileSystem.readAsStringAsync(result.assets[0].uri)
-  const { children, settings } = parseBackup(json)
-  await replaceAllChildren(children)
-  await updateSettings(settings)
-  return children.length
+  const { storage, childCount } = parseBackup(json)
+
+  // Clear the user's existing GrowWell keys (so a restore is a clean replace, not
+  // a merge), then write the snapshot. Entitlement keys are never removed or set.
+  const existing = (await AsyncStorage.getAllKeys()).filter(backupKey)
+  if (existing.length) await AsyncStorage.multiRemove(existing)
+  const entries = Object.entries(storage)
+  if (entries.length) await AsyncStorage.multiSet(entries)
+  return childCount
 }
