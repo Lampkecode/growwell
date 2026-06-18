@@ -19,8 +19,9 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
   **to parents (incl. dads)** across TikTok / Facebook / Instagram.
 - **[general-marketing.md](general-marketing.md)** — transferable theory applied
   to GrowWell: the **B2C** subscription funnel (acquisition → conversion →
-  retention) and **direct-response** discipline (the paywall + store page as
-  sales pages, copy formulas, honest risk reversal).
+  retention), **direct-response** discipline (the paywall + store page as sales
+  pages, copy formulas, honest risk reversal), and **the language of persuasive
+  ad copy** (power words, rhetorical devices, sentence-level craft).
 - **[profile-setup.md](profile-setup.md)** — practical setup of the social
   accounts: account types (Creator vs Business), creation steps, profile
   optimization, ready-to-paste bios, and the pre-launch plan.

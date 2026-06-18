@@ -388,3 +388,244 @@ kids vertical, it **is** the conversion strategy.
 
 ---
 
+## The language of persuasive ad copy
+
+This section is about the **words, sentences, sound, and rhythm** of GrowWell copy — the craft
+*below* the formulas. The B2C and Direct-response sections above give you the **structure** (PAS,
+AIDA, one-reader/one-action, awareness states, the paywall/listing order). This one gives you the
+**language** that fills those structures: which words move a parent, which devices make a line
+land and stick, how a sentence should be built and how it should *sound* read aloud. Frameworks
+from `.claude/agents/marketbot.md` apply throughout — especially **Ogilvy** (specificity, the
+benefit, clarity over cleverness), **Schwartz** (mechanism over louder claims in a noisy category),
+and **StoryBrand** (the parent is the hero, GrowWell the calm guide). The honest-health guardrail
+is not a tax on any of this; §6 shows it is the *source* of GrowWell's language edge.
+
+> **The core tension to design around.** Modern consumers default to **skepticism** — only ~1 in 3
+> trust what a seller says about its own product, but ~88% buy from a seller they see as a *trusted
+> advisor*. So the job of GrowWell's language is two-handed: be **vivid enough to be felt** and
+> **specific/true enough to be believed**. Hype words win attention and lose belief; for a kids'
+> health app, losing belief loses everything. Every choice below resolves that tension toward
+> *credible vividness*.
+
+### 1. Power words & persuasive vocabulary — the safe list and the banned list
+
+**What actually moves people (the categories, not a magic word bank):**
+
+- **"You" and the possessive "your."** The single highest-leverage word in consumer copy. It makes
+  the reader the subject and the hero (StoryBrand). *"Your child's targets,"* not *"children's
+  nutrition targets."*
+- **Concrete, sensory, picture-making nouns** over abstractions. Ogilvy's Rolls-Royce "electric
+  clock" beats "refined." For GrowWell: *"a logged day," "this month's targets," "the growth
+  line,"* "a plain-text summary for your paediatrician" — things a parent can see.
+- **Strong, active verbs** over adjective piles. Verbs carry motion and certainty; stacked
+  adjectives ("powerful, comprehensive, intuitive") carry nothing. *"Know," "track," "log," "see,"
+  "check," "plan," "stays."* One good verb beats three adjectives.
+- **Specific numbers and real source names.** "$9.99," "7 days," "0–24 months," "CDC, WHO, the
+  National Academies." Specificity *is* a power category — concrete numbers read as true; round
+  superlatives read as marketing.
+- **Plain trust words** that describe a real state, not a hype state: *private, on-device, free,
+  honest, calm, no account, nothing leaves your phone.* "Free" still works because GrowWell's trial
+  genuinely is.
+
+**GrowWell-safe power-word list** (vivid *and* defensible — use freely):
+
+> private · on-device · your / your child's · know · exactly · track · log · see · check · plan ·
+> stays · nothing leaves your phone · free (the trial is) · 7 days · evidence-based · official
+> (charts) · CDC · WHO · National Academies · percentile · daily targets · calm · clear · honest ·
+> no account · no tracking · cancel anytime · on track · at a glance · in seconds · because
+
+A note on **"because."** It is GrowWell's quietest power word: a reason-giving word that raises
+compliance, *and* it forces you to supply the real mechanism. *"We can't email you, **because** we
+never collect your data."* Every time you reach for hype, reach for "because + the true reason"
+instead.
+
+**Banned list — hype that triggers skepticism or breaks the health guardrail** (do not ship, any
+surface):
+
+> **Hype/skepticism triggers:** revolutionary · breakthrough · game-changing · ultimate · #1 ·
+> best · world-class · cutting-edge · unparalleled · magic · effortless · supercharge · unlock
+> (as hype) · secret · guaranteed · instantly · "now!" (urgency) · amazing · incredible · must-have
+>
+> **Health-claim landmines (banned for this brand specifically):** healthy(-ier) child *as a
+> promise* · optimize/optimal nutrition · boost immunity/brain/growth · ensure · prevent · fix ·
+> correct · diagnose · "is your child malnourished?" · "are they falling behind?" · any line that
+> implies treatment, diagnosis, or a guaranteed outcome.
+
+Why banned, not just discouraged: superlatives invite the skeptic's "says who?" and have no proof
+behind them; urgency words ("now," "instantly") read as manipulation to a 2026 audience; and the
+health-claim words are both untrue (GrowWell gives *population estimates for general guidance*) and
+reviewable by Apple. The swap is always the same direction — **replace the adjective with a number,
+a source, or a verb.**
+
+### 2. Rhetorical devices that sell — each with a GrowWell line
+
+Devices are not decoration; they make a true sentence **easier to process and easier to remember**,
+which makes it more believed (processing fluency). Use them on the lines that must stick — headline,
+CTA, the one-liner a parent repeats to a friend. Don't lacquer every sentence.
+
+- **Rule of three / tricolon** — three parallel items feel complete and rhythmic; the third lands.
+  > *"No account. No servers. Nothing leaves your phone."*
+  > *"Log a day, check the trend, plan the week."*
+- **Anaphora** — repeating the opening words builds cadence and conviction.
+  > *"Your child's data. Your phone. Your call."*
+  > *"No account to make. No data to leak. No reason to worry about either."*
+- **Antithesis** — set two ideas against each other; the contrast *is* the positioning.
+  > *"Reassurance, not alarm."*
+  > *"We can't sell your data, because we never collect it."*
+  > *"Specific and true beats clever and vague."*
+- **Alliteration** — shared sounds make a phrase cohere and stick (use lightly, never at the cost
+  of a clearer word).
+  > *"Private by design."* · *"Plain, private, parent-to-parent."*
+- **Rhyme-as-reason** — rhyming statements are judged *more accurate* than identical non-rhyming
+  ones (the Keats heuristic). Powerful, so use it **only on lines that are literally true**, never
+  to smuggle a claim past the reader.
+  > *"What they need, at a speed you can read."* (about the at-a-glance daily view)
+  > *"Track it, don't crack it open to the web."* — *(reject: forced; clarity lost. Shows the rule:
+  > if the rhyme bends the truth or the sense, cut it.)*
+- **Metaphor / analogy** — make the abstract concrete by mapping it to the familiar. Keep it
+  honest; never let the metaphor imply a medical claim.
+  > *"A growth chart is a map, not a verdict."* (percentiles as screening, not diagnosis)
+  > *"Everything stays in one drawer — and the drawer is your phone."*
+- **Parallelism / isocolon** — matched grammatical shapes make comparisons and lists feel
+  designed and trustworthy.
+  > *"Built for real days, backed by real sources, kept on your real device."*
+  > *"$9.99 a month. 7 days free. Cancel anytime."*
+
+### 3. Sentence-level craft — before/after on real GrowWell copy
+
+Six levers, shown on copy that already exists in the listing/paywall:
+
+**a) Second person + active voice.**
+- Before: *"GrowWell helps parents feed their children well and watch them grow."* (third person,
+  about the app)
+- After: **"Feed your child well and watch them grow — and know exactly where they stand."** (you,
+  active, parent as hero)
+
+**b) Concrete over abstract.**
+- Before: *"Get full access to all features."* (abstract, says nothing)
+- After: **"See exactly what your child needs in a day — and log it in seconds."** (picture-making,
+  specific action)
+
+**c) Specificity (numbers + real sources).**
+- Before: *"Targets you can trust."*
+- After: **"Targets from CDC, WHO and the National Academies — figured for your child's age and
+  weight."** (the proof *is* the persuasion; this is Ogilvy's specificity moat)
+
+**d) Short words / readability.**
+- Before: *"GrowWell utilizes authoritative public-health guidance to generate personalized
+  nutritional recommendations."* (jargon, latinate, hard to scan)
+- After: **"Your child's daily targets, based on official charts. Plain numbers, no guesswork."**
+  (short words; a tired parent reads it at a glance)
+
+**e) Cut the hedge.**
+- Before: *"GrowWell can help you get a sense of whether your child may be growing roughly as
+  expected."* (four hedges; sounds unsure)
+- After: **"See where your child sits on official CDC and WHO growth charts — general guidance, not
+  a diagnosis."** (confident about the mechanism; honest about the limit in one clean clause, not
+  four weasel words)
+
+**f) Cadence — the sound read aloud.** Vary sentence length; let a short line land after a longer
+one. The full stop is a persuasion tool.
+- Before: *"GrowWell keeps all of your child's information on your own device and does not use any
+  account or server or analytics so that nothing is ever uploaded anywhere at all."* (one breathless
+  run-on)
+- After: **"Everything stays on your phone. No account. No servers. No tracking. That's the point."**
+  (long-ish opener, then three beats, then a four-word period that snaps shut)
+
+> **Read every shippable line aloud.** If you stumble, the reader will. If it sounds like a brochure,
+> rewrite it until it sounds like one parent telling another what's true.
+
+### 4. Emotional vs. rational language — and honest loss-aversion
+
+For a **$9.99, health-adjacent, considered** purchase by a worried-but-skeptical parent, the
+evidence points one way: **emotion earns the attention; reason earns the money.** High-investment,
+high-trust decisions are won by facts, and rational/grounded appeals read as *more authentic and
+more authoritative* than emotional ones — which is exactly the brand. So:
+
+- **Lead emotional, close rational.** Open on the felt problem in the parent's own words —
+  *"Wondering if your child is eating enough — and growing okay?"* — then resolve with the
+  mechanism and the proof: *official charts, on-device, the real numbers.* Feeling opens the door;
+  specificity walks through it. (This maps onto PAS/AIDA above; here it's about *which register the
+  words are in*, sentence by sentence.)
+- **Gain-frame, not fear-frame.** Research is clear: for rational and positive-emotional appeals,
+  **gain-framed** lines beat loss-framed ones and provoke less reactance. So GrowWell phrases the
+  upside: *"know they're on track,"* not *"don't let them fall behind."*
+- **Loss-aversion done honestly — about money and data, never the child.** Loss aversion is real and
+  usable, but point it at things the parent can actually lose without it: their **privacy** and a
+  fair **trial**. Allowed: *"Most kids' apps quietly collect your child's data."* (true category
+  fact) · *"Cancel before day 7 and you're never charged."* (removes the loss of money). **Banned:**
+  any loss framing about the child's health — *"falling behind," "missing nutrients," "is your child
+  malnourished?"* That is fear-mongering, it breaks the guardrail, and it is the competitor's tell.
+- **Reassurance language is the brand's signature register.** Calm, present-tense, definite:
+  *"on track," "where they stand," "a map, not a verdict," "you'll know," "nothing leaves your
+  phone."* GrowWell is the **guide** (empathy + authority), so the words should lower a parent's
+  pulse, not raise it. The calm is the differentiator — competitors raise alarm; GrowWell answers it.
+
+### 5. What kills ad copy (and the brand-specific trap)
+
+The fastest ways GrowWell copy goes dead — with the fix:
+
+- **Jargon / latinate showing-off.** *"Utilize authoritative guidance to generate personalized
+  recommendations"* → *"Your child's daily targets, from official charts."* Parents don't talk like
+  a methods section; big words build a wall. (A SaaS firm lifted demos sharply just by swapping
+  "leverage our API to seamlessly integrate robust functionality" for "connect our software in 5
+  minutes." Same lesson.)
+- **Hedging / weasel words.** *"may help you get a sense of whether your child might be roughly on
+  track"* — every hedge drains confidence. Be **confident about the mechanism** (on-device, official
+  charts) and **honest about the limit in one clean clause** ("general guidance, not a diagnosis"),
+  rather than fogging the whole sentence with "may/might/roughly/can help."
+- **Feature-speak instead of benefit.** *"Includes weight-, height-, and BMI-for-age percentile
+  charting with reference bands"* → *"See where your child sits on official growth charts — at a
+  glance."* Sell what the parent *gets*, name the feature second.
+- **Adjective stacking.** *"A powerful, comprehensive, intuitive nutrition solution"* says nothing
+  and sounds like every app. Replace the stack with one number, one source, or one verb.
+- **Cleverness over clarity.** A pun the parent has to decode loses to a clear line they grasp in
+  one pass — *in a skeptical, noisy category, clarity converts.* If a clever line and a clear line
+  tie, ship the clear one.
+- **The brand-specific trap: the medical/hype claim.** This is the one that doesn't just weaken copy
+  — it can get the app **rejected** and break the trust that is the moat. *"Optimize your child's
+  nutrition," "ensure healthy growth," "boost immunity," "prevent deficiencies,"* and the fear hooks
+  belong to §1's banned list. The tell that you've drifted into it: the sentence promises an
+  **outcome for the child** rather than **information for the parent.** GrowWell never promises the
+  child gets healthier; it promises the parent gets clear, honest, private *information.* Keep every
+  claim on the parent's side of that line.
+
+### 6. The honesty constraint as a craft advantage
+
+The honest-health guardrail reads like a handicap — no superlatives, no urgency, no fear, no
+guaranteed outcomes. It is the opposite. In a category where the **default is distrust** and where
+**proof + authority outweigh everything** (Cialdini, kids vertical), the hype words competitors lean
+on are the words a skeptical parent has been trained to discount. GrowWell's constraints *force* the
+three things that actually persuade this buyer:
+
+- **Specificity** — banned from "best," you reach for "CDC, WHO, the National Academies" and "$9.99,
+  7 days." Concrete and true is *more* persuasive than the superlative it replaced (Ogilvy).
+- **Concreteness** — banned from abstract hype, you write picture-making lines a parent can see:
+  "nothing leaves your phone," "a logged day," "the growth line."
+- **The privacy truth** — the one claim in this whole category a competitor **cannot copy and cannot
+  fake.** *"We can't email you or sell your data, because we never collect it. That's the point."*
+  is the strongest sentence GrowWell owns, and it is strong *only because it is literally true.*
+
+So the through-line for every line you write: **GrowWell wins on language precisely by being
+honest.** The hype is the discardable part; the specific, concrete, private truth is the engine.
+Write the true sentence, make it vivid, make it land — and it will out-persuade the hype it refused
+to use.
+
+### Sources (ad language)
+- [Effectiviology — The rhyme-as-reason effect: why rhyming makes messages more persuasive](https://effectiviology.com/rhyme-as-reason/)
+- [Wikipedia — Rhyme-as-reason effect (Keats heuristic)](https://en.wikipedia.org/wiki/Rhyme-as-reason_effect)
+- [ScienceDirect — McGlone & Tofighbakhsh, "The Keats heuristic: rhyme as reason in aphorism interpretation"](https://www.sciencedirect.com/science/article/abs/pii/S0304422X99000030)
+- [Articulate Marketing — The most persuasive words in copywriting](https://www.articulatemarketing.com/blog/most-persuasive-words-copywriting)
+- [Copyposse — Copywriting has changed: the skills you actually need (skepticism as default)](https://copyposse.com/blog/copywriting-has-changed-these-are-the-skills-you-actually-need-in-2025/)
+- [Hashmeta — Why social proof drives more conversions than copywriting](https://hashmeta.com/blog/why-social-proof-drives-more-conversions-than-copywriting-the-psychology-behind-trust-based-marketing/)
+- [VeryGoodCopy — David Ogilvy: specificity, active voice, the benefit](https://www.verygoodcopy.com/david-ogilvy)
+- [Readable — What copywriters can learn from David Ogilvy (concrete, short words)](https://readable.com/blog/what-copywriters-can-learn-from-david-ogilvy/)
+- [ReadingVine — Rhetorical devices: 34 examples with definitions (tricolon, anaphora, antithesis)](https://www.readingvine.com/collections/rhetorical-devices-examples/)
+- [Marketing Management Journal — Gain vs. loss framing in rational and emotional appeals](https://marketingmanagementjournal.scholasticahq.com/article/154848-gain-vs-loss-framing-in-rational-and-emotional-appeals-effects-on-consumer-attitudes-reactance-and-brand-choice)
+- [Display Wizard — Emotional vs. rational appeal in advertising](https://www.displaywizard.co.uk/emotional-vs-rational-appeal-in-advertising/)
+- [WRIXON — Clarity vs. cleverness in copywriting: why clear is better](https://wrixon.com/clarity-cleverness-copywriting/)
+- [Acabo CC — 50 overused marketing words to ditch (with replacements)](https://acabocc.com/50-overused-marketing-words-you-should-ditch-with-better-replacements/)
+- [Wikipedia — Weasel word](https://en.wikipedia.org/wiki/Weasel_word)
+
+---
+
