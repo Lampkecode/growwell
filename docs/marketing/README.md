@@ -18,7 +18,7 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
   the short-form **hooks** (first 3 seconds), **calls to action**, **avoiding
   shadowbans**, **posting cadence & best times**, **trending audio & sounds**,
   **captions & hashtags**, **community & the first hour**, **production &
-  batching**, and **marketing to moms** and
+  batching**, **AI vs. personal video**, and **marketing to moms** and
   **to parents (incl. dads)** across TikTok / Facebook / Instagram.
 - **[general-marketing.md](general-marketing.md)** — transferable theory applied
   to GrowWell: the **B2C** subscription funnel (acquisition → conversion →

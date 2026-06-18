@@ -1855,3 +1855,163 @@ repurposing, scheduling) the rest of this playbook depends on.
 
 ---
 
+## AI vs. personal video
+
+The 2026 question every solo founder asks: *can I scale short-form with AI avatars and faceless
+content instead of putting my own face on camera?* This section answers it for GrowWell
+specifically. It **builds on and does not repeat** the **TikTok playbook (§C** — the five pillars,
+including pillar 5 *indie founder story* and the *privacy wedge*), the **hooks** library, the
+**shadowban section** (AI/duplicate/low-effort throttling mechanics are detailed there — here we
+only tie disclosure to it), and the **production & batching** factory. Assume those. The
+honest-health-claims guardrail in `.claude/agents/marketbot.md` is absolute throughout, and in this
+section it does more work than anywhere else in the file.
+
+### 1. The core trade-off — and the verdict
+
+The real tension is genuine, not strawman: **AI/faceless content scales output and shields a
+camera-shy solo founder's privacy** (you can make 20 videos a week from a desk, never show your
+face); **but real founder/personal video builds the one thing AI cannot — trust — and trust is not
+a nice-to-have in the kids-health vertical, it is the entire moat.** GrowWell's whole pitch is
+*"a real parent built a private, honest app and won't surveil your child."* The proof of that claim
+**is a real human being saying it on camera.** An AI avatar mouthing the same words is a
+self-refuting ad: the medium contradicts the message.
+
+**Verdict (decisive, not a hedge): the founder's face and voice are GrowWell's single highest-trust
+asset — use them as the centrepiece. AI is a legitimate *force-multiplier* (scripting, editing,
+captioning, repurposing) and an *acceptable substitute for a face* only in honest faceless formats
+(hands/screen + a real, disclosed voice). AI is *never* the on-camera "talent," and *never* a fake
+person.** Do not build the channel on AI avatars to dodge the camera; build it on the founder, and
+let AI carry the parts of the workload that have nothing to do with looking a parent in the eye.
+
+The data backs the verdict, hard. **2026 is the authenticity-correction year:** ~83% of consumers
+can now spot AI video, **36% say an AI video *lowers* their trust in the brand**, and **58% say they
+trust brands *less* for using AI-generated content** — with the trust hit *largest* in
+health/emotional categories, which is exactly GrowWell's. Cialdini's **authority + liking** are the
+levers here, and both run on *realness*: authority comes from a credible human citing CDC/WHO (§C),
+liking comes from a parent who is visibly *like the viewer*. An avatar forfeits both. Godin's frame
+seals it — GrowWell's identity badge is *"a parent like us, who refuses to sell our kids' data."*
+That identity **cannot be delegated to a synthetic actor**; the founder's realness *is* the privacy
+and honesty proof.
+
+### 2. The AI toolkit — what each is actually for (sharply distinguished)
+
+Lumping "AI video" together is the mistake. Four distinct things, three useful to GrowWell, one
+poison:
+
+| AI use | Examples | What it's good at | GrowWell verdict |
+|---|---|---|---|
+| **AI avatars / talking-heads** | HeyGen, Synthesia | Enterprise explainers, localized training video, multi-language at scale; HeyGen reads as *polished AI* and gets scrolled past on a native feed | **No as on-camera talent.** A synthetic face delivering health-adjacent reassurance is the exact trust-killer above. |
+| **AI "UGC actor" ads** | Arcads, Creatify | Mass-producing performance-ad variants that *mimic* a real person who "filmed it on a phone"; Arcads is the most convincing | **Hard no.** A fabricated "parent" talking about your kids-health app is a **fake testimonial in spirit** even if no words are technically false — see §4. |
+| **Faceless = real screen-record / B-roll + voiceover** | Phone screen-capture, hands, fridge, the app UI + **a real voice** | Honest demos that never show a face; this *is* GrowWell's camera-shy answer | **Yes** — with a **real or clearly-disclosed** voice (§5). This is legitimate and on-brand. |
+| **AI as *assistant*, not talent** | ChatGPT/Claude for ideation, scripts, hook variants; CapCut/Descript/OpusClip for editing, auto-captions, repurposing TikTok→Reel→Short | Compresses the one-person workload the production section describes; *touches no claim of authenticity* | **Yes, lean in.** This is where AI pays off with zero trust cost — and most of it is **exempt from platform AI-labeling** (§3). |
+
+The bright line: **AI may write, cut, caption, and repurpose. AI may not *be a person*.** The first
+column is the talent (off-limits); the last column is the crew (use freely).
+
+### 3. Platform rules & reach in 2026 (disclosure, not just etiquette)
+
+All three platforms now run mandatory or automatic AI-labeling, tied to **C2PA Content
+Credentials**, invisible watermarking, and detection models — TikTok alone has auto-labeled **1.3B+**
+AI videos. The disclosure rules converge:
+
+- **TikTok / Meta / YouTube all require a disclosure label** when AI **realistically depicts a
+  person, place, or event** (a synthetic spokesperson, a fake "parent," a deepfaked scene). YouTube
+  surfaces it as "altered or synthetic"; failure can mean removal, demonetization, or Partner-Program
+  suspension. The EU mandates AI-content disclosure from **Aug 2, 2026**.
+- **Exempt across all three:** AI used for **scripts, ideas, outlines, titles, descriptions,
+  captions, and editing assistance.** So GrowWell's entire "AI as crew" column (§2) triggers **no
+  label** — another reason to keep AI in the crew, not the cast.
+- **Reach reality:** TikTok says the AI *label itself* isn't a ranking penalty — but **detection-flagged,
+  low-effort, mass-produced "AI slop" is actively deprioritized in favour of authentic human
+  creators**, and **59% of videos shown to a brand-new TikTok account are now AI slop (≈3× YouTube's
+  rate)**. That glut is GrowWell's *opportunity*: in a feed drowning in synthetic sameness, a visibly
+  real parent is the pattern-interrupt. The shadowban section already covers the throttling mechanics
+  (low-effort/duplicate/automation penalties); the AI-specific add is simply: **an undisclosed
+  realistic-AI video risks the strikeable-offense tier, and even a disclosed avatar swims *upstream*
+  against an algorithm now tuned to reward the human.**
+
+### 4. The trust/ethics line — GrowWell-specific, and the most important rule here
+
+This is the part that overrides every efficiency argument. In a children's-health brand whose entire
+value proposition is *honesty and privacy*, certain AI uses aren't merely sub-optimal — they are
+**brand poison and a guardrail breach**:
+
+- **NEVER fake a parent or a testimonial with AI.** An Arcads/Creatify "UGC mom" raving about
+  GrowWell, an AI-generated "parent review," a synthetic before/after — these are **fabricated social
+  proof.** Cialdini's social proof only works when it's *real*; a faked endorsement isn't a weak
+  version of proof, it's a lie that, once spotted (and 83% now spot AI), detonates the trust it was
+  meant to build. It also collides with **FTC rules on fake endorsements** and the platforms'
+  manipulated-media policies.
+- **NEVER let an AI avatar read health-adjacent claims.** "Here's what your toddler needs in a day,"
+  spoken by a synthetic face, pairs a *medical-adjacent statement* with a *deceptive medium* — the
+  worst possible combination for a screening-not-diagnosis tool. Pharma/health marketing research is
+  explicit that swapping real people for AI testimonials erodes exactly the authenticity and empathy
+  these categories run on.
+- **Disclose AI where the rules require it (§3), and where honesty suggests it even when not
+  required.** A privacy-and-honesty brand that *hides* its AI use is living a contradiction. If a
+  video uses a realistic AI element, label it — transparency here is on-brand, not a confession.
+- **The founder's realness *is* the proof.** "No servers, no tracking, a real parent built this" is
+  only credible from a real parent. The honest move and the high-converting move are the same one
+  (the through-line of the moms §5 and shadowban § hard-line): in this vertical, **real isn't the
+  expensive option — it's the only one that works.**
+
+### 5. The pragmatic hybrid — what's real-founder, where AI helps, and the camera-shy path
+
+Map every GrowWell format to one of three lanes:
+
+**Lane A — Real founder, on camera (the trust core; never AI):**
+- **Founder story** (pillar 5) — "a parent, not a startup, built this." The single most trust-dense
+  asset; it *only* works as a real face.
+- **The privacy wedge** (pillar 1) — "no account, no servers" is a *promise*; a human must make it.
+- **Talking-head value & reassurance** — "what a 4-year-old needs in a day," reading a percentile
+  *calmly*. Authority (Cialdini) + liking demand a real, credible parent.
+
+**Lane B — AI as crew, on everything (no label needed, no trust cost):**
+- **Scripting & hook variants** (feed it the hooks library to generate A/B openers), **auto-captions**
+  (the dual-coding win from hooks §2), **editing** (CapCut/Descript), and **repurposing** one shoot
+  into TikTok + Reel + Short (the production + moms film-once flow). This is pure leverage — use it
+  hard.
+
+**Lane C — Honest faceless, for the camera-shy (the real answer to "I don't want my face out there"):**
+- **Screen-record demos** — the app UI, logging a day, the growth chart, the planner→shopping-list
+  tap. Shot on the **example profiles (Theo/Mia)**, never a real child — which *itself* demonstrates
+  the privacy promise.
+- **Hands / POV / B-roll** — a fridge opening, a meal being plated, a phone in-hand. Face never
+  appears.
+- **Voice options, in order of trust:** (1) **the founder's own real voiceover** — best; keeps full
+  authenticity with zero face; (2) a **clearly-disclosed** AI/text-to-speech voiceover, used only for
+  neutral demo narration **never for testimonials or first-person claims**, and labeled if it's a
+  realistic AI voice. A real voice over real screen-record is the camera-shy founder's home base: it
+  is honest, on-brand, requires no face, and sidesteps every AI-trust penalty.
+
+**The hybrid in one line:** *Founder's real face on the story/privacy/reassurance content; founder's
+real voice over honest screen-record demos for everything else; AI does the writing, cutting,
+captioning, and repurposing — and is never a person.* That's a sustainable solo engine that keeps
+the moat intact.
+
+**Highest-leverage next action:** record **one ~30s real-founder "why I built this" video** (pillar
+5 — your face, your voice, the privacy promise in your own words). It is the asset AI structurally
+cannot replicate, it anchors the trust the whole channel borrows from, and it pairs with a Lane-C
+screen-record demo (real voice, example profiles) so you ship one face-forward trust piece + one
+camera-shy-friendly demo from a single sitting — proving the hybrid before you scale it.
+
+### Sources (AI vs personal)
+- [storrito — TikTok's 2026 AI labeling rules and what they signal](https://storrito.com/resources/tiktoks-2026-ai-labeling-rules-and-what-they-signal-for-platform-governance/)
+- [AuditSocials — TikTok AI content policy 2026: 4-tier labels & penalties](https://www.auditsocials.com/blog/tiktok-ai-content-disclosure-rules-2026)
+- [virvid — AI video ad disclosure requirements 2026: Meta, YouTube, TikTok](https://virvid.ai/blog/ai-video-ad-disclosure-requirements-2026-meta-youtube-tiktok)
+- [Influencer Marketing Hub — AI disclosure rules by platform: YouTube, Instagram/Facebook, TikTok](https://influencermarketinghub.com/ai-disclosure-rules/)
+- [AuditSocials — Meta AI content label policy 2026: detection & disclosure](https://www.auditsocials.com/blog/meta-ai-generated-content-label-policy-2026)
+- [upGrowth — YouTube AI content policy 2026: disclosure rules](https://upgrowth.in/youtubes-new-policy-a-step-towards-transparency-in-ai-generated-content/)
+- [Kapwing — The TikTok AI slop report (59% AI slop to new accounts)](https://www.kapwing.com/resources/the-tiktok-ai-slop-report/)
+- [Search Engine Journal — TikTok shows 3x more AI slop than YouTube](https://www.searchenginejournal.com/tiktok-shows-3x-more-ai-slop-than-youtube-report-finds/579521/)
+- [Neuwark — HeyGen vs Arcads 2026: which AI actor actually looks human](https://neuwark.com/blog/heygen-vs-arcads-2026-comparison-which-ai-actor-actually-looks-human)
+- [Atlabs — HeyGen vs Creatify vs Arcads: which AI UGC tool is worth paying for in 2026](https://www.atlabs.ai/blog/atlabs-ai-vs.-heygen-vs.-creatify-vs.-arcads-vs.-viralinn-which-ai-ugc-tool-is-actually-worth-paying-for-in-2026)
+- [Animoto / BusinessWire — 83% can spot AI videos; 36% say it lowers brand trust](https://www.businesswire.com/news/home/20260121875037/en/83-of-Consumers-Can-Spot-AI-Videos-36-Say-It-Lowers-Brand-Trust-According-to-Animotos-New-Report)
+- [Social Native — AI-generated UGC is quietly killing brand trust (58% trust brands less)](https://www.socialnative.com/articles/ai-generated-ugc-brand-trust/)
+- [PharmExec — Flawless but fake? The ethics of AI influencers in pharmaceutical advertising](https://www.pharmexec.com/view/flawless-but-fake-the-ethics-of-ai-social-media-influencers-in-pharmaceutical-advertising)
+- [Vidico — 12 best founder video examples that build trust (2026)](https://vidico.com/news/best-startup-videos/)
+- [OpusClip — Short-form video trends reshaping creator marketing 2026](https://www.opus.pro/blog/short-form-video-trends-reshaping-creator-marketing-2026)
+- [FORKOFF — Founder-led content marketing 2026: AI authenticity wins](https://forkoff.xyz/blog/founder-growth/founder-led-content-marketing-ai-2026)
+
+---
+
