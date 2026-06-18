@@ -988,3 +988,221 @@ You have **no in-app analytics** (the privacy promise), but the CTA's whole job 
 
 ---
 
+## Avoiding shadowbans (TikTok · Facebook · Instagram)
+
+This section is about **staying distributable** — keeping GrowWell's brand accounts eligible
+for the reach that everything else in this file (hooks, CTAs, the mom/parent strategy) depends
+on. It **builds on and does not repeat** the **CTA section** (the off-platform-link tax, the
+"~80% engagement / ~20% conversion" rule, the comment-for-link dodge, the Page CTA button) or
+the **Facebook-Groups rules** (moms §3) — assume those. Here we answer one question: *how do you
+avoid getting your reach quietly throttled — especially as a health-adjacent account?* The
+honest-health-claims guardrail in `../../.claude/agents/marketbot.md` isn't just ethics here; for
+a nutrition + growth + adult-BMI app, **being honest is the single biggest shadowban defense you
+have.** That's §2, and it's the centerpiece.
+
+### 1. What a "shadowban" actually is (and isn't) in 2026 — stop chasing ghosts
+
+No platform uses the word "shadowban," and treating it as one mysterious switch leads founders to
+chase superstitions (deleting hashtags at random, "posting at the lucky hour") instead of the real
+causes. Separate the three distinct things that get lumped together:
+
+- **Content takedown / strike** — a specific post removed for a Community-Guidelines violation,
+  usually with a notification and an appeal. This is *visible* enforcement, not a shadowban.
+- **Account strike / restriction** — repeated violations restrict the whole account (can't post,
+  go live, or be recommended for a window). Also *visible* — you're told.
+- **Reduced / ineligible distribution — the real "shadowban."** Your post stays up and your
+  followers may still see it, but the platform **quietly stops recommending it to non-followers**.
+  No notification, no strike — just a reach cliff. This is what people mean, and every platform
+  documents it under a bureaucratic name:
+  - **TikTok** — content "**ineligible for the For You feed**" (still visible to followers, stripped
+    from recommendations); a repeatedly-offending account can be made **temporarily ineligible for
+    recommendation** and **harder to find in search**.
+  - **Instagram / Meta** — "**non-recommendable**" / loss of "**recommendation eligibility**,"
+    surfaced in **Settings → Account Status**. Content that breaks Community or **Recommendation
+    Guidelines** won't appear to non-followers in Explore, Reels, or feed recommendations.
+  - **Facebook** — "**reduced distribution**" / "visibility filtering," plus **search suppression**
+    (your Page stops surfacing for its own name).
+
+> The de-mystified truth: there is no secret blacklist you got randomly added to. "Shadowban" =
+> **reduced or ineligible recommendation distribution**, and it is *caused* — by a guideline-adjacent
+> post, a sensitive-topic trip, or a bot-like behavior pattern. Find the cause (§2–3), fix it,
+> recover (§5). Don't chase ghosts; the platforms tell you the rules — this section is the rules.
+
+### 2. THE health-content risk — the centerpiece (this is GrowWell's main exposure)
+
+Here is the uncomfortable truth about GrowWell's category: **a nutrition + growth + adult/senior
+BMI app sits squarely inside the most aggressively down-ranked content zone on both Meta and
+TikTok.** Health, weight, body image, and "medical-sounding" claims are exactly what their 2026
+recommendation systems are built to *not* amplify. The good news: **the honest-claims guardrail
+this whole brand already runs on is, almost line for line, the checklist for staying on the safe
+side.** Being honest isn't only right — it's the reach strategy.
+
+**What the platforms actually enforce (2026):**
+
+- **TikTok** splits body-image / weight / diet content into **four tiers**: *allowed · age-restricted
+  (18+) · ineligible for the For You feed · not allowed.* Content showing or promoting
+  "**potentially harmful weight-management behaviors**" — restrictive low-calorie diets, weight-loss
+  medication/supplement use, binge/purge, "what I eat in a day to stay skinny" framing — is made
+  **ineligible for recommendation** even when it's not removed. TikTok went further and **blocked
+  search results for "SkinnyTok"** entirely. Health claims are expected to align with
+  **authoritative public-health sources**.
+- **Meta** runs the **most restrictive tier** of its health policy on weight loss and "transformation":
+  no specific weight-loss amounts, no time-bound claims ("lose 10 lbs in 30 days"), no targeting
+  under-18s, and health/supplement claims that aren't substantiated get **distribution restricted or
+  rejected** by semantic pattern-matching (it catches the *meaning* "lose 10kg in 2 days," not just
+  the phrase). Meta's **Recommendation Guidelines** separately make **sensationalized or exaggerated
+  health content "non-recommendable"** — borderline-but-not-removed material simply doesn't get shown
+  to non-followers.
+
+**Exactly what would trip GrowWell (and the honest reframe that keeps each one safe):**
+
+| Trips suppression (do NOT) | Why it trips | GrowWell's safe version (the guardrail) |
+|---|---|---|
+| "Lose weight," "slim your toddler down," any weight-loss framing, before/after child bodies | Reads as weight-management / body-image content → ineligible tier on TikTok, restricted on Meta | Frame growth as **on-track / reassurance**, never weight *loss*. No child-body before/afters, ever. |
+| Percentile or BMI presented as a **verdict/diagnosis** ("your child is underweight / failing") | Reads as a medical claim + can read as body-shaming a child | Percentiles = **screening & reassurance, "general guidance — ask your paediatrician,"** never a diagnosis (matches the hooks-library line 9). |
+| Fear hooks — "is your child malnourished/stunted/behind?!" | Health-scare + misinformation-adjacent → exactly what recommendation systems suppress | **Calm, curiosity, specificity** instead (hooks §4 already bans this). Fear is the competitor's tell; calm is the moat. |
+| "Miracle," "the one food that fixes…," unsourced nutrition claims | Unverified health claim → non-recommendable / restricted | Cite **CDC / WHO / DRI / Dietary Guidelines** on screen; specific-and-true beats clever-and-vague. Authority is the *reason* you stay recommendable. |
+| Adult/senior **BMI** framed as a health verdict or weight-loss tool | Drops you straight into Meta's restrictive weight tier | Present BMI as **one neutral reference number among several**, with the "not a diagnosis" line. Never pair it with weight-loss language. |
+| Medical disclaimers missing entirely | Meta now wants the "not intended to diagnose, treat, cure or prevent" posture *in the content*, not buried | Keep "**general guidance, not medical advice — talk to your paediatrician**" visible/spoken on any growth or nutrient-claim post. |
+
+> **The single most important sentence in this whole section:** GrowWell's health-misinfo risk and
+> GrowWell's brand guardrail are the *same problem with the same fix.* Every honest move — reassurance
+> not alarm, CDC/WHO sourcing, "ask your paediatrician," no weight-loss framing, demo with the
+> **example profiles (Theo/Mia)** never a real child — is *also* the move that keeps you eligible for
+> the For You feed and Explore. A health-fear hook would stop scrolls **and** get the post quietly
+> buried; the honest version reaches *more* people. The guardrail pays for itself in reach.
+
+### 3. The common technical / behavioral triggers (and how to avoid each)
+
+These are category-blind — they suppress any account. None should ever catch GrowWell if you post
+like a human making original content:
+
+- **Banned / flagged hashtags.** Some tags are wholly or partially blocked (often health/body tags
+  swept up in the eating-disorder enforcement, e.g. anything in the "skinny/thinspo" family). Using
+  one can suppress the *whole post.* **Vet every hashtag** (search it in-app — if posts don't show or
+  it warns you, drop it), keep tag counts modest and **relevant**, and never reuse the identical tag
+  block on every post (reads as spam).
+- **Watermarked / reposted content.** **TikTok deprioritizes clips carrying another app's watermark**
+  (Instagram, CapCut, a TikTok stamp re-uploaded elsewhere) — it's the #1 cause of duplicate-content
+  suppression. Always finish from the **clean, watermark-free master** in each platform's *own* editor
+  (the film-once-post-three flow, moms §6 already says this — it's also a shadowban rule).
+- **Unlicensed / wrong-library sound.** This one specifically bites GrowWell: **a paid app posting
+  from a Creator/Business account is "commercial use."** The general **Sound Library (trending songs)
+  is licensed for personal use only**; businesses must use TikTok's **Commercial Music Library (CML)**
+  or **original/licensed audio**. Using a trending pop song on a business account risks muted audio or
+  suppression. Use **CML or your own voiceover/original sound** — and the calm founder voice *is* your
+  best native sound anyway.
+- **Posting velocity & bot-like patterns.** Mass follow/unfollow, comment-spam, mass-liking, **bought
+  followers** (AI detects the spike-without-engagement), and **engagement pods** all trip spam
+  detection and throttle reach. Post at a **human pace** (the §C cadence of 3–5×/week is perfect),
+  grow followers organically.
+- **Repetitive / duplicate posts & engagement bait.** Re-uploading near-identical videos, or
+  begging "comment YES / tag 3 friends," is **engagement bait** — a documented cause of soft
+  suppression on all three. (The comment-for-link mechanic in the CTA section is fine *because it's a
+  genuine, specific offer*; manufactured "comment to win reach" is not.)
+- **Aggressive external links / "link in bio" spam.** Covered in full in the **CTA section** — the
+  off-platform tax, Facebook's ~2-link/month cap, TikTok's non-clickable captions. The shadowban-lens
+  takeaway: **keep daily posting native, links rare.** Don't re-litigate it here; obey it there.
+- **Third-party automation / growth tools.** Auto-posters, auto-DM blasters, follow-bots, and
+  "grow fast" services draw scrutiny and violate ToS. Post natively, by hand. For a privacy-positioned
+  brand, bot tooling is also **off-message** — don't be the data-hungry behavior you market against.
+
+### 4. Per-platform specifics (the differences that matter)
+
+- **TikTok** — the highest-stakes surface because reach *is* the model (zero-follower videos can hit
+  the FYP). Watch: the **four-tier body-image framework** (§2), **"ineligible for the For You feed"**
+  as the core suppression state, the **CML/commercial-sound** requirement for a business account,
+  **watermark** deprioritization, and **search de-listing** for repeat offenders. Most sensitive to the
+  health-content rules — treat §2 as gospel here.
+- **Instagram / Meta** — your one **built-in dashboard**: **Settings → Account Status** shows
+  recommendation eligibility and any flagged posts in plain language. Distribution is now
+  AI-recommendation-driven, **not hashtag-driven**, so hashtags help discovery far less than in the
+  past — lean on **original content, saves/shares, and Account Status hygiene.** This is also the
+  surface with the deepest **eating-disorder / body-image sensitivity** (Reels recommendations), so the
+  reassurance-not-alarm framing matters as much here as on TikTok.
+- **Facebook** — lowest organic reach of the three for years, and 2026 tightened **external-link
+  distribution** (the ~2-link/month test, see CTA section). Suppression shows as **reduced
+  distribution + search suppression** (Page won't surface for its name). Least algorithm-driven of the
+  three; the bigger Facebook risk for a solo founder is the **Groups account-wide ban** (moms §3),
+  not the recommendation throttle.
+
+### 5. How to detect suppression (no fancy tools) and how to recover
+
+**Detect — native signals only (you have no third-party trackers, and don't need them):**
+- **A sudden reach cliff** — views/impressions fall off a wall (not a gentle decline) across *several*
+  posts at once, not just one weak video. One flop is a weak hook (hooks §1); an account-wide cliff is
+  suppression.
+- **Views from followers only** — TikTok analytics shows "**For You**" as a traffic source; if that
+  share collapses toward zero while follower views continue, you're FYF-ineligible.
+- **Instagram Account Status** — the definitive check: a flag there *names* the problem post and
+  whether you're recommendable. Check it first, always.
+- **Hashtag invisibility** — post with a specific tag, then search that tag from a logged-out / second
+  account; if your post never appears, the tag or post is suppressed.
+- **Engagement disappears on a normally-fine post** — comments/likes near zero on content that usually
+  performs.
+
+**Recover — calm and methodical (don't panic-post or delete everything):**
+1. **Identify and remove/edit the offending post.** Check Account Status; pull or fix the one post that
+   tripped it (usually a borderline health claim, a banned tag, a watermarked re-upload, or
+   commercial-sound misuse).
+2. **Pause briefly, then return to original native content.** Stop posting for a short window if you
+   were posting fast; resume with **clean, original, CML-or-voiceover, claims-safe** videos — the kind
+   §2–3 describe. Boring-but-clean recovers reach.
+3. **Appeal where there's a mechanism** — TikTok strikes and Instagram Account Status flags have appeal
+   buttons; use them if you believe it's wrong.
+4. **Give it time.** Distribution suppression typically lifts on its own over days-to-a-couple-weeks
+   once the cause is gone and you're posting clean. Don't churn the account chasing a fix — consistent
+   honest posting *is* the fix.
+
+### 6. The GrowWell "stay clean" checklist
+
+Run every post against this before it goes up:
+
+- [ ] **Original, native content** — shot/finished in *this* platform's editor; no other app's
+      watermark; not a near-duplicate of a recent post.
+- [ ] **Licensed/native sound** — TikTok **CML or original voiceover** (you're a business = commercial
+      use); never a trending personal-library song on a brand account.
+- [ ] **Claims-safe health copy** — reassurance not alarm; **no weight-loss/"slim down" framing**; no
+      child before/after bodies; **percentile/BMI = screening, not diagnosis**; the "**general guidance —
+      ask your paediatrician**" line present; CDC/WHO/DRI cited where a claim is made.
+- [ ] **No fear, no guilt** — never "is your child malnourished/behind?!" (hooks §4 / moms §5).
+- [ ] **Example profiles only** (Theo/Mia) — never a real child's data or body (privacy + safety).
+- [ ] **Vetted hashtags** — each checked in-app, relevant, modest count, rotated (no identical block
+      every time, no flagged body/diet tags).
+- [ ] **Human-paced** — within the 3–5×/week cadence; no mass follow/unfollow, comment-spam, bought
+      followers, or engagement pods.
+- [ ] **Native-first, links rare** — engagement CTAs by default, occasional soft conversion (CTA
+      section); no link spam, no "link in bio" begging.
+- [ ] **No third-party automation** — post by hand; off-message for a privacy brand anyway.
+- [ ] **Instagram Account Status checked** periodically — your free early-warning dashboard.
+
+**Highest-leverage move:** make the **claims-safe health framing (§2) a non-negotiable pre-flight on
+every single post** — reassurance not alarm, no weight-loss language, CDC/WHO sourcing, percentile/BMI
+as screening not diagnosis, "ask your paediatrician" present. For a nutrition + growth + BMI app this
+is *the* shadowban defense: it's the one trigger category GrowWell is structurally most exposed to, and
+it's the one already solved by the brand's own honest-claims guardrail — so enforcing the guardrail
+buys reach for free. Everything else on the checklist is hygiene; this is the moat.
+
+### Sources (shadowbans)
+- [TikTok — Mental and Behavioral Health Community Guidelines (body image / disordered eating tiers; FYF ineligibility)](https://www.tiktok.com/community-guidelines/en/mental-behavioral-health)
+- [TikTok — Requirements for Responsible Health-Related Content](https://seller-us.tiktok.com/university/essay?knowledge_id=4545471832983342)
+- [TechXplore — TikTok to crack down on disordered-eating / weight-loss content (four tiers, FYF-ineligible)](https://techxplore.com/news/2024-04-tiktok-content-disordered-dangerous-weight.html)
+- [TODAY — What is "SkinnyTok," and why TikTok banned its search results](https://www.today.com/health/mind-body/what-is-skinnytok-banned-on-tiktok-rcna211003)
+- [TikTok Ads — Weight Management advertising policy](https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management)
+- [TikTok Ads — About the Commercial Music Library (business = commercial use)](https://ads.tiktok.com/help/article/commercial-music-library)
+- [Third Chair — TikTok Commercial Music Library: what it covers and what it doesn't](https://usethirdchair.com/blog/tiktok-commercial-music-library-what-it-covers-and-what-it-doesn-t)
+- [AuditSocials — Meta health & wellness restricted ads 2026 (weight-loss tier, body-image, medical-claim rules)](https://www.auditsocials.com/blog/meta-health-wellness-restricted-ads-2026-supplements-body-image-medical-claim-rules)
+- [AuditSocials — Meta ad policy updates 2026 (semantic claim matching, disclaimer-in-copy)](https://www.auditsocials.com/blog/meta-ad-policy-updates-2026-guide)
+- [Accelerated Digital Media — 2026 health advertising policies on social media](https://www.accelerateddigitalmedia.com/insights/guide-to-social-media-health-ad-restrictions-2026/)
+- [Meta Transparency Center — Our approach to misinformation](https://transparency.meta.com/features/approach-to-misinformation/)
+- [Instagram Help — Recommendations on Instagram (non-recommendable / Recommendation Guidelines)](https://help.instagram.com/313829416281232)
+- [OrangeTrail — TikTok shadowban 2026: what it is, how to check & remove](https://orangetrail.io/blog/what-is-the-tiktok-shadowban/)
+- [Shopify — TikTok shadow ban: what it is and how to fix it (2026)](https://www.shopify.com/blog/tiktok-shadow-ban)
+- [AIVideoCut — TikTok shadow ban in 2026: myth, reality, or algorithmic suppression](https://www.aivideocut.com/blog/tiktok-shadow-ban-algorithm)
+- [Socialync — How to prevent duplicate-post penalties when cross-posting (2026)](https://www.socialync.io/blog/avoid-content-duplication-penalties-cross-posting-2026)
+- [SocialRails — Facebook shadowban: detection, recovery, prevention (2026)](https://socialrails.com/social-media-terms/facebook-shadowban)
+- [EmbedSocial — How to remove a shadow ban on Instagram in 2026 (Account Status)](https://embedsocial.com/blog/how-to-remove-shadow-ban-on-instagram/)
+- [HireInfluence — What is shadow banning, and is it real?](https://hireinfluence.com/blog/what-is-shadow-ban/)
+
+---
+
