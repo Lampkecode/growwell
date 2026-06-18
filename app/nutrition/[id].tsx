@@ -31,6 +31,7 @@ import NutritionPanel from '../../components/NutritionPanel'
 import FoodSuggestions from '../../components/FoodSuggestions'
 import WaterTracker from '../../components/WaterTracker'
 import SugarTracker from '../../components/SugarTracker'
+import AlcoholTracker from '../../components/AlcoholTracker'
 import WeeklyCalories from '../../components/WeeklyCalories'
 import { getWeeklySummary, WeeklySummary } from '../../lib/weeklyIntake'
 import NutrientProgress from '../../components/NutrientProgress'
@@ -382,6 +383,9 @@ export default function NutritionScreen() {
       {/* Added sugar — a manual day tally vs the daily limit, or a firm
           "avoid entirely" warning for under-2s. */}
       <SugarTracker childId={child.id} addedSugarMax={needs.addedSugarMax} />
+
+      {/* Weekly standard-drink counter — adults only (21+); never shown for minors. */}
+      {months >= 252 && <AlcoholTracker childId={child.id} sex={child.sex} />}
 
       {/* Growth status */}
       {showGrowth && (
