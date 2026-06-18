@@ -16,6 +16,7 @@ import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildren, deleteChild } from '../lib/storage'
 import { getIntake } from '../lib/intake'
+import { ageInMonths } from '../lib/nutrition'
 import { addSampleChildren } from '../lib/sampleData'
 import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings'
 import {
@@ -46,6 +47,21 @@ function greetingInfo(): {
   if (h < 18) return { text: 'Good afternoon', icon: 'partly-sunny', tint: '#FF8A6B' }
   return { text: 'Good evening', icon: 'moon', tint: '#A98BFF' }
 }
+
+// Life stage for grouping the home list: kids → adults → seniors, so a parent
+// also caring for elders sees everyone grouped. 0 kid (<18), 1 adult (18–64),
+// 2 senior (65+).
+const STAGE_LABELS = ['Kids', 'Adults', 'Seniors'] as const
+function lifeStage(birthDate: string): 0 | 1 | 2 {
+  const months = ageInMonths(birthDate)
+  if (months < 216) return 0
+  if (months < 780) return 1
+  return 2
+}
+
+type HomeRow =
+  | { kind: 'header'; key: string; label: string }
+  | { kind: 'child'; key: string; child: Child }
 
 // "Tue, Jun 16" — the day, for the banner's daily-check-in feel.
 function todayLabel(): string {
@@ -126,11 +142,30 @@ export default function HomeScreen() {
     transform: [{ translateY: intro.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }],
   }
 
-  const sorted = [...children].sort((a, b) => {
+  // Within a life stage, honour the chosen sort.
+  const byChosenSort = (a: Child, b: Child) => {
     if (sortBy === 'name') return a.name.localeCompare(b.name)
     if (sortBy === 'age') return b.birth_date.localeCompare(a.birth_date) // youngest first
     return b.created_at.localeCompare(a.created_at) // most recent first
+  }
+  // Order by life stage first (kids → adults → seniors), then by the chosen sort.
+  const staged = [...children].sort((a, b) => {
+    const d = lifeStage(a.birth_date) - lifeStage(b.birth_date)
+    return d !== 0 ? d : byChosenSort(a, b)
   })
+  const allKids = staged.every((c) => lifeStage(c.birth_date) === 0)
+  // Only label the groups when more than one stage is on screen.
+  const showStageHeaders = new Set(staged.map((c) => lifeStage(c.birth_date))).size >= 2
+  const listData: HomeRow[] = []
+  let lastStage = -1
+  for (const c of staged) {
+    const s = lifeStage(c.birth_date)
+    if (showStageHeaders && s !== lastStage) {
+      listData.push({ kind: 'header', key: `stage-${s}`, label: STAGE_LABELS[s] })
+      lastStage = s
+    }
+    listData.push({ kind: 'child', key: c.id, child: c })
+  }
 
   async function dismissWelcome() {
     setShowWelcome(false)
@@ -205,18 +240,24 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <FlatList
-        data={sorted}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <ChildCard
-            child={item}
-            weightUnit={weightUnit}
-            highlight={highlightById.get(item.id)}
-            onPress={() => router.push(`/nutrition/${item.id}`)}
-            onLongPress={() => onCardLongPress(item)}
-            onMenu={() => onCardLongPress(item)}
-          />
-        )}
+        data={listData}
+        keyExtractor={(item) => item.key}
+        renderItem={({ item }) =>
+          item.kind === 'header' ? (
+            <View style={styles.stageHeader}>
+              <TickLabel>{item.label}</TickLabel>
+            </View>
+          ) : (
+            <ChildCard
+              child={item.child}
+              weightUnit={weightUnit}
+              highlight={highlightById.get(item.child.id)}
+              onPress={() => router.push(`/nutrition/${item.child.id}`)}
+              onLongPress={() => onCardLongPress(item.child)}
+              onMenu={() => onCardLongPress(item.child)}
+            />
+          )
+        }
         contentContainerStyle={styles.list}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />
@@ -323,7 +364,9 @@ export default function HomeScreen() {
 
             {hasChildren && (
               <View style={styles.controls}>
-                <TickLabel>{children.length === 1 ? 'Your child' : 'Your children'}</TickLabel>
+                <TickLabel>
+                  {allKids ? (children.length === 1 ? 'Your child' : 'Your children') : 'Your profiles'}
+                </TickLabel>
                 {children.length >= 2 && (
                   <Segmented<SortBy>
                     value={sortBy}
@@ -558,6 +601,10 @@ const styles = StyleSheet.create({
   },
   controls: {
     marginBottom: space.xs,
+  },
+  stageHeader: {
+    marginTop: space.sm,
+    marginBottom: 2,
   },
   explore: {
     marginTop: space.sm,
