@@ -15,8 +15,8 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
 
 - **[shortform-apps.md](shortform-apps.md)** — execution playbooks for marketing
   *this app*: App Store Optimization (ASO), the launch plan, the TikTok playbook,
-  the short-form **hooks** (first 3 seconds), and **marketing to moms** across
-  TikTok / Facebook / Instagram.
+  the short-form **hooks** (first 3 seconds), and **marketing to moms** and
+  **to parents (incl. dads)** across TikTok / Facebook / Instagram.
 - **[general-marketing.md](general-marketing.md)** — transferable theory applied
   to GrowWell: the **B2C** subscription funnel (acquisition → conversion →
   retention) and **direct-response** discipline (the paywall + store page as

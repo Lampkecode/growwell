@@ -581,3 +581,205 @@ authority — with zero guilt or fear.
 
 ---
 
+## Marketing to parents (incl. dads)
+
+The previous section is about the **mom** — the primary buyer — and it argues, correctly,
+for targeting her. This section answers the next question: *should GrowWell widen to
+"parents," and where do dads fit?* It **builds on and does not repeat** the moms section:
+the platform jobs ("Facebook owns attention, Instagram owns conversion, TikTok owns
+discovery"), the **See → Save → Research → Buy** path, the Facebook-Groups rules of
+engagement, and the emotional do/don't (no guilt, no fear, no medical claims) all live
+above — assume them. Here we go deep on the *dad / co-parent* angle and the *width of the
+audience*. The honest-health-claims guardrail in `.claude/agents/marketbot.md` is absolute
+throughout.
+
+### 1. The strategic question — should GrowWell widen to "parents"? (decide this first)
+
+**Recommendation: lead with moms, treat dads as a high-value *secondary* audience reached
+through the *same* content — do NOT go gender-neutral "parents" as the primary frame.** Pick
+this and don't hedge. The reasoning, run through Godin + Dunford:
+
+- **Godin (smallest viable audience) says don't dilute.** The moms section already names the
+  smallest viable audience — *privacy-minded, evidence-seeking moms of young kids* — and the
+  whole point of an SVA is that you'd rather be *missed by a few* than *ignored by everyone*.
+  Rewriting every asset to a neutral "parents" to be 5% more inclusive is the classic SVA
+  mistake: it makes the copy vaguer, and vaguer copy converts *no one* harder. The buyer skews
+  mom for structural reasons — **moms still make ~two-thirds to 80% of household purchase
+  decisions** and **42% of moms vs. 22% of dads regularly visit online parenting communities**
+  — so mom-led is where the volume is.
+- **Dunford (positioning) says the *best-fit customer* doesn't change — but the *market frame*
+  is gender-neutral.** GrowWell's frame is "the **private, evidence-based** alternative to
+  data-hungry tracking apps." Nothing in that frame is female. Privacy, CDC/WHO authority, and
+  "what does my kid actually need in a day" are **gender-neutral values** — the wedge resonates
+  *identically* with a dad. So the move isn't "market to moms" vs. "market to parents." It's:
+  **mom-led targeting, parent-wide (often gender-neutral) messaging.** The persona you optimize
+  for is the mom; most of the *words* don't need a gender at all.
+- **Why dads are a high-value secondary, not an afterthought:** **57% of dads say being a father
+  is central to their identity**, **~63% spend more time with their kids than their own fathers
+  did**, **over 60% are the primary grocery shopper**, and **55% regularly research household
+  purchases.** A dad who finds GrowWell is a *researching, involved, spending* dad — exactly the
+  evidence-seeking profile the app is built for. And dads are an **under-contested channel**: the
+  "marketing dad gap" means nearly everyone in the kids vertical talks only to moms, so
+  dad-resonant content has less competition for attention.
+
+**Net rule:** *Target the mom. Write to the parent. Welcome the dad explicitly when it's cheap
+to do so.* Concretely — keep mom-life-stage targeting (the moms section's new-mom / toddler-mom /
+school-age-mom map) for **where and what** you post, but write the actual lines gender-neutral by
+default, and shoot ~1 in 4 pieces of content from the **dad** angle (the founder *is* a dad — §5).
+
+### 2. Dads on each platform — how they differ from moms (2026)
+
+Dads are real on social, but **distributed differently** than moms, and the gap is the whole
+strategy. The numbers:
+
+| Platform | Dad reality (2026) | How it differs from the mom playbook |
+|---|---|---|
+| **YouTube** | **~88% of dads** use it — their #1 platform; long-form "how-to," gear/DIY, finance/parenting podcasts | Moms' funnel is FB/IG/TikTok; **dads over-index on YouTube + Shorts.** A YouTube Short of a value bomb reaches dads the IG-Reel doesn't. |
+| **Facebook** | **~79% reach; 76% of dads who use it are on it daily** | Same platform as moms, but dads **lurk and read** far more than they post (22% vs. 42% community participation). Reach them with *content*, not by expecting them in Groups. |
+| **Instagram** | **~47% reach; 54% of dads on it engage daily** | Lower reach than among moms (~78%), but the daily-engaged half is reachable. Reels for reach; dads save less and comment less than moms. |
+| **TikTok** | Lower reach among dads than moms, but **#DadTok is large and fast-growing** — **#dadtok ~469K posts, ~10,000+ US "dad"-bio creators**, and a real *"Dads Supporting Dads"* community | Moms own #MomTok volume; dads are the **rising, less-saturated** side. DadTok skews humor + hands-on competence + earnest "I'm trying to be a good dad." |
+| **Reddit** | Dads **over-index** here vs. moms; **r/daddit** is an active community inside an 8M-member parenting Reddit | Not in the moms playbook at all. **Dads ask anonymously on Reddit** what moms ask in Facebook Groups — privacy-friendly, text-first, GrowWell's exact tone fits. |
+
+**The DadTok / engaged-fatherhood culture (and what's rising):** modern dad content is built on
+**"involved/engaged fatherhood"** — creators explicitly counter the old "absent or incapable" dad
+trope with hands-on competence (Joey Foo's stay-at-home-dad household management, Mason Smith's
+4.5M family/DIY following, the *Dads Supporting Dads* movement). The tone that resonates: **humor
+about the hard parts + quiet competence + earnestness about *trying*.** A dad showing he figured
+out exactly what his kid needs in a day is peak DadTok — it's a *competence flex* wrapped in
+self-deprecation.
+
+**What reads as pandering to dads (the hard line — dads punish this fast):**
+- **NO "bumbling dad" / "babysitting his own kids" trope.** The single most-hated cliché; **57%
+  identity-central dads** find it insulting. GrowWell never frames a dad as the backup parent.
+- **NO "Dad mode" gimmickry** — beer-and-grilling, "finally an app simple enough for dad," camo/
+  sports re-skins. Dads don't want a dumbed-down or "manly" version; they want the *same good
+  tool*. Pandering by aesthetic is worse than ignoring them.
+- **NO Father's-Day-only attention.** One seasonal nod then silence reads as tokenism. If you
+  speak to dads, do it year-round (even if it's only ~1-in-4 posts).
+- The honest move again wins: dads respond to **competence, authenticity, and being treated as a
+  full parent** — which is exactly GrowWell's calm, evidence-first voice. No special "dad" tone is
+  needed; *removing* the implicitly-mom framing is most of the work.
+
+### 3. The household purchase decision — one buyer, two users
+
+Marketing a family app means marketing to a **household**, not a person. The structure (2026):
+
+- **Decider is usually mom; influence is increasingly shared.** Moms remain the decision-maker in
+  ~two-thirds–80% of households, **but** dads report **shared** decision-making in family travel
+  (~46–51%), entertainment (~43%), and appliances — and **over 60% of dads are the primary grocery
+  shopper**, which is the most relevant analog for a *food/nutrition* app. The "decider" and the
+  "purchaser/user" are often **different people** (classic family-buying-roles model): mom may
+  decide and subscribe; dad may be the one logging dinners because he's the one cooking them.
+- **Implication for GrowWell:** design and market for **one buyer, two users.** The mom is most
+  often the *buyer* (she finds it, researches it, subscribes). But the app is **multi-child and
+  multi-user by nature** (anyone holding the phone can log a meal), and the *dad is a co-user and
+  co-influencer.* A dad who sees value will **advocate to the buyer** ("you should get that app")
+  even if he never taps "subscribe."
+- **Co-parenting & separated households are a real, underserved segment.** GrowWell's **on-device,
+  no-account** model is normally framed as a privacy win — for separated/co-parenting families it's
+  also a **friction point to name honestly:** data lives on *one* phone, so the natural pattern is
+  **each parent keeps their own log and shares a plain-text summary** (the app already exports
+  one). Don't over-promise sync GrowWell doesn't have; *do* speak to the co-parent who wants their
+  own private picture of their kid's week. This is a genuine dad/co-parent entry point no
+  mom-only framing reaches.
+- **How to market to the household:** make content **a mom would forward to her co-parent** (DM
+  shares are the #1 IG signal — moms section §4) and **a dad would send to his partner.** The
+  asset that does both is the *practical value bomb* ("a full day for a 4-year-old") — it's
+  gender-neutral, genuinely useful, and forwardable in either direction. You're not picking a
+  persona; you're making content that **travels between the two people in the house.**
+
+### 4. Parent-neutral vs. mom-specific framing — when each wins
+
+The rule: **niche to "mom" only when the line depends on a mom-specific lived experience;**
+otherwise go **gender-neutral "parent"** so it works for the dad *and* the forwarding moms section
+behavior. Most GrowWell copy should be parent-neutral by default.
+
+- **Niche to MOM when** the hook trades on the *mom mental load*, mom-community in-jokes, or the
+  pregnancy/postpartum/feeding-mother experience. These are emotionally specific and ring false in
+  a neutral voice. (Mostly Facebook Groups, #MomTok, new-mom content.)
+- **Go PARENT-NEUTRAL when** the hook is about **privacy, evidence, "what my kid needs in a day,"
+  picky eating, the 5pm dinner panic, growth-chart reassurance, or the founder story** — i.e.
+  almost everything. None of these needs a gender. This is the default.
+
+**Concrete GrowWell lines, mom-specific vs. parent-neutral (same insight, reframed):**
+
+| Mom-specific | Parent-neutral (default) | Dad-leaning variant (use ~1-in-4) |
+|---|---|---|
+| "Mom, you don't have to count every calorie." | "You don't have to count every calorie your kid eats — just these few things." | "I'm the one cooking dinner most nights. Here's how I know it actually adds up." |
+| "Every mom's asked this: is my kid eating enough?" | "Every parent's asked it at 5pm: is my kid even eating enough?" | "Nobody tells dads what 'enough' looks like for a 4-year-old. So I worked it out." |
+| "The mental load is real — here's one less thing." | "One less thing to worry about — know they're on track in 15 seconds." | "I wanted to actually *know*, not just hope. 15 seconds, on my phone, no account." |
+| "Moms: stop handing your kid's data to a free app." | "Stop handing your kid's data to a free tracker to find out what they need." | "I'm a dad and a developer. I refused to put my kid's data on someone's server." |
+
+Note the **privacy and founder lines are already gender-neutral** in the hooks library (§6) — they
+need no change to pull in dads. That's the cheap win: GrowWell's strongest content is *already*
+parent-wide.
+
+### 5. Content angles that pull in dads / both parents (honest, no fear, no guilt)
+
+Four shippable ideas. Each is gender-neutral or dad-led, leans on competence/curiosity/privacy,
+and reuses the existing film-once-post-three flow (moms section §6) — no new production engine.
+
+1. **"Founder-dad" story — build on what already exists (highest leverage).** The founder *is*
+   a dad **and** a developer. The line "I'm a dad who got tired of data-hungry kids apps, so I
+   built my own, on CDC and WHO charts, and kept it all on the phone" is the **single most
+   dad-resonant, mom-resonant, and STEPPS-story asset GrowWell has.** It's authority (he built it),
+   identity (involved dad), and the privacy wedge in one breath. Post it on YouTube Shorts + TikTok
+   (#DadTok) + Reels. This is the flagship dad asset and it costs nothing new.
+2. **"The dad who does the dinners" demo (competence flex).** A 15-second log of a real day of
+   meals, framed as *the cooking parent's* tool: "I'm on dinner duty — here's how I check it
+   actually added up, in 15 seconds." Hits the DadTok competence-flex tone, the **60%+ dads who
+   grocery-shop**, and stays pure demo — no claims. Example profiles only.
+3. **"Is my kid eating enough?" — the universal 5pm question, posed neutrally.** Lead with the
+   anxiety *every* parent shares, answer it calmly with the value bomb ("here's what 'enough'
+   looks like for a 6-year-old"). Gender-neutral by design so it forwards in both directions
+   between co-parents. Reassurance framing, never "are they behind?!".
+4. **The privacy/data angle, dad-framed for Reddit + YouTube.** The "no account, no servers,
+   nowhere for the data to go" argument lands *especially* well with the **Reddit/YouTube dad** who
+   over-indexes on tech-skeptic, privacy-literate content. A plain text post in **r/daddit** (as a
+   maker, following the same Groups-style rules — lurk, be useful, only mention when asked) or a
+   YouTube Short explaining *how* on-device storage works reaches dads where moms section's
+   Facebook-Groups play doesn't go.
+
+All four obey the hard line: **no fear, no guilt, no medical claims, demo with example profiles,
+every growth claim is "general guidance — ask your paediatrician."**
+
+### 6. Does adding dads change the channel plan? (brief)
+
+Mostly **no** — and that's the point of the recommendation. The moms section's Bullseye three
+(TikTok discovery → Instagram conversion → Facebook trust) **stands.** Adding dads makes **two
+light adjustments, not a re-plan:**
+
+- **Add YouTube Shorts as a near-free fourth surface.** It's where dads over-index, it's the *same
+  vertical clip* you already cut for TikTok/Reels (film-once-post-three, just one more export), and
+  it costs almost nothing. Don't promote it to a primary channel — add it to the repurpose flow.
+- **Treat Reddit (r/daddit + the broader 8M parenting Reddit) as the dad analog of Facebook
+  Groups** — same rules of engagement (lurk, be useful, never spam, mention the app only when
+  asked). It's the trust/community layer for the text-first, privacy-literate dad.
+
+Everything else — cadence, the five pillars, the hybrid organic→Spark-Ads model, Instagram as the
+conversion bridge — is unchanged. Adding dads **widens the message and adds two cheap surfaces; it
+does not change which channel converts.**
+
+**Highest-leverage first action (parents/dads):** film and post the **founder-dad story** (idea
+#1) as a YouTube Short + a #DadTok video + an IG Reel from one shoot. It's the single asset that is
+*simultaneously* the most dad-resonant, fully parent-neutral, already-written (hooks §6 line 14),
+and a perfect demonstration of the privacy moat — so it widens the audience to dads **without**
+diluting the mom-led core, at zero extra production cost.
+
+### Sources (parents)
+- [Network Solutions — How to market to dads in 2026 (57% identity, 60%+ grocery shopper, 55% research, ~63% more time)](https://www.networksolutions.com/blog/market-to-dads-today/)
+- [Pew Research Center — How parents use online communities (42% moms vs. 22% dads visit; 46% vs. 30% post)](https://www.pewresearch.org/data-labs/2025/11/12/how-parents-use-online-communities/)
+- [CDC PCD — Social media use among parents (YouTube 88%, Facebook 79%, Instagram 47%; dads over-index Reddit/Twitter)](https://www.cdc.gov/pcd/issues/2023/22_0194.htm)
+- [U-M IHPI / Mott Poll — Most moms and 2/3+ of dads of 0–4s use social media for parenting advice](https://ihpi.umich.edu/news-events/news/parents-young-kids-increasingly-turn-social-media-parenting-advice)
+- [Chain Store Age / BSM Media — Moms still make most household purchase decisions (~two-thirds–80%); shared categories](https://chainstoreage.com/news/survey-moms-still-make-most-household-purchase-decisions/)
+- [Journalism University — Family role structure in buying behaviour (decider vs. purchaser vs. influencer vs. user)](https://journalism.university/consumer-behavior/family-role-structure-buying-behavior/)
+- [Modash — Top US dad TikTokers 2026 (~10,000+ US dad-bio creators)](https://www.modash.io/find-influencers/tiktok/united-states/dad)
+- [Favikon — Top dad influencers 2026 (DadTok creators, involved-fatherhood content)](https://www.favikon.com/blog/top-dad-influencers)
+- [TikTok — #dadtok (~469K posts) and "Dads Supporting Dads" community](https://www.tiktok.com/tag/dadtok)
+- [The Pollinatr — The marketing "dad gap" and why brands should care](https://thepollinatr.substack.com/p/the-marketing-dad-gapand-why-brands)
+- [AdRoll — Dadvertising: avoiding the bumbling-dad trope with millennial dads](https://www.adroll.com/blog/appealing-to-millennial-dads)
+- [SheKnows / Pew — Parents flocking to Reddit; r/daddit inside an 8M-member parenting Reddit](https://www.sheknows.com/parenting/articles/1234943968/pew-study-parenting-reddit/)
+- [Mintel — 53% of US parents say buying for their kids is a way to bond](https://www.mintel.com/press-centre/53-of-us-parents-agree-that-buying-things-for-their-kids-is-a-way-to-bond/)
+
+---
+
