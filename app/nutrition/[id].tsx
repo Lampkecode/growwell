@@ -153,6 +153,7 @@ export default function NutritionScreen() {
   const [progress, setProgress] = useState<ProgressRow[]>([])
   const [weekly, setWeekly] = useState<WeeklySummary | null>(null)
   const [recos, setRecos] = useState<MealReco[]>([])
+  const [ageInfoOpen, setAgeInfoOpen] = useState(false) // "about this age" bubble
   const [loading, setLoading] = useState(true)
   const [heroWidth, setHeroWidth] = useState(0)
 
@@ -437,9 +438,16 @@ export default function NutritionScreen() {
         </Pressable>
       )}
 
-      {/* About this age — the life stage, what matters now, and the focus nutrient */}
+      {/* About this age — tap the header to reveal a bubble of what matters now */}
       <View style={styles.ageCard}>
-        <View style={styles.ageHead}>
+        <Pressable
+          style={styles.ageHead}
+          onPress={() => ageInfo && setAgeInfoOpen((v) => !v)}
+          disabled={!ageInfo}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: ageInfoOpen }}
+          accessibilityLabel={`About this age: ${ageInfo ? `${ageInfo.stage}, ` : ''}${needs.ageGroup}, ${formatAge(child.birth_date)}.${ageInfo ? ' Tap for more on this age.' : ''}`}
+        >
           <View style={styles.ageIcon}>
             <Ionicons name="information-circle" size={18} color={colors.accent} />
           </View>
@@ -450,8 +458,22 @@ export default function NutritionScreen() {
               {needs.ageGroup} · {formatAge(child.birth_date)}
             </Text>
           </View>
-        </View>
-        {ageInfo && <Text style={styles.ageAbout}>{ageInfo.about}</Text>}
+          {ageInfo ? (
+            <Ionicons
+              name={ageInfoOpen ? 'chevron-up' : 'help-circle-outline'}
+              size={20}
+              color={colors.textMuted}
+            />
+          ) : null}
+        </Pressable>
+
+        {ageInfo && ageInfoOpen ? (
+          <Pressable style={styles.infoBubble} onPress={() => setAgeInfoOpen(false)}>
+            <View style={styles.infoBubbleArrow} />
+            <Text style={styles.infoBubbleText}>{ageInfo.about}</Text>
+          </Pressable>
+        ) : null}
+
         <View style={styles.ageDivider} />
         <Text style={styles.ageText}>
           <Text style={styles.ageBold}>Focus: {focus.nutrient}</Text> — {focus.reason}
@@ -689,7 +711,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 16,
   },
-  ageHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  ageHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   ageIcon: {
     width: 34,
     height: 34,
@@ -708,7 +730,27 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   ageStage: { fontSize: 16, fontWeight: '800', color: colors.text },
-  ageAbout: { fontSize: 14, color: colors.text, lineHeight: 20, marginTop: 12 },
+  infoBubble: {
+    marginTop: 12,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: 12,
+    padding: 12,
+    ...shadow,
+  },
+  infoBubbleArrow: {
+    position: 'absolute',
+    top: -7,
+    right: 16,
+    width: 0,
+    height: 0,
+    borderLeftWidth: 7,
+    borderRightWidth: 7,
+    borderBottomWidth: 8,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+    borderBottomColor: colors.surfaceAlt,
+  },
+  infoBubbleText: { fontSize: 14, color: colors.text, lineHeight: 20 },
   ageDivider: { height: 1, backgroundColor: colors.border, marginVertical: 12 },
   ageText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   ageBold: { fontWeight: '700', color: colors.primary },
