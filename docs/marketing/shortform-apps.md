@@ -1354,3 +1354,124 @@ this table the moment you have data.
 
 ---
 
+## Trending audio & sounds
+
+Sound is the one short-form lever this playbook hasn't isolated yet. It **builds on and does not
+repeat** the rest of the file: cadence and pillars (§C), the hook section's *text+voice dual-coding*,
+the film-once-post-three flow (moms §6), and — critically — the **licensing trap is already covered
+in the shadowban section** (§ Avoiding shadowbans, the "unlicensed / wrong-library sound" bullet:
+a paid app on a Creator/Business account is "commercial use," the trending Sound Library is
+personal-use only, use CML or original audio). **Read that bullet; this section assumes it and does
+not re-explain the penalty.** Here we answer one question: *given that constraint, how does GrowWell
+actually use sound to win reach?* The honest-health-claims guardrail applies throughout.
+
+### 1. Why sound drives reach — the algorithm signal
+
+A trending sound is a **distribution shortcut**, separate from your hook and hashtags and often
+stronger than either. When you attach a rising audio, the platform shows your video to people **already
+engaging with that sound** — viewers who've never seen your account. This is why a 200-follower account
+can hit large reach with the right sound at the right time: the audio carries you into an audience the
+algorithm has already pre-qualified. Two things make the signal work:
+
+- **Rising, not peaked.** The leverage is in a sound that is *climbing* — high percentage growth but
+  still relatively low total uses. By the time a sound is everywhere, the feed is saturated and the
+  reach bonus is spent. You want to be early on the curve, not riding the crest.
+- **It amplifies, it doesn't rescue.** A trending sound on a weak video still fails; sound multiplies a
+  good hook + a real value bomb, it doesn't replace them. Judge a sound by *useful* growth (saves,
+  profile visits, "where do I get this" comments), not raw views — reach without intent is vanity.
+
+What "trending sound" means in **2026** has widened beyond pop songs: it now includes **creator-endorsed
+audio** (a sound that originates from one creator and spreads), **original voiceover formats** that
+themselves become trends, and **AI/TTS voice styles**. For GrowWell this is good news — the most reach-
+friendly 2026 audio categories are exactly the ones a brand can use *legally* (next).
+
+### 2. The paid-app licensing reality — how GrowWell legally uses sound
+
+The penalty is documented in the shadowban section; the **positive playbook** is here. GrowWell posts
+from **Creator accounts** on TikTok/IG, which is **commercial use** — so the trending *personal-library*
+pop song that a normal momfluencer can use is, for us, a muting/takedown/suppression risk. Three legal
+lanes, in priority order:
+
+1. **Original audio / voiceover (best — see §4).** Your own narration sidesteps licensing **entirely**,
+   is never mutable, and is on-brand. Make this the default.
+2. **TikTok Commercial Music Library (CML) — its *trending* picks.** The CML is 1M+ pre-cleared tracks,
+   and TikTok's Creative Center surfaces **which CML sounds are rising** (sort by usage growth). You
+   still get a trending-audio reach bump, just from the cleared shelf. On **Meta**, the equivalent is
+   the **licensed/commercial collection** in the Reels editor (the music available to professional/
+   business accounts) — use that, not a personal-account song.
+3. **Licensed-sound tools** (e.g. Epidemic Sound and similar) for cleared music with commercial rights,
+   if you want a specific mood the CML lacks.
+
+> One-line rule: **for GrowWell, "trending sound" = a *rising CML pick* or *your own voice* — never a
+> personal-library hit.** Picking the song from the **+ Add sound → Commercial** shelf (not the general
+> shelf) is the whole safeguard. If a sound isn't in CML/your business library, it isn't an option for us
+> — full stop. (Why this matters and what gets throttled: shadowban section.)
+
+### 3. How to find trending sounds early (the 3–10 day window)
+
+The reach bonus lives in a **roughly 3–10 day window** after a sound starts climbing — early enough that
+the feed isn't saturated, established enough that the algorithm recognizes it. Build a 5-minute daily
+habit:
+
+- **TikTok Creative Center → Music** (free, made for business accounts). Sort by **usage growth** and
+  filter to your region/industry. **Target the pattern: high % growth + still-low total uses** = a sound
+  in its growth phase. Cross-check it's usable commercially before you build on it.
+- **Instagram Reels — the "trending audio" arrow.** In the Reels audio picker, a small **upward arrow ↗**
+  next to a track flags it as trending. Browse it daily; Reels often surfaces rising audio a beat *before*
+  or *after* TikTok, so scanning both catches sounds early.
+- **Save-sounds habit.** When you spot a rising sound that fits the calm brand, **tap the sound → add to
+  Favorites** immediately, even if you won't film today. You're building a small on-deck shelf of cleared,
+  mood-matched audio so you can move *fast* when a video is ready — speed into the window is the point.
+- **Jump while it's climbing, skip once it's peaked.** If a sound is already on every third video, the
+  bonus is gone; let it pass. Better to ride the next riser than arrive late.
+
+### 4. Original audio as a strategy — the voiceover-led format
+
+Original audio is GrowWell's **highest-leverage sound move**, because it solves the licensing problem and
+the content problem at once. A **voiceover-led video** — the calm founder voice narrating over a screen
+demo or b-roll — is **un-mutable** (you own it), needs **no CML lookup**, and *is itself* a 2026 trend
+category (creator-endorsed/original audio is one of the strongest-spreading formats). And it fits the
+brand perfectly: GrowWell's content is **calm, value-bomb, dual-coded** (hook section), and the talking/
+voiceover format is exactly that — a tired-friend-who-figured-it-out explaining "here's a full day for a
+4-year-old" while the screen shows it. The voice carries the hook (unmuted), the on-screen text carries it
+(muted), licensing is a non-issue, and if your narration ("14 nutrients, one toddler, one screen") catches
+on, *other people can use your sound* — free distribution, your brand attached. Make the founder voiceover
+the **default audio bed**; reserve CML music for the occasional mood piece.
+
+### 5. Practical — mood-matching and the voice/music mix
+
+- **Match the sound to the message; never chase a fighting meme sound.** GrowWell's promise is *calm,
+  reassuring, in-control*. A chaotic, frantic, or ironic meme sound — even a huge one — **fights** that and
+  cheapens a health brand; the dissonance reads as try-hard and erodes the trust that is the moat. Choose
+  warm, steady, gentle, "soft-vlog" audio that *reinforces* calm. A smaller rising sound in the right mood
+  beats a giant one in the wrong mood. (And it must still be CML/licensed — §2.)
+- **Voice over music — get the mix right.** When you layer a voiceover on a music bed, **the voice must
+  win.** Two reasons: (1) comprehension — the value bomb has to be heard; (2) **if you bury your voiceover
+  under a trending music track, TikTok may not associate the video with that audio at all**, so you lose the
+  reach bump *and* the clarity. Practical levels: **voiceover up front and clear; music dropped low as a
+  bed** (a soft underscore, not a co-lead). If the sound you're "using for reach" is a *music* trend, that's
+  in tension with a voiceover-led video — so for value bombs, prefer **original voiceover as the primary
+  audio** (§4) and treat music as optional seasoning, not the strategy.
+- **Mute-first reality check.** Most feeds autoplay muted (hook section), so sound is the *upside*, never the
+  load-bearing element: the on-screen text must carry the whole message with the volume at zero. Sound earns
+  the reach bonus and the emotional tone — it never gets to be the thing the video *needs* to land.
+
+> Net: GrowWell's sound strategy is **original voiceover by default + rising CML/licensed picks for mood,
+> matched to calm, caught early in the 3–10 day window, voice always mixed above music** — every piece of
+> which is both reach-positive *and* inside the commercial-use rules the shadowban section spells out.
+
+### Sources (audio)
+- [Crescitaly — TikTok trending sounds strategy for stable growth 2026](https://blog.crescitaly.com/tiktok-trending-sounds-strategy-stable-growth-2026/)
+- [Deeka AI — Trending TikTok sounds 2026: the complete guide to finding and using viral audio](https://deeka.ai/blog/trending-tiktok-sounds-2026)
+- [Dash Social — Trending TikTok audio (updated 2026)](https://www.dashsocial.com/blog/tiktok-sounds)
+- [HeyOrca — 2026 trending TikTok and Instagram Reels audio (updated weekly)](https://www.heyorca.com/blog/trending-audio-for-reels-tiktok)
+- [SocialGPT — How to find and use trending sounds on TikTok and Instagram Reels in 2026](https://www.gpt.social/blog/how-to-find-and-use-trending-sounds-tiktok-reels-2026)
+- [Turrboo — How to find trending audio on TikTok (2026 guide)](https://turrboo.com/blog/how-to-find-trending-audio-on-tiktok)
+- [Mubert — How to add music to TikTok videos without getting muted (2026)](https://mubert.com/blog/how-to-add-music-to-tiktok-videos-without-getting-muted-2026-guide)
+- [Status (joinstatus) — Do's and don'ts of using TikTok's music library as a business account](https://brands.joinstatus.com/tiktok-commerical-music-library)
+- [TokPortal — US music on TikTok explained: Commercial Library vs. trending sounds, what brands can safely use](https://www.tokportal.com/post/us-music-on-tiktok-explained-commercial-library-vs-trending-sounds-and-what-brands-can-safely-use)
+- [Epidemic Sound — How to post commercial content on TikTok](https://help.epidemicsound.com/hc/en-us/articles/26251264491794-How-to-Post-Commercial-Content-on-TikTok)
+- [TTS Vibes — What's hot with TikTok voices right now (early 2026)](https://ttsvibes.com/blog/whats-hot-with-tiktok-voices-right-now-early-2026-edition)
+
+---
+
