@@ -714,3 +714,261 @@ diagnosis, no medical claims.** Demo with the **example profiles (Theo/Mia)**, n
 - [Prooflytics — Video advertising analytics: benchmarks for TikTok, YouTube, Meta](https://prooflytics.io/blog/video-advertising-analytics-benchmarks)
 - [FlowShorts — YouTube analytics explained: every metric you need (2026)](https://flowshorts.app/blog/youtube-analytics)
 - [Vexub — Do captions increase video engagement? Data says yes](https://vexub.com/blog/captions-increase-video-engagement)
+
+---
+
+## Marketing to moms (TikTok · Facebook · Instagram)
+
+The buyer for GrowWell is overwhelmingly a **mom**. This section is about *her* —
+where she actually is by platform and life stage, how each platform earns her
+attention vs. her trust vs. her money, and how one person reaches her without a
+budget or a burnout. It **builds on and does not repeat** the TikTok playbook (§C —
+cadence, the five pillars, the hybrid organic→Spark-Ads model) or the hooks section
+(first 3 seconds). Assume those; here we go deep on the *audience* and the
+*platform differences*. The honest-health-claims guardrail in
+`.claude/agents/marketbot.md` is absolute throughout — and with moms it is also the
+single most important conversion lever (see §5).
+
+### 1. Where moms actually are — by platform and life stage (2026)
+
+Moms are not "on social media" — they're on **three different platforms doing three
+different jobs**. The numbers (BSM Media *Marketing to the Modern Mom* survey, 584
+US mothers, April 2026):
+
+| Platform | Reach among moms | Daily job for her | Funnel role |
+|---|---|---|---|
+| **Facebook** | **81%** cite it top-3 destination; Facebook posts are the format moms engage most (**62%**) | Community, logistics, asking other moms, local groups | **Mid-funnel trust + retention/community** |
+| **Instagram** | **78%** cite it top-3; Reels **56%**, Stories **52%**, static posts **35%** | Discovery → **saving & planning**; research before buying | **Mid-funnel trust → conversion** |
+| **TikTok** | **~48%** are regular users; in-feed video **33%** | Entertainment + discovery; "did you know" | **Top-of-funnel discovery** |
+
+The one line that should govern budget of *time*: **"Facebook owns attention,
+Instagram owns conversion, TikTok owns discovery."** Instagram ranks **#1 for
+purchase likelihood** (weighted 4.60), Facebook second (4.20), TikTok third (3.61).
+And **70% of moms follow a "See → Save → Research → Buy later" path on Instagram**;
+only **~5% buy on impulse**. Moms don't convert on the swipe — they *save*, leave,
+research, and come back. That's the central behavioral fact this whole section is
+built on, and it's why **saves/shares — not likes — are the metric that matters**
+(§4).
+
+**By life stage** (TikTok's own *Moms of TikTok* data) — this maps cleanly onto
+GrowWell's 0–15 age span and tells you *which child age to feature in which video*:
+
+- **Expecting / new moms** — **42% are first-time mothers**; hyper-anxious about
+  "health and safety," lean hard on support networks and recommendations. *They are
+  the most receptive to the privacy + evidence wedge* — they're researching
+  obsessively and terrified of getting it wrong. Feature **infants/weaning, the
+  WHO 0–24mo charts**.
+- **Toddler moms** — **half are second-time mothers**; calmer, education-focused,
+  want hands-on/practical. Feature **the "what a toddler needs in a day" bomb, picky
+  eating, the planner**. This is GrowWell's sweet spot and highest-volume content.
+- **School-age moms** — **76% have 2+ kids, 68% employed**; time-poor, want
+  budget-friendly hacks, lunchbox/logistics. Feature **multi-child compare, the
+  week→shopping-list flow, older-kid nutrition**.
+
+> Schwartz read: the new-mom is the most *problem-aware and unaware-a-private-tool-
+> exists* — lead her content with the worry + the privacy reveal. The school-age mom
+> is more *time-aware* — lead her with the practical shortcut.
+
+### 2. Platform-by-platform playbook
+
+#### TikTok — discovery engine (top of funnel)
+- **Mom culture:** #MomTok / #momsoftiktok — messy-real, confessional, humor about
+  the hard parts. Polish reads as an ad and dies.
+- **What wins:** the **practical-value bomb** ("here's a full day for a 4-year-old"),
+  the **privacy "did you know,"** and the **founder story** — all from §C's pillars.
+  Tone: a tired friend who figured something out, not a brand.
+- **Funnel role:** **discovery only.** She finds you here; she will *not* buy here.
+  Success = she saves it, or searches your name on Instagram. Don't measure TikTok by
+  installs; measure it by reach + saves + "where can I get this" comments.
+- **Do first:** the §C plan stands — film the 3 pillar videos, read 3-second
+  retention, double down on the winner.
+
+#### Instagram — the trust-to-conversion bridge (mid-funnel → conversion)
+- **Mom culture:** momfluencers + micro-creators; **Reels for reach, carousels for
+  saves, Stories for intimacy.** This is where a mom *researches* you after TikTok.
+- **What wins:** **carousels** (the strongest engagement format in 2026 — 0.72%
+  engagement, **+22% saves vs. single photos**) for "save-and-plan" content like *the
+  14-nutrient day*; **Reels** (the same clips you cut for TikTok) for reach; **Stories**
+  for the human/founder layer (behind-the-scenes, polls, "ask me anything about
+  toddler nutrition"). Optimal mix ≈ **60–70% Reels / 20–30% carousels / <10% static.**
+- **Funnel role:** **the bridge.** Discovery warms here into trust, and Instagram is
+  where moms are most likely to actually buy. Your **bio link → App Store / landing**
+  is the conversion path TikTok lacks.
+- **Do first:** build **one save-bait carousel** — "A full day of nutrition for a
+  [age], on official CDC/WHO guidance" (example profiles, never a real child). It's
+  the most *saveable* asset GrowWell can make and doubles as the in-app aha.
+
+#### Facebook — community & retention (mid-funnel trust, the long game)
+- **Mom culture:** **Groups.** This is where moms ask "is my kid eating enough?" and
+  trust the *answer from another mom* over any ad. Highest reach of the three, but the
+  least ad-tolerant.
+- **What wins:** **showing up as a helpful person**, not posting a link. Native
+  text/photo posts that *answer the question being asked.* (See §3 — Groups have their
+  own rules of engagement.)
+- **Funnel role:** **trust + retention/community.** Closest thing to an owned audience
+  a no-backend app can have. Slowest to pay off; deepest loyalty when it does.
+- **Do first:** join 3–5 relevant Groups and **lurk for a week** before posting a
+  single word (§3).
+
+### 3. Facebook Groups — the rules of engagement (read before you post)
+
+Groups are the richest vein of in-market moms *and* the fastest way to get banned and
+torch the brand. The norm is brutal and explicit: parenting groups routinely auto-hold
+or delete promotional phrases, restrict business mentions to a single weekly thread
+(e.g. "Support Your Local Mama Gang, Wednesdays only"), and **ban for unsolicited
+DMs**. And Facebook's ban is account-wide — get banned in one group and you can be
+locked out of *all* of a founder's communities. For a solo founder whose whole moat is
+trust, one spam flag is expensive.
+
+**How to participate authentically — the "helpful mom-friend," ranked:**
+
+1. **Lurk first (1 week minimum).** Read the pinned rules. Many parenting groups
+   forbid *any* self-promo or app links outright — know that before you type.
+2. **Be a person, value-first.** Answer nutrition/growth questions from genuine
+   knowledge (you built an evidence-based app — you *are* qualified), with **no link,
+   no app name.** Quality over volume: **2–5 helpful contributions a week**, spaced
+   out, beats a daily drip that reads as farming.
+3. **Earn the right to be asked.** The goal is for *someone else* to comment "what app
+   is that?" — then you can answer factually. A recommendation pulled out of you
+   converts; a recommendation you pushed gets you flagged.
+4. **Only mention the app when a rule permits it** — in the designated promo thread,
+   in answer to a direct "what do you use?", or with **explicit admin permission**.
+   When in doubt, **message the admin first** and ask how they allow maker
+   participation. Admins are the gatekeepers; befriend them, don't route around them.
+5. **Never cold-DM members.** It's the single fastest path to a ban and reads as
+   exactly the data-hungry behavior GrowWell positions *against*.
+
+> The honest reframe: you are not "marketing in Groups." You are a knowledgeable parent
+> being genuinely useful, and the app comes up the way any good tool comes up between
+> friends. That posture *is* the brand (StoryBrand guide; Cialdini reciprocity + the
+> word-of-mouth recommendation moms trust more than any ad). If a tactic would
+> embarrass you if the admin screenshotted it, don't do it.
+
+### 4. Instagram, deeper — saves & shares are the mom metric
+
+Because moms **See → Save → Research → Buy later**, the signal that a piece of content
+is *working on a mom* is not a like — it's a **save** (she's planning to act) or a
+**DM share** (she's recommending you to another mom). In the 2026 algorithm these are
+weighted far above likes: **DM shares are the #1 distribution signal, 3–5× a like**;
+**100 likes matter less than 10 DM shares.** Optimize every asset for "would a mom save
+or send this?"
+
+- **Reels vs. carousels vs. Stories, for moms:**
+  - **Reels** = reach/discovery (recycle the TikTok cuts). Gets ~36% more reach.
+  - **Carousels** = **saves & planning** — the highest-engagement format and the one
+    that matches mom planning behavior. Make the *practical-value bombs* carousels:
+    "a full day for a [age]," "5 things that matter more than calories," "how to read a
+    percentile calmly." Each slide is a reason to save.
+  - **Stories** = trust/intimacy and **light retention** — founder face, polls
+    ("what's your 5pm dinner panic?"), reshares of any mom who mentions you. This is
+    your no-CRM community layer.
+- **Micro-creator partnerships (parenting niche):** in the kids vertical, **trust is the
+  whole transaction** — moms rely on UGC and peer recommendation over polished brand
+  ads. So partner with **micro parent-creators** (real, small, relatable), not big
+  lifestyle influencers, and **only once you have real reviews to point to** (§B2C). A
+  micro-mom showing the example-profile demo in her own words outperforms any ad you
+  could make — and you can often seed it for a free subscription + an honest brief
+  rather than a five-figure fee. Brief them on the guardrail: **no health fear, no
+  diagnosis, "general guidance — ask your paediatrician."**
+
+### 5. What resonates with moms — and what backfires (the hard line)
+
+The emotional reality of the 2026 mom is the **mental load**: **73% say they carry most
+of the emotional/mental load at home**; **90%** feel expected to master parenting, home,
+and personal goals "with a cheerful grin"; and US mothers reporting excellent mental
+health fell from **38.4% (2016) to 25.8% (2023)**. The unspoken question under every
+feeding/growth worry is **"am I doing enough?"** GrowWell's entire job, emotionally, is
+to answer **"yes — and here's the calm proof,"** never to imply "no."
+
+**What resonates (do):**
+- **Lighten the load, don't add to it.** Position GrowWell as *one less thing to worry
+  about* — "know they're on track in 15 seconds," not "here are 14 more things to track."
+- **Judgment-free, real-not-polished.** Messy-real beats aspirational; performative
+  perfection *alienates* and reads as an ad in 2026. Acknowledge the hard parts (the 5pm
+  fridge panic, the beige-food toddler) — feeling *understood* is what builds trust.
+- **Reassurance framing on everything growth-related.** Percentiles as **screening and
+  reassurance, not a verdict.** Calm is the brand; calm is also the contrast that makes
+  you stand out against fear-based competitors.
+- **Trust & safety as the entire foundation.** Moms evaluate kids' products **risk-first**
+  — safety, sourcing, pediatric guidance *before* price. GrowWell's **on-device privacy +
+  CDC/WHO/DRI authority** is exactly the "verified safety + transparency" moms reward.
+  Surface it relentlessly (Cialdini **authority + social proof**; STEPPS social currency
+  — sharing GrowWell makes a mom look caring *and* smart about her kid's data).
+
+**What backfires — the hard line (NEVER, in any post, on any platform):**
+- **NO mom-guilt.** Never imply she's failing, falling behind, or "not doing enough."
+- **NO fear about her child's health.** Never "is your child malnourished/stunted/
+  behind?!" — it would stop the scroll, but it **breaks the honest-health-claims
+  guardrail, triggers TikTok/Meta health-misinfo enforcement, and detonates the trust
+  that is the moat.**
+- **NO shaming, comparison-baiting, or "good moms do X."** Moms reject performative
+  emotion and judgment instantly in 2026, and it's the exact opposite of the brand.
+- **NO faked proof** — invented reviews, stats, or endorsements. A lone fake 5.0 reads
+  fake and *lowers* trust; real 4.2–4.5 with volume wins (Cialdini, used honestly).
+
+These aren't just ethics — for a mom audience in the kids vertical, the honest move *is*
+the higher-converting move. Fear is the competitor's tell; calm reassurance is yours.
+
+### 6. Film-once, post-three — a repurposing flow for one person
+
+One person cannot run three native content engines. The fix is **modular capture →
+platform-native finish**: shoot raw once, then *finish* (not re-export) each cut in
+that platform's own editor so the algorithm reads it as native. **Never post with
+another platform's watermark** — TikTok deprioritizes Instagram-stamped clips, and
+all three platforms detect recycled signatures (watermarks, cropped ratios, reused
+audio).
+
+**The weekly one-person flow:**
+1. **Capture raw, vertical, caption-free, no on-screen text baked in.** Shoot 9:16 with
+   clean audio and *leave room* for each platform's caption UI. Capture in batches (film
+   2–3 ideas in one sitting) to protect against burnout.
+2. **TikTok first (the discovery cut).** It's your top-of-funnel; finish it here with
+   TikTok's text tool + a trending parenting sound. This is your hook lab (§ hooks).
+3. **Instagram Reel — re-finish, don't re-upload.** Download the *clean* (watermark-free)
+   master, add the on-screen text **in Instagram's editor**, swap to a Reels-trending or
+   licensed audio, rewrite the caption for IG's calmer tone + keyword SEO. Bio link does
+   the converting.
+4. **Instagram carousel (the save-bait sibling).** For your value bombs, also make a
+   **static carousel** of the same content — this is the *highest-leverage* mom asset
+   (saves/planning) and costs only a few exported frames + text.
+5. **Facebook last — as a person, not a cross-post.** Don't dump the Reel into Groups.
+   Instead, take the *idea* and post it as a **native helpful text/photo contribution**
+   where it's allowed (your own Page, or a Group's rules permitting). Same insight,
+   community-native form.
+6. **One source of truth.** Keep raw clips + the written hook/caption variants in one
+   folder/note so "film once" really means once. Batch beats daily; a sustainable
+   3×/week you can hold for 8+ weeks beats a heroic week you can't repeat (§C).
+
+> Net: **one shoot → a TikTok (discovery) + a Reel (reach) + a carousel (saves) + a
+> Facebook contribution (trust).** Four mom touchpoints, one filming session, each
+> respecting its platform's norm — which is exactly how you reach a mom who discovers on
+> TikTok, researches on Instagram, and trusts on Facebook without burning out.
+
+**Highest-leverage first action for the mom audience:** build the **save-bait Instagram
+carousel** — "A full day of nutrition for a [toddler], on official CDC/WHO guidance"
+(example profiles only). It's the single asset that best fits how moms actually behave
+(See → Save → Research → Buy), it's natively repurposable to a Reel and a TikTok from
+the same frames, and it carries both halves of the moat — practical value + honest
+authority — with zero guilt or fear.
+
+### Sources (moms)
+- [BSM Media / National Law Review — Study finds Instagram ranks highest for purchase likelihood among moms (584 US moms, April 2026)](https://natlawreview.com/press-releases/study-finds-instagram-ranks-highest-purchase-likelihood-among-moms)
+- [TikTok for Business — How TikTok helps moms navigate the stages of motherhood](https://ads.tiktok.com/business/en/blog/moms-of-tiktok)
+- [Sprout Social — Social media demographics to inform your 2026 strategy](https://sproutsocial.com/insights/new-social-media-demographics/)
+- [eMarketer — Mothers turn to digital spaces for assistance and distraction](https://www.emarketer.com/content/mothers-turn-digital-spaces-assistance-distraction)
+- [Suzy — The mental load of moms: how brands can help, not hinder (73% / 90% data)](https://www.suzy.com/blog/the-mental-load-of-moms-how-brands-can-help-not-hinder)
+- [BSM Media — Meet the Gen Z mom](https://www.bsmmedia.com/meet-the-gen-z-mom/)
+- [Bigeye — Marketing to moms: 2026 edition](https://www.bigeyeagency.com/insights/best-ways-advertise-to-moms-marketing-to-moms)
+- [Together Agency — Emotional marketing in 2026](https://togetheragency.co.uk/news/emotional-marketing-in-2026-turning-human-insight-into-brand-growth)
+- [TrueFuture Media — Instagram reach in 2026: Reels, carousels, caption SEO](https://www.truefuturemedia.com/articles/instagram-reach-2026-algorithm-reels-carousels-caption-seo)
+- [Krumzi — 15 Instagram carousel ideas that drive engagement in 2026](https://www.krumzi.com/blog/15-instagram-carousel-ideas-that-actually-drive-engagement-in-2026)
+- [CreatorFlow — 8 Instagram trends defining 2026 for creators](https://creatorflow.so/blog/instagram-trends-2026-creators-marketers/)
+- [Modash — Top parenting influencers on Instagram (2026)](https://www.modash.io/find-influencers/parenting)
+- [Sprout Social — Facebook group marketing: how to build a thriving community](https://sproutsocial.com/insights/marketing-tips-facebook-groups/)
+- [SocialBee — How to promote your brand in Facebook Groups](https://socialbee.com/blog/facebook-groups/)
+- [Elfsight — Facebook limits and account blocks: avoiding bans in 2026](https://elfsight.com/blog/facebook-limits-and-blocks-avoiding-account-bans/)
+- [UMA Technology — How to use Facebook's new moderation tools to manage your groups](https://umatechnology.org/how-to-use-facebooks-new-moderation-tools-to-manage-your-groups/)
+- [The Review Collective — The rise of transparent parenting brands: how trust is redefining childcare in 2026](https://thereviewcollective.com/2026/05/19/the-rise-of-transparent-parenting-brands-how-trust-is-redefining-childcare-in-2026/)
+- [Planable — How to repurpose TikTok videos to Instagram, YouTube and more in 2026](https://planable.io/blog/repurpose-tiktok-videos/)
+- [ScaleLab — Repurposing content for Shorts, Reels, TikTok: best practices 2026](https://scalelab.com/en/repurposing-content-for-shorts-reels-tiktok-best-practices-in-2026)
+- [The Apricots Media — Should you repurpose Instagram Reels for TikTok?](https://www.theapricotsmedia.com/blog/should-you-repurpose-instagram-reels-for-tiktok)
