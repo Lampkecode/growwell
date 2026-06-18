@@ -1206,3 +1206,151 @@ buys reach for free. Everything else on the checklist is hygiene; this is the mo
 
 ---
 
+## Posting cadence & best times
+
+This answers a narrow, practical question the rest of the doc assumes but never spells out: *when, how
+often, and across how many platforms can one person realistically post?* It **builds on and does not
+repeat** the TikTok playbook (§C — which already sets the baseline **3–5×/week for 8+ weeks** and
+**60–90 days to traction**), the **platform jobs** ("Facebook owns attention, Instagram owns conversion,
+TikTok owns discovery" — moms §1), and the **film-once-post-three** repurposing flow (moms §6). Assume
+those. Here we add the *clock and calendar*. The honest-health-claims guardrail applies as always.
+
+### 1. Realistic frequency for a solo dev — and why consistency beats volume
+
+The single most important 2026 shift: **the economics now reward a cadence you can sustain, not a
+sprint.** A lone viral post is worth roughly **¼ of its 2023 value**, while a **steady weekly cadence is
+worth ~4× more** — both algorithms quietly rewrote their math to favour creators who keep showing up.
+For a solo founder that's liberating: you don't need volume you can't hold, you need a **floor you can
+hit for 3+ months straight**.
+
+Per-platform reality for an account *starting from zero* (which GrowWell is):
+
+| Platform | Sustainable solo cadence | Where it flattens (diminishing returns) | Note for GrowWell |
+|---|---|---|---|
+| **TikTok** | **2–4 posts/week** (0–2K followers ≈ 2–3; 2–10K ≈ 3–4) | Each post past ~5/week adds *less* reach; 6–10 still helps but inefficiently. **There is no posting-frequency shadowban** — the real penalty is **quality decay** (a weak video teaches the algorithm to deprioritize you) | This is the §C 3–5× baseline, now grounded in account-size data. Stay at the **3–4** end |
+| **Reels (IG)** | **3–4 Reels/week** + Stories when you have them | Same curve — reach-per-post drops as weekly volume climbs; saves/shares matter far more than count | These are the **same cuts** as TikTok (moms §6), so the marginal cost is near zero |
+| **YT Shorts** | **2–3 Shorts/week** | **3+/day yields clear diminishing returns**; batching beats daily filming | Lowest *extra* effort — it's a third finish of footage you already shot, and **reaches dads** (parents §2) the others don't |
+
+**The quality-vs-quantity line, stated plainly:** *volume without retention is spam.* If you post ten
+videos a week and none holds past the 3-second mark (hooks §1), the algorithm learns to bury you. **One
+strong video > three filler.** The §C "value bombs beat filler" rule *is* the cadence rule — frequency
+only compounds on top of content that earns watch-time. So the solo target is **quality-gated
+consistency: the most good videos you can make without the quality dropping, and not one more.**
+
+### 2. Best days/times for a PARENT audience — a starting hypothesis, not gospel
+
+First, the honest caveat up front, because it's the most important line in this section: **these windows
+are an industry-aggregate starting point, not a law.** 2026 schedules are more fragmented than ever
+(remote/flexible work has smeared the old commute peaks across the day), and you have a **specific,
+self-selected audience**. Treat the table below as **hypotheses to validate against your own native
+analytics** (TikTok/Shorts give you per-post time data for free — the privacy promise costs you in-app
+data, not platform data). After ~15–20 posts, *your* numbers beat any blog's.
+
+**General 2026 peaks** (across platforms): a **morning** scroll **~8–11 AM**, a **midday** dip-in
+**~11 AM–2 PM**, and the strongest window — **evening wind-down ~6–9 PM**, when people are home, fed, and
+scrolling with time to actually engage. Friday and weekend mornings over-index for video.
+
+**Now map that onto a parent's day** — this is the GrowWell-specific read, and it lines up unusually well
+with the general peaks because a parent's rhythm *creates* three natural phone windows:
+
+| Parent window | Clock (rough) | Why she/he is on the phone | Best content fit |
+|---|---|---|---|
+| **Early morning / pre-wake** | **~6–8 AM** | Quiet coffee before the kids are up; first scroll of the day | Quick **practical value** ("what a 4-year-old needs today") — sets up a planning mindset |
+| **Nap / midday lull** | **~12–2 PM** | Toddler nap, lunch break, a sit-down moment | **Demos & carousels** to *save* for later (moms' See→Save→Research path) |
+| **After bedtime** | **~8–10 PM** | Kids down, the day's mental load finally off — the deepest, longest scroll | **The biggest window.** Privacy wedge, founder story, relatable parent-pain — content that earns a share to a co-parent |
+
+The **after-bedtime ~8–10 PM** slot is the one to prioritize if you only nail one: it overlaps both the
+general evening peak *and* the moment a parent has the most attention and the least guard up — ideal for
+the emotionally-resonant pillars (privacy, founder, "am I doing enough → yes, here's the calm proof").
+Note this is a *posting* target in **your audience's main timezone** (skew US-Eastern/Central for a US
+parent base); the algorithm then keeps distributing for days, so the post-time is a nudge, not a
+deadline.
+
+### 3. How many platforms one person can actually sustain — and a sane weekly cadence
+
+**Two surfaces run well solo; three is the ceiling, and only because of repurposing.** The 2026 creator
+consensus is to pick **one primary platform + one format + one schedule you can hold** — then let the
+film-once flow (moms §6) spread that one shoot to the others at near-zero marginal cost. GrowWell's
+honest allocation:
+
+- **TikTok = primary** (discovery; the hook lab — §C, hooks §5). Non-negotiable, finished natively.
+- **Instagram = the conversion sibling** (Reels recycle the TikTok cuts; the bio link is the only real
+  buy path — moms §2). Worth it for almost no extra filming.
+- **YouTube Shorts = the cheap third** (a third export of the same footage; reaches **dads** — parents
+  §2). Add it *only once the first two are a stable habit* — do not launch all three at once.
+- **Facebook = not a posting engine** — it's the *trust/Groups* long game (moms §3), participated in as a
+  person, not fed cross-posts. It doesn't belong on a "video cadence" calendar.
+
+**The sane weekly target: one batch shoot → ~3 pieces of content → finished 3 ways.** Batch-filming
+(2–3 ideas in one sitting) is the keystone habit — it's reported to lift consistency by ~⅔ and is the
+single biggest burnout defense. Aim for **3 video drops/week**, each finished natively for TikTok +
+Reels (+ Shorts once stable), plus **1 save-bait carousel** repurposed from a value bomb. That's
+**four mom/parent touchpoints from one filming session** — and a load a solo founder can actually carry
+for the 8+ weeks §C says it takes to work.
+
+### 4. Consistency, streaks & the algorithm — without the burnout
+
+**Why consistency is itself a ranking input (not just discipline):** a regular cadence trains the
+algorithm to expect and pre-distribute your posts, compounds audience familiarity, and — per the 2026
+economics above — is now *worth ~4× a one-off hit*. "Streak" here means **your** posting streak, the
+honest kind: showing up weekly so the platform keeps testing you. (This is the only "streak" GrowWell
+should chase — the app's own reminders/streaks must serve the parent, never manufacture anxiety; persona
+Hooked-with-an-ethics-cap.)
+
+But consistency is a marathon and **burnout is the failure mode that actually kills indie channels** —
+not bad content, *abandoned* content. The defenses, ranked:
+
+1. **Batch, don't drip.** Film 2–3 ideas per sitting; never film daily. The calendar is fed from a
+   buffer, not from today's energy.
+2. **Set the floor low enough to never miss.** A **3×/week you can hold for 8+ weeks beats a heroic
+   week you can't repeat** (§C). If 3 is shaky, run 2 — a kept 2 outperforms a broken 4.
+3. **Repurpose, don't re-create.** One shoot = TikTok + Reel + Short + carousel. Three *original* engines
+   is the burnout trap; one engine + native finishing is sustainable.
+4. **Let analytics, not guilt, drive volume.** Double down on the format that retains (hooks §5); quietly
+   retire what doesn't. You're optimizing for the *one winner*, not feeding a quota.
+5. **A planned skip ≠ a broken streak.** Schedule from the buffer so a sick kid or a bad week doesn't
+   break the cadence. The goal is a pace you'd still keep in month three.
+
+### 5. Sample weekly calendar for GrowWell
+
+A concrete, sustainable week — **one batch shoot (e.g. Sunday), three drops, repurposed.** Pillars are
+§C's five; times are *your-audience-local starting hypotheses* (validate per §2). Skews the
+emotional/shareable pillars to the after-bedtime peak and the practical/save pillars to nap-time.
+
+| Day | Time (local) | Primary post | Pillar | Repurpose same day/later |
+|---|---|---|---|---|
+| **Sun** | — | *Batch shoot:* film 3 ideas (the week's drops) | — | Capture clean 9:16, no baked-in text (moms §6) |
+| **Mon** | **8–9 PM** (after bedtime) | TikTok: **privacy wedge** ("no account, no servers") | 1 | → Reel (re-finished) Tue; share idea natively in a FB Group if rules allow |
+| **Tue** | **12–1 PM** (nap/lunch) | TikTok: **"what a [age] needs in a day"** demo | 2 | → **save-bait carousel** for IG (the highest-leverage mom asset) + Reel |
+| **Wed** | — | *(no new drop — Stories/engagement only)* | — | Reshare any parent who mentioned you; reply to comments |
+| **Thu** | **8–9 PM** (after bedtime) | TikTok: **founder story / relatable parent-pain** | 5 / 4 | → Reel; → **YouTube Short** (reaches dads — parents §2) |
+| **Fri** | **7–8 PM** (eve, strong video day) | Reel-first: **15-sec app demo** (logging a day / calm percentile read) | 3 | → TikTok + Short from same cut |
+| **Sat** | **9–10 AM** (weekend AM over-indexes) | Lightest lift: repost/refresh the week's **best performer** | (winner) | Pure reach; no new filming |
+
+Reading of the week: **3 fresh video drops (Mon/Tue/Thu) + 1 Reel-first (Fri) + 1 carousel (Tue) + a
+Saturday re-share**, all from **one Sunday shoot**. Emotional pillars (privacy, founder) ride the
+**after-bedtime** peak; the practical "needs in a day" lands at **nap-time** as a *saveable* carousel;
+Shorts pick up dads. It's deliberately under the §C ceiling so it's **repeatable** — and the whole grid
+should be **rewritten after ~3 weeks of your own analytics**, because your audience's real peaks beat
+this table the moment you have data.
+
+> **Net:** sustainable beats heroic. One batch shoot a week, ~3 drops repurposed 3 ways, emotional
+> pillars at night and practical ones at nap-time — held for 8+ weeks and re-tuned to *your* numbers — is
+> the cadence a solo founder can actually carry to the 60–90-day traction mark (§C).
+
+### Sources (cadence)
+- [Buffer — Best time to post on social media in 2026 (every platform)](https://buffer.com/resources/best-time-to-post-social-media/)
+- [Buffer — Best time to post on Instagram: 2026 data from 9.6M posts](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram/)
+- [Sprout Social — Best times to post on social media 2026](https://sproutsocial.com/insights/best-times-to-post-on-social-media/)
+- [Research.com — The best times to post on social media: 2026 studies & statistics](https://research.com/tutorials/the-best-times-to-post-on-social-media)
+- [Later — Best time to post on social media in 2026 (all platforms)](https://later.com/blog/best-time-to-post-on-social-media/)
+- [FlowShorts — How often to post on TikTok: the right frequency by account size (2026)](https://flowshorts.app/blog/how-often-to-post-on-tiktok)
+- [PostEverywhere — How often to post on social media in 2026 (by platform)](https://posteverywhere.ai/blog/how-often-to-post-on-social-media)
+- [Truescho — Instagram & TikTok algorithm 2026: consistency beats viral](https://truescho.com/en/blog/instagram-tiktok-algorithm-consistency-2026)
+- [Newzenler — Social media strategy for creators 2026 growth guide](https://www.newzenler.com/blog/social-media-strategy-creators-2026)
+- [ALM Corp — How to dominate TikTok, Reels & Shorts in 2026](https://almcorp.com/blog/short-form-video-mastery-tiktok-reels-youtube-shorts-2026/)
+- [HopperHQ — The best time to post YouTube Shorts for 2026 (+ schedule)](https://www.hopperhq.com/blog/best-time-to-post-youtube-shorts/)
+- [SocialPilot — Best time to post on YouTube in 2026: videos and Shorts](https://www.socialpilot.co/insights/best-time-to-post-on-youtube)
+
+---
+
