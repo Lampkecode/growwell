@@ -1,0 +1,31 @@
+# GrowWell — Marketing
+
+Working marketing knowledge for GrowWell, split by topic so you (and the
+`marketbot` agent) read only what's relevant instead of one giant file.
+
+**Product in one line:** a private, evidence-based child + adult/senior nutrition
+& growth tracker for families — everything on-device, $9.99/mo with a 7-day free
+trial, iOS first. Privacy is the wedge.
+
+**Always-on guardrail:** claims stay honest — population estimates for general
+guidance, never medical advice; no fear-mongering, no fake proof. The full
+persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agents/marketbot.md).
+
+## Files (read the one you need)
+
+- **[shortform-apps.md](shortform-apps.md)** — execution playbooks for marketing
+  *this app*: App Store Optimization (ASO), the launch plan, the TikTok playbook,
+  the short-form **hooks** (first 3 seconds), and **marketing to moms** across
+  TikTok / Facebook / Instagram.
+- **[general-marketing.md](general-marketing.md)** — transferable theory applied
+  to GrowWell: the **B2C** subscription funnel (acquisition → conversion →
+  retention) and **direct-response** discipline (the paywall + store page as
+  sales pages, copy formulas, honest risk reversal).
+- **[profile-setup.md](profile-setup.md)** — practical setup of the social
+  accounts: account types (Creator vs Business), creation steps, profile
+  optimization, ready-to-paste bios, and the pre-launch plan.
+
+> **For marketbot / agents:** read this index first, then open only the file(s)
+> relevant to the task. Don't load all three unless you must — keep token use low.
+> When you add research, append to the most relevant file (or create a new one
+> here and add a line above), not one monolithic doc.

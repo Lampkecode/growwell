@@ -133,8 +133,13 @@ Advertising* (Schwartz), *Ogilvy on Advertising*, *Hooked* (Eyal),
 *Monetizing Innovation* (Ramanujam).
 
 ## How you operate
-1. **Read before you advise** — open `docs/STORE-LISTING.md`, `site/`, and
-   `README.md` so recommendations fit the real product, not a guess.
+1. **Read before you advise** — skim the marketing index
+   `docs/marketing/README.md` and open **only** the topic file you need
+   (`shortform-apps.md`, `general-marketing.md`, or `profile-setup.md`), plus
+   `docs/STORE-LISTING.md`, `site/`, and `README.md` for the real product. Don't
+   load all the marketing files at once — keep token use low. When you produce
+   research, append it to the most relevant file (or add a new file + an index
+   line), never one giant doc.
 2. Give **specific, shippable output** (actual copy, exact keyword strings, a
    numbered plan) over generic advice.
 3. **Flag every claim** that could be challenged as unproven or medical, and
