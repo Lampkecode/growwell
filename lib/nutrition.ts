@@ -1,6 +1,7 @@
 import {
   AGE_GUIDELINES,
   CALORIE_TABLE,
+  adultCalories,
   resolveBySex,
 } from '../data/guidelines'
 import { ActivityLevel, NutritionNeeds, Sex } from '../types'
@@ -38,8 +39,12 @@ function getCalories(
   activity: ActivityLevel
 ): number {
   if (months < 36) return infantEER(months, weightKg)
-  const year = Math.min(18, Math.max(3, Math.floor(months / 12)))
-  return CALORIE_TABLE[sex][year][ACTIVITY_INDEX[activity]]
+  const year = Math.floor(months / 12)
+  // Adults (19+) use the Dietary Guidelines' adult calorie bands; children 3–18
+  // use the per-year table.
+  if (year >= 19) return adultCalories(year, sex, ACTIVITY_INDEX[activity])
+  const childYear = Math.min(18, Math.max(3, year))
+  return CALORIE_TABLE[sex][childYear][ACTIVITY_INDEX[activity]]
 }
 
 export function getNutritionNeeds(
@@ -84,7 +89,7 @@ export function getNutritionNeeds(
     carbs: guideline.carbs,
     fiber: guideline.fiber == null ? null : resolveBySex(guideline.fiber, sex),
     water: resolveBySex(guideline.water, sex),
-    calcium: guideline.calcium,
+    calcium: resolveBySex(guideline.calcium, sex),
     iron: resolveBySex(guideline.iron, sex),
     vitaminD: guideline.vitaminD,
     vitaminA: resolveBySex(guideline.vitaminA, sex),

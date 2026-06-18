@@ -97,9 +97,9 @@ describe('getNutritionNeeds — 3-month-old infant, 6 kg', () => {
 })
 
 describe('age band boundaries', () => {
-  it('clamps ages over 18 to the oldest band', () => {
+  it('places an adult in the right adult band, not the teen band', () => {
     const n = getNutritionNeeds('2005-06-10', 70, 'male', 'moderate') // ~21 years
-    expect(n.ageGroup).toBe('14–18 years')
+    expect(n.ageGroup).toBe('19–30 years')
   })
 
   it('places a child exactly at a band edge in the higher band', () => {
@@ -131,6 +131,69 @@ describe('sex and activity differences', () => {
     const light = getNutritionNeeds('2021-06-10', 15, 'male', 'moderate')
     const heavy = getNutritionNeeds('2021-06-10', 25, 'male', 'moderate')
     expect(heavy.protein).toBeGreaterThan(light.protein)
+  })
+})
+
+describe('getNutritionNeeds — 30-year-old man, 80 kg, sedentary', () => {
+  const n = getNutritionNeeds('1996-06-10', 80, 'male', 'sedentary') // 360 months
+
+  it('uses the 19–30 adult band', () => {
+    expect(n.ageGroup).toBe('19–30 years')
+    expect(n.isUnderTwo).toBe(false)
+  })
+
+  it('reads adult calories from the DGA bands (male 26–30, sedentary)', () => {
+    expect(n.calories).toBe(2400)
+  })
+
+  it('uses the adult DRIs', () => {
+    expect(n.protein).toBe(64) // 0.8 × 80
+    expect(n.calcium).toBe(1000)
+    expect(n.iron).toBe(8)
+    expect(n.vitaminD).toBe(600)
+    expect(n.vitaminA).toBe(900)
+    expect(n.vitaminC).toBe(90)
+    expect(n.zinc).toBe(11)
+    expect(n.potassium).toBe(3400)
+    expect(n.fiber).toBe(38)
+    expect(n.water).toBeCloseTo(3.7)
+    expect(n.sodiumLimit).toBe(2300)
+  })
+
+  it('derives adult fat range and limits from calories', () => {
+    expect(n.fatMin).toBe(53) // 20% of 2400 / 9
+    expect(n.fatMax).toBe(93) // 35% of 2400 / 9
+    expect(n.saturatedFatMax).toBe(27)
+    expect(n.addedSugarMax).toBe(60)
+  })
+})
+
+describe('getNutritionNeeds — older adults', () => {
+  it('uses 51–70 values; women get more calcium and less iron/fiber', () => {
+    const man = getNutritionNeeds('1961-06-10', 80, 'male', 'moderate') // 65y
+    const woman = getNutritionNeeds('1961-06-10', 70, 'female', 'moderate')
+    expect(man.ageGroup).toBe('51–70 years')
+    expect(man.calcium).toBe(1000)
+    expect(woman.calcium).toBe(1200) // women 51+ need more calcium
+    expect(man.iron).toBe(8)
+    expect(woman.iron).toBe(8) // drops post-menopause
+    expect(woman.fiber).toBe(21)
+    expect(woman.calories).toBe(1800) // female 61–65, moderate
+  })
+
+  it('raises vitamin D to 800 and calcium to 1200 at 71+', () => {
+    const n = getNutritionNeeds('1951-06-10', 75, 'male', 'active') // 75y
+    expect(n.ageGroup).toBe('71+ years')
+    expect(n.vitaminD).toBe(800)
+    expect(n.calcium).toBe(1200)
+    expect(n.fiber).toBe(30)
+    expect(n.calories).toBe(2600) // male 71–75, active
+  })
+
+  it('increases adult calories with activity', () => {
+    const sed = getNutritionNeeds('1996-06-10', 80, 'male', 'sedentary')
+    const act = getNutritionNeeds('1996-06-10', 80, 'male', 'active')
+    expect(act.calories).toBeGreaterThan(sed.calories)
   })
 })
 

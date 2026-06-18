@@ -33,7 +33,7 @@ export interface AgeGroupGuideline {
   carbs: number // g/day (RDA, or AI for infants)
   fiber: MaybeBySex | null // g/day (AI), null for infants
   water: MaybeBySex // litres/day total water (AI)
-  calcium: number // mg/day
+  calcium: MaybeBySex // mg/day (sex-specific for 51–70: women need more)
   iron: MaybeBySex // mg/day
   vitaminD: number // IU/day
   vitaminA: MaybeBySex // mcg RAE/day
@@ -152,6 +152,81 @@ export const AGE_GUIDELINES: AgeGroupGuideline[] = [
     potassium: { male: 3000, female: 2300 },
     sodiumLimit: 2300,
   },
+  // ── Adults ── National Academies DRIs (RDA/AI). Protein 0.8 g/kg; fat/carb
+  // ranges per the AMDR; sodium per the 2019 CDRR (2,300 mg). Calcium, iron,
+  // fiber, and vitamin D shift with age/sex as noted below.
+  {
+    label: '19–30 years',
+    minMonths: 229,
+    maxMonths: 360,
+    proteinPerKg: 0.8,
+    fat: { type: 'percent', minPct: 20, maxPct: 35 },
+    carbs: 130,
+    fiber: { male: 38, female: 25 },
+    water: { male: 3.7, female: 2.7 },
+    calcium: 1000,
+    iron: { male: 8, female: 18 },
+    vitaminD: 600,
+    vitaminA: { male: 900, female: 700 },
+    vitaminC: { male: 90, female: 75 },
+    zinc: { male: 11, female: 8 },
+    potassium: { male: 3400, female: 2600 },
+    sodiumLimit: 2300,
+  },
+  {
+    label: '31–50 years',
+    minMonths: 361,
+    maxMonths: 600,
+    proteinPerKg: 0.8,
+    fat: { type: 'percent', minPct: 20, maxPct: 35 },
+    carbs: 130,
+    fiber: { male: 38, female: 25 },
+    water: { male: 3.7, female: 2.7 },
+    calcium: 1000,
+    iron: { male: 8, female: 18 },
+    vitaminD: 600,
+    vitaminA: { male: 900, female: 700 },
+    vitaminC: { male: 90, female: 75 },
+    zinc: { male: 11, female: 8 },
+    potassium: { male: 3400, female: 2600 },
+    sodiumLimit: 2300,
+  },
+  {
+    label: '51–70 years',
+    minMonths: 601,
+    maxMonths: 840,
+    proteinPerKg: 0.8,
+    fat: { type: 'percent', minPct: 20, maxPct: 35 },
+    carbs: 130,
+    fiber: { male: 30, female: 21 }, // fiber AI drops after 50
+    water: { male: 3.7, female: 2.7 },
+    calcium: { male: 1000, female: 1200 }, // women 51+ need more
+    iron: 8, // women's iron RDA drops to 8 post-menopause
+    vitaminD: 600,
+    vitaminA: { male: 900, female: 700 },
+    vitaminC: { male: 90, female: 75 },
+    zinc: { male: 11, female: 8 },
+    potassium: { male: 3400, female: 2600 },
+    sodiumLimit: 2300,
+  },
+  {
+    label: '71+ years',
+    minMonths: 841,
+    maxMonths: 1440,
+    proteinPerKg: 0.8,
+    fat: { type: 'percent', minPct: 20, maxPct: 35 },
+    carbs: 130,
+    fiber: { male: 30, female: 21 },
+    water: { male: 3.7, female: 2.7 },
+    calcium: 1200,
+    iron: 8,
+    vitaminD: 800, // vitamin D RDA rises to 800 IU at 71+
+    vitaminA: { male: 900, female: 700 },
+    vitaminC: { male: 90, female: 75 },
+    zinc: { male: 11, female: 8 },
+    potassium: { male: 3400, female: 2600 },
+    sodiumLimit: 2300,
+  },
 ]
 
 // Estimated daily calorie needs (kcal/day) for ages 3–18, keyed by sex and
@@ -194,4 +269,39 @@ export const CALORIE_TABLE: Record<Sex, Record<number, [number, number, number]>
     17: [1800, 2000, 2400],
     18: [1800, 2000, 2400],
   },
+}
+
+// Adult estimated calorie needs (kcal/day), by age band, sex, and activity.
+// Tuple order: [sedentary, moderately active, active].
+// Source: Dietary Guidelines for Americans 2020–2025, Appendix 2.
+export interface CalorieBand {
+  minYear: number
+  maxYear: number
+  male: [number, number, number]
+  female: [number, number, number]
+}
+
+export const ADULT_CALORIE_BANDS: CalorieBand[] = [
+  { minYear: 19, maxYear: 20, male: [2600, 2800, 3000], female: [2000, 2200, 2400] },
+  { minYear: 21, maxYear: 25, male: [2400, 2800, 3000], female: [2000, 2200, 2400] },
+  { minYear: 26, maxYear: 30, male: [2400, 2600, 3000], female: [1800, 2000, 2400] },
+  { minYear: 31, maxYear: 35, male: [2400, 2600, 3000], female: [1800, 2000, 2200] },
+  { minYear: 36, maxYear: 40, male: [2400, 2600, 2800], female: [1800, 2000, 2200] },
+  { minYear: 41, maxYear: 45, male: [2200, 2600, 2800], female: [1800, 2000, 2200] },
+  { minYear: 46, maxYear: 50, male: [2200, 2400, 2800], female: [1800, 2000, 2200] },
+  { minYear: 51, maxYear: 55, male: [2200, 2400, 2800], female: [1600, 1800, 2200] },
+  { minYear: 56, maxYear: 60, male: [2200, 2400, 2600], female: [1600, 1800, 2200] },
+  { minYear: 61, maxYear: 65, male: [2000, 2400, 2600], female: [1600, 1800, 2000] },
+  { minYear: 66, maxYear: 70, male: [2000, 2200, 2600], female: [1600, 1800, 2000] },
+  { minYear: 71, maxYear: 75, male: [2000, 2200, 2600], female: [1600, 1800, 2000] },
+  { minYear: 76, maxYear: 200, male: [2000, 2200, 2400], female: [1600, 1800, 2000] },
+]
+
+// Estimated calories for an adult (19+) at a whole-year age, sex, and activity
+// index (0 sedentary, 1 moderate, 2 active).
+export function adultCalories(year: number, sex: Sex, activityIndex: 0 | 1 | 2): number {
+  const band =
+    ADULT_CALORIE_BANDS.find((b) => year >= b.minYear && year <= b.maxYear) ??
+    ADULT_CALORIE_BANDS[ADULT_CALORIE_BANDS.length - 1]
+  return band[sex][activityIndex]
 }
