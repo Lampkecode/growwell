@@ -124,17 +124,96 @@ platforms (TikTok, IG, FB, YouTube) before committing to one:**
 
 **Profile photo:** the sprout icon (§2), identical on all platforms.
 
-**Link strategy (and the Linktree question):**
+**Link strategy (the short version — full reasoning in "Bio link: App Store vs. website" below):**
 - **Now (pre-launch):** point the bio link to the **website**,
-  `https://growwellnutrition.netlify.app` (consider adding a "notify me at launch"
-  line there so the click isn't wasted).
-- **At launch:** swap in the **App Store URL** as the primary link.
-- **Linktree — skip it for now.** A solo brand with *one* real destination doesn't need
-  a link aggregator: TikTok gives one bio link, and **Instagram now supports up to 5
-  native links** in-bio (so you can list Website + App Store + TikTok with zero
-  third-party tool, no extra hop, no analytics middleman, faster load). Only revisit a
-  link-in-bio tool if you later juggle several live destinations (App Store + Play
-  Store + a newsletter + press). One destination = one direct link.
+  `https://growwellnutrition.netlify.app` (add a "notify me at launch" line there so the
+  click isn't wasted).
+- **At launch:** swap the primary link to a **campaign-tagged App Store link** (a raw
+  `apps.apple.com/...?pt=&ct=tiktok&mt=8` URL, a different `ct=` per platform) — direct
+  to the product page, no website hop, and you get free per-channel install attribution.
+- **Linktree — skip it.** One real destination doesn't need an aggregator: TikTok gives
+  one bio link, and **Instagram supports up to 5 native links** in-bio. One destination =
+  one direct link.
+
+### Bio link: App Store vs. website
+
+The decisive question: once GrowWell is live, should the bio link go **directly to the
+App Store**, or to the website / a landing page / a link-in-bio tool? Recommendation,
+no hedging:
+
+**Pre-launch (now): website. At launch: a campaign-tagged App Store link, per platform.
+Never a Linktree, never a custom-built device-router page.**
+
+**Why direct-to-App-Store wins at launch.** The single action you want is *install →
+start the 7-day trial*, and the App Store product page **is** the sales surface — your
+screenshots, subtitle, description and (later) ratings already do the selling there.
+Sending a primed viewer to the website first inserts a hop that converts nobody and
+sheds many: each extra click loses clickers, and a Netlify page inside the Instagram/
+TikTok in-app browser can take 2–4s to load (every 100ms of delay ≈ ~7% conversion
+drop in Unbounce's data) versus the App Store opening near-instantly. This is the
+direct-response single-destination rule applied literally: one CTA, one tap, the store.
+
+**Don't use a *raw* App Store URL — use a free campaign-tagged one.** GrowWell has no
+analytics and no backend, so App Store Connect **campaign links** are the only free
+read you'll get on which channel drives installs. They're a standard product-page URL
+with tracking params — `https://apps.apple.com/app/apple-store/idXXXXXXXXX?pt=PROVIDER&ct=tiktok&mt=8`
+— **free, no custom product page required**, and they route to your normal listing.
+Use a different `ct=` per platform (`ct=tiktok`, `ct=instagram`, `ct=facebook`) so
+App Store Connect → Analytics → Acquisition shows installs/subscriptions per channel
+(needs ≥24h and ≥5 first-time downloads to populate; 24h attribution window). This is
+the highest-value upgrade over a plain link and costs nothing.
+
+**On Apple's other link tools.** The **App Store Marketing Tools** short link
+(`appstore.com/...`) and **Smart App Banners** are real but the wrong fit here: the
+short link is built for *offline/print* memorability (billboards, radio) and carries
+**no per-channel attribution**, so the campaign link beats it for social bios; Smart
+App Banners belong on the *website*, not in a bio. **Custom Product Pages** (up to 70,
+free) are worth it later if you want a parenting-specific creative variant per channel —
+but a CPP is an enhancement layered onto a campaign link, not a reason to delay launch;
+start with one campaign link per platform and add CPPs only once a channel is proven.
+
+**The caveats, and why they don't change the call:**
+- **Non-iOS visitors (Android/desktop):** an iOS App Store link is a dead end for them —
+  they'll see "not available" rather than auto-routing to Play. This sounds bad but is
+  near-irrelevant for GrowWell: it's **iOS-only**, and bio-link traffic from TikTok/IG/FB
+  is overwhelmingly in-app on a phone, where the iOS share clicking-through is what you
+  care about. Don't build a device-router page to rescue a handful of Android taps for an
+  app they can't install — that's effort spent serving the wrong audience.
+- **In-app browsers (TikTok/IG, 2026):** they reliably hand off App Store/`apps.apple.com`
+  links to the native App Store app (this is the *desired* behaviour — App Store links
+  open cleanly; it's *other* deep links, e.g. one social app→another, that misfire). One
+  honest friction point remains: a first tap can open the in-app browser, needing an
+  "Open in App Store" confirm — but a website link suffers the same in-app-browser tax
+  *plus* the load-time hit, so direct is still strictly better.
+- **Losing the website's SEO / press / privacy-story / email capture:** real, but these
+  don't belong on the *post-launch bio link*. SEO and press serve **cold** search/referral
+  traffic; bio-link traffic is **warm** (they just watched your video) and wants to install.
+  Keep the website working hard as your SEO/press/privacy home and your one email-capture
+  point — link it from the **YouTube description, the FB "About," pinned-comment, and
+  Stories** — just don't make the primary bio CTA detour through it once the store is live.
+
+**The website-as-router option (one-tap page that device-routes + carries the pitch):
+not worth it for GrowWell.** For a solo, no-backend brand it adds a hop, a load delay,
+and maintenance to solve a problem you mostly don't have (almost no installable non-iOS
+traffic), and it *breaks* App Store Connect campaign attribution (the install looks like
+it came from the website, not TikTok vs. IG). Skip the router. The one place the website
+still earns the click is **pre-launch**, when there's no store URL yet.
+
+**Per-platform at launch:**
+- **TikTok** — single bio link → `...?ct=tiktok&mt=8`.
+- **Instagram** — primary native link → `...?ct=instagram&mt=8`; you may add the website
+  as a *second* native link (privacy story + email capture) **below** it, never above.
+- **Facebook Page** — set the CTA button to **"Use App"** → `...?ct=facebook&mt=8`; keep
+  the website in the Page's "About"/Website field.
+- **YouTube** (parking spot) — App Store link + website both in the description.
+
+**Pre-launch reality + the exact switch plan.** There's no App Store URL until the app
+clears review, so **now** the bio link is the **website** (with a "notify me at launch"
+line). At launch, in one sitting: grab the live `apps.apple.com` URL, append `?pt=...&ct=<platform>&mt=8`
+per platform, and swap it into the TikTok bio link, the IG primary link, and the FB CTA
+button; update each bio's CTA line from "Coming soon / link below" to "Free 7-day trial
+on iOS →"; post and pin a launch announcement. (This mirrors §5's flip list — the only
+addition is *tag the link per platform* instead of pasting one raw URL.)
 
 ### 4. Ready-to-paste bios (honest CTA, no medical claims)
 
@@ -247,6 +326,17 @@ verification only if impersonation becomes a real problem post-launch.
 everywhere, and stand up the TikTok *Creator* account** — so the 7–14-day trust clock
 starts now and you can post the first founder/privacy video this week, well ahead of the
 App Store approval.
+
+### Sources (bio link)
+- [Apple Developer — App Store Connect campaign links (free, per-channel install attribution)](https://developer.apple.com/help/app-store-connect/view-app-analytics/manage-campaigns)
+- [Apple Developer — Custom Product Pages (up to 70, organically searchable)](https://developer.apple.com/app-store/custom-product-pages/)
+- [Adapty — App Store Custom Product Pages guide for 2026 (conversion-lift data)](https://adapty.io/blog/custom-product-pages-app-store/)
+- [Apple Developer — Promoting your apps / App Store Marketing Tools (short links, badges, QR)](https://developer.apple.com/app-store/promote/)
+- [Apple Developer — Promoting Apps with Smart App Banners (website-to-app)](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners)
+- [Onelink.to — single link / device-routing across App Store, Play, web](https://www.onelink.to/)
+- [TokPortal — "TikTok Open": in-app-browser link handoff behaviour & fixes](https://www.tokportal.com/post/tik-tok-open-what-it-means-and-how-to-fix-it)
+- [Your Social Team — Direct link vs. landing page: which link-in-bio strategy converts](https://yoursocial.team/blog/what-to-put-on-your-link-in-bio)
+- [Tagnovate — Link-in-bio vs. landing page: friction, load time, mobile-first](https://tagnovate.com/blog/link-in-bio-vs-landing-page)
 
 ### Sources (setup)
 - [Hootsuite — TikTok Business vs. Personal/Creator account: 2026 guide](https://blog.hootsuite.com/tiktok-business-vs-personal/)
