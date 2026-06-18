@@ -148,12 +148,14 @@ describe('example children', () => {
     }
   })
 
-  it('cover four distinct age bands and both sexes', () => {
+  it('cover four distinct child age bands and both sexes', () => {
     const bandOf = (m: number) =>
       MEAL_PLANS.find((p) => m >= p.minMonths && m <= p.maxMonths)?.minMonths ?? -1
-    const bands = EXAMPLE_CHILDREN.map((s) => bandOf(s.ageMonths))
-    expect(new Set(bands).size).toBe(EXAMPLE_CHILDREN.length)
-    expect(bands).not.toContain(-1)
+    // Child examples each map to a distinct meal-plan band; adult examples
+    // (Mom, Grandma) intentionally fall outside the child bands.
+    const childBands = EXAMPLE_CHILDREN.map((s) => bandOf(s.ageMonths)).filter((b) => b !== -1)
+    expect(childBands.length).toBeGreaterThanOrEqual(4)
+    expect(new Set(childBands).size).toBe(childBands.length) // each child in its own band
     const sexes = new Set(EXAMPLE_CHILDREN.map((s) => s.sex))
     expect(sexes.has('male')).toBe(true)
     expect(sexes.has('female')).toBe(true)

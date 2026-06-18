@@ -8,16 +8,18 @@ import { toggleFood } from './mealPlanner'
 import { getFoodGuide } from './foods'
 import { addCustomFood, CustomFoodInput } from './customFoods'
 import { setGoal } from './goals'
+import { setDrinks } from './alcohol'
 import { dateToString } from './utils'
 import { ActivityLevel, Allergen, Measurement, Sex } from '../types'
 
-// A rich, varied demo set: 4 example children across age bands and both sexes,
-// each seeded with a full year of growth measurements, a year of detailed food
-// logs (viewable in the food-history screen), a populated today, recents, water,
-// added-sugar, parent-added custom foods, a shopping list with items already
-// ticked off, and a multi-day meal plan. One school-age boy (Dennis) is
-// deliberately overweight with a parent-set weight goal, to show off that
-// feature. Exported so a test can validate the food ids and age coverage.
+// A rich, varied demo set: six example profiles — four children across age bands
+// plus two adults (Mom, 38; Grandma, 73) for whole-family use. Each is seeded
+// with a full year of growth measurements, a year of detailed food logs, a
+// populated today, recents, water, added-sugar, custom foods, a shopping list
+// with items ticked off, and a multi-day meal plan. Dennis (overweight boy) shows
+// the weight goal; the adults show the adult nutrition brackets, the weekly drink
+// counter, and the kids → adults → seniors home grouping. Exported so a test can
+// validate the food ids and age coverage.
 export interface ExampleSpec {
   name: string
   ageMonths: number
@@ -34,6 +36,7 @@ export interface ExampleSpec {
   customFoods?: CustomFoodInput[] // parent-added foods, also logged
   shopping?: { name: string; category: ShoppingCategory }[] // per-child grocery list
   goal?: { targetWeightKg: number; startWeightKg: number } // optional weight goal
+  drinks?: { beer?: number; wine?: number; liquor?: number } // this week's drinks (adults)
 }
 
 export const EXAMPLE_CHILDREN: ExampleSpec[] = [
@@ -165,6 +168,72 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
       { name: 'Strawberries', category: 'Produce' },
     ],
   },
+  {
+    name: 'Mom',
+    ageMonths: 456, // 38 years — adult (31–50 band)
+    sex: 'female',
+    activity_level: 'moderate',
+    allergens: [],
+    weight_kg: 68,
+    height_cm: 165,
+    monthlyWeightKg: 0.04, // adults are weight-stable — a gentle year-long trend
+    monthlyHeightCm: 0,
+    foodPool: [
+      'oatmeal', 'egg', 'greek-yogurt', 'chicken-breast', 'salmon', 'quinoa',
+      'brown-rice', 'spinach', 'broccoli', 'banana', 'apple', 'avocado',
+      'lentils', 'almonds', 'blueberries', 'sweet-potato', 'black-beans',
+      'milk-2percent', 'strawberries', 'tofu',
+    ],
+    waterCups: 8,
+    sugarGrams: 30,
+    customFoods: [
+      { name: 'Overnight oats', calories: 290, protein: 12, serving: '1 jar' },
+      { name: 'Chicken & quinoa bowl', calories: 430, protein: 35, serving: '1 bowl' },
+    ],
+    shopping: [
+      { name: 'Salmon fillets', category: 'Protein' },
+      { name: 'Baby spinach', category: 'Produce' },
+      { name: 'Greek yogurt', category: 'Dairy' },
+      { name: 'Quinoa', category: 'Grains' },
+      { name: 'Avocados', category: 'Produce' },
+      { name: 'Almonds', category: 'Other' },
+      { name: 'Eggs', category: 'Protein' },
+    ],
+    goal: { targetWeightKg: 65, startWeightKg: 68 },
+    drinks: { wine: 2, beer: 1 }, // a few this week — under the moderate range
+  },
+  {
+    name: 'Grandma',
+    ageMonths: 876, // 73 years — senior (71+ band)
+    sex: 'female',
+    activity_level: 'sedentary',
+    allergens: [],
+    weight_kg: 62,
+    height_cm: 158,
+    monthlyWeightKg: 0.02,
+    monthlyHeightCm: 0,
+    foodPool: [
+      'oatmeal', 'egg', 'salmon', 'chicken-breast', 'greek-yogurt', 'cottage-cheese',
+      'banana', 'apple', 'pear', 'spinach', 'broccoli', 'sweet-potato', 'brown-rice',
+      'lentils', 'black-beans', 'milk-2percent', 'blueberries', 'tofu', 'green-beans',
+      'carrot',
+    ],
+    waterCups: 6,
+    sugarGrams: 18,
+    customFoods: [
+      { name: 'Vegetable barley soup', calories: 190, protein: 8, serving: '1 bowl' },
+      { name: 'Oatmeal with berries', calories: 230, protein: 7, serving: '1 bowl' },
+    ],
+    shopping: [
+      { name: 'Oats', category: 'Grains' },
+      { name: 'Salmon fillets', category: 'Protein' },
+      { name: 'Greek yogurt', category: 'Dairy' },
+      { name: 'Spinach', category: 'Produce' },
+      { name: 'Pears', category: 'Produce' },
+      { name: 'Lentils', category: 'Other' },
+    ],
+    drinks: { wine: 1 }, // a glass of wine this week
+  },
 ]
 
 // Fallback grocery list if a spec doesn't supply its own (allergy-neutral staples).
@@ -276,6 +345,13 @@ async function seedExampleChild(spec: ExampleSpec): Promise<void> {
   await setWaterCups(child.id, spec.waterCups)
   if (spec.sugarGrams != null) {
     await setSugarGrams(child.id, spec.sugarGrams)
+  }
+  if (spec.drinks) {
+    await setDrinks(child.id, {
+      beer: spec.drinks.beer ?? 0,
+      wine: spec.drinks.wine ?? 0,
+      liquor: spec.drinks.liquor ?? 0,
+    })
   }
 
   // Shopping list — per-child items; tick a couple off to show progress.
