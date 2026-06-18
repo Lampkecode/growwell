@@ -1637,3 +1637,221 @@ This is the GrowWell-specific core. A child-nutrition app *will* draw skeptics (
 
 ---
 
+## Production & batching workflow
+
+This is the **factory** behind everything above — the repeatable system that lets one person *make* the
+videos the other sections tell you to post. It **builds on and does not repeat** what's already here:
+the **cadence & weekly calendar** (one Sunday batch shoot → 3 drops, repurposed), the **trending-audio
+section** (original voiceover by default + rising CML/licensed picks, found in the 3–10 day window),
+the **captions section** (keyword-SEO overlays), the **community/first-hour section** (camp the post for
+~60 min), the **shadowban section** (the watermark + health-claim rules), and the **moms "film-once,
+post-three" repurposing flow**. Assume all of those. Here we answer the missing question: *what do you
+buy, how do you batch-shoot, how do you edit fast, how do you schedule without losing trending sound, and
+how much of one person's week does this actually cost?* The honest-health-claims guardrail in
+`.claude/agents/marketbot.md` is absolute — every demo uses the **example profiles (Theo/Mia)**, never a
+real child, and that *is itself* the privacy proof.
+
+### 1. The cheap solo setup — buy this, skip that
+
+The hard truth that saves you money: **over 85% of viral short-form was shot on a phone, and gear is the
+*least* important variable** behind hook, retention, and consistency. A 2022-or-newer phone already
+out-shoots what the platforms compress to. So the budget goes to the two things the phone *can't* fix on
+its own — **clean audio** and **controlled light** — and nothing else until those exist.
+
+**Buy (in ROI order), with rough 2026 cost:**
+
+| Priority | Item | Rough cost | Why it's worth it |
+|---|---|---|---|
+| 1 | **Wireless lavalier mic** (e.g. Hollyland Lark, DJI Mic Mini tier) | **$30–80** | Audio is the #1 fixable quality gap; bad sound makes people swipe faster than bad video. A clip-on lav is a night-and-day jump over the phone mic, and it's *essential* because GrowWell's format is **voiceover-led** (audio section) — the voice carries the value bomb. |
+| 2 | **Tripod + phone mount** (with a small extension/desk arm) | **$15–40** | You film solo with no camera-operator. A stable, repeatable framing is what makes **batching** possible — you set it once and shoot ten clips. |
+| 3 | **One soft light** — ring light or small LED panel, 4500–5000K | **$30–80** | Window light is *free and flattering* — shoot facing a window in daytime and you may not need this at all. But window light dies at night, and **GrowWell's best emotional pillars post after bedtime** (cadence calendar) — so one daylight-balanced light buys you a consistent look at 9 PM. |
+
+**Total: roughly $75–200** for a setup that's indistinguishable from "professional" on a 9:16 phone feed.
+
+**Skip / don't buy yet:**
+- **A new phone or a real camera.** Zero marginal return for compressed vertical video; the gimbal/camera
+  upgrade is a *want*, not a need, until you've proven the content works.
+- **A gimbal** — GrowWell's content is **static screen-demos + talking-to-camera**, not walk-and-talk
+  vlogs. No movement = no gimbal.
+- **A studio / backdrop / second light.** Messy-real out-performs polished for the parent audience (moms
+  section) — a clean corner of a real kitchen reads *more* trustworthy than a set.
+- **Paid editing/AI suites, teleprompter apps, fancy mics** — all premature. Free tools cover months 1–6.
+
+> One-line rule: **mic first, tripod second, one light third — then stop and make 30 videos before buying
+> anything else.** The cheapest, highest-leverage upgrade is reps, not gear.
+
+### 2. The batch-shoot system — script bank → 5–10 clips in one sitting
+
+The cadence calendar already says *one Sunday batch shoot → the week's drops*. This is **how** that shoot
+runs so it produces 5–10 usable clips in **60–90 minutes** without burning you out.
+
+**a) Keep a running script/hook bank (the on-deck shelf).** You never sit down to a blank page on shoot
+day. Maintain one note (see §5) seeded from assets you already have:
+- **Hooks** — pull from the **hook library (§6 of the hooks section)**, rotated (hooks decay by weeks 6–8).
+- **Payoffs** — the value bombs ("a full day for a 4-year-old · 14 nutrients," "5 things that matter more
+  than calories," "a week of dinners → one shopping list in a tap").
+- **CTAs** — from the **CTA library**.
+- **Comment-fed ideas** — the community/first-hour routine tells you to *star the best questions* to answer
+  as a reply-video; those land here as next week's scripts.
+
+**Don't write full scripts.** The format that works is a **3-line card per video**: one **hook** line
+(spoken + the on-screen overlay), **3–5 bullet** payoff points, one **CTA** line. Lightly-scripted beats
+word-for-word — it sounds like a tired friend who figured something out (the mom tone), not an ad.
+
+**b) Shoot 5–10 in one session, grouped to minimize resets.** Set the tripod + light + lav once, then run
+the cards back-to-back. Efficiency tricks:
+- **Group by setup, not by topic.** Film all the *talking-to-camera* hooks/founder pieces in one block
+  (same framing), then all the *screen-demo* clips in another block (phone-screen recording of the
+  example profiles). Switching stations is the time sink; batching the station isn't.
+- **Change shirt / angle between clips** so a week of posts doesn't look filmed in one sitting.
+- **Capture extra hooks for the same body.** The hooks section's cheap A/B test is *same footage, 2–3
+  different first-3-seconds* — so on shoot day, record **2–3 alternate opening lines** for your strongest
+  piece while you're already set up. Costs 90 seconds, gives you a built-in hook experiment.
+- **Grab b-roll once.** A few seconds of a fridge opening, a hand scrolling the app, a number animating on
+  the screen — reusable cutaways that kill dead air in future edits.
+
+**c) The core principle — capture modular, finish native per platform.** Shoot **raw, vertical 9:16,
+caption-free, with NO on-screen text and NO music baked in.** A clean master is the whole point: it lets
+each platform's edit be *native* (no foreign watermark — shadowban section), and crucially it lets the
+**trending sound be added natively at post time** rather than welded into the file. You are capturing a
+*neutral master* and finishing it per platform — that's what makes one shoot feed TikTok + Reel +
+carousel + a Facebook contribution (the moms repurposing flow). **How the sound gets added — original
+voiceover by default, rising CML/licensed picks for mood — is the trending-audio section; don't re-solve
+it here.** Production's only job is to *hand that section a clean, music-free, text-free master.*
+
+### 3. Editing workflow — fast, captioned, watermark-clean
+
+The goal is **minutes, not hours**, per video. Two tools, used deliberately:
+
+- **CapCut** for the *heavy lift* on the master: trimming dead air, the **AI auto-caption** pass (its
+  strongest feature — auto-transcribes your voiceover into editable captions in seconds), on-screen text,
+  and assembling b-roll. It exports a clean file and **shares TikTok's sound library**, which matters for
+  scheduling (§4).
+- **The native in-app editor (TikTok / Reels / Shorts)** for the *finish*: adding the **trending sound
+  natively**, platform-specific effects, and posting. Native-edited/native-posted content gets a small
+  distribution nudge, and finishing in-app is how you keep the trending audio attached (§4).
+
+**The fast per-video routine (target ~10–15 min once you have rhythm):**
+1. Drop the raw clip in CapCut, trim to the hook-first cut (no slow build — hooks section).
+2. **Auto-caption**, then fix the few mis-transcribed words. Captions are non-negotiable: most feeds
+   autoplay **muted**, so the overlay carries the whole message at volume zero (hooks + captions sections).
+3. Add the **hook overlay readable by ~0.5s** and any keyword-SEO text (captions section).
+4. **Export with NO watermark** — turn off CapCut's end-card/watermark, or trim it. *This is the
+   load-bearing caveat:* a foreign watermark (CapCut's, or another platform's) gets the clip
+   **deprioritized** — the full mechanism is in the **shadowban section**; here just: ship clean, always.
+5. Import the clean file into the target app, **add the native trending sound + finish**, post.
+
+> Editing rule: **caption everything, watermark nothing, finish native.** Don't chase fancy edits — for a
+> calm health brand, clarity beats flash, and a clean captioned demo of the example profiles out-converts
+> a busy one.
+
+### 4. Posting & scheduling — the trending-sound trade-off
+
+There's a real, unavoidable tension for a solo founder, and you resolve it **per video**:
+
+**The trade-off:** third-party schedulers (and even some native scheduling) **cannot add TikTok/Reels
+*trending* audio** — trending sound is only selectable inside the app at the moment of posting. So:
+- **Audio-driven post (you want a rising trending sound for reach):** you **must post natively**, live,
+  from the app. No scheduler. This is most of GrowWell's *music-mood* posts.
+- **Voiceover-led post (your own narration IS the audio):** there's no trending sound to lose, so it's
+  **safe to schedule** — and since GrowWell's **default is original voiceover** (audio section), *most of
+  your catalogue is schedulable.* That's the quiet advantage of the voiceover-first strategy: it removes
+  the scheduler's biggest limitation.
+- **Want a trending sound but also want to schedule?** Bake the sound in via **CapCut** (it shares
+  TikTok's library) *before* uploading to the scheduler — workable, but you lose the native-sound reach
+  nuance, so reserve it for music that's *mood*, not *reach-bet*.
+
+**Scheduling does NOT hurt reach by itself** — weak hook, low retention, and no first-hour engagement do.
+Which is the bridge to the rule that governs *when* you post: **only post (native or scheduled-to-fire)
+at a time you can sit with it for ~60 minutes.** The first-hour camp — seed comment, reply fast, pin —
+is the **community/first-hour section**; production's job is just to make sure your posting choice
+*preserves* that hour. Net: **schedule the voiceover catalogue to protect your calendar; go live and camp
+it for the trending-sound and emotional posts.**
+
+### 5. Asset organization + a realistic weekly time budget
+
+**a) One source of truth, named so you never preview to find a clip.** The moms flow says "keep raw clips
++ hook/caption variants in one folder/note." Make it concrete with a dead-simple structure and naming —
+30 minutes of organization saves hours of digging:
+
+```
+GrowWell-content/
+  00_script-bank.md        ← hooks (rotated), payoffs, CTAs, comment-fed ideas, on-deck sounds
+  01_raw/                  ← clean 9:16 masters, no text/music baked in
+  02_broll/                ← reusable cutaways (fridge, app scroll, number animations)
+  03_finished/             ← per-platform exports
+  04_posted/              ← archive + the one-line performance note per video
+```
+- **File name = `YYYY-MM-DD_pillar_hook-slug_take`**, e.g. `2026-06-21_privacy_no-servers_t2.mp4`.
+  Date-prefixed sorts chronologically; the pillar (1–5 from §C) + hook slug makes any clip findable in
+  seconds; no spaces or special characters.
+- **Log performance where you'll see it.** You have **no in-app analytics** (the privacy promise), so the
+  only data is **native platform analytics** — jot the **3-sec retention + saves/shares** per video into
+  `04_posted/` so the hooks/cadence sections have something to tune against. This note *is* your dashboard.
+
+**b) A realistic one-person weekly time budget (~6–9 hrs, sustainable):**
+
+| Block | When | Time | What happens |
+|---|---|---|---|
+| **Script-bank upkeep** | rolling, 5 min/day | **~0.5 hr** | Add comment-fed ideas; save 1–2 rising CML/licensed sounds (audio section). |
+| **Batch shoot** | one session (e.g. Sun) | **1–1.5 hrs** | 5–10 clips from the cards, grouped by setup; +alt hooks + b-roll (§2). |
+| **Editing** | 1–2 sittings | **1.5–2.5 hrs** | Caption + hook overlay + watermark-clean export, ~10–15 min each (§3). |
+| **Posting + finish** | across the week | **1 hr** | Native finish/trending sound or schedule the voiceover ones (§4). |
+| **First-hour camp** | per drop, ~3 drops | **2–3 hrs** | The community routine — seed, reply, pin (community section). |
+| **Analytics glance** | weekly | **~0.5 hr** | Read native retention/saves; pick next week's winners to repeat. |
+
+That lands around **6–9 hours/week** — heavier (10–15 hrs) for the first couple of months while you build
+the bank and find your rhythm, lighter once the systems exist. The **first-hour camp is the largest line
+item**, which is correct: distribution is won in the comments, not the edit suite. Keep the shoot to one
+session and the cadence under the §C ceiling so this is a number a solo founder can carry for the **60–90
+days** it takes to see traction (cadence + TikTok playbook).
+
+### The GrowWell production system (the repeatable weekly loop)
+
+1. **All week:** top up the **script bank** (hooks rotated, comment-fed ideas, 1–2 on-deck cleared sounds).
+2. **One batch shoot** (~1 hr): film 5–10 **clean 9:16 masters** of the example profiles — *no text, no
+   music baked in* — grouped by setup, with 2–3 alternate hooks on the strongest piece.
+3. **Edit fast in CapCut:** auto-caption → hook overlay → **watermark-free** export. Caption everything.
+4. **Finish & post native** for trending-sound/emotional drops (and **camp the first hour**); **schedule
+   the voiceover-led ones** to protect the calendar.
+5. **Repurpose** one shoot → TikTok + Reel + carousel + a Facebook contribution (moms flow).
+6. **Log native retention/saves** per video, repeat the winners, **re-tune after ~3 weeks** of your data.
+
+> Net: **mic-tripod-light, one shoot, clean modular masters, caption-and-clean edits, native-finish for
+> sound + schedule the rest, camp the first hour, log and repeat** — a ~6–9 hr/week factory one person can
+> run for 60–90 days without burning out, and every step stays inside the privacy + honest-claims moat.
+
+**Highest-leverage first action:** buy the **$30–80 lavalier mic** and run **one 60-minute batch shoot**
+that produces 5 clean, text-free, music-free masters of the example profiles — because clean audio + a
+neutral modular master is the single thing that unlocks every downstream step (native sound, watermark-free
+repurposing, scheduling) the rest of this playbook depends on.
+
+### Sources (production)
+- [Insta360 — Choosing the perfect content creator kit in 2026](https://www.insta360.com/blog/tips/content-creator-starter-kit.html)
+- [Hollyland — How to vlog yourself: a solo creator's complete setup and filming guide](https://store.hollyland.com/blogs/creator-hub/vlog-yourself)
+- [ZenticStore — The solo creator kit: best tools for filming yourself without help](https://zenticstore.com/the-solo-creator-kit-best-tools-for-filming-yourself-without-help/)
+- [InfluenceFlow — Content creation equipment: the complete 2026 guide](https://influenceflow.io/resources/content-creation-equipment-the-complete-2026-guide-for-all-creator-types/)
+- [EcoFlow — Content creator essential gear guide: from beginner to pro](https://www.ecoflow.com/us/blog/content-creator-kit-essential-equipment)
+- [Alitu — Best wireless lav & clip-on mics (2026)](https://alitu.com/creator/content-creation/best-wireless-lav-clip-on-mics/)
+- [SolidAI Tech — Best budget wireless lavalier mics for iPhone 2026 (under $150)](https://www.solidaitech.com/2026/03/best-budget-wireless-lavalier-mics.html)
+- [Blitzcut — Ring light vs natural light vs softbox for TikTok (2026)](https://blitzcutai.com/blog/ring-light-vs-natural-light-vs-softbox)
+- [Starkie — Ring light vs softbox vs natural window light: the ultimate budget guide (2026)](https://starkie.ai/articles/portrait-lighting-guide-ring-light-softbox)
+- [CheckNewTech — The best budget tech setup for content creators in 2026](https://www.checknewtech.com/blog/best-budget-tech-setup-2026)
+- [Ridge Films — Batch filming for content without burnout](https://www.ridgefilms.com.au/blog/batch-filming-for-content-without-burnout)
+- [Homemade Social — The secret to a stress-free Q4: batch filming short-form content the strategic way](https://www.homemadesocial.com/blog/stress-free-q4)
+- [Planoly — 5 tips for batch filming](https://www.planoly.com/blog/batch-filming)
+- [Cutback — Batch filming & editing: the creator's guide 2026](https://cutback.video/blog/batch-filming-editing-the-creator-s-secret-to-posting-consistently)
+- [SuperDirector — How to batch 30 days of short-form video content in one weekend](https://superdirector.app/how-to/batch-30-days-content)
+- [Oreate AI — CapCut vs. TikTok editor: which mobile video tool reigns supreme?](https://www.oreateai.com/blog/capcut-vs-tiktok-editor-which-mobile-video-tool-reigns-supreme/27abbf658485c03b596564a546ba5171)
+- [Splice — What editor do TikTok creators use in 2026?](https://spliceapp.com/blog/what-editor-do-tiktok-creators-use-1/)
+- [HideMyAcc — Does scheduling a post on TikTok affect views in 2026?](https://hidemyacc.com/does-scheduling-a-post-on-tiktok-affect-views)
+- [Multilogin — Do scheduled posts get less views? TikTok and Instagram, answered](https://multilogin.com/blog/do-scheduled-posts-get-less-views/)
+- [Buffer — How to schedule TikTok posts (for free): a step-by-step guide](https://buffer.com/resources/how-to-schedule-tiktok-posts/)
+- [PostEverywhere — How to schedule TikToks in 2026 (without shadowbans)](https://posteverywhere.ai/blog/how-to-schedule-tiktoks)
+- [MASV — Video file naming convention & best practices](https://massive.io/file-transfer/video-file-naming-convention/)
+- [Fastio — How to organize video files: best folder structure 2026](https://fast.io/resources/organize-video-files/)
+- [InfluenceFlow — Growing as a content creator: the complete 2026 guide](https://influenceflow.io/resources/growing-as-a-content-creator-the-complete-2026-guide-to-building-your-audience-and-income/)
+- [Crescitaly — Social media content creation 2026: 15 pro tips, tools + templates](https://blog.crescitaly.com/social-media-content-creation-2026-15-pro-tips-tools-templates/)
+
+---
+
