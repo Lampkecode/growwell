@@ -783,3 +783,208 @@ diluting the mom-led core, at zero extra production cost.
 
 ---
 
+## Calls to action (TikTok · Facebook · Instagram)
+
+This goes deep on the **call to action** — the single ask at the end of (or inside) a short-form
+video. It **builds on and does not repeat** the TikTok playbook (§C — which already states the
+rule "CTA inside the story, not 'download now'"), the **hooks** section (the first 3s), or the
+**moms** / **parents** sections (the See → Save → Research → Buy path, saves/shares as the mom
+metric, the Facebook-Groups rules of engagement). Assume all of those. Here we answer one
+question: *once a parent has watched, what exactly do you ask them to do — and how do you ask
+without the algorithm punishing you for it?* The honest-claims guardrail is absolute: no fear,
+no guilt, no medical claims, no "link in bio" begging, demo with the example profiles
+(Theo/Mia), every growth line is "general guidance — ask your paediatrician."
+
+### 1. The organic-reach tension (read this first — it governs everything below)
+
+Every platform earns money only while a viewer stays *on* the platform. So every CTA that pushes
+a parent **off-platform** ("link in bio," "tap the link," any outbound URL) is a leak in the
+platform's attention pipeline — and all three suppress it. The 2026 state:
+
+- **The mechanism is universal:** a post that sends people away gets *less distribution* than an
+  identical post that keeps them engaging in-app. The remaining clicks are higher-intent, but
+  there are **far fewer of them**, and the suppressed reach starves the top of the funnel.
+- **The trade-off, stated plainly:** **ENGAGEMENT CTAs** (comment / save / share / follow) are
+  *rewarded* by the algorithm because they are the exact signals it ranks on; **CONVERSION CTAs**
+  (install / bio link / outbound URL) are *taxed*. For an indie with zero followers whose whole
+  growth model is "the video earns its own reach" (§C), that means **most posts should ask for an
+  engagement action, and only a minority should ask for the install.** You buy reach with
+  engagement CTAs, then spend a little of it on conversion CTAs.
+- **Per platform, 2026:**
+  - **Instagram** — URLs in captions are penalised, and the algorithm rebuilt distribution in
+    early 2026 around four buyer-intent signals: **DM shares, saves, watch time, profile clicks**
+    — *none of which is an outbound click*. **A DM share is worth ~15 likes** in distribution
+    score; a Reel with 50 shares / 200 likes out-reaches one with 5 shares / 2,000 likes. (Mosseri
+    has said the literal phrase "link in bio" doesn't itself tank reach — but the *outbound-link
+    behaviour* it triggers does, so the safer read is: optimise for shares/saves, not the link.)
+  - **TikTok** — the For You algorithm **barely factors in bio-link clicks at all**, so it has
+    near-zero incentive to surface your profile to clickers. Captions and comments are
+    **not clickable**; the only clickable link is the bio (Business account, or 1,000+ followers).
+    Conversion therefore *always* costs an extra hop (video → profile → bio link), so on TikTok the
+    job of the CTA is almost entirely **engagement + "go to my profile,"** not "click out."
+  - **Facebook** — historically the **lowest reach for link posts for nearly a decade**, and 2026
+    tightened it: Meta is testing **caps of ~2 external-link feed posts/month** for Pages/
+    Professional Mode unless you pay for Meta Verified, and some link-in-comment tests render the
+    link **non-clickable plain text**. Facebook *does* still allow clickable links and a **Page CTA
+    button** (a structural, non-penalised conversion path) — so it's the *least* link-hostile of
+    the three, but "native-first, links as rare invitations" is still the rule.
+
+> Net rule for GrowWell: **~80% of posts carry an engagement CTA, ~20% a soft conversion CTA.**
+> Engagement CTAs feed the reach that makes the occasional conversion CTA worth anything.
+
+### 2. CTA types & when to use each (the funnel map)
+
+| CTA type | The ask | Algorithm treatment | Funnel stage | GrowWell use |
+|---|---|---|---|---|
+| **Save** | "Save this for your next grocery run" | **Rewarded** — signals future utility | Top/mid (discovery → intent) | **The superpower.** Maps to mom planning behaviour (save → research → buy). Every value bomb. |
+| **Share / send** | "Send this to the parent who needs it" | **Most rewarded** (DM share = top signal) | Top → mid (built-in word of mouth) | The privacy + "needs in a day" bombs — forwardable between co-parents (parents §3). |
+| **Comment** | "Comment your kid's age and I'll tell you their target" | Rewarded (comment velocity = reach) | Top (discovery) + the link-dodge (§3) | Comment-bait on demos; the "comment WORD → I'll send the link" mechanic. |
+| **Follow** | "Follow for part 2 — the growth-chart one" | Rewarded (retention/series signal) | Top → mid (audience build) | Multi-part series: "what a [age] needs," founder story. |
+| **Soft conversion** | "It's the app in my bio if you want it" | **Taxed** (off-platform) | Bottom (most-aware only) | The minority. Reserve for warm viewers / Instagram bio / launch window. |
+
+**Schwartz fit:** engagement CTAs suit *problem-aware* parents (most of the audience) who aren't
+ready to install; the soft-conversion CTA is for the *product/most-aware* parent who's already
+sold. Don't ask a cold viewer to install — ask them to **save or share**, and let the install
+come after they've researched you (moms §1).
+
+### 3. Placement & timing inside the video (not just the end)
+
+Most viewers **exit before the final frame** on both TikTok and Reels (hooks §1), so an end-card-only
+CTA bets on completion you won't get. Use a **layered CTA**:
+
+- **Native-to-the-story CTA, mid-video (≈ sec 15–25, right after the payoff):** the moment the
+  value lands ("…and that's the whole day") is when you say the ask, in the same calm energy as the
+  rest — *"save this so it's there at 5pm."* This is the §C "CTA inside the story" rule applied to
+  placement: the ask is part of the narration, not a bolted-on "now go download."
+- **Reinforce verbal + on-screen text together** (dual-coding, hooks §2): say the CTA *and* put a
+  matching overlay on screen, because most feeds autoplay muted. One alone underperforms both.
+- **Caption CTA:** a single clear line ("Save for your next shop 🛒") — on TikTok/IG the caption is
+  *not* clickable, so it's an engagement prompt, not a link.
+- **Pinned-comment CTA:** the workaround for TikTok's no-clickable-caption rule — **pin a comment**
+  with the copy-paste URL or "it's in my bio," so it sits at the top under every view.
+- **The "comment X → I'll send the link" mechanic** (the off-platform-penalty dodge): instead of
+  "link in bio," ask *"comment GROW and I'll DM you where to get it."* The comment is an
+  **engagement signal that boosts reach**, and the link is delivered **in-app via DM/reply** —
+  so you convert *without* the outbound-CTA tax. On Instagram this can be automated (comment-to-DM
+  keyword trigger). Worth it when you have a genuine, specific thing to send; skip it when it would
+  feel like bait (a parenting audience smells manufactured engagement and it erodes the trust moat).
+
+### 4. Platform-by-platform CTA mechanics (the differences)
+
+- **TikTok** — **no clickable links** in captions or comments; the **bio link** (Business acct or
+  1,000+ followers) is the only clickable path, and the FYP barely rewards clicks. So: lead with
+  **engagement + comment-bait**, use a **pinned comment** ("it's in my bio") as the breadcrumb,
+  and treat "go to my profile" as the conversion ask. Measure TikTok by reach + saves + "where do
+  I get this?" comments — **not installs** (it's discovery, moms §2).
+- **Instagram** — caption is **non-clickable** (engagement prompt only); the **bio link** is the
+  standing conversion path; **Stories link stickers** are clickable and lower-friction (use for
+  warm followers / launch). The **comment-WORD → auto-DM-the-link** play is Instagram's signature
+  link-dodge and is genuinely worth it here because the comment spike feeds Reels reach *and* the
+  link arrives in-app. But the real signal that content is working on a parent is **saves and
+  sends**, not the link tap — so most IG CTAs should be *"save this"* / *"send to a parent."*
+- **Facebook** — clickable links *are* allowed and there's a structural **Page CTA button** (a
+  non-penalised "Download/Learn More" on your Page) — so it's the least link-hostile surface, but
+  link *posts* still get the lowest reach, and 2026 caps external-link posts (~2/month on some
+  accounts). Keep daily posting **native** (text/photo/video, engagement CTA), reserve link posts
+  for launches, and use the **comments** for the occasional URL. **Groups: no self-promo CTAs at
+  all** — the rules of engagement (lurk, be useful, app comes up only when asked) are in the moms
+  section §3; don't route around them.
+
+### 5. GrowWell CTA library — 12–15 ready-to-use lines
+
+Each = **[Spoken]** (in the calm narration, mid-video after the payoff) **+ [On-screen]** (matching
+overlay) where relevant. Grouped by purpose, mapped to the five content pillars (§C). All honest —
+no over-promise, no medical claim, no "link in bio" begging.
+
+**SAVE — the planning superpower** (pillars 2, 3 · STEPPS practical value)
+1. **[Spoken]** "Save this so it's there next time you're standing in the kitchen at 5pm."
+   **[On-screen]** `Save for the 5pm panic 🍽️`
+2. **[Spoken]** "Save the full day — fourteen nutrients, one screen — for your next grocery run."
+   **[On-screen]** `Save for your next shop 🛒`
+3. **[Spoken]** "Keep this one — it's the calm way to read a percentile when you need it."
+   **[On-screen]** `Save: how to read a percentile calmly`
+
+**SHARE — built-in word of mouth** (pillars 1, 4 · Cialdini social proof / STEPPS social currency)
+4. **[Spoken]** "Send this to the parent who keeps asking if their kid's eating enough."
+   **[On-screen]** `Send to a parent who needs this 💚`
+5. **[Spoken]** "If you've got a co-parent on dinner duty, send them this — it's a 15-second check."
+   **[On-screen]** `Send to your co-parent`
+6. **[Spoken]** "Know a parent who cares where their kid's data goes? They'll want to see this."
+   **[On-screen]** `Share with a parent who values privacy`
+
+**FOLLOW — series / audience build** (pillars 2, 5)
+7. **[Spoken]** "Follow for part two — same thing, but for a six-year-old."
+   **[On-screen]** `Follow for part 2 →`
+8. **[Spoken]** "I'm a parent building this in the open — follow along if that's your thing."
+   **[On-screen]** `A parent building it in the open · follow`
+
+**COMMENT — engagement + the link-dodge** (pillars 2, 3 · feeds reach, delivers link in-app)
+9. **[Spoken]** "Comment your kid's age and I'll tell you what a full day actually looks like."
+   **[On-screen]** `Comment their age 👇`
+10. **[Spoken]** "Want the app? Comment GROW and I'll send you where to find it."
+    **[On-screen]** `Comment "GROW" 👇`  *(link arrives by DM/reply — no off-platform tax)*
+11. **[Spoken]** "What's your 5pm dinner panic? Tell me below — I read every one."
+    **[On-screen]** `What's your 5pm panic?`
+
+**SOFT INSTALL — the minority, for warm/most-aware viewers** (pillars 1, 5 · native, not begging)
+12. **[Spoken]** "If you want it, it's the app on my profile — no account, nothing leaves your phone."
+    **[On-screen]** `On my profile · on-device only`
+13. **[Spoken]** "I built it for parents like us. It's in my bio when you're ready — no rush."
+    **[On-screen]** `It's in my bio when you want it`
+14. **[Spoken]** "Same charts the paediatrician uses — CDC and WHO — and it stays on your phone. Profile if you're curious."
+    **[On-screen]** `CDC + WHO · stays on your phone`
+
+**PINNED-COMMENT line (TikTok, every video):**
+15. `Made by a parent, no account, nothing leaves your phone. It's in my bio if you want it 💚`
+
+> **Frameworks at work:** the **share** lines are engineered for STEPPS social currency (sharing
+> GrowWell makes a parent look caring *and* privacy-smart) and Cialdini social proof (the
+> recommendation a parent trusts); the **save** lines are practical value matched to the
+> See → Save → Research → Buy path; the **soft-install** lines stay Schwartz-appropriate (only the
+> most-aware get the install ask) and honest (privacy + CDC/WHO, never a health claim).
+
+### 6. How to measure CTA effectiveness (no in-app analytics)
+
+You have **no in-app analytics** (the privacy promise), but the CTA's whole job is to move a
+*native* metric the platform hands you for free. Read these, per CTA type:
+
+- **Engagement CTAs → native counts:** **saves** and **sends/shares** (the real "it worked on a
+  parent" signals — sends-per-reach is the north star on IG), **comments** (and for the
+  comment-for-link mechanic, comment volume *is* the campaign metric), **follows gained per post**.
+- **Conversion intent (the bridge) → profile/bio signals:** **profile visits** and **bio-link
+  taps** in TikTok/Instagram native analytics — the closest proxy to "wanted to install" without
+  any in-app tracking. A spike here after a soft-install video tells you the CTA pulled.
+- **The actual install → the campaign-tagged App Store link** (bio-link strategy, already decided):
+  at launch the bio link is **campaign-tagged**, so Apple's App Store Connect / Apple Search Ads
+  attribution reads installs back to the channel **without** any SDK or user tracking — fully
+  on-brand. This is the only true bottom-funnel read you get, so reserve it for the launch window.
+- **The cheap experiment:** same video, **same body, swap only the CTA** (save vs. share vs.
+  comment-for-link), post a few days apart, compare the native counts. Keep the CTA that moves
+  saves+sends; rotate the rest. Compare your last ~5 posts for the CTA pattern that travels.
+
+> **Single highest-leverage CTA move:** make **"send this to a parent who needs it"** (or its
+> save-twin) the default close on every value-bomb post. A DM share is worth ~15 likes and is the
+> #1 distribution signal in 2026 — so the share CTA simultaneously buys the reach an indie has no
+> other way to buy *and* puts GrowWell in front of the exact next parent via the recommendation
+> they trust most. Most posts: ask for the save/share. A minority: the soft install. Almost never:
+> "link in bio."
+
+### Sources (CTAs)
+- [Social Media Today — Where each big social platform stands on external links](https://www.socialmediatoday.com/news/heres-each-big-social-platform-stand-external-links/733946/)
+- [Liinks — The great link suppression: why every major platform is burying external links](https://blog.liinks.co/the-great-link-suppression-why-every-major-platform-is-burying)
+- [eMarketer — Off-platform links remain a tension for Instagram creators](https://www.emarketer.com/content/off-platform-links-remain-tension-instagram-creators)
+- [Sprout Social — How the Instagram algorithm works (2026)](https://sproutsocial.com/insights/instagram-algorithm/)
+- [Socialync — Instagram algorithm 2026: shares as the strongest signal](https://www.socialync.io/blog/instagram-shares-algorithm-complete-guide-2026)
+- [Dataslayer — Instagram algorithm 2026: the ranking signals Mosseri confirmed](https://www.dataslayer.ai/blog/instagram-algorithm-2025-complete-guide-for-marketers)
+- [Stan.store — TikTok link-in-bio requirements 2026](https://stan.store/blog/tiktok-link-bio-requirements-2026-guide/)
+- [Socialrails — TikTok link in bio: requirements & workarounds (pinned comments)](https://socialrails.com/blog/how-to-add-link-tiktok-bio-complete-guide)
+- [TechRadar.info — Are links allowed in Facebook posts? The 2026 strategy guide](https://techradar.info/are-links-allowed-in-facebook-posts-the-2026-strategy-guide/)
+- [Oneupweb — Sharing links on Facebook without hurting performance](https://www.oneupweb.com/blog/why-you-shouldnt-always-post-links-on-facebook/)
+- [Techbuzz — Meta tests link-posting limits for Facebook creators](https://www.techbuzz.ai/articles/meta-tests-link-posting-limits-for-facebook-creators)
+- [InstantDM — Complete guide to Instagram comment-to-DM automation in 2026](https://instantdm.com/blog/complete-guide-to-instagram-comment-to-dm-automation-in-2026)
+- [OpusClip — Strategic caption placement and CTA integration in short-form video](https://www.opus.pro/blog/monetizing-videos-with-strategic-caption-placement-and-cta-integration)
+- [DriveEditor — Best CTA formats for short videos (layered mid-video CTAs)](https://driveeditor.com/blog/best-cta-formats-for-short-videos)
+- [ShortsFaceless — 7 CTAs that actually make viewers engage with your Shorts](https://www.shortsfaceless.com/blog/7-ctas-that-actually-make-viewers-engage)
+
+---
+
