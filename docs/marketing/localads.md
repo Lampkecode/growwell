@@ -196,6 +196,128 @@ batch; don't over-invest.
 > Don't sponsor teams, buy booths, or do big print runs at launch — cost/payoff
 > is poor for a digital app and the hours are better spent on ASO + content.
 
+### Effectiveness: bumper stickers, flyers, cheap signs
+
+Rank 4 above says "print is a support asset, not a channel." Here's the hard data
+behind that, item by item, for the specific job of **driving App Store installs
+of a digital subscription app**. Verdicts are decisive on purpose.
+
+**The killer is the funnel, not the print.** Every printed item for a digital app
+has to survive the same chain: *see it → bother to scan → land → tap through →
+App Store page → download → start trial → keep the sub past day 7.* Each hop sheds
+most of the people. The realistic per-step numbers (2026):
+
+- **Scan rate on passive print is tiny.** A flyer/poster on a community board
+  converts roughly **~0.7% of the people who pass it** into a scan; in raw terms
+  that's about **2–8 scans/week on a busy board, 5–20/week on a high-traffic
+  poster** (QRbuild). Across *all* QR codes, the **median code gets just 2 scans
+  in its entire life, 34% are never scanned once**, and the average is dragged up
+  only by a tiny top tier (QRLynx, 5M+ scans, Dec 2025–Apr 2026). Scanning did
+  *not* keep climbing in 2026 — the post-COVID novelty plateaued; a QR earns
+  scans only with a real reason and a stationary, interested reader.
+- **App Store page-view → download ≈ 25%** on iOS (the other ~75% bounce at the
+  listing). 
+- **Download → paid** for a hard-paywalled app like GrowWell is **~12% at best**,
+  and freemium-style **2–5%** is more typical for cold, low-intent traffic — and
+  print-scanned strangers are about as cold as it gets.
+
+Chain it out for a flyer seen by **10,000 parents**: ~70 scans → maybe ~35 tap
+from the landing page to the App Store → ~9 installs → **~1 paying subscriber.**
+That is the honest order of magnitude: **single-digit installs and roughly one
+paid conversion per ~10,000 impressions** of passive print. Cheap QR cards handed
+to an *already-interested* parent (Rank 2) convert far better because you've
+skipped the "bother to scan" and "is this for me" losses — which is exactly why
+print belongs *inside* Ranks 2–3, not on its own.
+
+**1. Bumper stickers — brand/novelty only. Near-zero measurable installs. SKIP.**
+- The format is a non-response medium: "bumper ads are not a direct-response
+  format and should not be measured on click-through or immediate conversions"
+  (Demand Local). Vehicle graphics rack up *impressions* (a wrap can see
+  30k–70k/day) but those are glances, not actions.
+- The digital-app problem is fatal here. **You cannot scan a moving car.** The
+  near-unanimous expert view: scanning a QR while driving is unsafe and basically
+  impractical — you can't notice, raise the phone, and aim before the car's gone
+  ("You can't scan a QR code while you're driving by a billboard… before the ad
+  flips" — OOH Today). The only scan window is a stoplight or parked car, i.e. a
+  rounding error of your impressions, against an audience that then still has to
+  clear the entire 25%/12% funnel above.
+- Verdict: a bumper sticker is *yours-on-your-own-car* identity/novelty at most.
+  As an install channel it produces effectively **zero trackable, paying users**.
+  Don't print a batch for distribution. (One on your own car, pointing a
+  campaign-tagged QR at the landing page, is a $0 "why not" — just don't count on
+  it.)
+
+**2. Flyers / mini-posters — worth it in 2–3 high-context parent spots, with a
+real scan reason. Otherwise skip.**
+- Print's *headline* response numbers (direct mail averages ~4.4%, flyers ~7.2%
+  drive a store visit per Postalytics-style data) are for **mailed, addressed,
+  often coupon-bearing** pieces to a warm list — **not** an unaddressed poster on
+  a corkboard, and not for an install action. A community-board flyer lives at the
+  ~0.7%-scan reality above.
+- The digital-app problem is survivable *only* where the parent is **stationary,
+  has idle time, and is in a parenting headspace** — pediatric-adjacent waiting
+  areas (mind the LANDMINE), library kids' sections, family-café boards, MOPS/
+  church mom-group rooms, kids'-gym lobbies. High context cuts the "bother to
+  scan / is this for me" losses that kill bumper stickers.
+- Verdict: **the best of the three, but still a support asset.** Put up a handful
+  (literally 2–3 boards where parents linger), not a print run. Every flyer must
+  carry a *reason to scan now* (the privacy hook + free 7-day trial), one CTA, one
+  campaign-tagged QR. If it's a generic "check out my app," it converts ~nothing.
+
+**3. Cheap signs (yard signs, community-board / coffee-shop posters) — minimal.
+Skip yard signs; treat posters as the upper end of #2.**
+- Yard-sign ROI claims in the industry are real **for local, physical, geo-bound
+  services** (realtors, lawn care, "we're hiring") — the sign and the business
+  occupy the same neighborhood. GrowWell is a global digital download with **no
+  geographic catchment**, so the core premise that makes yard signs work doesn't
+  apply. You'd be paying for impressions from people who can't act on the spot and
+  won't stop a car to scan.
+- A *poster* (the indoor, stationary cousin) is just the high-context flyer in #2
+  — fine in the same 2–3 spots, same rules.
+- Verdict: **yard signs = no.** Posters = only as part of #2. No standalone value.
+
+**Ranking (for installs of a digital app):**
+`flyers in 2–3 high-context parent spots > doing nothing > cheap signs/posters
+(≈ the flyer, no extra value) > bumper stickers (≈ doing nothing, with a print
+bill).` And note where this whole tier sits on the **Bullseye board**: it does
+not. The two local plays that earn a solo dev's hours are **Rank 1 (free founder
+PR)** and **Rank 2 (seeding ~20 local parents for the first reviews)**. Print only
+matters as the QR card you hand someone inside those.
+
+**If you print anything, the non-negotiables (what makes it convert vs. fail):**
+- **One reason to scan + one CTA + one campaign-tagged QR.** Point the QR at the
+  **landing page** (so non-iOS and "let me read first" parents aren't lost), with
+  a tracked/UTM'd link to the App Store, so you can actually tell whether the
+  piece did anything. Dynamic QR so you can repoint it.
+- **High-context placement where parents linger and are idle.** A board nobody
+  reads = the median 0–2 scans. Permission always.
+- **Guaranteed-to-fail patterns:** dense feature lists, multiple CTAs, no reason
+  to act now, a QR on anything moving, sticker-bombing without permission, big
+  print runs "to be safe."
+- **Honest-claims guardrail (same as everywhere):** any health reference on print
+  must be **"tracks / estimates / shows percentiles against CDC/WHO charts,"**
+  never **"improves / ensures / catches"** — and **no** implied clinical
+  endorsement ("recommended by pediatricians") without explicit written sign-off.
+  A flyer's *placement* can itself create an implied claim (see LANDMINE). Safe
+  line: *"A private, on-device nutrition & growth tracker — general guidance, not
+  medical advice. No account. Free 7-day trial."*
+
+#### Sources (print effectiveness)
+- QR Code Scan Rate Benchmarks by placement (QRbuild): https://www.qrbuild.io/blog/qr-code-scan-rate-benchmarks
+- QR Code Scan Benchmarks 2026 — median 2 scans, 34% never scanned (QRLynx): https://qrlynx.com/blog/qr-code-scan-benchmarks-2026
+- QR Code Statistics 2026 (Bitly): https://bitly.com/blog/qr-code-statistics/
+- QR Code Statistics 2026 — 47M+ scans analyzed (imQRscan): https://imqrscan.com/qr-code-statistics
+- 64 Direct Mail Statistics 2026 (Postalytics): https://www.postalytics.com/direct-mail-statistics/
+- Flyer Statistics 2026 (WorldMetrics): https://worldmetrics.org/flyer-statistics/
+- Direct Mail Response Rate Benchmarks 2026 (MailPro): https://www.mailpro.org/post/direct-mail-response-rates/
+- In-Vehicle Ad Opportunities Statistics — bumper ads not a direct-response format (Demand Local): https://www.demandlocal.com/blog/in-vehicle-ad-opportunities-statistics/
+- "Try Scanning a Billboard QR Code While Driving? Forget It" (OOH Today): https://oohtoday.com/try-scanning-a-billboard-qr-code-while-driving-forget-it/
+- QR code safety: scan or skip — don't scan while driving (UnitedHealthcare): https://www.uhc.com/news-articles/healthy-living/qr-code-safety-scan-or-skip
+- Mobile App Conversion Rate Benchmarks 2026 — ~25% page-view→download (UXCam): https://uxcam.com/blog/mobile-app-conversion-rate/
+- App Store Conversion Rate by Category 2026 (Adapty): https://adapty.io/blog/app-store-conversion-rate/
+- Are Yard Signs Really Effective for Marketing? (Humble Sign Co): https://humblesignco.com/are-yard-signs-really-effective-for-marketing-your-business/
+- Outdoor Sign Effectiveness Study & Statistics (Signs.com): https://www.signs.com/blog/how-to-drive-engagement-with-outdoor-signs/
+
 ---
 
 ## ⚠️ The medical / childcare-setting LANDMINE (read before you go near a clinic)
