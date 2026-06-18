@@ -1475,3 +1475,81 @@ the **default audio bed**; reserve CML music for the occasional mood piece.
 
 ---
 
+## Captions & hashtags
+
+The hook section is about the *first 3 seconds of video*; this is about the *text under it* — the caption and tags. In 2026 these stopped being decoration and became **how the algorithm and in-app search read what your video is about.** This section **builds on, doesn't repeat**: the TikTok playbook (§C), the hooks section (the *visual/spoken* hook), and the shadowban section's **banned/flagged-hashtag** rule (§ Avoiding shadowbans §3 — vet every tag in-app, keep counts modest, never reuse an identical block). Assume those. The honest-health-claims guardrail is absolute here too: **no medical claims in a caption or a hashtag** — a tag like `#malnutrition` or `#stunting` is both a guardrail breach *and* a body-health-tag shadowban risk.
+
+### 1. Captions are SEO now — keyword-rich beats cutesy
+
+The single biggest 2026 shift: **captions + your spoken words feed in-app search and recommendation.** TikTok (and increasingly Instagram and YouTube) now index your **caption text, the spoken audio transcript, and on-screen text** and match them to what people type into the search bar. "Captions and descriptions act like the title tags and meta descriptions of social SEO." Parents increasingly *search* these apps like Google ("what should a 2 year old eat in a day," "toddler not eating"), so a video that plainly says and writes those words gets surfaced for months; a clever, vague caption gets nothing.
+
+What this changes about how GrowWell writes captions:
+
+- **Write the words a parent would type, not a pun.** "A full day of toddler nutrition, on CDC/WHO guidance" out-ranks "fed the gremlin today 🫠😅". Cutesy can *follow* the keywords, never replace them.
+- **Say the keyword out loud, early.** Speaking your primary phrase in the **first 5–10 seconds** (clean enunciation) is now a top-tier ranking signal — the audio transcript is indexed. This dovetails with the hook: the spoken hook (hooks §2) should *contain the search term* ("here's exactly what a **four-year-old needs in a day**"), so one line does double duty — stops the scroll *and* feeds search.
+- **Dual-code it.** The same keyword in spoken audio **+** on-screen text **+** caption is three index signals for one phrase. Vague captions "make it harder for algorithms to know when your content is the best answer."
+- **The first-line caption hook is its own job** (distinct from the *visual* hook). The first ~125 chars (IG) / first ~100 (Shorts preview) / first ~50 weighted chars (TikTok) show before "more." Lead that line with the **keyword + a question-aligned promise**, never with hashtags. "Question-aligned phrasing" ("What does a full day of *enough* look like for a 6-year-old?") matches searcher intent directly.
+
+**Caption length & structure per platform (2026):**
+
+| Platform | Sweet spot | Structure |
+|---|---|---|
+| **TikTok** | **~150–200 chars**, keyword-first | Keyword hook line → one plain-language sentence of context → 3–5 specific tags. Captions aren't clickable, so the CTA lives in the video/bio (CTA section), not here. |
+| **Instagram Reels** | First line is everything (only ~125 chars show); body can run longer — a **mini-explainer** that answers one question | Keyword first line → 1–3 short lines that genuinely explain (IG rewards depth + saves) → 3–10 tags at the end or first comment. |
+| **YouTube Shorts** | **~150–500 chars** (don't fill the 5,000 cap); first **~100–157 chars** carry it | Keyword-forward first line (main keyword + accurate description) → a sentence of context → CTA → 3–5 tags incl. `#Shorts`. Shorts is the most search-engine-like of the three — treat the description like a tiny SEO meta-description. |
+
+### 2. Hashtag strategy 2026 — still worth it? (platform-specific)
+
+Hashtags are **not dead, but demoted** — and by *how much* depends entirely on the platform. The mistake is treating them as the discovery lever; in 2026 they're a *minor* relevance signal that sits on top of the real engine (captions, audio, watch-time, saves).
+
+- **TikTok — still uses them, modestly.** Tags are still a real (if shrinking) discovery + categorization signal. **3–5 relevant tags**, mixing a broad/trending one with niche ones. Don't stuff.
+- **Instagram — deprioritized as a discovery lever.** Meta has said hashtags no longer meaningfully expand reach; distribution is **AI-recommendation-driven, not hashtag-driven** (this matches the shadowban section's Instagram note). They now function more like a **topic label** than a discovery tool. **3–10**, relevant, as a categorization aid — not a growth tactic. Reach comes from the caption keywords, saves, and shares.
+- **YouTube Shorts — barely.** Tags do little for ranking; the **title + spoken keywords + description** do the work. Use **3–5 incl. `#Shorts`** plus 2–4 niche tags, and **never exceed 15** (YouTube ignores all of them past that). Treat tags as garnish; spend your effort on the keyword-rich title/description.
+
+**How many, and the broad-vs-niche mix:** keep it to **3–5 (TikTok/Shorts), up to ~10 (IG)** — modest counts read as human and dodge spam/shadowban flags (§ shadowbans §3). The mix that works: **mostly niche, one or two broad.** Broad tags (`#parenting`, `#momlife`, `#toddler`) are so saturated your post is buried in seconds — they signal topic but won't *find* you an audience. **Niche tags signal the exact audience** and put you in a smaller pond where in-market parents actually browse.
+
+- **Niche tags that signal GrowWell's audience (honest, on-topic):** `#toddlernutrition`, `#pickyeater` / `#pickyeatertoddler`, `#weaning` / `#babyledweaning`, `#toddlermeals`, `#feedingtoddlers`, `#momtok` / `#dadtok` (community signals), `#momsoftiktok` / `#dadsoftiktok`, `#newmom`, `#intuitiveparenting`. Pair a couple of these with **one** broad topical tag and a **branded** `#GrowWell`.
+- **Avoid — over-saturated:** lone broad tags as your whole strategy (`#parenting`, `#kids`, `#family`, `#food`) — topic-label them at most, never rely on them.
+- **Avoid — banned/flagged/guardrail-breaching** (this is the shadowban §3 rule applied to *our* niche): **any body-state or clinical health tag** — `#malnutrition`, `#stunting`, `#underweight`, `#failuretothrive`, `#weightloss`, anything in the eating-disorder/`skinny`/`thinspo` family. These are both a **medical claim** (guardrail breach) and the exact health/body-tag class that gets a post suppressed. When in doubt, **search the tag in-app first** — if posts don't load or it warns you, drop it (§ shadowbans §3). And **never reuse the identical tag block** on every post — rotate it; an identical block reads as spam.
+
+### 3. The keyword/topic approach that's replacing pure hashtags
+
+The real 2026 move isn't "pick better hashtags" — it's **describe the video in plain words the algorithm and search can read.** Because captions, audio transcript, and on-screen text are all indexed, a video that *plainly states its topic* in those three places needs hashtags far less. Practically, for every GrowWell video, decide the **one search phrase** a parent would type to find it ("toddler picky eating," "what a 4 year old should eat," "how to read a growth percentile"), then make sure that phrase appears **(a) spoken in the first 5–10s, (b) as on-screen text, (c) in the caption's first line.** Hashtags then just *confirm* the topic the words already established. This is the same "be the best answer to a searched question" logic as content SEO — and it rewards GrowWell's honest, specific voice (Ogilvy: specific beats clever) over hashtag-stuffing.
+
+### 4. GrowWell caption + hashtag templates (per platform)
+
+Each: **first-line keyword hook → plain context → CTA pointer → tags.** Keep the spoken hook (hooks §6) carrying the same keyword. Example profiles only (Theo/Mia), never a real child; reassurance framing, no diagnosis.
+
+**TikTok** (≤~200 chars; caption not clickable → CTA in video/bio):
+> `Exactly what a 4-year-old needs in a day — all 14 nutrients. Logged it in 15 seconds, all on my phone, no account. 🌱`
+> `#toddlernutrition #pickyeater #momtok #feedingtoddlers #GrowWell`
+
+**Instagram Reels** (first line = the keyword hook; body explains; tags at end):
+> `What does a full day of *enough* look like for a 4-year-old? 👀`
+> `Here's a whole day mapped to CDC/WHO guidance — 14 nutrients, one screen — for the example profile in the app. Calm reassurance, not a diagnosis. Everything stays on your phone: no account, no servers.`
+> `Save this for your next grocery run 🛒`
+> `#toddlernutrition #pickyeatertoddler #feedingtoddlers #newmom #momsofinstagram #GrowWell`
+
+**YouTube Shorts** (keyword-forward first line; tiny meta-description; `#Shorts`):
+> `A full day of toddler nutrition in 15 seconds (CDC/WHO guidance)`
+> `Watch a whole day for a 4-year-old come together — 14 nutrients on one screen, logged on-device with no account. General guidance, not medical advice.`
+> `#Shorts #toddlernutrition #pickyeater #feedingtoddlers #GrowWell`
+
+**Worked example — one real GrowWell video** ("a full day of toddler nutrition in 15 seconds," the §C pillar-2/pillar-3 value bomb): the spoken hook is *"Here's exactly what a four-year-old needs in a day — all fourteen of them"* (hooks §6, line 4) — which already contains the search phrase **"what a four-year-old needs in a day."** On-screen text mirrors it (`A full day for a 4-year-old · 14 nutrients`). The caption first line repeats it as a question. So one idea hits the index in audio + on-screen + caption, with 4–5 niche tags confirming the topic. That's the whole 2026 system working together.
+
+### Sources (captions)
+- [ALM Corp — YouTube, TikTok & Instagram as search engines: how social SEO really works in 2026](https://almcorp.com/blog/youtube-tiktok-instagram-social-seo-2026/)
+- [EmbedSocial — TikTok SEO in 2026: how to rank & optimize](https://embedsocial.com/blog/tiktok-seo/)
+- [iMark Infotech — How the TikTok search algorithm actually works in 2026: the 10 signals](https://www.imarkinfotech.com/how-tiktok-search-algorithm-actually-works-in-2026-the-10-signals-that-decide-ranking/)
+- [Social Media Enthusiasts — TikTok SEO: using keywords, captions & hashtags to get discovered in 2026](https://socialmediaenthusiasts.com/tiktok-seo-strategies-using-keywords-captions-hashtags-to-get-discovered-in-2026/)
+- [SocialPilot — Hashtag marketing in 2026: strategy, tools & case studies](https://www.socialpilot.co/blog/hashtags-marketing)
+- [Sked Social — How to use TikTok hashtags to maximize reach in 2026](https://skedsocial.com/blog/how-to-use-hashtags-on-tiktok-in-2026-maximize-your-tiktok-reach-and-engagement)
+- [Planable — Hashtag strategy for 2026: a guide for any platform](https://planable.io/blog/hashtag-strategy/)
+- [OpusClip — Instagram Reels caption & subtitle best practices in 2026](https://www.opus.pro/blog/instagram-reels-caption-subtitle-best-practices)
+- [Replug — Instagram character limits explained for 2026](https://replug.io/blog/instagram-character-limits)
+- [Letter Counter — YouTube Shorts description optimization: character limits & SEO tips](https://lettercounter.org/blog/youtube-shorts-description/)
+- [HashtagTools — YouTube Shorts hashtags: title vs description best practices (2026)](https://hashtagtools.io/blog/youtube-shorts-hashtags-title-vs-description-2026)
+- [Flick — Best Instagram hashtags for parenting](https://www.flick.social/learn/hashtags/parenting)
+
+---
+
