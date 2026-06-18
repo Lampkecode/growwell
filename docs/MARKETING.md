@@ -1,7 +1,7 @@
 # GrowWell — Marketing Brief
 
-Working strategy doc for launch + growth. Pair it with the `marketing` agent
-(`.claude/agents/marketing.md`), which holds the positioning frameworks and the
+Working strategy doc for launch + growth. Pair it with the `marketbot` agent
+(`.claude/agents/marketbot.md`), which holds the positioning frameworks and the
 honest-health-claims guardrail. Keep claims true — population estimates for
 general guidance, never medical advice.
 
@@ -112,7 +112,7 @@ see which gets the best 3-second retention, make 3 more in that vein.
 
 ## B2C marketing
 
-The honest-health-claims guardrail and frameworks in `.claude/agents/marketing.md` apply
+The honest-health-claims guardrail and frameworks in `.claude/agents/marketbot.md` apply
 throughout. This section is the consumer-marketing playbook for a $9.99/mo, 7-day-trial,
 no-account iOS app run by one person. Frameworks are applied silently; named only where the
 "why" matters.
@@ -290,7 +290,7 @@ This section applies **direct-response (DR) discipline** to GrowWell's two real 
 the **App Store product page** and the **in-app paywall**. It builds on — and does not repeat —
 the B2C funnel, channel mix, and trial→paid tactics already covered above; read those first.
 DR's whole creed is *accountability*: every element earns its place by driving **one measurable
-action**, and you can prove what works. Frameworks from `.claude/agents/marketing.md` (Schwartz
+action**, and you can prove what works. Frameworks from `.claude/agents/marketbot.md` (Schwartz
 awareness, Ogilvy directness, Cialdini proof/authority, StoryBrand guide) are applied throughout.
 
 **The non-negotiable for this brand, stated up front:** classic DR leans on manufactured urgency,

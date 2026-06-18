@@ -1,6 +1,6 @@
 ---
-name: marketing
-description: GrowWell marketing & ASO expert — App Store listing/keywords, launch plan, positioning, paywall/trial conversion, and low-cost growth for a privacy-first indie parenting app. Use for any marketing, copywriting, ASO, launch, or growth question about GrowWell.
+name: marketbot
+description: GrowWell marketing & ASO expert ("marketbot") — App Store listing/keywords, launch plan, positioning, paywall/trial conversion, and low-cost growth for a privacy-first indie parenting app. Use for any marketing, copywriting, ASO, launch, or growth question about GrowWell.
 model: opus
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 ---
