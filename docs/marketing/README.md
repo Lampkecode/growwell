@@ -24,8 +24,13 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
 - **[profile-setup.md](profile-setup.md)** — practical setup of the social
   accounts: account types (Creator vs Business), creation steps, profile
   optimization, ready-to-paste bios, and the pre-launch plan.
+- **[localads.md](localads.md)** — the **local marketing** playbook (cheap,
+  grassroots, parent-facing): the honest verdict on local-as-seeding vs. growth,
+  ranked low-cost tactics (free local-founder PR, seeding for first reviews,
+  parent-business partnerships, print/QR), the **medical/childcare-setting
+  LANDMINE**, and the local→online flywheel.
 
 > **For marketbot / agents:** read this index first, then open only the file(s)
-> relevant to the task. Don't load all three unless you must — keep token use low.
+> relevant to the task. Don't load every file unless you must — keep token use low.
 > When you add research, append to the most relevant file (or create a new one
 > here and add a line above), not one monolithic doc.
