@@ -10,6 +10,8 @@ import { ARTICLES, ARTICLE_TOPICS } from '../data/articles'
 import { FOOD_META, CATEGORY_ORDER } from './shopping'
 import { computeMealNutrition } from './mealRecommend'
 import { EXAMPLE_CHILDREN } from './sampleData'
+import { AGE_GUIDELINES } from '../data/guidelines'
+import { getAgeInfo } from '../data/ageInfo'
 
 // Referential-integrity guards for the bundled content. These catch typos and
 // dangling references when meals, foods, or the shopping map are edited.
@@ -159,6 +161,17 @@ describe('example children', () => {
     const sexes = new Set(EXAMPLE_CHILDREN.map((s) => s.sex))
     expect(sexes.has('male')).toBe(true)
     expect(sexes.has('female')).toBe(true)
+  })
+})
+
+describe('age info', () => {
+  it('has an "about this age" note for every age-guideline label', () => {
+    for (const g of AGE_GUIDELINES) {
+      const info = getAgeInfo(g.label)
+      expect(info).not.toBeNull()
+      expect(info!.stage.trim().length).toBeGreaterThan(0)
+      expect(info!.about.trim().length).toBeGreaterThan(0)
+    }
   })
 })
 

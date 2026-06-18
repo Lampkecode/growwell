@@ -17,6 +17,7 @@ import { bmi, formatWeight, formatHeight } from '../../lib/utils'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import { getTip } from '../../lib/tips'
 import { getFocus } from '../../lib/focus'
+import { getAgeInfo } from '../../data/ageInfo'
 import { getFoodGuide } from '../../lib/foods'
 import { buildSummary } from '../../lib/summary'
 import {
@@ -226,6 +227,7 @@ export default function NutritionScreen() {
 
   const months = ageInMonths(child.birth_date)
   const focus = getFocus(child.birth_date, child.sex)
+  const ageInfo = getAgeInfo(needs.ageGroup)
   const guide = getFoodGuide(child.birth_date, child.allergens)
   const foodsSubtitle = guide.milkPrimary
     ? 'Milk only at this age'
@@ -435,16 +437,25 @@ export default function NutritionScreen() {
         </Pressable>
       )}
 
-      {/* For this age */}
+      {/* About this age — the life stage, what matters now, and the focus nutrient */}
       <View style={styles.ageCard}>
         <View style={styles.ageHead}>
           <View style={styles.ageIcon}>
-            <Ionicons name="flag" size={16} color={colors.accent} />
+            <Ionicons name="information-circle" size={18} color={colors.accent} />
           </View>
-          <Text style={styles.ageText}>
-            <Text style={styles.ageBold}>Focus: {focus.nutrient}</Text> — {focus.reason}
-          </Text>
+          <View style={styles.ageHeadText}>
+            <Text style={styles.ageEyebrow}>About this age</Text>
+            <Text style={styles.ageStage}>
+              {ageInfo ? `${ageInfo.stage} · ` : ''}
+              {needs.ageGroup} · {formatAge(child.birth_date)}
+            </Text>
+          </View>
         </View>
+        {ageInfo && <Text style={styles.ageAbout}>{ageInfo.about}</Text>}
+        <View style={styles.ageDivider} />
+        <Text style={styles.ageText}>
+          <Text style={styles.ageBold}>Focus: {focus.nutrient}</Text> — {focus.reason}
+        </Text>
         {!!tip && <Text style={styles.ageTip}>💡 {tip}</Text>}
       </View>
 
@@ -687,6 +698,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  ageHeadText: { flex: 1 },
+  ageEyebrow: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: colors.textMuted,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    marginBottom: 2,
+  },
+  ageStage: { fontSize: 16, fontWeight: '800', color: colors.text },
+  ageAbout: { fontSize: 14, color: colors.text, lineHeight: 20, marginTop: 12 },
+  ageDivider: { height: 1, backgroundColor: colors.border, marginVertical: 12 },
   ageText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   ageBold: { fontWeight: '700', color: colors.primary },
   ageTip: { fontSize: 13, color: colors.textMuted, lineHeight: 19, marginTop: 8 },
