@@ -493,3 +493,224 @@ kids vertical, it **is** the conversion strategy.
 - [Highly Persuasive — How high-trust brands use risk reversal](https://www.highlypersuasive.com/how-high-trust-brands-use-risk-reversal/)
 - [NordicCopy — Risk reversals in copywriting](https://nordiccopy.com/risk-reversals-in-copywriting/)
 - [Subtracker — The free-trial trap: why "cancel anytime" can mislead](https://subtracker.com.au/blog/free-trial-trap)
+
+---
+
+## Short-form hooks (first 3 seconds)
+
+This goes **deep on the hook** — the first frame and first ~3 seconds of a short-form video.
+It builds on the **TikTok playbook (§C)** and does **not** repeat it: cadence (3–5×/week,
+60–90 days), the hybrid organic→Spark-Ads model, and the **five content pillars** all live in
+§C. Read that first. Here we assume those and answer one question: *how do you make a parent's
+thumb stop in the first second?* Everything applies across **TikTok, Instagram Reels, and
+YouTube Shorts** — the surfaces differ, the 3-second physics don't.
+
+The honest-health-claims guardrail is absolute here. A scroll-stopping hook is easy to write
+with fear ("is your kid malnourished?!"); we **never** do. GrowWell earns the stop with
+**curiosity, specificity, the privacy angle, and relatable parent truth** instead — see the
+hook library (§6) for lines that are honest *and* stop the scroll.
+
+### 1. Why the first 3 seconds decide everything
+
+The hook isn't part of the video; on a swipe-feed it **is** the video, because most viewers
+never see the rest. The mechanics, with 2026 numbers:
+
+- **~65% of viewers swipe before the 4th second**; the average viewer decides to stay or go in
+  the **1–3 second window**. Thumb-stop ("hook") rate across platforms averages a brutal
+  **25–35%** — i.e. two-thirds of people scroll past by default. The hook's only job is to beat
+  that default.
+- **Early retention is the algorithm's primary distribution signal.** A video holding ~80% at
+  3 seconds gets pushed to *thousands* more people than one at ~30%. Videos with **>65% 3-second
+  retention earn 4–7× more impressions** than ones that lose viewers immediately. This is *the*
+  lever for an indie with zero followers: the platform ranks the **video's** early-retention,
+  not your follower count (§C).
+- **The metrics that matter, in order:**
+  1. **3-second view rate / "hook rate" / intro retention** — % who make it past ~3s. The
+     North-Star hook metric.
+  2. **Average watch time** (Reels shows mainly this; TikTok and Shorts show more).
+  3. **Completion / watch-through rate** — % reaching the end; the strongest single virality
+     signal after the hook.
+  4. **Retention-curve shape** — TikTok and Shorts plot a second-by-second curve. You want a
+     **shallow, smooth decline** from a high start, not a **cliff in the first 3 seconds** (dead
+     hook) and ideally a **bump >100% near the start** (people re-watching the hook).
+- **What "good" looks like in 2026 (3-second retention):**
+
+  | 3-sec retention | Verdict | Action |
+  |---|---|---|
+  | **< 50%** | Hook is failing | Full rewrite of first frame + first words |
+  | **50–70%** | Functional, improvable | Faster on-screen text, stronger opening words, more motion |
+  | **> 70%** | Strong hook | Stop touching the hook; fix mid-video pacing instead |
+
+  Separately, **average watch time** benchmarks (TikTok 2026): **>50%** is solid for sub-30s
+  videos, **>40%** for 30–60s, **>30%** for 60s+. Most GrowWell videos should be **short
+  (15–30s)** so the bar is the higher one.
+- **Hooks decay.** A format that hits 70% in month one often slides by weeks 6–8 as the
+  algorithm exhausts your highest-propensity audience. Treat the hook library (§6) as a rotation
+  to refresh, not a list to film once.
+
+### 2. A taxonomy of hook types
+
+A hook delivers three things in <3s: a **pattern interrupt** (earns attention), a **content
+frame** (what this is about / who it's for), and a **payoff signal** (why staying is worth it).
+The strongest hooks **stack two or more** of the types below in one breath.
+
+| # | Hook type | Mechanism (the psychology) | When to use it for GrowWell |
+|---|---|---|---|
+| 1 | **Verbal hook** | First spoken words (10–14 words max) carry the promise | Default for founder + "what a [age] needs" pillars |
+| 2 | **On-screen TEXT hook** | A bold caption the eye reads in frame 1, before audio loads or on mute | **Always present** — most feeds autoplay muted; the text *is* the hook for silent viewers |
+| 3 | **Text + voice together** | **Dual-coding** — ear + eye reinforce the same promise; comprehension and retention both rise, and you win muted *and* unmuted viewers at once | The default GrowWell build: every hook gets a spoken line **and** a matching overlay |
+| 4 | **Visual / motion pattern-interrupt** | Brain is wired for novelty; motion in frame 1 buys seconds for the message to land | A fast UI gesture, a fridge opening, a number animating onto screen |
+| 5 | **Cold open** | Drop into the middle of the action — no intro, no setup — so the viewer leans in to orient | "Here's everything a 4-year-old needs in a day —" while already pointing at the screen |
+| 6 | **Curiosity gap / open loop** | Opens a question the brain *needs* closed; you withhold the answer | "The one thing every kids app does that I refuse to —" |
+| 7 | **Contrarian / bold claim** | Violates a held belief, creates productive friction | "You don't need to count every calorie your toddler eats. You need *these* five things." |
+| 8 | **"POV"** | Relatable meme frame; instant self-recognition | "POV: it's 5pm, the fridge is open, and you have no idea what counts as dinner." |
+| 9 | **Negativity-bias / "stop doing X"** | Loss aversion + negativity bias fire together; "what to avoid" out-pulls "what to do" in most A/B tests | "Stop trusting a free food-tracker with your kid's data." — *honest framing only, never a health scare* |
+| 10 | **Number / specificity** | A concrete number reads as authentic and sets scope, lowering the watch-commitment ("5 things" = defined effort) | "**14 nutrients**. One toddler. Here's the whole day." (Ogilvy: specific beats clever) |
+| 11 | **Callout / identity** | Names the exact viewer so the right parent feels spoken to | "If you're a parent of a toddler who lives on beige food —" |
+| 12 | **Before / after** | Visual contrast promises a transformation/payoff up front | Messy guesswork → one clean daily-targets screen |
+| 13 | **Result / proof-first** | Lead with the outcome before the how | "This is every meal my kid ate today, and exactly what it added up to." |
+| 14 | **Question** | Opens an information gap aimed at a felt worry | "Ever wonder what a full day of *enough* actually looks like for a 6-year-old?" |
+
+**Why text + voice together wins (call it out):** most feeds autoplay **muted**, so a talking-head
+with no caption is invisible for the first crucial second. Put the promise **on screen by ~0.5s**
+*and* say it — you capture silent scrollers via the text and unmuted viewers via the voice, and
+dual-coding lifts retention for everyone. This is the single highest-ROI production habit.
+
+### 3. Concrete hook formulas (fill-in-the-blank)
+
+Templates, not finished lines — the GrowWell-specific finished lines are in §6. Pair every one
+with an **on-screen text overlay** (often a tighter version of the spoken line).
+
+1. **Specificity + scope:** "Here's *exactly* what a [age] needs in a day — all [N] of them."
+2. **Callout + payoff:** "If you're a parent of a [child type], you need to see this."
+3. **Contrarian:** "You don't need [common effortful thing]. You need [the real thing]."
+4. **Negativity / stop-doing (honest):** "Stop [common mistake] — here's what to do instead."
+5. **Curiosity gap / open loop:** "Every [category] app does *one* thing I'll never do. Here it is."
+6. **POV:** "POV: [hyper-relatable parent moment], and you have no plan."
+7. **Cold open / result-first:** "This is [concrete result] — and how long it actually took."
+8. **Number tease:** "[N] things a [age] needs every day that aren't on any menu."
+9. **Question → gap:** "Ever wonder what a full day of *enough* looks like for a [age]?"
+10. **Before/after:** "I went from [messy before] to [clean after] in [short time]."
+11. **Founder/identity (STEPPS story):** "I'm a parent who got tired of [problem], so I built [the fix]."
+12. **Privacy wedge (GrowWell's signature):** "I made a kids app that has *no account* and *no servers*. Here's why."
+13. **Reframe:** "[Thing parents fear/dread] isn't the problem. *[Real problem]* is."
+14. **Demonstration tease:** "Watch me [do the valuable thing] in [N] seconds."
+
+**Mechanics of a strong first frame (the production checklist):**
+- **No slow build, no fade-from-black, no logo intro, no "Hey guys."** Every one is dead air
+  that craters 3-second retention. Open *in* the action.
+- **Motion in frame 1** — a hand, a gesture, a fridge door, a number animating. Static = scroll.
+- **The first spoken words ARE the hook** — front-load the promise into the first 10–14 words;
+  no throat-clearing ("So I wanted to talk about…").
+- **Caption on screen by ~0.5s** — the overlay must be readable before the viewer decides, and
+  must carry the hook **on mute**.
+- **Don't bury the payoff.** If the interesting part is at 0:08, you've already lost. Lead with it.
+- **Energy/clarity in delivery** — low-energy mumbling kills even a good line. (GrowWell's calm
+  voice ≠ low energy — calm and *crisp*, with confident pacing.)
+
+### 4. What KILLS a hook in the first 3 seconds
+
+The reliable hook-killers (each one drops you below the 50% retention floor):
+
+1. **Slow build / fade-in / logo intro** — dead air before the promise.
+2. **"Hey guys, so today I want to talk about…"** — zero urgency, signals an ad/vlog, invites the swipe.
+3. **Talking head with no on-screen text** — invisible to muted autoplay; the silent viewer gets nothing to read.
+4. **Burying the payoff** — context/backstory first, the interesting bit at 0:08.
+5. **A weak, static first frame** — no motion, no caption, nothing the eye snags on.
+6. **Vague generality** — "tips for feeding your kids" promises nothing specific; specificity is what stops the scroll.
+7. **(Brand-specific) reaching for fear** — "is your child malnourished?!" *would* stop scrolls, but it breaks the guardrail, draws TikTok health-misinfo enforcement, and burns the trust that is the moat. Off-limits.
+
+### 5. How to test hooks cheaply
+
+You have **no in-app analytics** (privacy promise), but the platforms hand you hook data for
+free — you just read **native** analytics. The cheapest possible experiment:
+
+- **Same body, different first 3 seconds.** Film one good video; cut **2–3 alternate openings**
+  (e.g. text-hook vs. cold-open vs. question) onto the *same* footage. Post as separate videos a
+  few days apart. The variable is the hook; the payoff is constant.
+- **Read the right number per platform:**
+  - **TikTok** — the **second-by-second retention curve** + watch-time %. Look at the height at
+    ~3s and whether the curve **cliffs** early or declines smoothly; a >100% bump = hook re-watches.
+  - **YouTube Shorts** — the **audience-retention graph** (same read: where's the early drop?).
+  - **Instagram Reels** — mainly **average watch time** + plays/reach; less granular, so lean on
+    relative watch-time across variants.
+- **Score with the thresholds (§1):** <50% = rewrite the hook; 50–70% = tighten text/words/motion;
+  >70% = keep it, move on to mid-video pacing.
+- **Compare your last ~5 videos** for hook patterns that held attention; repeat the winners. **Test
+  a fresh hook variant every 5–10 videos** (and remember hooks decay by weeks 6–8 — rotate §6).
+- **Then feed §C's hybrid model:** once a hook+video clearly wins organically, *that* proven
+  creative is the only thing worth boosting with Spark Ads — never cold creative.
+
+### 6. GrowWell hook library — 12–15 ready-to-film lines
+
+Organized by the **five pillars (§C)**. Each line = **[Spoken]** (the verbal hook, first words
+out of your mouth) **+ [On-screen text]** (the overlay, readable by ~0.5s, carries the hook on
+mute). All honest: curiosity / specificity / privacy / parent-truth — **no health fear, no
+diagnosis, no medical claims.** Demo with the **example profiles (Theo/Mia)**, never a real child.
+
+**Pillar 1 — Privacy wedge** (strongest / most shareable; STEPPS social currency)
+1. **[Spoken]** "I built a kids app with no account and no servers. Let me show you why."
+   **[On-screen]** `No account. No servers. On your phone only.`
+2. **[Spoken]** "Most kids apps quietly send your child's data somewhere. This one literally can't."
+   **[On-screen]** `It can't sell your kid's data — there's nowhere for it to go.`
+3. **[Spoken]** "Stop handing your kid's info to a free tracker to find out what they need in a day."
+   **[On-screen]** `Free tracker = your data is the price. Here's the other way.`
+   *(negativity-bias framing on the **data trade**, not the child's health — stays honest.)*
+
+**Pillar 2 — "What a [age] actually needs in a day"** (practical-value bomb; saves/shares)
+4. **[Spoken]** "Here's exactly what a four-year-old needs in a day — all fourteen of them."
+   **[On-screen]** `A full day for a 4-year-old · 14 nutrients`
+5. **[Spoken]** "Fourteen nutrients, one toddler, one screen. This is the whole day."
+   **[On-screen]** `14 nutrients. The whole day. One screen.`
+6. **[Spoken]** "Ever wonder what a full day of *enough* actually looks like for a six-year-old?"
+   **[On-screen]** `What does "enough" look like for a 6-year-old?`
+7. **[Spoken]** "It's not just calories. Here are the five things I actually track for my kid."
+   **[On-screen]** `Not just calories — the 5 that actually matter`
+
+**Pillar 3 — 15-second app demos** (cold open / demonstration tease; framed as reassurance, not diagnosis)
+8. **[Spoken]** "Watch me log a whole day of toddler meals in fifteen seconds."
+   **[On-screen]** `A full day of meals — logged in 15s`
+9. **[Spoken]** "This is what reading a growth chart should feel like — calm, not scary."
+   **[On-screen]** `Percentiles, explained calmly (not a diagnosis)`
+10. **[Spoken]** "A week of dinners turned into a shopping list in one tap. Here's how."
+    **[On-screen]** `One tap: a week of meals → a shopping list`
+
+**Pillar 4 — Relatable parent pain** (POV / callout; messy-real tone)
+11. **[Spoken]** "POV: it's 5pm, the fridge is open, and you have no idea what counts as dinner."
+    **[On-screen]** `POV: 5pm. Fridge open. No plan.`
+12. **[Spoken]** "If you're parenting a toddler who lives on beige food, this one's for you."
+    **[On-screen]** `For the parent of a beige-food toddler 🫠`
+13. **[Spoken]** "You don't have to count every calorie your kid eats. You just need these few things."
+    **[On-screen]** `Stop counting everything. Track what matters.`
+
+**Pillar 5 — Indie founder story** (STEPPS story; authority + identity)
+14. **[Spoken]** "I'm a parent, not a startup. I got tired of data-hungry kids apps, so I made my own."
+    **[On-screen]** `A parent built this. No investors. No tracking.`
+15. **[Spoken]** "I used CDC and WHO charts to build the app I wished existed — and kept it all on your phone."
+    **[On-screen]** `Built on CDC + WHO charts · stays on your phone`
+
+> **Apply when filming:** **Schwartz** — most of these meet a *problem-aware* parent and reveal a
+> *private, evidence-based* solution they didn't know existed (pillars 1, 2, 4); the demo/founder
+> lines (3, 5) speak to the more product-aware. **Berger STEPPS** — privacy lines are social
+> currency, the "needs in a day" lines are practical value, the founder line is the story.
+> **Ogilvy** — the specific numbers (14 nutrients, 15 seconds, CDC/WHO) do the persuading; keep
+> them concrete and true.
+
+### Sources (hooks)
+- [Go-Viral — The first 3 seconds: how to hook viewers on TikTok & Reels](https://www.go-viral.app/blog/hook-first-3-seconds/)
+- [OpusClip — TikTok hook formulas that drive 3-second holds](https://www.opus.pro/blog/tiktok-hook-formulas)
+- [OpusClip — The 5 TikTok hook types that actually go viral in 2026](https://www.opus.pro/blog/tiktok-hooks-that-go-viral-2026)
+- [OpusClip — Instagram Reels hook formulas that drive 3-second holds](https://www.opus.pro/blog/instagram-reels-hook-formulas)
+- [Teleprompter — Short-form video strategy: the complete 2026 guide](https://www.teleprompter.com/blog/short-form-video-strategy)
+- [ALM Corp — Mastering Reels, TikTok & YouTube Shorts in 2026](https://almcorp.com/blog/short-form-video-mastery-tiktok-reels-youtube-shorts-2026/)
+- [Conbersa — Best TikTok hooks that stop the scroll in 2026](https://www.conbersa.ai/learn/best-tiktok-hooks)
+- [Selfstorming — TikTok video hooks guide (2026)](https://www.selfstorming.com/guides/social-media-hooks/tiktok-video-hooks)
+- [PrePublish — What makes a YouTube hook? 8 types and 30 examples](https://prepublish.ai/blog/what-is-a-youtube-hook)
+- [Captions — How to write a scroll-stopping opening](https://captions.ai/blog/video-hooks-how-to-write-a-scroll-stopping-opening)
+- [Soar With Us — The science of hooks: using psychology to capture attention](https://www.soarwithus.co/blog/the-science-of-hooks-how-to-use-psychology-to-capture-your-audiences-attention)
+- [Retensis — TikTok retention rate benchmarks 2026 by video length](https://retensis.com/blog/tiktok-retention-rate-benchmarks-2026)
+- [Socialync — What is a good TikTok retention rate? (70% in 2026)](https://www.socialync.io/blog/tiktok-viral-retention-rate-2026)
+- [ViralExplained — Understand retention on TikTok and Instagram](https://www.viralexplained.com/blog/understand-retention)
+- [Prooflytics — Video advertising analytics: benchmarks for TikTok, YouTube, Meta](https://prooflytics.io/blog/video-advertising-analytics-benchmarks)
+- [FlowShorts — YouTube analytics explained: every metric you need (2026)](https://flowshorts.app/blog/youtube-analytics)
+- [Vexub — Do captions increase video engagement? Data says yes](https://vexub.com/blog/captions-increase-video-engagement)
