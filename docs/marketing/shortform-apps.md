@@ -1553,3 +1553,87 @@ Each: **first-line keyword hook → plain context → CTA pointer → tags.** Ke
 
 ---
 
+## Community & the first hour
+
+The other sections get the *video* right — the hook (first 3s), the CTA, cadence, audio, captions, hashtags, the mom/dad audience. This one is about what happens **after you press post**, and it's where a solo founder actually wins or loses distribution. The CTAs section already covers asking for comments/saves/shares; this **builds past that** — it's about *being in the comments yourself*, fast, and turning that engagement into the next video. The honest-health-claims guardrail in `.claude/agents/marketbot.md` is absolute here, and §5 (negative/skeptic comments) is the most GrowWell-specific part of the whole playbook.
+
+### 1. Why the first 30–60 minutes decide distribution
+
+The hook decides whether a *single viewer* stays; **early engagement velocity** decides whether the *platform* keeps showing the video at all. In 2026 all three platforms front-load the decision:
+
+- **TikTok runs a velocity test in the first ~30 minutes.** A new video goes to a small seed audience (~200–800 accounts), and within **3–10 minutes** the algorithm tiers it by how fast it accumulates completion, watch-time, saves, comments and shares. Hit the bar and it gets pushed to a cohort ~10× larger; miss it and it stalls. The brutal part: **recovery from a slow start is rare — under ~3% of videos** that fail the early-velocity threshold catch fire later. The first hour is widely cited as mattering more than the next 23 combined.
+- **It's velocity, not volume.** 40 comments in the first 30 minutes outperforms 200 spread over three days, because the algorithm reads *rate of accumulation* as a quality signal. This is the one lever where a zero-follower indie competes with a big account — you can't manufacture reach, but you *can* manufacture early-comment density by being present.
+- **What "good" early engagement looks like (the order that matters):** completion/watch-through first (85%+ completion earns the biggest multiplier — that's the hook + pacing job), then **saves** (~2.5× the weight of a like; the mom "See → Save" behaviour the moms section is built on), then comments and shares accumulating *fast*, then profile visits. For GrowWell, the realistic first-hour goal isn't a number — it's **a live comment thread you're actively replying in**, because every reply you post is itself a comment that feeds the velocity signal.
+
+### 2. The solo-dev engagement routine
+
+You have no team and no scheduler that can reply for you, so the rule is structural:
+
+- **Only post when you can sit with it for ~an hour.** Treat the first 60 minutes as part of publishing, not optional aftercare. A great video posted at a moment you then walk away from is a velocity test you forfeited. Post when your audience is on (the cadence/best-times section has the windows) *and* when you're free to camp the comments — if those two don't line up, **wait and post later**. Batching filming (moms §6) protects this: film many, post one at a time when you can be present.
+- **Reply fast to every comment in the first hour — every one.** Each reply is a fresh comment (velocity), it signals an active, watched page, and it's the cheapest community-building you'll ever do. Early on, when volume is low, *reply to literally all of them.* As threads grow, prioritise questions and skeptics (§5).
+- **"Text now, video later."** Don't let a great question sit unanswered while you script a perfect video reply — the velocity window is closing. **Reply in text immediately** to keep the thread alive and the person feeling seen, and **flag the best questions to answer as a video later** (§4). Speed beats polish in the first hour; polish is for the follow-up.
+- **Keep replies in the brand voice:** calm, parent-to-parent, specific, never hype, never defensive. The comment section is your store page's tone, read by everyone deciding whether to trust you with a kids-health app.
+
+### 3. Growth tactics inside your own comments
+
+These compound the velocity in §1 and steer the conversation where you want it:
+
+- **Seed your own first comment** (be first, or pin it). Use it to *add the context the video left out* or *plant a question*. Two honest patterns for GrowWell: add value — `Built on CDC + WHO growth charts. Everything stays on the phone — there's no server for it to leave to.` — or open a loop — `What's your 5pm "what even counts as dinner" go-to? I'll add the best ones to a video.` A seeded question sets the emotional register and gives lurkers an easy on-ramp to reply.
+- **Pin a comment to steer the convo or carry the CTA.** Pinned comments sit at the top, get disproportionate replies, and accelerate the thread (a weighted signal). Use the pin to: hold the **CTA** the video soft-pedalled (`It's GrowWell on the App Store — 7-day free trial, no account needed`), point to a **Part 2**, or **set house rules** when a thread heats up (`Happy to talk evidence — let's keep it kind, there are worried parents reading`). Pinning a thoughtful *viewer* comment also rewards good behaviour and models the tone you want.
+- **Ask a reply-bait question** — in the video's spoken CTA, the caption, and the pinned comment. Aim it at a *felt* parent moment, not a yes/no: "what age is your pickiest eater?", "which nutrient surprised you?", "want the teen version next?". Questions that invite a *story* or a *vote* out-pull "what do you think?".
+- **The "reply to a comment as a new video" loop — a top engine in 2026.** TikTok (and Reels/Shorts) let you turn any comment into the *cover* of a brand-new video. This is arguably the highest-leverage solo-creator tactic going: it shows the question on screen (instant relatable hook + built-in context), it pulls the original commenter and everyone who upvoted them back for round two, and **it solves the blank-page problem permanently** — your audience writes your content calendar. For GrowWell the loop is: a parent asks under the "what a 4-year-old needs in a day" video → *"How much iron does a toddler actually need?"* or *"What about a 2-year-old?"* → you reply-as-video with the calm, sourced answer (example profiles, never a real child) → that video earns its own questions → repeat. Every honest parent question is the next post. Mine for the ones with broad appeal (a worry many parents share) and always answer in "general guidance, ask your paediatrician" framing.
+
+### 4. DMs & light community-building
+
+Saves/shares are covered in the CTAs section — don't re-chase them here. What's *additive*: **private conversation is the fastest-growing engagement type in 2026**, and for a no-backend, no-CRM app the comment section + DMs are the closest thing GrowWell has to an owned audience.
+
+- **Move the deepest threads to DM** when a parent shares something specific or sensitive (a real concern about their child) — answer kindly in DM rather than in public, both to respect privacy (on brand) and because **you never discuss a real child's data in a public comment.** Keep it warm and human, point to the free trial only if they ask.
+- **Don't cold-DM** anyone — same rule as Facebook Groups (moms §3); unsolicited DMs read as exactly the data-hungry behaviour GrowWell positions against, and they get you flagged.
+- **Recognise repeat commenters by name.** A tiny, genuinely-engaged community of worried-but-reassured parents will out-convert a big passive following, and it costs nothing but showing up.
+
+### 5. Handling negative / troll / health-skeptic comments — on brand
+
+This is the GrowWell-specific core. A child-nutrition app *will* draw skeptics ("percentiles are junk," "you're fear-mongering parents," "another data-harvesting app"), trolls, and the occasional confidently-wrong health claim. How you handle them publicly **is** the brand, because every worried parent reading the thread is judging your trustworthiness by your composure.
+
+- **Stay calm; never defensive.** Trolls feed on aggression and anxiety — defensiveness is the win they're after. A measured, kind reply de-escalates and, crucially, looks good to the silent majority reading. "Kill it with facts and kindness."
+- **Correct misinformation with sources, not argument.** When someone states something false about nutrition or growth, reply *once*, calmly, with the authority you actually have: **cite CDC / WHO / the DRIs.** "WHO's 0–24mo and CDC's 2+ growth charts are the standard pediatricians use — GrowWell just reads them for you." State the fact, link/name the source, stop. You're correcting *for the audience*, not to win over the commenter.
+- **Don't get baited into a back-and-forth.** One good factual reply, then disengage. Endless threads bury the value and reward the troll with the engagement they wanted. Silence on a *dead* troll is fine; a calm correction is for ones gaining traction (likes/replies), where silence could read as the misinfo standing.
+- **Never make a medical claim while defending.** This is the trap: under pressure it's tempting to over-claim ("GrowWell will tell you if your child is malnourished"). **Don't.** Defend the app as a *screening and guidance tool that reads official charts* — a population estimate for general guidance — and pair anything strong with "this is general guidance; your paediatrician is the one to diagnose." You can lose an argument and keep the brand; you cannot make a false medical claim and keep it. Tie every defense back to the honest-claims guardrail: *specific and true beats clever and vague.*
+- **When to delete/block vs. engage:**
+  - **Engage** (calm correction) — honest skepticism, a fair question framed rudely, or misinfo that's gaining traction. These are conversion opportunities in disguise; a reasonable parent watching you stay kind and sourced is sold.
+  - **Delete** — hate, harassment, slurs, spam, anything sexual or targeting children, or content that could read as health misinfo *you* platformed by leaving it up. You're not obligated to host abuse, and a clean comment section is itself a trust signal in a kids-health vertical.
+  - **Block** — repeat trolls and bad-faith actors after one removal. Don't announce it, don't litigate it. Use the platforms' comment filters/keyword blocks proactively so the worst never posts.
+  - **Rule of thumb:** delete what poisons the room, engage what a watching parent could be persuaded by, block what comes back. Never delete a *fair* criticism just because it stings — that reads as hiding, and the screenshot is worse than the comment.
+
+### First-hour checklist (pin this to your wall)
+
+1. **Posted at a time I can sit here ~60 min?** If not, don't post yet.
+2. **Seed comment up within 1–2 min** — adds context or asks a reply-bait question; **pin it** (or pin the CTA / Part-2 tease).
+3. **Reply to every comment, fast, in text.** Brand voice: calm, specific, never defensive.
+4. **Star the best questions** to answer as a **reply-as-video** later — that's tomorrow's post.
+5. **Skeptic/misinfo?** One calm, CDC/WHO-sourced reply, then disengage. **No medical claim while defending.**
+6. **Troll/abuse/spam?** Delete; block on repeat; filter proactively. Don't argue.
+7. **Sensitive or real-child detail?** Move it to DM; never discuss a real child in public.
+8. **After the hour:** note which question/comment to turn into the next video, and which hook held (feeds the hooks + cadence sections).
+
+### Sources (community)
+- [SocialBoost Digital — The 2026 TikTok algorithm update: why view velocity is the new king](https://www.socialboostdigital.com/blog/tiktok-algorithm-2026-view-velocity)
+- [Socialync — TikTok algorithm changes 2026: 7 things to fix now](https://www.socialync.io/blog/tiktok-algorithm-2026-what-works-now)
+- [Hootsuite — How the TikTok algorithm works in 2026](https://blog.hootsuite.com/tiktok-algorithm/)
+- [Sprout Social — How the TikTok algorithm works in 2026](https://sproutsocial.com/insights/tiktok-algorithm/)
+- [Izoate — How to reply to a TikTok comment with video in 2026](https://www.izoate.com/blog/how-to-reply-to-tiktok-comment-with-video-in-2026-enable-and-use-video-replies/)
+- [Wolfson Marketing — How to grow on TikTok: a creator's guide (2026)](https://wolfsonmarketing.com/tiktok-growth-strategy/)
+- [SidesMedia — How to pin comments on TikTok (2026)](https://sidesmedia.com/how-to-pin-comments-on-tiktok-guide/)
+- [SocialRails — How to pin comments on TikTok (2026 step-by-step)](https://socialrails.com/blog/how-to-pin-comments-on-tiktok)
+- [Darkroom Agency — How TikTok's algorithm works in 2026 and 15 tactics to go viral](https://www.darkroomagency.com/observatory/how-tiktok%E2%80%99s-algorithm-works-in-2026-and-15-tactics-to-go-viral)
+- [NapoleonCat — How to manage TikTok comments: full 2026 guide](https://napoleoncat.com/blog/tiktok-comments/)
+- [Convince & Convert — Dealing with social media trolls: community management best practices](https://www.convinceandconvert.com/social-media/dealing-with-social-media-trolls-community-management-best-practices/)
+- [Dash Social — Brand survival guide to social media trolling](https://www.dashsocial.com/blog/social-media-trolling)
+- [Richpanel — Trolls on social media: why moderation matters](https://www.richpanel.com/blog/trolls-on-social-media)
+- [ASHA Leader — Handling trolls on social media: a how-to guide](https://leader.pubs.asha.org/do/10.1044/civility-on-social-media-a-how-to-guide/full/)
+- [PMC — Strategies and prerequisites for combating health misinformation on social media: a systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12797484/)
+- [Ampfluence — Community management in 2026: how to build a loyal and engaged audience](https://www.ampfluence.com/community-management-2026-how-to-build-and-nurture-loyal-followers-online/)
+- [Planable — The complete guide to social media DMs for marketers and brands in 2026](https://planable.io/blog/social-media-dms/)
+
+---
+
