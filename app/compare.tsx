@@ -67,7 +67,16 @@ export default function CompareScreen() {
   useEffect(() => {
     getSettings().then((s) => setWeightUnit(s.weightUnit))
     getChildren().then((data) => {
-      setChildren([...data].sort((a, b) => a.birth_date.localeCompare(b.birth_date)))
+      // Order kids → adults → seniors (like the home screen), then by age.
+      const stage = (bd: string) => {
+        const m = ageInMonths(bd)
+        return m < 216 ? 0 : m < 780 ? 1 : 2
+      }
+      setChildren(
+        [...data].sort(
+          (a, b) => stage(a.birth_date) - stage(b.birth_date) || a.birth_date.localeCompare(b.birth_date)
+        )
+      )
       setLoading(false)
     })
   }, [])
@@ -103,6 +112,7 @@ export default function CompareScreen() {
   const needs = children.map((c) =>
     getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level)
   )
+  const allKids = children.every((c) => ageInMonths(c.birth_date) < 216)
 
   // A few children fill the width; many scroll sideways at a fixed width.
   const scroll = children.length > FIT_CHILDREN
@@ -200,7 +210,7 @@ export default function CompareScreen() {
       <Text style={styles.intro}>
         {children.length === 1
           ? `${children[0].name}'s daily targets.`
-          : `Daily targets for your ${children.length} children, side by side.`}
+          : `Daily targets for your ${children.length} ${allKids ? 'children' : 'profiles'}, side by side.`}
       </Text>
 
       {children.length === 1 && (
@@ -255,8 +265,9 @@ export default function CompareScreen() {
       </View>
 
       <Text style={styles.disclaimer}>
-        Differences reflect each child's age, sex, weight, and activity level. These are population
-        estimates for general guidance — always consult a paediatrician for personalised advice.
+        Differences reflect each {allKids ? "child's" : "profile's"} age, sex, weight, and activity
+        level. These are population estimates for general guidance — always consult a paediatrician
+        for personalised advice.
       </Text>
     </ScrollView>
   )
