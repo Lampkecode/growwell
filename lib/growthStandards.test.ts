@@ -4,6 +4,7 @@ import {
   weightForAgePercentile,
   bmiForAgePercentile,
   classifyBmiPercentile,
+  classifyAdultBmi,
   ordinal,
   suggestedHealthyWeight,
 } from './growthStandards'
@@ -66,6 +67,13 @@ describe('classification & formatting', () => {
     expect(classifyBmiPercentile(50)).toBe('Healthy weight')
     expect(classifyBmiPercentile(90)).toBe('Overweight')
     expect(classifyBmiPercentile(97)).toBe('Obese')
+  })
+
+  it('classifies adult BMI into WHO categories', () => {
+    expect(classifyAdultBmi(17)).toBe('Underweight')
+    expect(classifyAdultBmi(22)).toBe('Healthy weight')
+    expect(classifyAdultBmi(27)).toBe('Overweight')
+    expect(classifyAdultBmi(32)).toBe('Obese')
   })
   it('formats ordinals', () => {
     expect(ordinal(1)).toBe('1st')

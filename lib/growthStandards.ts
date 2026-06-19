@@ -182,6 +182,16 @@ export function classifyBmiPercentile(p: number): string {
   return 'Obese'
 }
 
+// Adult BMI categories (WHO), used for ages 20+ where the age-percentile charts
+// no longer apply. A general range only — BMI ignores muscle and body
+// composition, so it's not a diagnosis.
+export function classifyAdultBmi(bmiValue: number): string {
+  if (bmiValue < 18.5) return 'Underweight'
+  if (bmiValue < 25) return 'Healthy weight'
+  if (bmiValue < 30) return 'Overweight'
+  return 'Obese'
+}
+
 export function ordinal(p: number): string {
   const n = Math.round(p)
   const v = n % 100

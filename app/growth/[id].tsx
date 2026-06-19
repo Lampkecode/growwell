@@ -23,6 +23,7 @@ import { ageInMonths } from '../../lib/nutrition'
 import {
   bmiForAgePercentile,
   classifyBmiPercentile,
+  classifyAdultBmi,
   ordinal,
   suggestedHealthyWeight,
 } from '../../lib/growthStandards'
@@ -377,25 +378,42 @@ export default function GrowthScreen() {
           {metric === 'bmi' &&
             child.height_cm != null &&
             (() => {
-              const bmiPct = bmiForAgePercentile(
-                ageInMonths(child.birth_date),
-                child.sex,
-                bmi(child.weight_kg, child.height_cm)
-              )
-              if (bmiPct == null) return null
-              return (
-                <>
-                  <View style={styles.bmiBadge}>
-                    <Text style={styles.bmiBadgeText}>
-                      {classifyBmiPercentile(bmiPct)} · {ordinal(bmiPct)} percentile
+              const m = ageInMonths(child.birth_date)
+              const bmiV = bmi(child.weight_kg, child.height_cm)
+              const bmiPct = bmiForAgePercentile(m, child.sex, bmiV)
+              // Youth (2–20): BMI-for-age percentile against the CDC charts.
+              if (bmiPct != null) {
+                return (
+                  <>
+                    <View style={styles.bmiBadge}>
+                      <Text style={styles.bmiBadgeText}>
+                        {classifyBmiPercentile(bmiPct)} · {ordinal(bmiPct)} percentile
+                      </Text>
+                    </View>
+                    <Text style={styles.bmiCaveat}>
+                      A screening estimate from CDC charts — not a diagnosis. Only a
+                      paediatrician can assess your child's weight.
                     </Text>
-                  </View>
-                  <Text style={styles.bmiCaveat}>
-                    A screening estimate from CDC charts — not a diagnosis. Only a
-                    paediatrician can assess your child's weight.
-                  </Text>
-                </>
-              )
+                  </>
+                )
+              }
+              // Adults (20+): the age charts no longer apply — use adult BMI bands.
+              if (m > 240) {
+                return (
+                  <>
+                    <View style={styles.bmiBadge}>
+                      <Text style={styles.bmiBadgeText}>
+                        {classifyAdultBmi(bmiV)} · BMI {Math.round(bmiV * 10) / 10}
+                      </Text>
+                    </View>
+                    <Text style={styles.bmiCaveat}>
+                      A general adult BMI range — not a diagnosis. BMI doesn't capture
+                      muscle or body composition; a clinician reads it with the full picture.
+                    </Text>
+                  </>
+                )
+              }
+              return null
             })()}
           <GrowthLineChart
             points={series}
