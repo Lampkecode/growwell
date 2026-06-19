@@ -42,7 +42,7 @@ import StatNumeral from '../../components/StatNumeral'
 import TickLabel from '../../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../../components/GrowthCurveHero'
 import ChildNavBar from '../../components/ChildNavBar'
-import { getIntake, addIntakeEntry } from '../../lib/intake'
+import { getIntake, addIntakeEntry, slotForHour } from '../../lib/intake'
 import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
 import { getCalorieProjection } from '../../lib/calorieProjection'
@@ -164,7 +164,16 @@ export default function NutritionScreen() {
         const allFoods = [...FOODS, ...custom]
         const totals = sumIntake(entries, allFoods)
         setProgress(buildProgress(totals, needs))
-        setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
+        setRecos(
+          getRecommendedMeals(
+            child.birth_date,
+            child.allergens,
+            totals.calories,
+            totals.protein,
+            needs,
+            slotForHour(new Date().getHours())
+          )
+        )
         getWeeklySummary(id, allFoods).then(setWeekly)
       })
     }, [id, needs, child])
@@ -195,7 +204,16 @@ export default function NutritionScreen() {
       const allFoods = [...FOODS, ...custom]
       const totals = sumIntake(entries, allFoods)
       setProgress(buildProgress(totals, needs))
-      setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
+      setRecos(
+        getRecommendedMeals(
+          child.birth_date,
+          child.allergens,
+          totals.calories,
+          totals.protein,
+          needs,
+          slotForHour(new Date().getHours())
+        )
+      )
       setWeekly(await getWeeklySummary(id, allFoods))
     }
 

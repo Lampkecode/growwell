@@ -99,7 +99,15 @@ export default function ShoppingScreen() {
           )
           const [entries, custom] = await Promise.all([getIntake(id), getCustomFoods()])
           const totals = sumIntake(entries, [...FOODS, ...custom])
-          setRecos(getRecommendedMeals(child.birth_date, child.allergens, totals.calories, needs))
+          setRecos(
+            getRecommendedMeals(
+              child.birth_date,
+              child.allergens,
+              totals.calories,
+              totals.protein,
+              needs
+            )
+          )
         }
         setLoading(false)
       }

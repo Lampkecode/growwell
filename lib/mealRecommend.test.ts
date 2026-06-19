@@ -4,7 +4,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 import { getRecommendedMeals, computeMealNutrition } from './mealRecommend'
 import { MEAL_TEMPLATES, MealTemplate } from '../data/mealTemplates'
-import { FOODS } from '../data/foodNutrition'
+import { FOODS, FoodNutrition } from '../data/foodNutrition'
 import { NutritionNeeds } from '../types'
 
 // Minimal NutritionNeeds fixture
@@ -70,26 +70,34 @@ describe('computeMealNutrition', () => {
 
 describe('getRecommendedMeals', () => {
   it('filters out templates for infants', () => {
-    const recos = getRecommendedMeals(birthDate6mo, [], 0, needs)
+    const recos = getRecommendedMeals(birthDate6mo, [], 0, 0, needs)
     // All templates have minAgeMonths: 12, so a 6-month-old gets nothing
     expect(recos).toHaveLength(0)
   })
 
   it('returns up to count results for an older child', () => {
-    const recos = getRecommendedMeals(birthDate4yr, [], 500, needs)
+    const recos = getRecommendedMeals(birthDate4yr, [], 500, 0, needs)
     expect(recos.length).toBeGreaterThan(0)
     expect(recos.length).toBeLessThanOrEqual(3)
   })
 
   it('excludes templates that match allergens', () => {
     // peanut-allergic child should not get peanut butter meals
-    const recos = getRecommendedMeals(birthDate4yr, ['peanuts'], 500, needs, 20)
+    const recos = getRecommendedMeals(birthDate4yr, ['peanuts'], 500, 0, needs, undefined, 20)
     const hasPeanuts = recos.some((r) => r.template.avoidAllergens.includes('peanuts'))
     expect(hasPeanuts).toBe(false)
   })
 
   it('excludes multiple allergens', () => {
-    const recos = getRecommendedMeals(birthDate4yr, ['milk', 'eggs', 'wheat'], 500, needs, 20)
+    const recos = getRecommendedMeals(
+      birthDate4yr,
+      ['milk', 'eggs', 'wheat'],
+      500,
+      0,
+      needs,
+      undefined,
+      20
+    )
     for (const r of recos) {
       expect(r.template.avoidAllergens).not.toContain('milk')
       expect(r.template.avoidAllergens).not.toContain('eggs')
@@ -98,14 +106,70 @@ describe('getRecommendedMeals', () => {
   })
 
   it('each result has positive calories', () => {
-    const recos = getRecommendedMeals(birthDate4yr, [], 500, needs)
+    const recos = getRecommendedMeals(birthDate4yr, [], 500, 0, needs)
     for (const r of recos) {
       expect(r.calories).toBeGreaterThan(0)
     }
   })
 
   it('respects the count parameter', () => {
-    const recos = getRecommendedMeals(birthDate4yr, [], 200, needs, 2)
+    const recos = getRecommendedMeals(birthDate4yr, [], 200, 0, needs, undefined, 2)
     expect(recos.length).toBeLessThanOrEqual(2)
+  })
+})
+
+describe('getRecommendedMeals — scoring', () => {
+  const mkFood = (id: string, calories: number, protein: number): FoodNutrition =>
+    ({ id, name: id, serving: '1', calories, protein } as FoodNutrition)
+  const mkTmpl = (
+    id: string,
+    time: MealTemplate['time'],
+    foodId: string
+  ): MealTemplate => ({
+    id,
+    name: id,
+    time,
+    minAgeMonths: 0,
+    maxAgeMonths: 999,
+    avoidAllergens: [],
+    items: [{ foodId, servings: 1 }],
+  })
+  const customFoods = [
+    mkFood('eq-a', 300, 0),
+    mkFood('eq-b', 300, 0),
+    mkFood('hi-pro', 300, 20),
+    mkFood('lo-pro', 300, 5),
+  ]
+
+  it('boosts meals that match the current time of day', () => {
+    const templates = [mkTmpl('A', 'breakfast', 'eq-a'), mkTmpl('B', 'dinner', 'eq-b')]
+    const recos = getRecommendedMeals(
+      birthDate4yr,
+      [],
+      0,
+      0,
+      needs,
+      'breakfast',
+      2,
+      customFoods,
+      templates
+    )
+    expect(recos[0].template.id).toBe('A') // equal cal/protein → time boost decides
+  })
+
+  it('ranks higher-protein meals first when there is a protein gap', () => {
+    const templates = [mkTmpl('C', 'lunch', 'hi-pro'), mkTmpl('D', 'lunch', 'lo-pro')]
+    const recos = getRecommendedMeals(
+      birthDate4yr,
+      [],
+      0,
+      0,
+      needs,
+      undefined,
+      2,
+      customFoods,
+      templates
+    )
+    expect(recos[0].template.id).toBe('C')
   })
 })
