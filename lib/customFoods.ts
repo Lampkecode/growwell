@@ -14,7 +14,9 @@ export interface CustomFoodInput {
   serving?: string
   // Optional extra macros (e.g. from a barcode scan); default to 0.
   fat?: number
+  saturatedFat?: number
   carbs?: number
+  sugar?: number
   fiber?: number
   sodium?: number
 }
@@ -41,7 +43,9 @@ export function buildCustomFood(input: CustomFoodInput): FoodNutrition {
     calories: Math.max(0, Math.round(input.calories)),
     protein: nonNeg1dp(input.protein),
     fat: nonNeg1dp(input.fat),
+    saturatedFat: nonNeg1dp(input.saturatedFat),
     carbs: nonNeg1dp(input.carbs),
+    sugar: nonNeg1dp(input.sugar),
     fiber: nonNeg1dp(input.fiber),
     calcium: 0,
     iron: 0,

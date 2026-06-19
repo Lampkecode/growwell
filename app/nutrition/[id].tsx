@@ -43,7 +43,7 @@ import TickLabel from '../../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../../components/GrowthCurveHero'
 import ChildNavBar from '../../components/ChildNavBar'
 import { getIntake, addIntakeEntry, slotForHour } from '../../lib/intake'
-import { sumIntake, buildProgress, ProgressRow } from '../../lib/intakeTotals'
+import { sumIntake, buildProgress, buildLimits, ProgressRow, LimitRow } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
 import { getCalorieProjection } from '../../lib/calorieProjection'
 import { getRecommendedMeals, MealReco } from '../../lib/mealRecommend'
@@ -151,6 +151,8 @@ export default function NutritionScreen() {
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [progress, setProgress] = useState<ProgressRow[]>([])
+  const [limits, setLimits] = useState<LimitRow[]>([])
+  const [sugarTotal, setSugarTotal] = useState(0)
   const [weekly, setWeekly] = useState<WeeklySummary | null>(null)
   const [recos, setRecos] = useState<MealReco[]>([])
   const [ageInfoOpen, setAgeInfoOpen] = useState(false) // "about this age" bubble
@@ -164,6 +166,8 @@ export default function NutritionScreen() {
         const allFoods = [...FOODS, ...custom]
         const totals = sumIntake(entries, allFoods)
         setProgress(buildProgress(totals, needs))
+        setLimits(buildLimits(totals, needs))
+        setSugarTotal(Math.round(totals.sugar))
         setRecos(
           getRecommendedMeals(
             child.birth_date,
@@ -204,6 +208,8 @@ export default function NutritionScreen() {
       const allFoods = [...FOODS, ...custom]
       const totals = sumIntake(entries, allFoods)
       setProgress(buildProgress(totals, needs))
+      setLimits(buildLimits(totals, needs))
+      setSugarTotal(Math.round(totals.sugar))
       setRecos(
         getRecommendedMeals(
           child.birth_date,
@@ -392,6 +398,29 @@ export default function NutritionScreen() {
             </Text>
           ))}
       </View>
+
+      {/* Daily limits (stay under) + total-sugar info — only once something's logged */}
+      {progress.length > 0 && (limits.length > 0 || sugarTotal > 0) && (
+        <View style={styles.limitsCard}>
+          <View style={styles.limitsHead}>
+            <Ionicons name="shield-outline" size={15} color={colors.accent} />
+            <TickLabel>Daily limits · stay under</TickLabel>
+          </View>
+          {limits.map((l) => (
+            <View key={l.label} style={styles.limitRow}>
+              <Text style={[styles.limitLabel, l.over && styles.limitOver]}>{l.label}</Text>
+              <Text style={[styles.limitValue, l.over && styles.limitOver]}>
+                {l.total} / {l.limit} {l.unit}
+              </Text>
+            </View>
+          ))}
+          {sugarTotal > 0 && (
+            <Text style={styles.sugarInfo}>
+              Total sugar today: {sugarTotal} g — includes natural sugars from fruit & milk.
+            </Text>
+          )}
+        </View>
+      )}
 
       {weekly && weekly.loggedDays >= 1 && (
         <WeeklyCalories summary={weekly} target={needs.calories} />
@@ -682,6 +711,26 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     ...shadow,
   },
+  limitsCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 16,
+    ...shadow,
+  },
+  limitsHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
+  limitRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  limitLabel: { fontSize: 15, color: colors.text },
+  limitValue: { fontSize: 15, fontWeight: '700', color: colors.text },
+  limitOver: { color: colors.danger },
+  sugarInfo: { fontSize: 12, color: colors.textMuted, lineHeight: 17, marginTop: 10 },
   growthHead: {
     flexDirection: 'row',
     justifyContent: 'space-between',

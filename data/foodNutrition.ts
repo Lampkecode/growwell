@@ -8,7 +8,9 @@ export interface FoodNutrition {
   calories: number
   protein: number
   fat: number
+  saturatedFat: number
   carbs: number
+  sugar: number // total sugars (incl. natural); informational, not the added-sugar limit
   fiber: number
   calcium: number
   iron: number
@@ -37,6 +39,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.9,
     "vitaminA": 112.2,
     "vitaminC": 0,
+    "saturatedFat": 4.5,
+    "sugar": 12.3,
     "vitaminD": 126.9
   },
   {
@@ -55,6 +59,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.4,
     "vitaminA": 66.2,
     "vitaminC": 1.2,
+    "saturatedFat": 5.1,
+    "sugar": 11.4,
     "vitaminD": 9.8
   },
   {
@@ -73,6 +79,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1,
     "vitaminA": 94.4,
     "vitaminC": 0,
+    "saturatedFat": 5.3,
+    "sugar": 0.1,
     "vitaminD": 6.7
   },
   {
@@ -91,6 +99,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.5,
     "vitaminA": 74.5,
     "vitaminC": 0,
+    "saturatedFat": 1.6,
+    "sugar": 0.6,
     "vitaminD": 44
   },
   {
@@ -109,6 +119,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.9,
     "vitaminA": 5.1,
     "vitaminC": 0,
+    "saturatedFat": 0.9,
+    "sugar": 0,
     "vitaminD": 3.4
   },
   {
@@ -127,6 +139,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 5.4,
     "vitaminA": 2.6,
     "vitaminC": 0,
+    "saturatedFat": 3.9,
+    "sugar": 0,
     "vitaminD": 0
   },
   {
@@ -145,6 +159,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 58.7,
     "vitaminC": 3.1,
+    "saturatedFat": 2,
+    "sugar": 0,
     "vitaminD": 445.4
   },
   {
@@ -163,6 +179,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 3.5,
     "vitaminC": 10.3,
+    "saturatedFat": 0.1,
+    "sugar": 14.4,
     "vitaminD": 0
   },
   {
@@ -181,6 +199,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 1.8,
     "vitaminC": 0,
+    "saturatedFat": 0,
+    "sugar": 18.9,
     "vitaminD": 0
   },
   {
@@ -199,6 +219,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 1.5,
     "vitaminC": 89.4,
+    "saturatedFat": 0,
+    "sugar": 7.4,
     "vitaminD": 0
   },
   {
@@ -217,6 +239,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 14.4,
     "vitaminC": 69.7,
+    "saturatedFat": 0,
+    "sugar": 12.2,
     "vitaminD": 0
   },
   {
@@ -235,6 +259,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 60.1,
     "vitaminC": 50.6,
+    "saturatedFat": 0.1,
+    "sugar": 1.1,
     "vitaminD": 0
   },
   {
@@ -253,6 +279,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 509.4,
     "vitaminC": 3.6,
+    "saturatedFat": 0,
+    "sugar": 2.9,
     "vitaminD": 0
   },
   {
@@ -271,6 +299,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 1095.5,
     "vitaminC": 22.3,
+    "saturatedFat": 0.1,
+    "sugar": 7.4,
     "vitaminD": 0
   },
   {
@@ -289,6 +319,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.7,
     "vitaminA": 471.6,
     "vitaminC": 8.8,
+    "saturatedFat": 0,
+    "sugar": 0.4,
     "vitaminD": 0
   },
   {
@@ -307,6 +339,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0.1,
+    "sugar": 0,
     "vitaminD": 0
   },
   {
@@ -325,6 +359,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.5,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0.4,
+    "sugar": 0.4,
     "vitaminD": 0
   },
   {
@@ -343,6 +379,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.5,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0.2,
+    "sugar": 1.2,
     "vitaminD": 0
   },
   {
@@ -361,6 +399,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0.1,
+    "sugar": 0.4,
     "vitaminD": 0
   },
   {
@@ -379,6 +419,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 1.6,
+    "sugar": 1.7,
     "vitaminD": 0
   },
   {
@@ -397,6 +439,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0.1,
+    "sugar": 0.3,
     "vitaminD": 0
   },
   {
@@ -415,6 +459,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.3,
     "vitaminA": 0,
     "vitaminC": 1.5,
+    "saturatedFat": 0.1,
+    "sugar": 1.8,
     "vitaminD": 0
   },
   {
@@ -433,6 +479,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 2,
     "vitaminA": 0,
     "vitaminC": 0.3,
+    "saturatedFat": 1.6,
+    "sugar": 0,
     "vitaminD": 0
   },
   {
@@ -451,6 +499,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.6,
     "vitaminA": 7,
     "vitaminC": 10,
+    "saturatedFat": 2.1,
+    "sugar": 0.7,
     "vitaminD": 0
   },
   {
@@ -469,6 +519,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.9,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 1.1,
+    "sugar": 1.2,
     "vitaminD": 0
   },
   {
@@ -487,6 +539,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 4.4,
     "vitaminC": 14.4,
+    "saturatedFat": 0,
+    "sugar": 14.7,
     "vitaminD": 0
   },
   {
@@ -505,7 +559,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 4.5,
     "vitaminA": 0,
     "vitaminC": 0,
-    "vitaminD": 5
+    "vitaminD": 5,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "pork-chop",
@@ -523,7 +579,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 2,
     "vitaminA": 2,
     "vitaminC": 0.5,
-    "vitaminD": 53
+    "vitaminD": 53,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "turkey",
@@ -541,7 +599,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.5,
     "vitaminA": 0,
     "vitaminC": 0,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "tuna",
@@ -559,7 +619,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.7,
     "vitaminA": 5,
     "vitaminC": 0,
-    "vitaminD": 40
+    "vitaminD": 40,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "shrimp",
@@ -577,7 +639,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.3,
     "vitaminA": 51,
     "vitaminC": 0,
-    "vitaminD": 4
+    "vitaminD": 4,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "chicken-thigh",
@@ -595,7 +659,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 2,
     "vitaminA": 18,
     "vitaminC": 0,
-    "vitaminD": 4
+    "vitaminD": 4,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "greek-yogurt",
@@ -613,7 +679,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.5,
     "vitaminA": 2,
     "vitaminC": 0,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "mozzarella",
@@ -631,7 +699,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.8,
     "vitaminA": 50,
     "vitaminC": 0,
-    "vitaminD": 4
+    "vitaminD": 4,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "milk-2percent",
@@ -649,7 +719,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.2,
     "vitaminA": 134,
     "vitaminC": 0,
-    "vitaminD": 120
+    "vitaminD": 120,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "brown-rice",
@@ -667,7 +739,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.6,
     "vitaminA": 0,
     "vitaminC": 0,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "quinoa",
@@ -685,7 +759,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1,
     "vitaminA": 0,
     "vitaminC": 0,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "peas",
@@ -703,7 +779,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.9,
     "vitaminA": 32,
     "vitaminC": 11,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "corn",
@@ -721,7 +799,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.7,
     "vitaminA": 7,
     "vitaminC": 5,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "green-beans",
@@ -739,7 +819,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 18,
     "vitaminC": 6,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "grapes",
@@ -757,7 +839,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 5,
     "vitaminC": 4.8,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "pear",
@@ -775,7 +859,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 1,
     "vitaminC": 7.7,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "mango",
@@ -793,7 +879,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 89,
     "vitaminC": 60,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "oat-cereal",
@@ -811,7 +899,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 3.7,
     "vitaminA": 150,
     "vitaminC": 6,
-    "vitaminD": 40
+    "vitaminD": 40,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "chicken-nuggets",
@@ -829,7 +919,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.6,
     "vitaminA": 0,
     "vitaminC": 0,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "mac-cheese",
@@ -847,7 +939,9 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1,
     "vitaminA": 60,
     "vitaminC": 0,
-    "vitaminD": 0
+    "vitaminD": 0,
+    "saturatedFat": 0,
+    "sugar": 0
   },
   {
     "id": "cucumber",
@@ -865,6 +959,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 2.6,
     "vitaminC": 1.5,
+    "saturatedFat": 0,
+    "sugar": 0.9,
     "vitaminD": 0
   },
   {
@@ -883,6 +979,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 51.7,
     "vitaminC": 16.9,
+    "saturatedFat": 0,
+    "sugar": 3.2,
     "vitaminD": 0
   },
   {
@@ -901,6 +999,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 117.8,
     "vitaminC": 96,
+    "saturatedFat": 0,
+    "sugar": 3.2,
     "vitaminD": 0
   },
   {
@@ -919,6 +1019,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 0,
     "vitaminC": 24.1,
+    "saturatedFat": 0.1,
+    "sugar": 1,
     "vitaminD": 0
   },
   {
@@ -937,6 +1039,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 42.6,
     "vitaminC": 12.3,
+    "saturatedFat": 0,
+    "sugar": 9.4,
     "vitaminD": 0
   },
   {
@@ -955,6 +1059,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.3,
     "vitaminA": 270.4,
     "vitaminC": 58.7,
+    "saturatedFat": 0.1,
+    "sugar": 12.6,
     "vitaminD": 0
   },
   {
@@ -973,6 +1079,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 4.9,
     "vitaminC": 78.9,
+    "saturatedFat": 0,
+    "sugar": 16.3,
     "vitaminD": 0
   },
   {
@@ -991,6 +1099,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 2.8,
     "vitaminC": 64,
+    "saturatedFat": 0,
+    "sugar": 6.2,
     "vitaminD": 0
   },
   {
@@ -1009,6 +1119,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.5,
     "vitaminA": 2.5,
     "vitaminC": 32.2,
+    "saturatedFat": 0,
+    "sugar": 5.4,
     "vitaminD": 0
   },
   {
@@ -1027,6 +1139,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.3,
     "vitaminA": 24,
     "vitaminC": 9.9,
+    "saturatedFat": 0,
+    "sugar": 12.6,
     "vitaminD": 0
   },
   {
@@ -1045,6 +1159,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 11.2,
     "vitaminC": 6.3,
+    "saturatedFat": 0,
+    "sugar": 6.5,
     "vitaminD": 0
   },
   {
@@ -1063,6 +1179,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 0,
     "vitaminC": 1.3,
+    "saturatedFat": 0,
+    "sugar": 26.9,
     "vitaminD": 0
   },
   {
@@ -1081,6 +1199,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0,
     "vitaminA": 1.2,
     "vitaminC": 25.9,
+    "saturatedFat": 0,
+    "sugar": 11.5,
     "vitaminD": 0
   },
   {
@@ -1099,6 +1219,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.6,
     "vitaminA": 76.8,
     "vitaminC": 0,
+    "saturatedFat": 1.4,
+    "sugar": 4.5,
     "vitaminD": 0
   },
   {
@@ -1117,6 +1239,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 0.3,
     "vitaminC": 0,
+    "saturatedFat": 0.8,
+    "sugar": 0.2,
     "vitaminD": 0
   },
   {
@@ -1135,6 +1259,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.3,
     "vitaminA": 0.8,
     "vitaminC": 1.1,
+    "saturatedFat": 0.2,
+    "sugar": 3.9,
     "vitaminD": 0
   },
   {
@@ -1153,6 +1279,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.1,
     "vitaminA": 11.7,
     "vitaminC": 4.8,
+    "saturatedFat": 0.5,
+    "sugar": 1.7,
     "vitaminD": 0
   },
   {
@@ -1171,6 +1299,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.8,
     "vitaminA": 0,
     "vitaminC": 2.2,
+    "saturatedFat": 0.3,
+    "sugar": 0.6,
     "vitaminD": 15.7
   },
   {
@@ -1189,6 +1319,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 1.6,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 2.6,
+    "sugar": 1.4,
     "vitaminD": 0
   },
   {
@@ -1207,6 +1339,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.9,
     "vitaminA": 0.3,
     "vitaminC": 0.4,
+    "saturatedFat": 1.7,
+    "sugar": 0.7,
     "vitaminD": 0
   },
   {
@@ -1225,6 +1359,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0,
     "vitaminA": 34.2,
     "vitaminC": 0,
+    "saturatedFat": 2.6,
+    "sugar": 0,
     "vitaminD": 0
   },
   {
@@ -1243,6 +1379,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.1,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0,
+    "sugar": 0.1,
     "vitaminD": 0
   },
   {
@@ -1261,6 +1399,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.4,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0.2,
+    "sugar": 4.4,
     "vitaminD": 0
   },
   {
@@ -1279,6 +1419,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 131.3,
     "vitaminC": 0,
+    "saturatedFat": 0.5,
+    "sugar": 1.7,
     "vitaminD": 0
   },
   {
@@ -1297,6 +1439,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 20.5,
     "vitaminC": 0.1,
+    "saturatedFat": 0.8,
+    "sugar": 0,
     "vitaminD": 0
   },
   {
@@ -1315,6 +1459,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0,
+    "sugar": 3.2,
     "vitaminD": 0
   },
   {
@@ -1333,6 +1479,8 @@ export const FOODS: FoodNutrition[] = [
     "zinc": 0.2,
     "vitaminA": 0,
     "vitaminC": 0,
+    "saturatedFat": 0,
+    "sugar": 0.1,
     "vitaminD": 0
   }
 ]

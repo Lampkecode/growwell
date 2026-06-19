@@ -6,7 +6,9 @@ const NUTRIENTS = [
   'calories',
   'protein',
   'fat',
+  'saturatedFat',
   'carbs',
+  'sugar',
   'fiber',
   'calcium',
   'iron',
@@ -67,5 +69,30 @@ export function buildProgress(totals: IntakeTotals, needs: NutritionNeeds): Prog
         pct: Math.min(100, Math.round((total / target) * 100)),
       },
     ]
+  })
+}
+
+export interface LimitRow {
+  label: string
+  unit: string
+  total: number
+  limit: number
+  over: boolean
+}
+
+// "Stay under" limits, tracked from the food log. Only the nutrients the food DB
+// actually carries (sodium, saturated fat) — the added-sugar limit isn't here
+// because USDA gives total sugar, not added sugar (shown separately as info).
+const LIMITS: { label: string; unit: string; from: keyof IntakeTotals; limit: keyof NutritionNeeds }[] = [
+  { label: 'Saturated fat', unit: 'g', from: 'saturatedFat', limit: 'saturatedFatMax' },
+  { label: 'Sodium', unit: 'mg', from: 'sodium', limit: 'sodiumLimit' },
+]
+
+export function buildLimits(totals: IntakeTotals, needs: NutritionNeeds): LimitRow[] {
+  return LIMITS.flatMap((r) => {
+    const limit = needs[r.limit]
+    if (typeof limit !== 'number' || limit <= 0) return []
+    const total = Math.round(totals[r.from])
+    return [{ label: r.label, unit: r.unit, total, limit, over: total > limit }]
   })
 }

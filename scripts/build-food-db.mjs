@@ -89,7 +89,9 @@ const MAP = {
   1008: 'calories',
   1003: 'protein',
   1004: 'fat',
+  1258: 'saturatedFat', // Fatty acids, total saturated
   1005: 'carbs',
+  2000: 'sugar', // Sugars, total (incl. natural) — informational, not "added sugar"
   1079: 'fiber',
   1087: 'calcium',
   1089: 'iron',
@@ -142,7 +144,7 @@ const arrStart = src.indexOf('[', src.indexOf('FoodNutrition[] = ') + 18)
 const arrEnd = src.lastIndexOf(']')
 const existing = JSON.parse(src.slice(arrStart, arrEnd + 1))
 
-const NUTRIENTS = ['calories', 'protein', 'fat', 'carbs', 'fiber', 'calcium', 'iron', 'vitaminA', 'vitaminC', 'vitaminD', 'zinc', 'potassium', 'sodium']
+const NUTRIENTS = ['calories', 'protein', 'fat', 'saturatedFat', 'carbs', 'sugar', 'fiber', 'calcium', 'iron', 'vitaminA', 'vitaminC', 'vitaminD', 'zinc', 'potassium', 'sodium']
 const sameValues = (a, b) => a.serving === b.serving && NUTRIENTS.every((k) => (a[k] ?? 0) === (b[k] ?? 0))
 
 const seen = new Set(existing.map((f) => f.id))
@@ -154,6 +156,13 @@ const merged = existing.map((f) => {
 })
 const appended = Object.values(generated).filter((g) => !seen.has(g.id))
 const finalArr = [...merged, ...appended]
+
+// Backfill any entry that predates a newly-added column (incl. the legacy foods
+// that can't be regenerated from this dump) so every food satisfies the type.
+for (const f of finalArr) {
+  if (f.saturatedFat == null) f.saturatedFat = 0
+  if (f.sugar == null) f.sugar = 0
+}
 
 await writeFile(dataPath, src.slice(0, arrStart) + JSON.stringify(finalArr, null, 2) + src.slice(arrEnd + 1))
 
