@@ -89,4 +89,28 @@ export const MEAL_PLANS: MealPlan[] = [
       { emoji: '🍎', name: 'Snacks', idea: 'Greek yoghurt, fruit, nut butter on wholegrain toast, or trail mix — or milk with wholegrain crackers and cheese.' },
     ],
   },
+  {
+    minMonths: 229,
+    maxMonths: 779,
+    intro: 'Balanced plates for adults — about half vegetables and fruit, a quarter lean protein, a quarter wholegrains, with some dairy or fortified alternatives.',
+    portions: 'Use your hand as a guide: a palm of protein, two fistfuls of vegetables, a cupped hand of carbs, and a thumb of healthy fats.',
+    meals: [
+      { emoji: '🌅', name: 'Breakfast', idea: 'Porridge with milk, berries, and nuts — or wholegrain toast with eggs and avocado.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'A grain bowl or wholegrain sandwich with lean protein (chicken, beans, tofu, or tuna), plenty of salad, and fruit.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Oily fish (about twice a week) or lean meat/legumes with wholegrains and two portions of vegetables.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Greek yoghurt and fruit, hummus with veg sticks, or a small handful of nuts.' },
+    ],
+  },
+  {
+    minMonths: 780,
+    maxMonths: 1440,
+    intro: 'Smaller, nutrient-dense meals — appetite often dips while protein, calcium, vitamin D, B12, and fluids matter more. Soft, easy-to-chew options help.',
+    portions: 'Aim for protein at every meal to protect muscle, and sip fluids through the day even if you do not feel thirsty.',
+    meals: [
+      { emoji: '🌅', name: 'Breakfast', idea: 'Porridge or eggs with wholegrain toast and fruit — fortified cereal with milk adds calcium and vitamin D.' },
+      { emoji: '🍽️', name: 'Lunch', idea: 'Lentil or bean soup with wholegrain bread, or a soft chicken or fish salad — protein at midday helps maintain muscle.' },
+      { emoji: '🌙', name: 'Dinner', idea: 'Flaked fish, soft-cooked meat, eggs, or beans with mashed potato or rice and well-cooked vegetables.' },
+      { emoji: '🍎', name: 'Snacks', idea: 'Yoghurt, cheese and crackers, soft fruit, or a milky drink — and keep water nearby through the day.' },
+    ],
+  },
 ]
