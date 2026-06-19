@@ -1,5 +1,5 @@
 import { Measurement, Sex } from '../types'
-import { GrowthMetric } from './growthSeries'
+import { GrowthMetric, SeriesPoint } from './growthSeries'
 import { bmi } from './utils'
 import {
   weightForAgePercentile,
@@ -74,4 +74,26 @@ export function describeGrowthTrend(
     return `${noun} has climbed from the ${ordinal(first)} to the ${ordinal(last)} percentile.`
   }
   return `${noun} has eased from the ${ordinal(first)} to the ${ordinal(last)} percentile.`
+}
+
+// A plain trend read from the raw values (in display units) — used for adults,
+// where the age-percentile charts no longer apply. Steady is within ~2% of the
+// latest value, so it adapts across weight / height / BMI without a fixed band.
+export function describeValueTrend(
+  metric: GrowthMetric,
+  points: SeriesPoint[],
+  unit: string
+): string | null {
+  if (points.length === 0) return null
+  const noun = METRIC_NOUN[metric]
+  const round1 = (n: number) => Math.round(n * 10) / 10
+  const last = round1(points[points.length - 1].value)
+  if (points.length === 1) return `${noun} is ${last} ${unit}.`
+  const first = points[0].value
+  const diff = round1(last - first)
+  const rel = first !== 0 ? Math.abs(diff) / first : 0
+  if (diff === 0 || rel < 0.02) {
+    return `${noun} has held steady around ${last} ${unit}.`
+  }
+  return `${noun} has ${diff > 0 ? 'risen' : 'eased'} ${Math.abs(diff)} ${unit} (now ${last} ${unit}).`
 }

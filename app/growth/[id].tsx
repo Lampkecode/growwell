@@ -33,7 +33,7 @@ import ChildNavBar from '../../components/ChildNavBar'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
 import { buildReferenceBands } from '../../lib/growthReference'
-import { describeGrowthTrend } from '../../lib/growthInterpretation'
+import { describeGrowthTrend, describeValueTrend } from '../../lib/growthInterpretation'
 import { colors, fabShadow, radius, shadow, chartPalette } from '../../lib/theme'
 
 // Distinct line colour per metric (verdant / blue / violet from the chart set).
@@ -197,7 +197,11 @@ export default function GrowthScreen() {
     metric === 'weight' ? 'Weight over time' : metric === 'height' ? 'Height over time' : 'BMI over time'
   const gain =
     series.length > 1 ? Math.round((series[series.length - 1].value - series[0].value) * 10) / 10 : 0
-  const trendNote = describeGrowthTrend(metric, child.sex, child.birth_date, child.measurements)
+  // Percentile trend for youth; a plain value trend for adults (20+), where the
+  // age charts no longer apply.
+  const trendNote =
+    describeGrowthTrend(metric, child.sex, child.birth_date, child.measurements) ??
+    (ageInMonths(child.birth_date) > 240 ? describeValueTrend(metric, series, unitLabel) : null)
 
   const months = ageInMonths(child.birth_date)
   const suggestion = suggestedHealthyWeight(months, child.sex)
