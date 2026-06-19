@@ -110,7 +110,7 @@ export default function LogMeasurementScreen() {
     >
       <ScrollView contentContainerStyle={styles.inner} keyboardShouldPersistTaps="handled">
         <Text style={styles.lead}>
-          Record today's measurement to track your child's growth over time.
+          Record today's measurement to track their growth over time.
         </Text>
 
         {error && <Text style={styles.error}>{error}</Text>}

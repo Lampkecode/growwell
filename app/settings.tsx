@@ -234,7 +234,7 @@ export default function SettingsScreen() {
   function confirmClear() {
     Alert.alert(
       'Remove all profiles',
-      'This permanently deletes every child profile on this device. This cannot be undone.',
+      'This permanently deletes every profile on this device. This cannot be undone.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -313,7 +313,7 @@ export default function SettingsScreen() {
           <Ionicons name="swap-vertical-outline" size={15} color={colors.textMuted} />
           <Text style={styles.cardTitle}>Sort profiles by</Text>
         </View>
-        <Text style={styles.cardHint}>Order children on the home screen.</Text>
+        <Text style={styles.cardHint}>Order profiles on the home screen.</Text>
         <Segmented<SortBy>
           value={sortBy}
           onChange={changeSort}

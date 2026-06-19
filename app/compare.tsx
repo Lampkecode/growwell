@@ -91,10 +91,10 @@ export default function CompareScreen() {
           style={styles.emptyCta}
           onPress={() => router.push('/add-child')}
           accessibilityRole="button"
-          accessibilityLabel="Add a child"
+          accessibilityLabel="Add a profile"
         >
           <Ionicons name="add" size={18} color="#FFFFFF" />
-          <Text style={styles.emptyCtaText}>Add a child</Text>
+          <Text style={styles.emptyCtaText}>Add a profile</Text>
         </Pressable>
       </View>
     )
@@ -208,12 +208,12 @@ export default function CompareScreen() {
           style={styles.addHint}
           onPress={() => router.push('/add-child')}
           accessibilityRole="button"
-          accessibilityLabel="Add another child to compare"
+          accessibilityLabel="Add another profile to compare"
         >
           <View style={styles.addHintIcon}>
             <Ionicons name="people-outline" size={16} color={colors.accent} />
           </View>
-          <Text style={styles.addHintText}>Add another child to compare them side by side.</Text>
+          <Text style={styles.addHintText}>Add another profile to compare them side by side.</Text>
           <Ionicons name="chevron-forward" size={16} color={colors.primary} />
         </Pressable>
       )}

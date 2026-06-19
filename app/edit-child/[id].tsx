@@ -134,7 +134,7 @@ export default function EditChildScreen() {
 
   async function handleSave() {
     setError(null)
-    if (!name.trim()) return fail("Please enter the child's name.")
+    if (!name.trim()) return fail("Please enter a name.")
     if (date > new Date()) return fail('Birth date cannot be in the future.')
     const rawWeight = parseFloat(weightInput)
     if (isNaN(rawWeight) || rawWeight <= 0) return fail('Please enter a valid weight.')
@@ -172,7 +172,7 @@ export default function EditChildScreen() {
   }
 
   function confirmRemove() {
-    Alert.alert('Remove profile', `Permanently remove ${name || 'this child'}?`, [
+    Alert.alert('Remove profile', `Permanently remove ${name || 'this profile'}?`, [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Remove',

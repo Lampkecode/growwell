@@ -486,7 +486,7 @@ export default function HomeScreen() {
           </View>
         }
       />
-      <Fab label="Add child" onPress={() => router.push('/add-child')} />
+      <Fab label={allKids ? 'Add child' : 'Add profile'} onPress={() => router.push('/add-child')} />
     </View>
   )
 }

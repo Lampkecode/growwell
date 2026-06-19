@@ -165,7 +165,7 @@ export default function RootLayout() {
           options={{
             headerShown: true,
             presentation: 'modal',
-            title: 'Add Child',
+            title: 'Add Profile',
             ...baseHeader,
             headerLeft: () => (
               <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button">

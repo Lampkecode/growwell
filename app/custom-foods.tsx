@@ -97,10 +97,10 @@ export default function CustomFoodsScreen() {
         style={styles.helperBtn}
         onPress={() => router.push('/')}
         accessibilityRole="button"
-        accessibilityLabel="Open a child's food log to add a custom food"
+        accessibilityLabel="Open a profile's food log to add a custom food"
       >
         <Ionicons name="add-circle-outline" size={18} color={colors.primary} />
-        <Text style={styles.helperText}>Add a food from a child's food log</Text>
+        <Text style={styles.helperText}>Add a food from a profile's food log</Text>
         <Ionicons name="chevron-forward" size={16} color={colors.textFaint} />
       </Pressable>
     </ScrollView>
