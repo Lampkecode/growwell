@@ -1,4 +1,4 @@
-import { mapOffProduct } from './openFoodFacts'
+import { mapOffProduct, mapOffAllergens } from './openFoodFacts'
 
 describe('mapOffProduct', () => {
   it('maps a product with kcal + a serving size', () => {
@@ -65,5 +65,38 @@ describe('mapOffProduct', () => {
       product: { brands: 'StoreBrand', nutriments: { 'energy-kcal_100g': 100 } },
     })
     expect(food!.name).toBe('StoreBrand')
+  })
+
+  it('maps allergen tags onto the product', () => {
+    const food = mapOffProduct({
+      status: 1,
+      product: {
+        product_name: 'Granola bar',
+        nutriments: { 'energy-kcal_100g': 450 },
+        allergens_tags: ['en:peanuts', 'en:milk', 'en:gluten'],
+      },
+    })
+    expect(food!.allergens.sort()).toEqual(['milk', 'peanuts', 'wheat'])
+  })
+
+  it('defaults allergens to an empty array when absent', () => {
+    const food = mapOffProduct({
+      status: 1,
+      product: { product_name: 'Plain rice', nutriments: { 'energy-kcal_100g': 130 } },
+    })
+    expect(food!.allergens).toEqual([])
+  })
+})
+
+describe('mapOffAllergens', () => {
+  it('maps known tags, dedupes, and ignores unknown ones', () => {
+    expect(
+      mapOffAllergens(['en:crustaceans', 'en:molluscs', 'en:unknown-thing', 'EN:Milk']).sort()
+    ).toEqual(['milk', 'shellfish'])
+  })
+
+  it('returns an empty array for missing tags', () => {
+    expect(mapOffAllergens(undefined)).toEqual([])
+    expect(mapOffAllergens([])).toEqual([])
   })
 })

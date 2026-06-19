@@ -18,6 +18,9 @@ import { Ionicons } from '@expo/vector-icons'
 import { fetchProductByBarcode, ScannedFood } from '../../lib/openFoodFacts'
 import { addCustomFood } from '../../lib/customFoods'
 import { addIntakeEntry } from '../../lib/intake'
+import { getChildById } from '../../lib/storage'
+import { Allergen } from '../../types'
+import { ALLERGEN_OPTIONS } from '../../data/allergens'
 import { showToast } from '../../lib/toast'
 import DoneAccessory, { INPUT_ACCESSORY_ID } from '../../components/DoneAccessory'
 import { colors, fabShadow, radius } from '../../lib/theme'
@@ -38,7 +41,18 @@ export default function ScanFoodScreen() {
   const [calories, setCalories] = useState('')
   const [protein, setProtein] = useState('')
   const [servings, setServings] = useState(1)
+  const [childAllergens, setChildAllergens] = useState<Allergen[]>([])
+  const [childName, setChildName] = useState('')
   const handled = useRef(false)
+
+  // Load the profile's allergens so a scanned product can be flagged.
+  useEffect(() => {
+    getChildById(id).then((c) => {
+      if (!c) return
+      setChildAllergens(c.allergens ?? [])
+      setChildName(c.name)
+    })
+  }, [id])
 
   // Looping scan line inside the frame (skipped when reduced motion is on).
   const scanY = useRef(new Animated.Value(0)).current
@@ -134,6 +148,9 @@ export default function ScanFoodScreen() {
 
   // --- Confirm a found product ---
   if (phase === 'found' && product) {
+    const allergenLabel = (a: Allergen) =>
+      ALLERGEN_OPTIONS.find((o) => o.value === a)?.label ?? a
+    const conflicts = product.allergens.filter((a) => childAllergens.includes(a))
     const nutri = [
       product.fat > 0 ? `Fat ${product.fat}g` : null,
       product.carbs > 0 ? `Carbs ${product.carbs}g` : null,
@@ -155,6 +172,17 @@ export default function ScanFoodScreen() {
             </View>
             <Text style={styles.sheetTitle}>Found it</Text>
           </View>
+
+          {conflicts.length > 0 && (
+            <View style={styles.allergyBanner} accessibilityRole="alert">
+              <Ionicons name="warning" size={18} color={colors.danger} />
+              <Text style={styles.allergyText}>
+                Contains {conflicts.map(allergenLabel).join(', ')} —{' '}
+                {childName || 'this profile'} is marked allergic to this.
+              </Text>
+            </View>
+          )}
+
           <TextInput
             style={styles.input}
             value={name}
@@ -371,6 +399,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   sheetTitle: { fontSize: 22, fontWeight: '800', color: colors.text },
+  allergyBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: colors.dangerSoft,
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 4,
+  },
+  allergyText: { flex: 1, color: colors.danger, fontSize: 14, fontWeight: '700', lineHeight: 19 },
   nutriRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12 },
   nutriChip: {
     backgroundColor: colors.primarySoft,
