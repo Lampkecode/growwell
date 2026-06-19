@@ -653,7 +653,6 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   summaryRemaining: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
-  summaryProtein: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
   proteinRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
   proteinLabel: { fontSize: 12, fontWeight: '700', color: colors.textMuted, width: 50 },
   proteinTrack: {

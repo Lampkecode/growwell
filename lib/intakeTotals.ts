@@ -52,7 +52,6 @@ const ROWS: { label: string; unit: string; from: keyof IntakeTotals; target: key
   { label: 'Iron', unit: 'mg', from: 'iron', target: 'iron' },
   { label: 'Vitamin C', unit: 'mg', from: 'vitaminC', target: 'vitaminC' },
   { label: 'Vitamin D', unit: 'IU', from: 'vitaminD', target: 'vitaminD' },
-  { label: 'Potassium', unit: 'mg', from: 'potassium', target: 'potassium' },
 ]
 
 export function buildProgress(totals: IntakeTotals, needs: NutritionNeeds): ProgressRow[] {

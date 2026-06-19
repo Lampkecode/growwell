@@ -464,14 +464,6 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', gap: 10 },
   inputHalf: { flex: 1 },
-  primaryBtn: {
-    backgroundColor: colors.primary,
-    borderRadius: 14,
-    paddingVertical: 15,
-    alignItems: 'center',
-    marginTop: 20,
-  },
-  primaryBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   secondaryBtn: { alignItems: 'center', paddingVertical: 14, marginTop: 6 },
   secondaryBtnText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
 })

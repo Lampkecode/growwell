@@ -462,7 +462,6 @@ export default function ShoppingScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  container: { flex: 1, backgroundColor: colors.bg },
   addArea: {
     backgroundColor: colors.surface,
     borderBottomWidth: 1,
@@ -632,15 +631,6 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     paddingRight: 8,
     paddingLeft: 2,
-  },
-  bottomBar: {
-    backgroundColor: colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    paddingTop: 10,
-    paddingBottom: 10,
-    paddingHorizontal: 16,
-    gap: 10,
   },
   staplesLabel: {
     fontSize: 11,

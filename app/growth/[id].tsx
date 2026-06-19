@@ -720,7 +720,6 @@ const styles = StyleSheet.create({
   },
   emptyText: { fontSize: 14, color: colors.text, lineHeight: 20 },
   emptyInterpretation: { fontSize: 14, color: colors.text, fontWeight: '600', lineHeight: 20, marginBottom: 8 },
-  trend: { fontSize: 13, color: colors.textMuted, marginTop: 8 },
   insight: {
     flexDirection: 'row',
     alignItems: 'flex-start',
