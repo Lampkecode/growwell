@@ -1,6 +1,6 @@
 # GrowWell — Short-form & app marketing
 
-Execution playbooks for marketing the app: App Store optimization, launch, and short-form social (TikTok / Reels / Shorts) including hooks and the mom audience. The honest-health-claims guardrail in ../../.claude/agents/marketbot.md applies throughout — general guidance, never medical advice.
+Execution playbooks: App Store optimization, launch, and short-form social (TikTok / Reels / Shorts) — hooks, CTAs, cadence, audio, captions, community, production, audience. The honest-claims guardrail (../../.claude/agents/marketbot.md, and the README) applies throughout: general guidance, never medical advice. Sections below assume the ones before them and don't restate shared rules.
 
 ## A. App Store Optimization (ASO)
 
@@ -52,43 +52,42 @@ Subtitle A/B candidates (test via custom product pages):
 ## C. TikTok playbook
 
 **Why it fits:** parenting content does ~120B views/year; #MomTok/#DadTok are among
-the most engaged communities; 43% of millennial parents use TikTok and 72% say
-social media influences their kids-product purchases. And an indie with zero
-followers can hit the For You Page — the algorithm ranks the *video's*
-watch-time/completion/shares over follower count.
+the most engaged communities; 43% of millennial parents use TikTok, 72% say social
+media influences their kids-product purchases. A zero-follower indie can hit the For
+You Page — the algorithm ranks the *video's* watch-time/completion/shares, not
+follower count.
 
 **Mechanics (2026):**
 - Hook in **3 seconds** or lose the FYP.
 - Post **3–5×/week for 8+ weeks**; expect **60–90 days** to reliable traction.
-  "Value bombs" (earn saves/shares) beat filler.
+  Value bombs (earn saves/shares) beat filler.
 - **CTA inside the story**, not "download now": *"I figured out exactly what my
   toddler needs in a day — did it in this app in 15 seconds."*
-- **Hybrid model:** when an organic video over-performs, boost *that proven winner*
-  with a small Spark Ads budget. Don't pay to boost cold creative.
-- **Partner with micro parent-creators**, not generic lifestyle influencers — trust
-  is the whole game in the kids vertical.
+- **Hybrid model:** boost a *proven* organic winner with a small Spark Ads budget;
+  never pay to boost cold creative.
+- **Partner with micro parent-creators**, not lifestyle influencers — trust is the
+  whole game in the kids vertical.
 
-**Five content pillars:**
+**Five content pillars** (referenced throughout this file):
 1. **Privacy wedge** (strongest/most viral): *"Every kids app sells your child's
    data. I made one that never leaves your phone."*
-2. **Honest "what a toddler/teen actually needs in a day"** — quick, educational.
+2. **"What a toddler/teen actually needs in a day"** — quick, educational.
 3. **15-second app demos** — logging a day, the growth chart, the percentile read
    (framed as reassurance/screening, **not diagnosis**).
-4. **Relatable parent pain** — picky eaters, weaning, "am I feeding them enough?"
-   in the messy-real MomTok tone.
+4. **Relatable parent pain** — picky eaters, weaning, "am I feeding them enough?" in
+   the messy-real MomTok tone.
 5. **Indie founder story** — "a parent building a private app for parents."
 
-**GrowWell guardrails (non-negotiable):**
-- **Demo with the example profiles** (Theo/Mia/etc.), never a real child's data —
-  safe, and it literally demonstrates the privacy promise.
-- **No fear-mongering, no medical claims.** Calm, helpful, honest. Every claim =
-  "general guidance, talk to your paediatrician." Protects the brand and clears
-  TikTok's health-misinfo enforcement.
-- Bio link → App Store / landing page; use trending sounds with a parenting spin.
+**GrowWell guardrails (apply to every video, stated once here):** demo with the
+example profiles (Theo/Mia), never a real child — which itself demonstrates the
+privacy promise; no fear-mongering, no medical claims, every claim is "general
+guidance, talk to your paediatrician" (protects the brand and clears TikTok's
+health-misinfo enforcement); bio link → App Store / landing page; trending sounds
+with a parenting spin.
 
-**First action:** film 3 videos this week — (1) the privacy hook, (2) "a full day of
-toddler nutrition in 15 seconds" demo, (3) the founder "why I built this." Post,
-see which gets the best 3-second retention, make 3 more in that vein.
+**First action:** film 3 videos this week — privacy hook, "a full day of toddler
+nutrition in 15 seconds" demo, founder "why I built this." Post, read 3-second
+retention, make 3 more in the winner's vein.
 
 ---
 
@@ -104,55 +103,36 @@ see which gets the best 3-second retention, make 3 more in that vein.
 
 ## Short-form hooks (first 3 seconds)
 
-This goes **deep on the hook** — the first frame and first ~3 seconds of a short-form video.
-It builds on the **TikTok playbook (§C)** and does **not** repeat it: cadence (3–5×/week,
-60–90 days), the hybrid organic→Spark-Ads model, and the **five content pillars** all live in
-§C. Read that first. Here we assume those and answer one question: *how do you make a parent's
-thumb stop in the first second?* Everything applies across **TikTok, Instagram Reels, and
-YouTube Shorts** — the surfaces differ, the 3-second physics don't.
-
-The honest-health-claims guardrail is absolute here. A scroll-stopping hook is easy to write
-with fear ("is your kid malnourished?!"); we **never** do. GrowWell earns the stop with
-**curiosity, specificity, the privacy angle, and relatable parent truth** instead — see the
-hook library (§6) for lines that are honest *and* stop the scroll.
+The first frame and first ~3 seconds across **TikTok, Reels, and Shorts** — the surfaces
+differ, the 3-second physics don't. A scroll-stopping hook is easy to write with fear ("is your
+kid malnourished?!"); we never do — GrowWell earns the stop with **curiosity, specificity,
+privacy, and relatable parent truth** (see the library, §6).
 
 ### 1. Why the first 3 seconds decide everything
 
-The hook isn't part of the video; on a swipe-feed it **is** the video, because most viewers
-never see the rest. The mechanics, with 2026 numbers:
+On a swipe-feed the hook **is** the video — most viewers never see the rest. The 2026 numbers:
 
-- **~65% of viewers swipe before the 4th second**; the average viewer decides to stay or go in
-  the **1–3 second window**. Thumb-stop ("hook") rate across platforms averages a brutal
-  **25–35%** — i.e. two-thirds of people scroll past by default. The hook's only job is to beat
-  that default.
-- **Early retention is the algorithm's primary distribution signal.** A video holding ~80% at
-  3 seconds gets pushed to *thousands* more people than one at ~30%. Videos with **>65% 3-second
-  retention earn 4–7× more impressions** than ones that lose viewers immediately. This is *the*
-  lever for an indie with zero followers: the platform ranks the **video's** early-retention,
-  not your follower count (§C).
-- **The metrics that matter, in order:**
-  1. **3-second view rate / "hook rate" / intro retention** — % who make it past ~3s. The
-     North-Star hook metric.
-  2. **Average watch time** (Reels shows mainly this; TikTok and Shorts show more).
-  3. **Completion / watch-through rate** — % reaching the end; the strongest single virality
-     signal after the hook.
-  4. **Retention-curve shape** — TikTok and Shorts plot a second-by-second curve. You want a
-     **shallow, smooth decline** from a high start, not a **cliff in the first 3 seconds** (dead
-     hook) and ideally a **bump >100% near the start** (people re-watching the hook).
-- **What "good" looks like in 2026 (3-second retention):**
+- **~65% swipe before the 4th second**; the decision happens in the **1–3 second window**.
+  Average thumb-stop rate is a brutal **25–35%** — two-thirds scroll past by default.
+- **Early retention is the algorithm's primary distribution signal.** Videos with **>65%
+  3-second retention earn 4–7× more impressions**. This is the lever for a zero-follower indie:
+  the platform ranks the video's early-retention, not your follower count.
+- **Metrics that matter, in order:** (1) 3-second view rate / hook rate — the North-Star; (2)
+  average watch time (Reels shows mainly this); (3) completion rate — strongest virality signal
+  after the hook; (4) retention-curve shape — want a shallow, smooth decline from a high start,
+  not an early **cliff** (dead hook); a **>100% bump** near the start = re-watches.
+- **What "good" looks like (3-second retention):**
 
   | 3-sec retention | Verdict | Action |
   |---|---|---|
-  | **< 50%** | Hook is failing | Full rewrite of first frame + first words |
-  | **50–70%** | Functional, improvable | Faster on-screen text, stronger opening words, more motion |
-  | **> 70%** | Strong hook | Stop touching the hook; fix mid-video pacing instead |
+  | **< 50%** | Failing | Full rewrite of first frame + first words |
+  | **50–70%** | Functional | Faster on-screen text, stronger opening words, more motion |
+  | **> 70%** | Strong | Stop touching the hook; fix mid-video pacing instead |
 
-  Separately, **average watch time** benchmarks (TikTok 2026): **>50%** is solid for sub-30s
-  videos, **>40%** for 30–60s, **>30%** for 60s+. Most GrowWell videos should be **short
-  (15–30s)** so the bar is the higher one.
-- **Hooks decay.** A format that hits 70% in month one often slides by weeks 6–8 as the
-  algorithm exhausts your highest-propensity audience. Treat the hook library (§6) as a rotation
-  to refresh, not a list to film once.
+  Average-watch-time benchmarks (TikTok): **>50%** for sub-30s, **>40%** for 30–60s, **>30%**
+  for 60s+. Keep GrowWell videos short (15–30s) so the higher bar applies.
+- **Hooks decay** by weeks 6–8 as the algorithm exhausts your highest-propensity audience.
+  Treat the §6 library as a rotation, not a film-once list.
 
 ### 2. A taxonomy of hook types
 
@@ -177,10 +157,10 @@ The strongest hooks **stack two or more** of the types below in one breath.
 | 13 | **Result / proof-first** | Lead with the outcome before the how | "This is every meal my kid ate today, and exactly what it added up to." |
 | 14 | **Question** | Opens an information gap aimed at a felt worry | "Ever wonder what a full day of *enough* actually looks like for a 6-year-old?" |
 
-**Why text + voice together wins (call it out):** most feeds autoplay **muted**, so a talking-head
-with no caption is invisible for the first crucial second. Put the promise **on screen by ~0.5s**
-*and* say it — you capture silent scrollers via the text and unmuted viewers via the voice, and
-dual-coding lifts retention for everyone. This is the single highest-ROI production habit.
+**Why text + voice together wins:** most feeds autoplay **muted**, so a captionless talking-head
+is invisible for the crucial first second. Put the promise **on screen by ~0.5s** *and* say it —
+you capture silent scrollers via text, unmuted viewers via voice, and dual-coding lifts retention
+for both. The single highest-ROI production habit.
 
 ### 3. Concrete hook formulas (fill-in-the-blank)
 
@@ -202,50 +182,31 @@ with an **on-screen text overlay** (often a tighter version of the spoken line).
 13. **Reframe:** "[Thing parents fear/dread] isn't the problem. *[Real problem]* is."
 14. **Demonstration tease:** "Watch me [do the valuable thing] in [N] seconds."
 
-**Mechanics of a strong first frame (the production checklist):**
-- **No slow build, no fade-from-black, no logo intro, no "Hey guys."** Every one is dead air
-  that craters 3-second retention. Open *in* the action.
-- **Motion in frame 1** — a hand, a gesture, a fridge door, a number animating. Static = scroll.
-- **The first spoken words ARE the hook** — front-load the promise into the first 10–14 words;
-  no throat-clearing ("So I wanted to talk about…").
-- **Caption on screen by ~0.5s** — the overlay must be readable before the viewer decides, and
-  must carry the hook **on mute**.
-- **Don't bury the payoff.** If the interesting part is at 0:08, you've already lost. Lead with it.
-- **Energy/clarity in delivery** — low-energy mumbling kills even a good line. (GrowWell's calm
-  voice ≠ low energy — calm and *crisp*, with confident pacing.)
-
-### 4. What KILLS a hook in the first 3 seconds
-
-The reliable hook-killers (each one drops you below the 50% retention floor):
-
-1. **Slow build / fade-in / logo intro** — dead air before the promise.
-2. **"Hey guys, so today I want to talk about…"** — zero urgency, signals an ad/vlog, invites the swipe.
-3. **Talking head with no on-screen text** — invisible to muted autoplay; the silent viewer gets nothing to read.
-4. **Burying the payoff** — context/backstory first, the interesting bit at 0:08.
-5. **A weak, static first frame** — no motion, no caption, nothing the eye snags on.
-6. **Vague generality** — "tips for feeding your kids" promises nothing specific; specificity is what stops the scroll.
-7. **(Brand-specific) reaching for fear** — "is your child malnourished?!" *would* stop scrolls, but it breaks the guardrail, draws TikTok health-misinfo enforcement, and burns the trust that is the moat. Off-limits.
+**Strong first frame — and the killers (each drops you below the 50% floor):**
+- **Open *in* the action.** No slow build, fade-from-black, logo intro, or "Hey guys" — all dead
+  air that signals an ad and craters retention.
+- **Motion in frame 1** — a hand, gesture, fridge door, a number animating. Static = scroll.
+- **First spoken words ARE the hook** — promise in the first 10–14 words, no throat-clearing.
+- **Caption on screen by ~0.5s**, readable before the viewer decides, carrying the hook on mute.
+- **Lead with the payoff.** If the interesting part is at 0:08, you've already lost.
+- **Be specific.** "Tips for feeding your kids" promises nothing; specificity stops the scroll.
+- **Crisp delivery.** Low-energy mumbling kills a good line — GrowWell's calm voice is calm *and*
+  crisp, not low-energy.
+- **Never reach for fear.** "Is your child malnourished?!" would stop scrolls but breaks the
+  guardrail and draws health-misinfo enforcement. Off-limits.
 
 ### 5. How to test hooks cheaply
 
-You have **no in-app analytics** (privacy promise), but the platforms hand you hook data for
-free — you just read **native** analytics. The cheapest possible experiment:
+No in-app analytics (privacy promise), but native platform analytics hand you hook data free:
 
-- **Same body, different first 3 seconds.** Film one good video; cut **2–3 alternate openings**
-  (e.g. text-hook vs. cold-open vs. question) onto the *same* footage. Post as separate videos a
-  few days apart. The variable is the hook; the payoff is constant.
-- **Read the right number per platform:**
-  - **TikTok** — the **second-by-second retention curve** + watch-time %. Look at the height at
-    ~3s and whether the curve **cliffs** early or declines smoothly; a >100% bump = hook re-watches.
-  - **YouTube Shorts** — the **audience-retention graph** (same read: where's the early drop?).
-  - **Instagram Reels** — mainly **average watch time** + plays/reach; less granular, so lean on
-    relative watch-time across variants.
-- **Score with the thresholds (§1):** <50% = rewrite the hook; 50–70% = tighten text/words/motion;
-  >70% = keep it, move on to mid-video pacing.
-- **Compare your last ~5 videos** for hook patterns that held attention; repeat the winners. **Test
-  a fresh hook variant every 5–10 videos** (and remember hooks decay by weeks 6–8 — rotate §6).
-- **Then feed §C's hybrid model:** once a hook+video clearly wins organically, *that* proven
-  creative is the only thing worth boosting with Spark Ads — never cold creative.
+- **Same body, different first 3 seconds.** Cut **2–3 alternate openings** (text-hook vs.
+  cold-open vs. question) onto the *same* footage; post a few days apart. Hook is the variable.
+- **Read the right number:** TikTok — second-by-second retention curve + watch-time % (early
+  cliff vs. smooth decline; >100% bump = re-watches). Shorts — the audience-retention graph.
+  Reels — average watch time + plays/reach (less granular; compare relative watch-time).
+- **Score with the §1 thresholds**, then compare your last ~5 videos for patterns that held;
+  repeat winners, test a fresh variant every 5–10 videos, rotate §6 as hooks decay.
+- Then feed §C's hybrid model: only a proven organic winner is worth Spark-Ads boosting.
 
 ### 6. GrowWell hook library — 12–15 ready-to-film lines
 
@@ -295,12 +256,9 @@ diagnosis, no medical claims.** Demo with the **example profiles (Theo/Mia)**, n
 15. **[Spoken]** "I used CDC and WHO charts to build the app I wished existed — and kept it all on your phone."
     **[On-screen]** `Built on CDC + WHO charts · stays on your phone`
 
-> **Apply when filming:** **Schwartz** — most of these meet a *problem-aware* parent and reveal a
-> *private, evidence-based* solution they didn't know existed (pillars 1, 2, 4); the demo/founder
-> lines (3, 5) speak to the more product-aware. **Berger STEPPS** — privacy lines are social
-> currency, the "needs in a day" lines are practical value, the founder line is the story.
-> **Ogilvy** — the specific numbers (14 nutrients, 15 seconds, CDC/WHO) do the persuading; keep
-> them concrete and true.
+> **Apply when filming:** lead the problem-aware parent (pillars 1, 2, 4) with the worry + the
+> private-evidence-based reveal; the demo/founder lines (3, 5) suit the more product-aware. The
+> specific numbers (14 nutrients, 15 seconds, CDC/WHO) do the persuading — keep them concrete.
 
 ### Sources (hooks)
 - [Go-Viral — The first 3 seconds: how to hook viewers on TikTok & Reels](https://www.go-viral.app/blog/hook-first-3-seconds/)
@@ -325,21 +283,14 @@ diagnosis, no medical claims.** Demo with the **example profiles (Theo/Mia)**, n
 
 ## Marketing to moms (TikTok · Facebook · Instagram)
 
-The buyer for GrowWell is overwhelmingly a **mom**. This section is about *her* —
-where she actually is by platform and life stage, how each platform earns her
-attention vs. her trust vs. her money, and how one person reaches her without a
-budget or a burnout. It **builds on and does not repeat** the TikTok playbook (§C —
-cadence, the five pillars, the hybrid organic→Spark-Ads model) or the hooks section
-(first 3 seconds). Assume those; here we go deep on the *audience* and the
-*platform differences*. The honest-health-claims guardrail in
-`.claude/agents/marketbot.md` is absolute throughout — and with moms it is also the
-single most important conversion lever (see §5).
+The buyer is overwhelmingly a **mom**: where she is by platform and life stage, how each platform
+earns her attention vs. trust vs. money, and how one person reaches her without a budget or
+burnout. With moms, the honest-claims guardrail is also the single biggest conversion lever (§5).
 
 ### 1. Where moms actually are — by platform and life stage (2026)
 
-Moms are not "on social media" — they're on **three different platforms doing three
-different jobs**. The numbers (BSM Media *Marketing to the Modern Mom* survey, 584
-US mothers, April 2026):
+Moms aren't "on social media" — they're on **three platforms doing three jobs**. The numbers (BSM
+Media *Marketing to the Modern Mom*, 584 US mothers, April 2026):
 
 | Platform | Reach among moms | Daily job for her | Funnel role |
 |---|---|---|---|
@@ -347,33 +298,24 @@ US mothers, April 2026):
 | **Instagram** | **78%** cite it top-3; Reels **56%**, Stories **52%**, static posts **35%** | Discovery → **saving & planning**; research before buying | **Mid-funnel trust → conversion** |
 | **TikTok** | **~48%** are regular users; in-feed video **33%** | Entertainment + discovery; "did you know" | **Top-of-funnel discovery** |
 
-The one line that should govern budget of *time*: **"Facebook owns attention,
-Instagram owns conversion, TikTok owns discovery."** Instagram ranks **#1 for
-purchase likelihood** (weighted 4.60), Facebook second (4.20), TikTok third (3.61).
-And **70% of moms follow a "See → Save → Research → Buy later" path on Instagram**;
-only **~5% buy on impulse**. Moms don't convert on the swipe — they *save*, leave,
-research, and come back. That's the central behavioral fact this whole section is
-built on, and it's why **saves/shares — not likes — are the metric that matters**
-(§4).
+The line that governs *time* budget: **"Facebook owns attention, Instagram owns conversion,
+TikTok owns discovery."** Instagram ranks **#1 for purchase likelihood** (4.60), Facebook second
+(4.20), TikTok third (3.61). **70% of moms follow a "See → Save → Research → Buy later" path on
+Instagram**; only **~5% buy on impulse.** Moms don't convert on the swipe — they save, leave,
+research, return. That's why **saves/shares, not likes, are the metric that matters** (§4).
 
-**By life stage** (TikTok's own *Moms of TikTok* data) — this maps cleanly onto
-GrowWell's 0–15 age span and tells you *which child age to feature in which video*:
+**By life stage** (TikTok *Moms of TikTok* data) — maps onto GrowWell's 0–15 span; tells you
+which child age to feature in which video:
 
-- **Expecting / new moms** — **42% are first-time mothers**; hyper-anxious about
-  "health and safety," lean hard on support networks and recommendations. *They are
-  the most receptive to the privacy + evidence wedge* — they're researching
-  obsessively and terrified of getting it wrong. Feature **infants/weaning, the
-  WHO 0–24mo charts**.
-- **Toddler moms** — **half are second-time mothers**; calmer, education-focused,
-  want hands-on/practical. Feature **the "what a toddler needs in a day" bomb, picky
-  eating, the planner**. This is GrowWell's sweet spot and highest-volume content.
-- **School-age moms** — **76% have 2+ kids, 68% employed**; time-poor, want
-  budget-friendly hacks, lunchbox/logistics. Feature **multi-child compare, the
-  week→shopping-list flow, older-kid nutrition**.
-
-> Schwartz read: the new-mom is the most *problem-aware and unaware-a-private-tool-
-> exists* — lead her content with the worry + the privacy reveal. The school-age mom
-> is more *time-aware* — lead her with the practical shortcut.
+- **Expecting / new moms** — **42% first-time mothers**; hyper-anxious about health/safety, lean
+  on recommendations. *Most receptive to the privacy + evidence wedge* (researching obsessively,
+  terrified of getting it wrong). Feature **infants/weaning, WHO 0–24mo charts**. Lead with the
+  worry + privacy reveal.
+- **Toddler moms** — **half are second-time**; calmer, education-focused, hands-on. Feature **the
+  "what a toddler needs in a day" bomb, picky eating, the planner**. GrowWell's sweet spot and
+  highest-volume content.
+- **School-age moms** — **76% have 2+ kids, 68% employed**; time-poor. Feature **multi-child
+  compare, the week→shopping-list flow, older-kid nutrition**. Lead with the practical shortcut.
 
 ### 2. Platform-by-platform playbook
 
@@ -444,11 +386,9 @@ trust, one spam flag is expensive.
 5. **Never cold-DM members.** It's the single fastest path to a ban and reads as
    exactly the data-hungry behavior GrowWell positions *against*.
 
-> The honest reframe: you are not "marketing in Groups." You are a knowledgeable parent
-> being genuinely useful, and the app comes up the way any good tool comes up between
-> friends. That posture *is* the brand (StoryBrand guide; Cialdini reciprocity + the
-> word-of-mouth recommendation moms trust more than any ad). If a tactic would
-> embarrass you if the admin screenshotted it, don't do it.
+> The reframe: you're not "marketing in Groups." You're a knowledgeable parent being useful, and
+> the app comes up the way any good tool does between friends. That posture *is* the brand. If a
+> tactic would embarrass you if the admin screenshotted it, don't do it.
 
 ### 4. Instagram, deeper — saves & shares are the mom metric
 
@@ -468,14 +408,12 @@ or send this?"
   - **Stories** = trust/intimacy and **light retention** — founder face, polls
     ("what's your 5pm dinner panic?"), reshares of any mom who mentions you. This is
     your no-CRM community layer.
-- **Micro-creator partnerships (parenting niche):** in the kids vertical, **trust is the
-  whole transaction** — moms rely on UGC and peer recommendation over polished brand
-  ads. So partner with **micro parent-creators** (real, small, relatable), not big
-  lifestyle influencers, and **only once you have real reviews to point to** (§B2C). A
-  micro-mom showing the example-profile demo in her own words outperforms any ad you
-  could make — and you can often seed it for a free subscription + an honest brief
-  rather than a five-figure fee. Brief them on the guardrail: **no health fear, no
-  diagnosis, "general guidance — ask your paediatrician."**
+- **Micro-creator partnerships:** in the kids vertical trust is the whole transaction — moms
+  rely on UGC and peer recommendation over brand ads. Partner with **micro parent-creators**
+  (real, small, relatable), not big lifestyle influencers, and **only once you have reviews to
+  point to**. A micro-mom showing the example-profile demo in her words beats any ad you could
+  make — often seeded for a free subscription + an honest brief, not a five-figure fee. Brief
+  them on the guardrail.
 
 ### 5. What resonates with moms — and what backfires (the hard line)
 
@@ -495,34 +433,28 @@ to answer **"yes — and here's the calm proof,"** never to imply "no."
 - **Reassurance framing on everything growth-related.** Percentiles as **screening and
   reassurance, not a verdict.** Calm is the brand; calm is also the contrast that makes
   you stand out against fear-based competitors.
-- **Trust & safety as the entire foundation.** Moms evaluate kids' products **risk-first**
-  — safety, sourcing, pediatric guidance *before* price. GrowWell's **on-device privacy +
-  CDC/WHO/DRI authority** is exactly the "verified safety + transparency" moms reward.
-  Surface it relentlessly (Cialdini **authority + social proof**; STEPPS social currency
-  — sharing GrowWell makes a mom look caring *and* smart about her kid's data).
+- **Trust & safety as the foundation.** Moms evaluate kids' products **risk-first** — safety,
+  sourcing, pediatric guidance *before* price. GrowWell's **on-device privacy + CDC/WHO/DRI
+  authority** is exactly the verified-safety-plus-transparency moms reward. Surface it
+  relentlessly — sharing GrowWell also makes a mom look caring *and* smart about her kid's data.
 
-**What backfires — the hard line (NEVER, in any post, on any platform):**
-- **NO mom-guilt.** Never imply she's failing, falling behind, or "not doing enough."
-- **NO fear about her child's health.** Never "is your child malnourished/stunted/
-  behind?!" — it would stop the scroll, but it **breaks the honest-health-claims
-  guardrail, triggers TikTok/Meta health-misinfo enforcement, and detonates the trust
-  that is the moat.**
-- **NO shaming, comparison-baiting, or "good moms do X."** Moms reject performative
-  emotion and judgment instantly in 2026, and it's the exact opposite of the brand.
-- **NO faked proof** — invented reviews, stats, or endorsements. A lone fake 5.0 reads
-  fake and *lowers* trust; real 4.2–4.5 with volume wins (Cialdini, used honestly).
+**What backfires — the hard line (NEVER, any post, any platform):**
+- **NO mom-guilt** — never imply she's failing or "not doing enough."
+- **NO fear about her child's health** — never "is your child malnourished/behind?!" It stops the
+  scroll but breaks the guardrail, triggers health-misinfo enforcement, and detonates the moat.
+- **NO shaming, comparison-baiting, or "good moms do X."** Moms reject performative judgment
+  instantly, and it's the opposite of the brand.
+- **NO faked proof.** A lone fake 5.0 reads fake and *lowers* trust; real 4.2–4.5 with volume wins.
 
-These aren't just ethics — for a mom audience in the kids vertical, the honest move *is*
-the higher-converting move. Fear is the competitor's tell; calm reassurance is yours.
+For a mom audience in the kids vertical, the honest move *is* the higher-converting one. Fear is
+the competitor's tell; calm reassurance is yours.
 
 ### 6. Film-once, post-three — a repurposing flow for one person
 
-One person cannot run three native content engines. The fix is **modular capture →
-platform-native finish**: shoot raw once, then *finish* (not re-export) each cut in
-that platform's own editor so the algorithm reads it as native. **Never post with
-another platform's watermark** — TikTok deprioritizes Instagram-stamped clips, and
-all three platforms detect recycled signatures (watermarks, cropped ratios, reused
-audio).
+One person can't run three native content engines. The fix is **modular capture →
+platform-native finish**: shoot raw once, then *finish* (not re-export) each cut in that
+platform's own editor so it reads as native. **Never post with another platform's watermark** —
+all three detect recycled signatures (watermarks, cropped ratios, reused audio).
 
 **The weekly one-person flow:**
 1. **Capture raw, vertical, caption-free, no on-screen text baked in.** Shoot 9:16 with
@@ -583,49 +515,32 @@ authority — with zero guilt or fear.
 
 ## Marketing to parents (incl. dads)
 
-The previous section is about the **mom** — the primary buyer — and it argues, correctly,
-for targeting her. This section answers the next question: *should GrowWell widen to
-"parents," and where do dads fit?* It **builds on and does not repeat** the moms section:
-the platform jobs ("Facebook owns attention, Instagram owns conversion, TikTok owns
-discovery"), the **See → Save → Research → Buy** path, the Facebook-Groups rules of
-engagement, and the emotional do/don't (no guilt, no fear, no medical claims) all live
-above — assume them. Here we go deep on the *dad / co-parent* angle and the *width of the
-audience*. The honest-health-claims guardrail in `.claude/agents/marketbot.md` is absolute
-throughout.
+*Should GrowWell widen to "parents," and where do dads fit?* Assumes the moms section (platform
+jobs, the See → Save → Research → Buy path, Facebook-Groups rules, the no-guilt/no-fear hard line).
 
 ### 1. The strategic question — should GrowWell widen to "parents"? (decide this first)
 
-**Recommendation: lead with moms, treat dads as a high-value *secondary* audience reached
-through the *same* content — do NOT go gender-neutral "parents" as the primary frame.** Pick
-this and don't hedge. The reasoning, run through Godin + Dunford:
+**Recommendation: lead with moms, treat dads as a high-value *secondary* audience reached through
+the *same* content — do NOT make gender-neutral "parents" the primary frame.** Reasoning:
 
-- **Godin (smallest viable audience) says don't dilute.** The moms section already names the
-  smallest viable audience — *privacy-minded, evidence-seeking moms of young kids* — and the
-  whole point of an SVA is that you'd rather be *missed by a few* than *ignored by everyone*.
-  Rewriting every asset to a neutral "parents" to be 5% more inclusive is the classic SVA
-  mistake: it makes the copy vaguer, and vaguer copy converts *no one* harder. The buyer skews
-  mom for structural reasons — **moms still make ~two-thirds to 80% of household purchase
-  decisions** and **42% of moms vs. 22% of dads regularly visit online parenting communities**
-  — so mom-led is where the volume is.
-- **Dunford (positioning) says the *best-fit customer* doesn't change — but the *market frame*
-  is gender-neutral.** GrowWell's frame is "the **private, evidence-based** alternative to
-  data-hungry tracking apps." Nothing in that frame is female. Privacy, CDC/WHO authority, and
-  "what does my kid actually need in a day" are **gender-neutral values** — the wedge resonates
-  *identically* with a dad. So the move isn't "market to moms" vs. "market to parents." It's:
-  **mom-led targeting, parent-wide (often gender-neutral) messaging.** The persona you optimize
-  for is the mom; most of the *words* don't need a gender at all.
-- **Why dads are a high-value secondary, not an afterthought:** **57% of dads say being a father
-  is central to their identity**, **~63% spend more time with their kids than their own fathers
-  did**, **over 60% are the primary grocery shopper**, and **55% regularly research household
-  purchases.** A dad who finds GrowWell is a *researching, involved, spending* dad — exactly the
-  evidence-seeking profile the app is built for. And dads are an **under-contested channel**: the
-  "marketing dad gap" means nearly everyone in the kids vertical talks only to moms, so
-  dad-resonant content has less competition for attention.
+- **Don't dilute the smallest viable audience** (privacy-minded, evidence-seeking moms of young
+  kids). Rewriting every asset to a neutral "parents" to be 5% more inclusive makes the copy
+  vaguer, and vaguer copy converts no one. The buyer skews mom for structural reasons — **moms
+  make ~two-thirds–80% of household purchase decisions**, **42% of moms vs. 22% of dads visit
+  online parenting communities** — so mom-led is where the volume is.
+- **The best-fit customer doesn't change, but the *market frame* is gender-neutral.** "The
+  private, evidence-based alternative to data-hungry tracking apps" has nothing female in it;
+  privacy, CDC/WHO authority, and "what my kid needs in a day" resonate identically with a dad.
+  So: **mom-led targeting, parent-wide (often gender-neutral) messaging.**
+- **Dads are a high-value secondary, not an afterthought:** **57% say being a father is central
+  to their identity**, **~63% spend more time with their kids than their own fathers did**,
+  **60%+ are the primary grocery shopper**, **55% research household purchases.** A dad who finds
+  GrowWell is a researching, involved, spending dad — the exact profile the app is built for. And
+  dads are an **under-contested channel** (the "marketing dad gap"): less competition for attention.
 
-**Net rule:** *Target the mom. Write to the parent. Welcome the dad explicitly when it's cheap
-to do so.* Concretely — keep mom-life-stage targeting (the moms section's new-mom / toddler-mom /
-school-age-mom map) for **where and what** you post, but write the actual lines gender-neutral by
-default, and shoot ~1 in 4 pieces of content from the **dad** angle (the founder *is* a dad — §5).
+**Net rule:** *Target the mom. Write to the parent. Welcome the dad when it's cheap.* Keep
+mom-life-stage targeting for **where/what** you post, write the lines gender-neutral by default,
+and shoot ~1 in 4 pieces from the **dad** angle (the founder *is* a dad — §5).
 
 ### 2. Dads on each platform — how they differ from moms (2026)
 
@@ -640,53 +555,40 @@ strategy. The numbers:
 | **TikTok** | Lower reach among dads than moms, but **#DadTok is large and fast-growing** — **#dadtok ~469K posts, ~10,000+ US "dad"-bio creators**, and a real *"Dads Supporting Dads"* community | Moms own #MomTok volume; dads are the **rising, less-saturated** side. DadTok skews humor + hands-on competence + earnest "I'm trying to be a good dad." |
 | **Reddit** | Dads **over-index** here vs. moms; **r/daddit** is an active community inside an 8M-member parenting Reddit | Not in the moms playbook at all. **Dads ask anonymously on Reddit** what moms ask in Facebook Groups — privacy-friendly, text-first, GrowWell's exact tone fits. |
 
-**The DadTok / engaged-fatherhood culture (and what's rising):** modern dad content is built on
-**"involved/engaged fatherhood"** — creators explicitly counter the old "absent or incapable" dad
-trope with hands-on competence (Joey Foo's stay-at-home-dad household management, Mason Smith's
-4.5M family/DIY following, the *Dads Supporting Dads* movement). The tone that resonates: **humor
-about the hard parts + quiet competence + earnestness about *trying*.** A dad showing he figured
-out exactly what his kid needs in a day is peak DadTok — it's a *competence flex* wrapped in
-self-deprecation.
+**DadTok culture:** modern dad content runs on **involved/engaged fatherhood** — countering the
+"absent/incapable" trope with hands-on competence (the *Dads Supporting Dads* movement). The
+resonant tone: **humor about the hard parts + quiet competence + earnestness about *trying*.** A
+dad showing he figured out exactly what his kid needs in a day is peak DadTok — a competence flex
+wrapped in self-deprecation.
 
-**What reads as pandering to dads (the hard line — dads punish this fast):**
-- **NO "bumbling dad" / "babysitting his own kids" trope.** The single most-hated cliché; **57%
-  identity-central dads** find it insulting. GrowWell never frames a dad as the backup parent.
-- **NO "Dad mode" gimmickry** — beer-and-grilling, "finally an app simple enough for dad," camo/
-  sports re-skins. Dads don't want a dumbed-down or "manly" version; they want the *same good
-  tool*. Pandering by aesthetic is worse than ignoring them.
-- **NO Father's-Day-only attention.** One seasonal nod then silence reads as tokenism. If you
-  speak to dads, do it year-round (even if it's only ~1-in-4 posts).
-- The honest move again wins: dads respond to **competence, authenticity, and being treated as a
-  full parent** — which is exactly GrowWell's calm, evidence-first voice. No special "dad" tone is
-  needed; *removing* the implicitly-mom framing is most of the work.
+**What reads as pandering (dads punish this fast):**
+- **NO "bumbling dad" / "babysitting his own kids" trope** — the most-hated cliché; GrowWell never
+  frames a dad as the backup parent.
+- **NO "Dad mode" gimmickry** (beer-and-grilling, "an app simple enough for dad," camo re-skins).
+  Dads want the *same good tool*, not a dumbed-down or "manly" version.
+- **NO Father's-Day-only attention** — one seasonal nod then silence reads as tokenism. Year-round
+  (even if only ~1-in-4 posts).
+- Dads respond to competence, authenticity, and being treated as a full parent — exactly
+  GrowWell's calm, evidence-first voice. *Removing* the implicitly-mom framing is most of the work.
 
 ### 3. The household purchase decision — one buyer, two users
 
-Marketing a family app means marketing to a **household**, not a person. The structure (2026):
+Marketing a family app means marketing to a **household**, not a person:
 
-- **Decider is usually mom; influence is increasingly shared.** Moms remain the decision-maker in
-  ~two-thirds–80% of households, **but** dads report **shared** decision-making in family travel
-  (~46–51%), entertainment (~43%), and appliances — and **over 60% of dads are the primary grocery
-  shopper**, which is the most relevant analog for a *food/nutrition* app. The "decider" and the
-  "purchaser/user" are often **different people** (classic family-buying-roles model): mom may
-  decide and subscribe; dad may be the one logging dinners because he's the one cooking them.
-- **Implication for GrowWell:** design and market for **one buyer, two users.** The mom is most
-  often the *buyer* (she finds it, researches it, subscribes). But the app is **multi-child and
-  multi-user by nature** (anyone holding the phone can log a meal), and the *dad is a co-user and
-  co-influencer.* A dad who sees value will **advocate to the buyer** ("you should get that app")
-  even if he never taps "subscribe."
-- **Co-parenting & separated households are a real, underserved segment.** GrowWell's **on-device,
-  no-account** model is normally framed as a privacy win — for separated/co-parenting families it's
-  also a **friction point to name honestly:** data lives on *one* phone, so the natural pattern is
-  **each parent keeps their own log and shares a plain-text summary** (the app already exports
-  one). Don't over-promise sync GrowWell doesn't have; *do* speak to the co-parent who wants their
-  own private picture of their kid's week. This is a genuine dad/co-parent entry point no
-  mom-only framing reaches.
-- **How to market to the household:** make content **a mom would forward to her co-parent** (DM
-  shares are the #1 IG signal — moms section §4) and **a dad would send to his partner.** The
-  asset that does both is the *practical value bomb* ("a full day for a 4-year-old") — it's
-  gender-neutral, genuinely useful, and forwardable in either direction. You're not picking a
-  persona; you're making content that **travels between the two people in the house.**
+- **Decider is usually mom; influence is increasingly shared.** Moms decide in ~two-thirds–80% of
+  households, but dads report shared decisions in travel (~46–51%), entertainment (~43%), and
+  **60%+ are the primary grocery shopper** — the most relevant analog for a food app. Decider and
+  user are often different people: mom decides and subscribes; dad logs dinners because he cooks them.
+- **Design and market for one buyer, two users.** Mom is usually the buyer; the app is multi-user
+  (anyone holding the phone logs a meal), and the dad is a co-user and co-influencer who advocates
+  to the buyer ("you should get that app") even if he never subscribes.
+- **Co-parenting / separated households — a real, underserved segment.** On-device + no-account is
+  a privacy win but a friction point to name honestly: data lives on *one* phone, so the pattern is
+  **each parent keeps their own log and shares a plain-text summary** (the app exports one). Don't
+  over-promise sync; do speak to the co-parent who wants their own private picture of the kid's week.
+- **Market to the household:** make content a mom would forward to her co-parent (DM shares = #1 IG
+  signal) and a dad would send to his partner. The asset that does both is the practical value bomb
+  ("a full day for a 4-year-old") — gender-neutral, useful, forwardable either direction.
 
 ### 4. Parent-neutral vs. mom-specific framing — when each wins
 
@@ -716,55 +618,45 @@ parent-wide.
 
 ### 5. Content angles that pull in dads / both parents (honest, no fear, no guilt)
 
-Four shippable ideas. Each is gender-neutral or dad-led, leans on competence/curiosity/privacy,
-and reuses the existing film-once-post-three flow (moms section §6) — no new production engine.
+Four shippable ideas — gender-neutral or dad-led, leaning on competence/curiosity/privacy,
+reusing the film-once-post-three flow:
 
-1. **"Founder-dad" story — build on what already exists (highest leverage).** The founder *is*
-   a dad **and** a developer. The line "I'm a dad who got tired of data-hungry kids apps, so I
-   built my own, on CDC and WHO charts, and kept it all on the phone" is the **single most
-   dad-resonant, mom-resonant, and STEPPS-story asset GrowWell has.** It's authority (he built it),
-   identity (involved dad), and the privacy wedge in one breath. Post it on YouTube Shorts + TikTok
-   (#DadTok) + Reels. This is the flagship dad asset and it costs nothing new.
-2. **"The dad who does the dinners" demo (competence flex).** A 15-second log of a real day of
-   meals, framed as *the cooking parent's* tool: "I'm on dinner duty — here's how I check it
-   actually added up, in 15 seconds." Hits the DadTok competence-flex tone, the **60%+ dads who
-   grocery-shop**, and stays pure demo — no claims. Example profiles only.
+1. **"Founder-dad" story (highest leverage).** The founder is a dad *and* a developer. "I'm a dad
+   who got tired of data-hungry kids apps, so I built my own, on CDC and WHO charts, and kept it
+   all on the phone" is GrowWell's **single most dad- and mom-resonant asset** — authority,
+   identity, and the privacy wedge in one breath. Post on YouTube Shorts + #DadTok + Reels. Costs
+   nothing new.
+2. **"The dad who does the dinners" demo (competence flex).** A 15-second log framed as the
+   cooking parent's tool: "I'm on dinner duty — here's how I check it actually added up, in 15
+   seconds." Hits the DadTok tone and the 60%+ dads who grocery-shop. Pure demo, example profiles.
 3. **"Is my kid eating enough?" — the universal 5pm question, posed neutrally.** Lead with the
-   anxiety *every* parent shares, answer it calmly with the value bomb ("here's what 'enough'
-   looks like for a 6-year-old"). Gender-neutral by design so it forwards in both directions
-   between co-parents. Reassurance framing, never "are they behind?!".
-4. **The privacy/data angle, dad-framed for Reddit + YouTube.** The "no account, no servers,
-   nowhere for the data to go" argument lands *especially* well with the **Reddit/YouTube dad** who
-   over-indexes on tech-skeptic, privacy-literate content. A plain text post in **r/daddit** (as a
-   maker, following the same Groups-style rules — lurk, be useful, only mention when asked) or a
-   YouTube Short explaining *how* on-device storage works reaches dads where moms section's
-   Facebook-Groups play doesn't go.
+   anxiety every parent shares, answer with the value bomb ("what 'enough' looks like for a
+   6-year-old"). Forwards both directions between co-parents. Reassurance, never "are they behind?!".
+4. **The privacy/data angle, dad-framed for Reddit + YouTube.** "No account, no servers, nowhere
+   for the data to go" lands especially well with the privacy-literate Reddit/YouTube dad. A plain
+   **r/daddit** post (maker rules: lurk, be useful, mention only when asked) or a Short explaining
+   how on-device storage works reaches dads the Facebook-Groups play doesn't.
 
-All four obey the hard line: **no fear, no guilt, no medical claims, demo with example profiles,
-every growth claim is "general guidance — ask your paediatrician."**
+All four obey the hard line (no fear/guilt/medical claims; example profiles; "ask your paediatrician").
 
 ### 6. Does adding dads change the channel plan? (brief)
 
-Mostly **no** — and that's the point of the recommendation. The moms section's Bullseye three
-(TikTok discovery → Instagram conversion → Facebook trust) **stands.** Adding dads makes **two
-light adjustments, not a re-plan:**
+Mostly **no.** The three channels (TikTok discovery → Instagram conversion → Facebook trust)
+stand. Two light adjustments:
 
-- **Add YouTube Shorts as a near-free fourth surface.** It's where dads over-index, it's the *same
-  vertical clip* you already cut for TikTok/Reels (film-once-post-three, just one more export), and
-  it costs almost nothing. Don't promote it to a primary channel — add it to the repurpose flow.
-- **Treat Reddit (r/daddit + the broader 8M parenting Reddit) as the dad analog of Facebook
-  Groups** — same rules of engagement (lurk, be useful, never spam, mention the app only when
-  asked). It's the trust/community layer for the text-first, privacy-literate dad.
+- **Add YouTube Shorts as a near-free fourth surface** — where dads over-index, the same vertical
+  clip you already cut (one more export). Add it to the repurpose flow, not as a primary channel.
+- **Treat Reddit (r/daddit + the 8M parenting Reddit) as the dad analog of Facebook Groups** —
+  same rules (lurk, be useful, never spam, mention only when asked). The trust/community layer for
+  the text-first, privacy-literate dad.
 
-Everything else — cadence, the five pillars, the hybrid organic→Spark-Ads model, Instagram as the
-conversion bridge — is unchanged. Adding dads **widens the message and adds two cheap surfaces; it
-does not change which channel converts.**
+Everything else is unchanged. Adding dads widens the message and adds two cheap surfaces; it
+doesn't change which channel converts.
 
-**Highest-leverage first action (parents/dads):** film and post the **founder-dad story** (idea
-#1) as a YouTube Short + a #DadTok video + an IG Reel from one shoot. It's the single asset that is
-*simultaneously* the most dad-resonant, fully parent-neutral, already-written (hooks §6 line 14),
-and a perfect demonstration of the privacy moat — so it widens the audience to dads **without**
-diluting the mom-led core, at zero extra production cost.
+**Highest-leverage first action:** film the **founder-dad story** (idea #1) as a YouTube Short +
+#DadTok + IG Reel from one shoot. Most dad-resonant, fully parent-neutral, already written (hooks
+§6 line 14), and a perfect privacy-moat demo — widening to dads without diluting the mom-led core
+at zero extra cost.
 
 ### Sources (parents)
 - [Network Solutions — How to market to dads in 2026 (57% identity, 60%+ grocery shopper, 55% research, ~63% more time)](https://www.networksolutions.com/blog/market-to-dads-today/)
@@ -785,52 +677,40 @@ diluting the mom-led core, at zero extra production cost.
 
 ## Calls to action (TikTok · Facebook · Instagram)
 
-This goes deep on the **call to action** — the single ask at the end of (or inside) a short-form
-video. It **builds on and does not repeat** the TikTok playbook (§C — which already states the
-rule "CTA inside the story, not 'download now'"), the **hooks** section (the first 3s), or the
-**moms** / **parents** sections (the See → Save → Research → Buy path, saves/shares as the mom
-metric, the Facebook-Groups rules of engagement). Assume all of those. Here we answer one
-question: *once a parent has watched, what exactly do you ask them to do — and how do you ask
-without the algorithm punishing you for it?* The honest-claims guardrail is absolute: no fear,
-no guilt, no medical claims, no "link in bio" begging, demo with the example profiles
-(Theo/Mia), every growth line is "general guidance — ask your paediatrician."
+The single ask inside or after a video: *what do you ask a parent to do, and how without the
+algorithm punishing you?* Assumes §C ("CTA inside the story, not 'download now'"), hooks, and the
+moms/parents sections (See → Save → Research → Buy, saves/shares as the mom metric, Groups rules).
 
-### 1. The organic-reach tension (read this first — it governs everything below)
+### 1. The organic-reach tension (governs everything below)
 
-Every platform earns money only while a viewer stays *on* the platform. So every CTA that pushes
-a parent **off-platform** ("link in bio," "tap the link," any outbound URL) is a leak in the
-platform's attention pipeline — and all three suppress it. The 2026 state:
+Every platform earns money only while a viewer stays *on* it, so every off-platform CTA ("link in
+bio," outbound URL) is a leak it suppresses. The 2026 trade-off:
 
-- **The mechanism is universal:** a post that sends people away gets *less distribution* than an
-  identical post that keeps them engaging in-app. The remaining clicks are higher-intent, but
-  there are **far fewer of them**, and the suppressed reach starves the top of the funnel.
-- **The trade-off, stated plainly:** **ENGAGEMENT CTAs** (comment / save / share / follow) are
-  *rewarded* by the algorithm because they are the exact signals it ranks on; **CONVERSION CTAs**
-  (install / bio link / outbound URL) are *taxed*. For an indie with zero followers whose whole
-  growth model is "the video earns its own reach" (§C), that means **most posts should ask for an
-  engagement action, and only a minority should ask for the install.** You buy reach with
-  engagement CTAs, then spend a little of it on conversion CTAs.
+- A post that sends people away gets *less distribution* than an identical post that keeps them
+  in-app. The remaining clicks are higher-intent but far fewer, and the lost reach starves the
+  funnel's top.
+- **ENGAGEMENT CTAs** (comment/save/share/follow) are *rewarded* — they're the signals the
+  algorithm ranks on; **CONVERSION CTAs** (install/bio link/URL) are *taxed*. For a zero-follower
+  indie whose model is "the video earns its own reach," **most posts ask for engagement, a
+  minority for the install.** Buy reach with engagement CTAs, spend a little on conversion.
 - **Per platform, 2026:**
-  - **Instagram** — URLs in captions are penalised, and the algorithm rebuilt distribution in
-    early 2026 around four buyer-intent signals: **DM shares, saves, watch time, profile clicks**
-    — *none of which is an outbound click*. **A DM share is worth ~15 likes** in distribution
-    score; a Reel with 50 shares / 200 likes out-reaches one with 5 shares / 2,000 likes. (Mosseri
-    has said the literal phrase "link in bio" doesn't itself tank reach — but the *outbound-link
-    behaviour* it triggers does, so the safer read is: optimise for shares/saves, not the link.)
-  - **TikTok** — the For You algorithm **barely factors in bio-link clicks at all**, so it has
-    near-zero incentive to surface your profile to clickers. Captions and comments are
-    **not clickable**; the only clickable link is the bio (Business account, or 1,000+ followers).
-    Conversion therefore *always* costs an extra hop (video → profile → bio link), so on TikTok the
-    job of the CTA is almost entirely **engagement + "go to my profile,"** not "click out."
-  - **Facebook** — historically the **lowest reach for link posts for nearly a decade**, and 2026
-    tightened it: Meta is testing **caps of ~2 external-link feed posts/month** for Pages/
-    Professional Mode unless you pay for Meta Verified, and some link-in-comment tests render the
-    link **non-clickable plain text**. Facebook *does* still allow clickable links and a **Page CTA
-    button** (a structural, non-penalised conversion path) — so it's the *least* link-hostile of
-    the three, but "native-first, links as rare invitations" is still the rule.
+  - **Instagram** — caption URLs penalised; distribution rebuilt around four buyer-intent signals:
+    **DM shares, saves, watch time, profile clicks** (none an outbound click). **A DM share is
+    worth ~15 likes**; a Reel with 50 shares / 200 likes out-reaches one with 5 shares / 2,000
+    likes. (The phrase "link in bio" doesn't itself tank reach — the *outbound behaviour* does — so
+    optimise for shares/saves, not the link.)
+  - **TikTok** — the FYP **barely factors bio-link clicks**, so little incentive to surface your
+    profile to clickers. Captions/comments are **not clickable**; only the bio link is (Business
+    account or 1,000+ followers). Conversion always costs an extra hop, so the CTA's job is almost
+    entirely **engagement + "go to my profile."**
+  - **Facebook** — lowest reach for link posts for a decade; 2026 tightened it (testing **~2
+    external-link feed posts/month** unless Meta Verified; some link-in-comment tests render
+    non-clickable). It still allows clickable links and a **Page CTA button** (structural,
+    non-penalised) — least link-hostile of the three, but native-first with links as rare
+    invitations is still the rule.
 
-> Net rule for GrowWell: **~80% of posts carry an engagement CTA, ~20% a soft conversion CTA.**
-> Engagement CTAs feed the reach that makes the occasional conversion CTA worth anything.
+> Net rule: **~80% engagement CTA, ~20% soft conversion CTA.** Engagement CTAs feed the reach that
+> makes the occasional conversion CTA worth anything.
 
 ### 2. CTA types & when to use each (the funnel map)
 
@@ -849,25 +729,21 @@ come after they've researched you (moms §1).
 
 ### 3. Placement & timing inside the video (not just the end)
 
-Most viewers **exit before the final frame** on both TikTok and Reels (hooks §1), so an end-card-only
-CTA bets on completion you won't get. Use a **layered CTA**:
+Most viewers **exit before the final frame** (hooks §1), so an end-card-only CTA bets on
+completion you won't get. Use a **layered CTA**:
 
-- **Native-to-the-story CTA, mid-video (≈ sec 15–25, right after the payoff):** the moment the
-  value lands ("…and that's the whole day") is when you say the ask, in the same calm energy as the
-  rest — *"save this so it's there at 5pm."* This is the §C "CTA inside the story" rule applied to
-  placement: the ask is part of the narration, not a bolted-on "now go download."
-- **Reinforce verbal + on-screen text together** (dual-coding, hooks §2): say the CTA *and* put a
-  matching overlay on screen, because most feeds autoplay muted. One alone underperforms both.
-- **Caption CTA:** a single clear line ("Save for your next shop 🛒") — on TikTok/IG the caption is
-  *not* clickable, so it's an engagement prompt, not a link.
-- **Pinned-comment CTA:** the workaround for TikTok's no-clickable-caption rule — **pin a comment**
-  with the copy-paste URL or "it's in my bio," so it sits at the top under every view.
-- **The "comment X → I'll send the link" mechanic** (the off-platform-penalty dodge): instead of
-  "link in bio," ask *"comment GROW and I'll DM you where to get it."* The comment is an
-  **engagement signal that boosts reach**, and the link is delivered **in-app via DM/reply** —
-  so you convert *without* the outbound-CTA tax. On Instagram this can be automated (comment-to-DM
-  keyword trigger). Worth it when you have a genuine, specific thing to send; skip it when it would
-  feel like bait (a parenting audience smells manufactured engagement and it erodes the trust moat).
+- **Native-to-the-story, mid-video (≈ sec 15–25, right after the payoff):** the moment value lands
+  ("…and that's the whole day") is when you say the ask, in the same calm energy — *"save this so
+  it's there at 5pm."* The ask is narration, not a bolted-on "now go download."
+- **Verbal + on-screen text together** (most feeds autoplay muted; one alone underperforms both).
+- **Caption CTA:** one clear line ("Save for your next shop 🛒") — not clickable on TikTok/IG, so
+  it's an engagement prompt.
+- **Pinned-comment CTA:** the TikTok no-clickable-caption workaround — pin the URL or "it's in my
+  bio" at the top under every view.
+- **The "comment X → I'll send the link" mechanic** (the off-platform dodge): "comment GROW and
+  I'll DM you where to get it." The comment **boosts reach**; the link arrives **in-app** — convert
+  without the outbound tax (automatable on IG via comment-to-DM). Worth it for a genuine, specific
+  offer; skip it when it would feel like bait — a parenting audience smells manufactured engagement.
 
 ### 4. Platform-by-platform CTA mechanics (the differences)
 
@@ -937,37 +813,27 @@ no over-promise, no medical claim, no "link in bio" begging.
 **PINNED-COMMENT line (TikTok, every video):**
 15. `Made by a parent, no account, nothing leaves your phone. It's in my bio if you want it 💚`
 
-> **Frameworks at work:** the **share** lines are engineered for STEPPS social currency (sharing
-> GrowWell makes a parent look caring *and* privacy-smart) and Cialdini social proof (the
-> recommendation a parent trusts); the **save** lines are practical value matched to the
-> See → Save → Research → Buy path; the **soft-install** lines stay Schwartz-appropriate (only the
-> most-aware get the install ask) and honest (privacy + CDC/WHO, never a health claim).
-
 ### 6. How to measure CTA effectiveness (no in-app analytics)
 
-You have **no in-app analytics** (the privacy promise), but the CTA's whole job is to move a
-*native* metric the platform hands you for free. Read these, per CTA type:
+The CTA's job is to move a *native* metric the platform hands you free. Per type:
 
-- **Engagement CTAs → native counts:** **saves** and **sends/shares** (the real "it worked on a
-  parent" signals — sends-per-reach is the north star on IG), **comments** (and for the
-  comment-for-link mechanic, comment volume *is* the campaign metric), **follows gained per post**.
-- **Conversion intent (the bridge) → profile/bio signals:** **profile visits** and **bio-link
-  taps** in TikTok/Instagram native analytics — the closest proxy to "wanted to install" without
-  any in-app tracking. A spike here after a soft-install video tells you the CTA pulled.
-- **The actual install → the campaign-tagged App Store link** (bio-link strategy, already decided):
-  at launch the bio link is **campaign-tagged**, so Apple's App Store Connect / Apple Search Ads
-  attribution reads installs back to the channel **without** any SDK or user tracking — fully
-  on-brand. This is the only true bottom-funnel read you get, so reserve it for the launch window.
-- **The cheap experiment:** same video, **same body, swap only the CTA** (save vs. share vs.
-  comment-for-link), post a few days apart, compare the native counts. Keep the CTA that moves
-  saves+sends; rotate the rest. Compare your last ~5 posts for the CTA pattern that travels.
+- **Engagement CTAs → native counts:** saves and sends/shares (the real "it worked" signals —
+  sends-per-reach is the IG north star), comments (for the comment-for-link mechanic, comment
+  volume *is* the metric), follows per post.
+- **Conversion intent → profile/bio signals:** profile visits and bio-link taps — the closest
+  proxy to "wanted to install" with zero in-app tracking. A spike after a soft-install video = the
+  CTA pulled.
+- **The actual install → the campaign-tagged App Store link:** at launch the bio link is
+  campaign-tagged, so App Store Connect / Apple Search Ads attributes installs to the channel
+  without any SDK. The only true bottom-funnel read — reserve it for the launch window.
+- **Cheap experiment:** same body, swap only the CTA (save vs. share vs. comment-for-link), post a
+  few days apart, compare native counts. Keep what moves saves+sends.
 
 > **Single highest-leverage CTA move:** make **"send this to a parent who needs it"** (or its
 > save-twin) the default close on every value-bomb post. A DM share is worth ~15 likes and is the
-> #1 distribution signal in 2026 — so the share CTA simultaneously buys the reach an indie has no
-> other way to buy *and* puts GrowWell in front of the exact next parent via the recommendation
-> they trust most. Most posts: ask for the save/share. A minority: the soft install. Almost never:
-> "link in bio."
+> #1 distribution signal — so the share CTA buys reach an indie can't otherwise buy *and* puts
+> GrowWell in front of the next parent via the recommendation they trust most. Most posts:
+> save/share. A minority: soft install. Almost never: "link in bio."
 
 ### Sources (CTAs)
 - [Social Media Today — Where each big social platform stands on external links](https://www.socialmediatoday.com/news/heres-each-big-social-platform-stand-external-links/733946/)
@@ -990,21 +856,16 @@ You have **no in-app analytics** (the privacy promise), but the CTA's whole job 
 
 ## Avoiding shadowbans (TikTok · Facebook · Instagram)
 
-This section is about **staying distributable** — keeping GrowWell's brand accounts eligible
-for the reach that everything else in this file (hooks, CTAs, the mom/parent strategy) depends
-on. It **builds on and does not repeat** the **CTA section** (the off-platform-link tax, the
-"~80% engagement / ~20% conversion" rule, the comment-for-link dodge, the Page CTA button) or
-the **Facebook-Groups rules** (moms §3) — assume those. Here we answer one question: *how do you
-avoid getting your reach quietly throttled — especially as a health-adjacent account?* The
-honest-health-claims guardrail in `../../.claude/agents/marketbot.md` isn't just ethics here; for
-a nutrition + growth + adult-BMI app, **being honest is the single biggest shadowban defense you
-have.** That's §2, and it's the centerpiece.
+**Staying distributable** — keeping the accounts eligible for the reach everything else depends
+on. Assumes the CTA section (off-platform tax, comment-for-link dodge, Page CTA button) and the
+Groups rules. For a nutrition + growth + adult-BMI app, **being honest is the single biggest
+shadowban defense you have** — that's §2, the centerpiece.
 
-### 1. What a "shadowban" actually is (and isn't) in 2026 — stop chasing ghosts
+### 1. What a "shadowban" actually is (and isn't) — stop chasing ghosts
 
-No platform uses the word "shadowban," and treating it as one mysterious switch leads founders to
-chase superstitions (deleting hashtags at random, "posting at the lucky hour") instead of the real
-causes. Separate the three distinct things that get lumped together:
+No platform uses the word, and treating it as one mysterious switch leads founders to chase
+superstitions (random hashtag deletion, "the lucky hour") instead of real causes. Three distinct
+things get lumped together:
 
 - **Content takedown / strike** — a specific post removed for a Community-Guidelines violation,
   usually with a notification and an appeal. This is *visible* enforcement, not a shadowban.
@@ -1028,16 +889,15 @@ causes. Separate the three distinct things that get lumped together:
 > post, a sensitive-topic trip, or a bot-like behavior pattern. Find the cause (§2–3), fix it,
 > recover (§5). Don't chase ghosts; the platforms tell you the rules — this section is the rules.
 
-### 2. THE health-content risk — the centerpiece (this is GrowWell's main exposure)
+### 2. THE health-content risk — the centerpiece (GrowWell's main exposure)
 
-Here is the uncomfortable truth about GrowWell's category: **a nutrition + growth + adult/senior
-BMI app sits squarely inside the most aggressively down-ranked content zone on both Meta and
-TikTok.** Health, weight, body image, and "medical-sounding" claims are exactly what their 2026
-recommendation systems are built to *not* amplify. The good news: **the honest-claims guardrail
-this whole brand already runs on is, almost line for line, the checklist for staying on the safe
-side.** Being honest isn't only right — it's the reach strategy.
+A nutrition + growth + adult/senior BMI app sits inside the **most aggressively down-ranked
+content zone** on both Meta and TikTok — health, weight, body image, and medical-sounding claims
+are exactly what their recommendation systems are built *not* to amplify. The good news: the
+brand's honest-claims guardrail is, almost line for line, the checklist for staying safe. Honesty
+is the reach strategy.
 
-**What the platforms actually enforce (2026):**
+**What the platforms enforce (2026):**
 
 - **TikTok** splits body-image / weight / diet content into **four tiers**: *allowed · age-restricted
   (18+) · ineligible for the For You feed · not allowed.* Content showing or promoting
@@ -1060,52 +920,37 @@ side.** Being honest isn't only right — it's the reach strategy.
 |---|---|---|
 | "Lose weight," "slim your toddler down," any weight-loss framing, before/after child bodies | Reads as weight-management / body-image content → ineligible tier on TikTok, restricted on Meta | Frame growth as **on-track / reassurance**, never weight *loss*. No child-body before/afters, ever. |
 | Percentile or BMI presented as a **verdict/diagnosis** ("your child is underweight / failing") | Reads as a medical claim + can read as body-shaming a child | Percentiles = **screening & reassurance, "general guidance — ask your paediatrician,"** never a diagnosis (matches the hooks-library line 9). |
-| Fear hooks — "is your child malnourished/stunted/behind?!" | Health-scare + misinformation-adjacent → exactly what recommendation systems suppress | **Calm, curiosity, specificity** instead (hooks §4 already bans this). Fear is the competitor's tell; calm is the moat. |
+| Fear hooks — "is your child malnourished/stunted/behind?!" | Health-scare + misinformation-adjacent → exactly what recommendation systems suppress | **Calm, curiosity, specificity** instead (hooks §3 already bans this). Fear is the competitor's tell; calm is the moat. |
 | "Miracle," "the one food that fixes…," unsourced nutrition claims | Unverified health claim → non-recommendable / restricted | Cite **CDC / WHO / DRI / Dietary Guidelines** on screen; specific-and-true beats clever-and-vague. Authority is the *reason* you stay recommendable. |
 | Adult/senior **BMI** framed as a health verdict or weight-loss tool | Drops you straight into Meta's restrictive weight tier | Present BMI as **one neutral reference number among several**, with the "not a diagnosis" line. Never pair it with weight-loss language. |
 | Medical disclaimers missing entirely | Meta now wants the "not intended to diagnose, treat, cure or prevent" posture *in the content*, not buried | Keep "**general guidance, not medical advice — talk to your paediatrician**" visible/spoken on any growth or nutrient-claim post. |
 
-> **The single most important sentence in this whole section:** GrowWell's health-misinfo risk and
-> GrowWell's brand guardrail are the *same problem with the same fix.* Every honest move — reassurance
-> not alarm, CDC/WHO sourcing, "ask your paediatrician," no weight-loss framing, demo with the
-> **example profiles (Theo/Mia)** never a real child — is *also* the move that keeps you eligible for
-> the For You feed and Explore. A health-fear hook would stop scrolls **and** get the post quietly
-> buried; the honest version reaches *more* people. The guardrail pays for itself in reach.
+> **The key sentence:** GrowWell's health-misinfo risk and its brand guardrail are the *same
+> problem with the same fix.* Every honest move — reassurance not alarm, CDC/WHO sourcing, "ask
+> your paediatrician," no weight-loss framing, example profiles not a real child — is *also* the
+> move that keeps you eligible for the For You feed and Explore. A fear hook stops scrolls **and**
+> gets buried; the honest version reaches more people. The guardrail pays for itself in reach.
 
-### 3. The common technical / behavioral triggers (and how to avoid each)
+### 3. Common technical / behavioral triggers (category-blind — suppress any account)
 
-These are category-blind — they suppress any account. None should ever catch GrowWell if you post
-like a human making original content:
+None should catch GrowWell if you post like a human making original content:
 
-- **Banned / flagged hashtags.** Some tags are wholly or partially blocked (often health/body tags
-  swept up in the eating-disorder enforcement, e.g. anything in the "skinny/thinspo" family). Using
-  one can suppress the *whole post.* **Vet every hashtag** (search it in-app — if posts don't show or
-  it warns you, drop it), keep tag counts modest and **relevant**, and never reuse the identical tag
-  block on every post (reads as spam).
-- **Watermarked / reposted content.** **TikTok deprioritizes clips carrying another app's watermark**
-  (Instagram, CapCut, a TikTok stamp re-uploaded elsewhere) — it's the #1 cause of duplicate-content
-  suppression. Always finish from the **clean, watermark-free master** in each platform's *own* editor
-  (the film-once-post-three flow, moms §6 already says this — it's also a shadowban rule).
-- **Unlicensed / wrong-library sound.** This one specifically bites GrowWell: **a paid app posting
-  from a Creator/Business account is "commercial use."** The general **Sound Library (trending songs)
-  is licensed for personal use only**; businesses must use TikTok's **Commercial Music Library (CML)**
-  or **original/licensed audio**. Using a trending pop song on a business account risks muted audio or
-  suppression. Use **CML or your own voiceover/original sound** — and the calm founder voice *is* your
-  best native sound anyway.
-- **Posting velocity & bot-like patterns.** Mass follow/unfollow, comment-spam, mass-liking, **bought
-  followers** (AI detects the spike-without-engagement), and **engagement pods** all trip spam
-  detection and throttle reach. Post at a **human pace** (the §C cadence of 3–5×/week is perfect),
-  grow followers organically.
-- **Repetitive / duplicate posts & engagement bait.** Re-uploading near-identical videos, or
-  begging "comment YES / tag 3 friends," is **engagement bait** — a documented cause of soft
-  suppression on all three. (The comment-for-link mechanic in the CTA section is fine *because it's a
-  genuine, specific offer*; manufactured "comment to win reach" is not.)
-- **Aggressive external links / "link in bio" spam.** Covered in full in the **CTA section** — the
-  off-platform tax, Facebook's ~2-link/month cap, TikTok's non-clickable captions. The shadowban-lens
-  takeaway: **keep daily posting native, links rare.** Don't re-litigate it here; obey it there.
-- **Third-party automation / growth tools.** Auto-posters, auto-DM blasters, follow-bots, and
-  "grow fast" services draw scrutiny and violate ToS. Post natively, by hand. For a privacy-positioned
-  brand, bot tooling is also **off-message** — don't be the data-hungry behavior you market against.
+- **Banned / flagged hashtags** (often health/body tags from the eating-disorder enforcement, the
+  "skinny/thinspo" family) can suppress the *whole post*. Vet each in-app (if posts don't show or
+  it warns you, drop it), keep counts modest and relevant, never reuse an identical block.
+- **Watermarked / reposted content** — TikTok deprioritizes another app's watermark (the #1
+  duplicate-content cause). Always finish from the clean master in each platform's own editor.
+- **Unlicensed / wrong-library sound** — a paid app on a Creator/Business account is "commercial
+  use"; the trending Sound Library is personal-use only. Use **CML or original voiceover** (the
+  calm founder voice is your best native sound anyway).
+- **Posting velocity & bot-like patterns** — mass follow/unfollow, comment-spam, bought followers
+  (AI detects the spike-without-engagement), engagement pods. Post at a human pace (§C's 3–5×/week).
+- **Repetitive posts & engagement bait** — re-uploading near-identical videos, "comment YES / tag
+  3 friends." (The comment-for-link mechanic is fine because it's a genuine, specific offer.)
+- **Aggressive external links** — keep daily posting native, links rare (full mechanics in the CTA
+  section).
+- **Third-party automation** — auto-posters, DM blasters, follow-bots violate ToS and draw
+  scrutiny. Post by hand; bot tooling is also off-message for a privacy brand.
 
 ### 4. Per-platform specifics (the differences that matter)
 
@@ -1142,17 +987,13 @@ like a human making original content:
   performs.
 
 **Recover — calm and methodical (don't panic-post or delete everything):**
-1. **Identify and remove/edit the offending post.** Check Account Status; pull or fix the one post that
-   tripped it (usually a borderline health claim, a banned tag, a watermarked re-upload, or
-   commercial-sound misuse).
-2. **Pause briefly, then return to original native content.** Stop posting for a short window if you
-   were posting fast; resume with **clean, original, CML-or-voiceover, claims-safe** videos — the kind
-   §2–3 describe. Boring-but-clean recovers reach.
-3. **Appeal where there's a mechanism** — TikTok strikes and Instagram Account Status flags have appeal
-   buttons; use them if you believe it's wrong.
-4. **Give it time.** Distribution suppression typically lifts on its own over days-to-a-couple-weeks
-   once the cause is gone and you're posting clean. Don't churn the account chasing a fix — consistent
-   honest posting *is* the fix.
+1. **Identify and remove/edit the offending post** (check Account Status; usually a borderline
+   health claim, a banned tag, a watermarked re-upload, or commercial-sound misuse).
+2. **Pause briefly, then return to clean native content** — original, CML-or-voiceover,
+   claims-safe (§2–3). Boring-but-clean recovers reach.
+3. **Appeal where there's a mechanism** (TikTok strikes, IG Account Status flags).
+4. **Give it time.** Suppression typically lifts over days-to-a-couple-weeks once the cause is
+   gone and you're posting clean. Consistent honest posting *is* the fix.
 
 ### 6. The GrowWell "stay clean" checklist
 
@@ -1165,7 +1006,7 @@ Run every post against this before it goes up:
 - [ ] **Claims-safe health copy** — reassurance not alarm; **no weight-loss/"slim down" framing**; no
       child before/after bodies; **percentile/BMI = screening, not diagnosis**; the "**general guidance —
       ask your paediatrician**" line present; CDC/WHO/DRI cited where a claim is made.
-- [ ] **No fear, no guilt** — never "is your child malnourished/behind?!" (hooks §4 / moms §5).
+- [ ] **No fear, no guilt** — never "is your child malnourished/behind?!" (hooks §3 / moms §5).
 - [ ] **Example profiles only** (Theo/Mia) — never a real child's data or body (privacy + safety).
 - [ ] **Vetted hashtags** — each checked in-app, relevant, modest count, rotated (no identical block
       every time, no flagged body/diet tags).
@@ -1176,12 +1017,11 @@ Run every post against this before it goes up:
 - [ ] **No third-party automation** — post by hand; off-message for a privacy brand anyway.
 - [ ] **Instagram Account Status checked** periodically — your free early-warning dashboard.
 
-**Highest-leverage move:** make the **claims-safe health framing (§2) a non-negotiable pre-flight on
-every single post** — reassurance not alarm, no weight-loss language, CDC/WHO sourcing, percentile/BMI
-as screening not diagnosis, "ask your paediatrician" present. For a nutrition + growth + BMI app this
-is *the* shadowban defense: it's the one trigger category GrowWell is structurally most exposed to, and
-it's the one already solved by the brand's own honest-claims guardrail — so enforcing the guardrail
-buys reach for free. Everything else on the checklist is hygiene; this is the moat.
+**Highest-leverage move:** make **claims-safe health framing (§2) a non-negotiable pre-flight on
+every post** — reassurance not alarm, no weight-loss language, CDC/WHO sourcing, percentile/BMI as
+screening not diagnosis, "ask your paediatrician." It's the one trigger category GrowWell is most
+exposed to and the one already solved by the brand's guardrail — so enforcing it buys reach for
+free. Everything else on the checklist is hygiene; this is the moat.
 
 ### Sources (shadowbans)
 - [TikTok — Mental and Behavioral Health Community Guidelines (body image / disordered eating tiers; FYF ineligibility)](https://www.tiktok.com/community-guidelines/en/mental-behavioral-health)
@@ -1208,22 +1048,17 @@ buys reach for free. Everything else on the checklist is hygiene; this is the mo
 
 ## Posting cadence & best times
 
-This answers a narrow, practical question the rest of the doc assumes but never spells out: *when, how
-often, and across how many platforms can one person realistically post?* It **builds on and does not
-repeat** the TikTok playbook (§C — which already sets the baseline **3–5×/week for 8+ weeks** and
-**60–90 days to traction**), the **platform jobs** ("Facebook owns attention, Instagram owns conversion,
-TikTok owns discovery" — moms §1), and the **film-once-post-three** repurposing flow (moms §6). Assume
-those. Here we add the *clock and calendar*. The honest-health-claims guardrail applies as always.
+*When, how often, and across how many platforms can one person realistically post?* Assumes §C's
+**3–5×/week for 8+ weeks** / **60–90 days to traction** baseline, the platform jobs, and the
+film-once-post-three flow. Here: the clock and calendar.
 
-### 1. Realistic frequency for a solo dev — and why consistency beats volume
+### 1. Realistic frequency for a solo dev — consistency beats volume
 
-The single most important 2026 shift: **the economics now reward a cadence you can sustain, not a
-sprint.** A lone viral post is worth roughly **¼ of its 2023 value**, while a **steady weekly cadence is
-worth ~4× more** — both algorithms quietly rewrote their math to favour creators who keep showing up.
-For a solo founder that's liberating: you don't need volume you can't hold, you need a **floor you can
-hit for 3+ months straight**.
+The key 2026 shift: **economics reward a sustainable cadence, not a sprint.** A lone viral post is
+worth ~**¼ of its 2023 value**; a steady weekly cadence is worth **~4× more**. You don't need
+volume you can't hold — you need a floor you can hit for 3+ months straight.
 
-Per-platform reality for an account *starting from zero* (which GrowWell is):
+Per-platform reality starting from zero:
 
 | Platform | Sustainable solo cadence | Where it flattens (diminishing returns) | Note for GrowWell |
 |---|---|---|---|
@@ -1231,27 +1066,21 @@ Per-platform reality for an account *starting from zero* (which GrowWell is):
 | **Reels (IG)** | **3–4 Reels/week** + Stories when you have them | Same curve — reach-per-post drops as weekly volume climbs; saves/shares matter far more than count | These are the **same cuts** as TikTok (moms §6), so the marginal cost is near zero |
 | **YT Shorts** | **2–3 Shorts/week** | **3+/day yields clear diminishing returns**; batching beats daily filming | Lowest *extra* effort — it's a third finish of footage you already shot, and **reaches dads** (parents §2) the others don't |
 
-**The quality-vs-quantity line, stated plainly:** *volume without retention is spam.* If you post ten
-videos a week and none holds past the 3-second mark (hooks §1), the algorithm learns to bury you. **One
-strong video > three filler.** The §C "value bombs beat filler" rule *is* the cadence rule — frequency
-only compounds on top of content that earns watch-time. So the solo target is **quality-gated
-consistency: the most good videos you can make without the quality dropping, and not one more.**
+**Quality-vs-quantity:** *volume without retention is spam.* Ten videos a week that none hold past
+3 seconds teach the algorithm to bury you. **One strong video > three filler.** The solo target is
+quality-gated consistency: the most good videos you can make without the quality dropping, and not
+one more.
 
-### 2. Best days/times for a PARENT audience — a starting hypothesis, not gospel
+### 2. Best days/times for a PARENT audience — a hypothesis, not gospel
 
-First, the honest caveat up front, because it's the most important line in this section: **these windows
-are an industry-aggregate starting point, not a law.** 2026 schedules are more fragmented than ever
-(remote/flexible work has smeared the old commute peaks across the day), and you have a **specific,
-self-selected audience**. Treat the table below as **hypotheses to validate against your own native
-analytics** (TikTok/Shorts give you per-post time data for free — the privacy promise costs you in-app
-data, not platform data). After ~15–20 posts, *your* numbers beat any blog's.
+These windows are an **industry-aggregate starting point, not a law** — 2026 schedules are
+fragmented, and you have a specific, self-selected audience. Validate against your own native
+analytics (TikTok/Shorts give per-post time data free); after ~15–20 posts *your* numbers win.
 
-**General 2026 peaks** (across platforms): a **morning** scroll **~8–11 AM**, a **midday** dip-in
-**~11 AM–2 PM**, and the strongest window — **evening wind-down ~6–9 PM**, when people are home, fed, and
-scrolling with time to actually engage. Friday and weekend mornings over-index for video.
+**General 2026 peaks:** morning **~8–11 AM**, midday dip-in **~11 AM–2 PM**, and the strongest —
+**evening wind-down ~6–9 PM** (home, fed, time to engage). Friday/weekend mornings over-index.
 
-**Now map that onto a parent's day** — this is the GrowWell-specific read, and it lines up unusually well
-with the general peaks because a parent's rhythm *creates* three natural phone windows:
+**Mapped onto a parent's day** — it lines up well because a parent's rhythm creates three phone windows:
 
 | Parent window | Clock (rough) | Why she/he is on the phone | Best content fit |
 |---|---|---|---|
@@ -1259,19 +1088,17 @@ with the general peaks because a parent's rhythm *creates* three natural phone w
 | **Nap / midday lull** | **~12–2 PM** | Toddler nap, lunch break, a sit-down moment | **Demos & carousels** to *save* for later (moms' See→Save→Research path) |
 | **After bedtime** | **~8–10 PM** | Kids down, the day's mental load finally off — the deepest, longest scroll | **The biggest window.** Privacy wedge, founder story, relatable parent-pain — content that earns a share to a co-parent |
 
-The **after-bedtime ~8–10 PM** slot is the one to prioritize if you only nail one: it overlaps both the
-general evening peak *and* the moment a parent has the most attention and the least guard up — ideal for
-the emotionally-resonant pillars (privacy, founder, "am I doing enough → yes, here's the calm proof").
-Note this is a *posting* target in **your audience's main timezone** (skew US-Eastern/Central for a US
-parent base); the algorithm then keeps distributing for days, so the post-time is a nudge, not a
-deadline.
+Prioritize the **after-bedtime ~8–10 PM** slot if you nail only one: it overlaps the evening peak
+*and* the moment a parent has the most attention and least guard up — ideal for the emotional
+pillars (privacy, founder, "am I doing enough → yes, here's the calm proof"). Post in your
+audience's main timezone (skew US-Eastern/Central); distribution then runs for days, so post-time
+is a nudge, not a deadline.
 
-### 3. How many platforms one person can actually sustain — and a sane weekly cadence
+### 3. How many platforms one person can sustain — and a sane weekly cadence
 
-**Two surfaces run well solo; three is the ceiling, and only because of repurposing.** The 2026 creator
-consensus is to pick **one primary platform + one format + one schedule you can hold** — then let the
-film-once flow (moms §6) spread that one shoot to the others at near-zero marginal cost. GrowWell's
-honest allocation:
+**Two surfaces run well solo; three is the ceiling, only because of repurposing.** Pick one primary
+platform + one format + one schedule you can hold, then let film-once spread it to the others at
+near-zero cost:
 
 - **TikTok = primary** (discovery; the hook lab — §C, hooks §5). Non-negotiable, finished natively.
 - **Instagram = the conversion sibling** (Reels recycle the TikTok cuts; the bio link is the only real
@@ -1281,41 +1108,32 @@ honest allocation:
 - **Facebook = not a posting engine** — it's the *trust/Groups* long game (moms §3), participated in as a
   person, not fed cross-posts. It doesn't belong on a "video cadence" calendar.
 
-**The sane weekly target: one batch shoot → ~3 pieces of content → finished 3 ways.** Batch-filming
-(2–3 ideas in one sitting) is the keystone habit — it's reported to lift consistency by ~⅔ and is the
-single biggest burnout defense. Aim for **3 video drops/week**, each finished natively for TikTok +
-Reels (+ Shorts once stable), plus **1 save-bait carousel** repurposed from a value bomb. That's
-**four mom/parent touchpoints from one filming session** — and a load a solo founder can actually carry
-for the 8+ weeks §C says it takes to work.
+**Weekly target: one batch shoot → ~3 pieces → finished 3 ways.** Batch-filming (2–3 ideas per
+sitting) is the keystone habit (reported to lift consistency ~⅔) and the biggest burnout defense.
+Aim for **3 video drops/week** finished natively for TikTok + Reels (+ Shorts once stable), plus
+**1 save-bait carousel** from a value bomb — four mom/parent touchpoints from one session, a load a
+solo founder can carry for the 8+ weeks it takes.
 
 ### 4. Consistency, streaks & the algorithm — without the burnout
 
-**Why consistency is itself a ranking input (not just discipline):** a regular cadence trains the
-algorithm to expect and pre-distribute your posts, compounds audience familiarity, and — per the 2026
-economics above — is now *worth ~4× a one-off hit*. "Streak" here means **your** posting streak, the
-honest kind: showing up weekly so the platform keeps testing you. (This is the only "streak" GrowWell
-should chase — the app's own reminders/streaks must serve the parent, never manufacture anxiety; persona
-Hooked-with-an-ethics-cap.)
+**Consistency is itself a ranking input:** a regular cadence trains the algorithm to expect and
+pre-distribute your posts and is worth ~4× a one-off hit. The only "streak" to chase is *your*
+posting streak — the app's own reminders/streaks must serve the parent, never manufacture anxiety.
 
-But consistency is a marathon and **burnout is the failure mode that actually kills indie channels** —
-not bad content, *abandoned* content. The defenses, ranked:
+**Burnout, not bad content, kills indie channels** — *abandoned* content does. Defenses, ranked:
 
-1. **Batch, don't drip.** Film 2–3 ideas per sitting; never film daily. The calendar is fed from a
-   buffer, not from today's energy.
-2. **Set the floor low enough to never miss.** A **3×/week you can hold for 8+ weeks beats a heroic
-   week you can't repeat** (§C). If 3 is shaky, run 2 — a kept 2 outperforms a broken 4.
-3. **Repurpose, don't re-create.** One shoot = TikTok + Reel + Short + carousel. Three *original* engines
-   is the burnout trap; one engine + native finishing is sustainable.
-4. **Let analytics, not guilt, drive volume.** Double down on the format that retains (hooks §5); quietly
-   retire what doesn't. You're optimizing for the *one winner*, not feeding a quota.
-5. **A planned skip ≠ a broken streak.** Schedule from the buffer so a sick kid or a bad week doesn't
-   break the cadence. The goal is a pace you'd still keep in month three.
+1. **Batch, don't drip.** Film 2–3 ideas per sitting; never daily. Feed the calendar from a buffer.
+2. **Set the floor low enough to never miss.** A kept 2×/week beats a broken 4.
+3. **Repurpose, don't re-create.** One shoot = TikTok + Reel + Short + carousel; three original
+   engines is the burnout trap.
+4. **Let analytics, not guilt, drive volume.** Double down on what retains, retire what doesn't.
+5. **A planned skip ≠ a broken streak.** Schedule from the buffer so a sick kid doesn't break cadence.
 
 ### 5. Sample weekly calendar for GrowWell
 
-A concrete, sustainable week — **one batch shoot (e.g. Sunday), three drops, repurposed.** Pillars are
-§C's five; times are *your-audience-local starting hypotheses* (validate per §2). Skews the
-emotional/shareable pillars to the after-bedtime peak and the practical/save pillars to nap-time.
+One batch shoot (e.g. Sunday), three drops, repurposed. Pillars are §C's five; times are
+your-audience-local hypotheses (validate per §2). Emotional/shareable pillars at the after-bedtime
+peak, practical/save pillars at nap-time.
 
 | Day | Time (local) | Primary post | Pillar | Repurpose same day/later |
 |---|---|---|---|---|
@@ -1327,16 +1145,14 @@ emotional/shareable pillars to the after-bedtime peak and the practical/save pil
 | **Fri** | **7–8 PM** (eve, strong video day) | Reel-first: **15-sec app demo** (logging a day / calm percentile read) | 3 | → TikTok + Short from same cut |
 | **Sat** | **9–10 AM** (weekend AM over-indexes) | Lightest lift: repost/refresh the week's **best performer** | (winner) | Pure reach; no new filming |
 
-Reading of the week: **3 fresh video drops (Mon/Tue/Thu) + 1 Reel-first (Fri) + 1 carousel (Tue) + a
-Saturday re-share**, all from **one Sunday shoot**. Emotional pillars (privacy, founder) ride the
-**after-bedtime** peak; the practical "needs in a day" lands at **nap-time** as a *saveable* carousel;
-Shorts pick up dads. It's deliberately under the §C ceiling so it's **repeatable** — and the whole grid
-should be **rewritten after ~3 weeks of your own analytics**, because your audience's real peaks beat
-this table the moment you have data.
+The week: 3 fresh drops (Mon/Tue/Thu) + 1 Reel-first (Fri) + 1 carousel (Tue) + a Saturday
+re-share, all from one Sunday shoot. Deliberately under the §C ceiling so it's repeatable — and
+**rewrite the grid after ~3 weeks of your own analytics**, because your real peaks beat this table
+once you have data.
 
-> **Net:** sustainable beats heroic. One batch shoot a week, ~3 drops repurposed 3 ways, emotional
-> pillars at night and practical ones at nap-time — held for 8+ weeks and re-tuned to *your* numbers — is
-> the cadence a solo founder can actually carry to the 60–90-day traction mark (§C).
+> **Net:** sustainable beats heroic. One shoot/week, ~3 drops repurposed 3 ways, emotional pillars
+> at night and practical ones at nap-time — held for 8+ weeks, re-tuned to *your* numbers — is the
+> cadence a solo founder can carry to the 60–90-day traction mark.
 
 ### Sources (cadence)
 - [Buffer — Best time to post on social media in 2026 (every platform)](https://buffer.com/resources/best-time-to-post-social-media/)
@@ -1356,41 +1172,30 @@ this table the moment you have data.
 
 ## Trending audio & sounds
 
-Sound is the one short-form lever this playbook hasn't isolated yet. It **builds on and does not
-repeat** the rest of the file: cadence and pillars (§C), the hook section's *text+voice dual-coding*,
-the film-once-post-three flow (moms §6), and — critically — the **licensing trap is already covered
-in the shadowban section** (§ Avoiding shadowbans, the "unlicensed / wrong-library sound" bullet:
-a paid app on a Creator/Business account is "commercial use," the trending Sound Library is
-personal-use only, use CML or original audio). **Read that bullet; this section assumes it and does
-not re-explain the penalty.** Here we answer one question: *given that constraint, how does GrowWell
-actually use sound to win reach?* The honest-health-claims guardrail applies throughout.
+*Given the licensing constraint, how does GrowWell use sound to win reach?* The licensing penalty
+is covered in the shadowban section (the "unlicensed / wrong-library sound" bullet: a paid app on a
+Creator/Business account is "commercial use," the trending Sound Library is personal-use only) —
+this section assumes it.
 
 ### 1. Why sound drives reach — the algorithm signal
 
-A trending sound is a **distribution shortcut**, separate from your hook and hashtags and often
-stronger than either. When you attach a rising audio, the platform shows your video to people **already
-engaging with that sound** — viewers who've never seen your account. This is why a 200-follower account
-can hit large reach with the right sound at the right time: the audio carries you into an audience the
-algorithm has already pre-qualified. Two things make the signal work:
+A trending sound is a **distribution shortcut**, often stronger than the hook or hashtags: attach a
+rising audio and the platform shows your video to people **already engaging with that sound** —
+viewers who've never seen you. That's how a 200-follower account hits large reach. Two conditions:
 
-- **Rising, not peaked.** The leverage is in a sound that is *climbing* — high percentage growth but
-  still relatively low total uses. By the time a sound is everywhere, the feed is saturated and the
-  reach bonus is spent. You want to be early on the curve, not riding the crest.
-- **It amplifies, it doesn't rescue.** A trending sound on a weak video still fails; sound multiplies a
-  good hook + a real value bomb, it doesn't replace them. Judge a sound by *useful* growth (saves,
-  profile visits, "where do I get this" comments), not raw views — reach without intent is vanity.
+- **Rising, not peaked.** The leverage is in a *climbing* sound — high % growth, still low total
+  uses. Once it's everywhere the feed is saturated and the bonus is spent.
+- **It amplifies, it doesn't rescue.** A trending sound on a weak video still fails. Judge it by
+  *useful* growth (saves, profile visits, "where do I get this" comments), not raw views.
 
-What "trending sound" means in **2026** has widened beyond pop songs: it now includes **creator-endorsed
-audio** (a sound that originates from one creator and spreads), **original voiceover formats** that
-themselves become trends, and **AI/TTS voice styles**. For GrowWell this is good news — the most reach-
-friendly 2026 audio categories are exactly the ones a brand can use *legally* (next).
+"Trending sound" in 2026 has widened beyond pop songs to **creator-endorsed audio**, **original
+voiceover formats** that become trends, and **AI/TTS voice styles** — good news, since the most
+reach-friendly categories are exactly the ones a brand can use legally (next).
 
 ### 2. The paid-app licensing reality — how GrowWell legally uses sound
 
-The penalty is documented in the shadowban section; the **positive playbook** is here. GrowWell posts
-from **Creator accounts** on TikTok/IG, which is **commercial use** — so the trending *personal-library*
-pop song that a normal momfluencer can use is, for us, a muting/takedown/suppression risk. Three legal
-lanes, in priority order:
+GrowWell posts from Creator accounts (commercial use), so the trending personal-library pop song a
+normal momfluencer can use is, for us, a muting/suppression risk. Three legal lanes, in priority order:
 
 1. **Original audio / voiceover (best — see §4).** Your own narration sidesteps licensing **entirely**,
    is never mutable, and is on-brand. Make this the default.
@@ -1427,34 +1232,26 @@ habit:
 
 ### 4. Original audio as a strategy — the voiceover-led format
 
-Original audio is GrowWell's **highest-leverage sound move**, because it solves the licensing problem and
-the content problem at once. A **voiceover-led video** — the calm founder voice narrating over a screen
-demo or b-roll — is **un-mutable** (you own it), needs **no CML lookup**, and *is itself* a 2026 trend
-category (creator-endorsed/original audio is one of the strongest-spreading formats). And it fits the
-brand perfectly: GrowWell's content is **calm, value-bomb, dual-coded** (hook section), and the talking/
-voiceover format is exactly that — a tired-friend-who-figured-it-out explaining "here's a full day for a
-4-year-old" while the screen shows it. The voice carries the hook (unmuted), the on-screen text carries it
-(muted), licensing is a non-issue, and if your narration ("14 nutrients, one toddler, one screen") catches
-on, *other people can use your sound* — free distribution, your brand attached. Make the founder voiceover
-the **default audio bed**; reserve CML music for the occasional mood piece.
+Original audio is GrowWell's **highest-leverage sound move** — it solves licensing and content at
+once. A **voiceover-led video** (the calm founder voice over a screen demo or b-roll) is
+**un-mutable**, needs **no CML lookup**, and *is itself* a 2026 trend category. It fits the brand:
+a tired-friend-who-figured-it-out explaining "here's a full day for a 4-year-old" while the screen
+shows it — voice carries the hook unmuted, on-screen text carries it muted. And if your narration
+catches on, *others can use your sound* (free distribution, your brand attached). Make the founder
+voiceover the **default audio bed**; reserve CML music for the occasional mood piece.
 
 ### 5. Practical — mood-matching and the voice/music mix
 
-- **Match the sound to the message; never chase a fighting meme sound.** GrowWell's promise is *calm,
-  reassuring, in-control*. A chaotic, frantic, or ironic meme sound — even a huge one — **fights** that and
-  cheapens a health brand; the dissonance reads as try-hard and erodes the trust that is the moat. Choose
-  warm, steady, gentle, "soft-vlog" audio that *reinforces* calm. A smaller rising sound in the right mood
-  beats a giant one in the wrong mood. (And it must still be CML/licensed — §2.)
-- **Voice over music — get the mix right.** When you layer a voiceover on a music bed, **the voice must
-  win.** Two reasons: (1) comprehension — the value bomb has to be heard; (2) **if you bury your voiceover
-  under a trending music track, TikTok may not associate the video with that audio at all**, so you lose the
-  reach bump *and* the clarity. Practical levels: **voiceover up front and clear; music dropped low as a
-  bed** (a soft underscore, not a co-lead). If the sound you're "using for reach" is a *music* trend, that's
-  in tension with a voiceover-led video — so for value bombs, prefer **original voiceover as the primary
-  audio** (§4) and treat music as optional seasoning, not the strategy.
-- **Mute-first reality check.** Most feeds autoplay muted (hook section), so sound is the *upside*, never the
-  load-bearing element: the on-screen text must carry the whole message with the volume at zero. Sound earns
-  the reach bonus and the emotional tone — it never gets to be the thing the video *needs* to land.
+- **Match the sound to the message; never chase a fighting meme sound.** GrowWell's promise is calm
+  and in-control; a chaotic or ironic meme sound fights that and cheapens a health brand. Choose
+  warm, steady, "soft-vlog" audio. A smaller rising sound in the right mood beats a giant one in the
+  wrong mood. (Still CML/licensed — §2.)
+- **Voice over music — the voice must win.** Two reasons: comprehension (the value bomb has to be
+  heard); and **burying your voiceover under a music track means TikTok may not associate the video
+  with that audio at all** — losing the reach bump *and* clarity. Voiceover up front and clear,
+  music low as a bed. For value bombs, prefer original voiceover as primary; music is seasoning.
+- **Mute-first reality check.** Most feeds autoplay muted, so on-screen text must carry the whole
+  message at zero volume. Sound earns the reach bonus and emotional tone — never the load-bearing part.
 
 > Net: GrowWell's sound strategy is **original voiceover by default + rising CML/licensed picks for mood,
 > matched to calm, caught early in the 3–10 day window, voice always mixed above music** — every piece of
@@ -1477,11 +1274,11 @@ the **default audio bed**; reserve CML music for the occasional mood piece.
 
 ## Captions & hashtags
 
-The hook section is about the *first 3 seconds of video*; this is about the *text under it* — the caption and tags. In 2026 these stopped being decoration and became **how the algorithm and in-app search read what your video is about.** This section **builds on, doesn't repeat**: the TikTok playbook (§C), the hooks section (the *visual/spoken* hook), and the shadowban section's **banned/flagged-hashtag** rule (§ Avoiding shadowbans §3 — vet every tag in-app, keep counts modest, never reuse an identical block). Assume those. The honest-health-claims guardrail is absolute here too: **no medical claims in a caption or a hashtag** — a tag like `#malnutrition` or `#stunting` is both a guardrail breach *and* a body-health-tag shadowban risk.
+The *text under the video* — caption and tags. In 2026 these became **how the algorithm and in-app search read what your video is about.** Assumes the shadowban banned-hashtag rule (vet every tag in-app, modest counts, never reuse an identical block). No medical claims in a caption or hashtag — `#malnutrition` / `#stunting` is both a guardrail breach *and* a body-health-tag shadowban risk.
 
 ### 1. Captions are SEO now — keyword-rich beats cutesy
 
-The single biggest 2026 shift: **captions + your spoken words feed in-app search and recommendation.** TikTok (and increasingly Instagram and YouTube) now index your **caption text, the spoken audio transcript, and on-screen text** and match them to what people type into the search bar. "Captions and descriptions act like the title tags and meta descriptions of social SEO." Parents increasingly *search* these apps like Google ("what should a 2 year old eat in a day," "toddler not eating"), so a video that plainly says and writes those words gets surfaced for months; a clever, vague caption gets nothing.
+The big 2026 shift: **captions + spoken words feed in-app search and recommendation.** TikTok (and increasingly IG and YouTube) index your **caption text, audio transcript, and on-screen text** and match them to search queries — they're the title tags and meta descriptions of social SEO. Parents search these apps like Google ("what should a 2 year old eat in a day," "toddler not eating"), so a video that plainly says and writes those words gets surfaced for months; a clever, vague caption gets nothing.
 
 What this changes about how GrowWell writes captions:
 
@@ -1514,7 +1311,7 @@ Hashtags are **not dead, but demoted** — and by *how much* depends entirely on
 
 ### 3. The keyword/topic approach that's replacing pure hashtags
 
-The real 2026 move isn't "pick better hashtags" — it's **describe the video in plain words the algorithm and search can read.** Because captions, audio transcript, and on-screen text are all indexed, a video that *plainly states its topic* in those three places needs hashtags far less. Practically, for every GrowWell video, decide the **one search phrase** a parent would type to find it ("toddler picky eating," "what a 4 year old should eat," "how to read a growth percentile"), then make sure that phrase appears **(a) spoken in the first 5–10s, (b) as on-screen text, (c) in the caption's first line.** Hashtags then just *confirm* the topic the words already established. This is the same "be the best answer to a searched question" logic as content SEO — and it rewards GrowWell's honest, specific voice (Ogilvy: specific beats clever) over hashtag-stuffing.
+The real 2026 move isn't "pick better hashtags" — it's **describe the video in plain words the algorithm and search can read.** Since captions, transcript, and on-screen text are all indexed, decide the **one search phrase** a parent would type ("toddler picky eating," "what a 4 year old should eat," "how to read a growth percentile") and make it appear **(a) spoken in the first 5–10s, (b) as on-screen text, (c) in the caption's first line.** Hashtags then just *confirm* the topic. Same "be the best answer to a searched question" logic as content SEO — and it rewards GrowWell's specific voice over hashtag-stuffing.
 
 ### 4. GrowWell caption + hashtag templates (per platform)
 
@@ -1555,24 +1352,24 @@ Each: **first-line keyword hook → plain context → CTA pointer → tags.** Ke
 
 ## Community & the first hour
 
-The other sections get the *video* right — the hook (first 3s), the CTA, cadence, audio, captions, hashtags, the mom/dad audience. This one is about what happens **after you press post**, and it's where a solo founder actually wins or loses distribution. The CTAs section already covers asking for comments/saves/shares; this **builds past that** — it's about *being in the comments yourself*, fast, and turning that engagement into the next video. The honest-health-claims guardrail in `.claude/agents/marketbot.md` is absolute here, and §5 (negative/skeptic comments) is the most GrowWell-specific part of the whole playbook.
+What happens **after you press post** — where a solo founder wins or loses distribution. The CTA section covers *asking* for comments/saves/shares; this is about *being in the comments yourself*, fast, and turning that into the next video. §5 (skeptic comments) is the most GrowWell-specific part of the playbook.
 
 ### 1. Why the first 30–60 minutes decide distribution
 
-The hook decides whether a *single viewer* stays; **early engagement velocity** decides whether the *platform* keeps showing the video at all. In 2026 all three platforms front-load the decision:
+The hook decides whether a *viewer* stays; **early engagement velocity** decides whether the *platform* keeps showing it. All three platforms front-load the decision:
 
 - **TikTok runs a velocity test in the first ~30 minutes.** A new video goes to a small seed audience (~200–800 accounts), and within **3–10 minutes** the algorithm tiers it by how fast it accumulates completion, watch-time, saves, comments and shares. Hit the bar and it gets pushed to a cohort ~10× larger; miss it and it stalls. The brutal part: **recovery from a slow start is rare — under ~3% of videos** that fail the early-velocity threshold catch fire later. The first hour is widely cited as mattering more than the next 23 combined.
 - **It's velocity, not volume.** 40 comments in the first 30 minutes outperforms 200 spread over three days, because the algorithm reads *rate of accumulation* as a quality signal. This is the one lever where a zero-follower indie competes with a big account — you can't manufacture reach, but you *can* manufacture early-comment density by being present.
-- **What "good" early engagement looks like (the order that matters):** completion/watch-through first (85%+ completion earns the biggest multiplier — that's the hook + pacing job), then **saves** (~2.5× the weight of a like; the mom "See → Save" behaviour the moms section is built on), then comments and shares accumulating *fast*, then profile visits. For GrowWell, the realistic first-hour goal isn't a number — it's **a live comment thread you're actively replying in**, because every reply you post is itself a comment that feeds the velocity signal.
+- **What good early engagement looks like (order):** completion first (85%+ earns the biggest multiplier — the hook + pacing job), then **saves** (~2.5× a like), then comments and shares accumulating *fast*, then profile visits. The realistic first-hour goal isn't a number — it's **a live comment thread you're actively replying in**, since every reply is itself a comment that feeds velocity.
 
 ### 2. The solo-dev engagement routine
 
-You have no team and no scheduler that can reply for you, so the rule is structural:
+No team, no scheduler that can reply for you, so the rule is structural:
 
-- **Only post when you can sit with it for ~an hour.** Treat the first 60 minutes as part of publishing, not optional aftercare. A great video posted at a moment you then walk away from is a velocity test you forfeited. Post when your audience is on (the cadence/best-times section has the windows) *and* when you're free to camp the comments — if those two don't line up, **wait and post later**. Batching filming (moms §6) protects this: film many, post one at a time when you can be present.
-- **Reply fast to every comment in the first hour — every one.** Each reply is a fresh comment (velocity), it signals an active, watched page, and it's the cheapest community-building you'll ever do. Early on, when volume is low, *reply to literally all of them.* As threads grow, prioritise questions and skeptics (§5).
-- **"Text now, video later."** Don't let a great question sit unanswered while you script a perfect video reply — the velocity window is closing. **Reply in text immediately** to keep the thread alive and the person feeling seen, and **flag the best questions to answer as a video later** (§4). Speed beats polish in the first hour; polish is for the follow-up.
-- **Keep replies in the brand voice:** calm, parent-to-parent, specific, never hype, never defensive. The comment section is your store page's tone, read by everyone deciding whether to trust you with a kids-health app.
+- **Only post when you can sit with it for ~an hour.** The first 60 minutes are part of publishing. Post when your audience is on *and* you're free to camp the comments; if those don't line up, **wait**. Batch-filming protects this: film many, post one at a time when present.
+- **Reply fast to every comment in the first hour.** Each reply is a fresh comment (velocity) and signals an active page. Early, reply to all of them; as threads grow, prioritise questions and skeptics (§5).
+- **"Text now, video later."** Don't let a great question sit while you script a perfect video reply — the velocity window is closing. Reply in text immediately, flag the best questions to answer as a video later (§4).
+- **Keep replies in brand voice:** calm, parent-to-parent, specific, never hype or defensive. The comment section is your store page's tone, read by everyone deciding whether to trust you.
 
 ### 3. Growth tactics inside your own comments
 
@@ -1581,7 +1378,7 @@ These compound the velocity in §1 and steer the conversation where you want it:
 - **Seed your own first comment** (be first, or pin it). Use it to *add the context the video left out* or *plant a question*. Two honest patterns for GrowWell: add value — `Built on CDC + WHO growth charts. Everything stays on the phone — there's no server for it to leave to.` — or open a loop — `What's your 5pm "what even counts as dinner" go-to? I'll add the best ones to a video.` A seeded question sets the emotional register and gives lurkers an easy on-ramp to reply.
 - **Pin a comment to steer the convo or carry the CTA.** Pinned comments sit at the top, get disproportionate replies, and accelerate the thread (a weighted signal). Use the pin to: hold the **CTA** the video soft-pedalled (`It's GrowWell on the App Store — 7-day free trial, no account needed`), point to a **Part 2**, or **set house rules** when a thread heats up (`Happy to talk evidence — let's keep it kind, there are worried parents reading`). Pinning a thoughtful *viewer* comment also rewards good behaviour and models the tone you want.
 - **Ask a reply-bait question** — in the video's spoken CTA, the caption, and the pinned comment. Aim it at a *felt* parent moment, not a yes/no: "what age is your pickiest eater?", "which nutrient surprised you?", "want the teen version next?". Questions that invite a *story* or a *vote* out-pull "what do you think?".
-- **The "reply to a comment as a new video" loop — a top engine in 2026.** TikTok (and Reels/Shorts) let you turn any comment into the *cover* of a brand-new video. This is arguably the highest-leverage solo-creator tactic going: it shows the question on screen (instant relatable hook + built-in context), it pulls the original commenter and everyone who upvoted them back for round two, and **it solves the blank-page problem permanently** — your audience writes your content calendar. For GrowWell the loop is: a parent asks under the "what a 4-year-old needs in a day" video → *"How much iron does a toddler actually need?"* or *"What about a 2-year-old?"* → you reply-as-video with the calm, sourced answer (example profiles, never a real child) → that video earns its own questions → repeat. Every honest parent question is the next post. Mine for the ones with broad appeal (a worry many parents share) and always answer in "general guidance, ask your paediatrician" framing.
+- **The "reply to a comment as a new video" loop — a top 2026 engine.** TikTok/Reels/Shorts turn any comment into the *cover* of a new video: it shows the question on screen (instant hook + context), pulls the commenter and everyone who upvoted them back, and **solves the blank-page problem** — your audience writes your calendar. The loop: a parent asks *"How much iron does a toddler need?"* under the value bomb → you reply-as-video with the calm, sourced answer (example profiles) → that earns its own questions → repeat. Mine for broadly-shared worries; always "general guidance, ask your paediatrician."
 
 ### 4. DMs & light community-building
 
@@ -1639,24 +1436,17 @@ This is the GrowWell-specific core. A child-nutrition app *will* draw skeptics (
 
 ## Production & batching workflow
 
-This is the **factory** behind everything above — the repeatable system that lets one person *make* the
-videos the other sections tell you to post. It **builds on and does not repeat** what's already here:
-the **cadence & weekly calendar** (one Sunday batch shoot → 3 drops, repurposed), the **trending-audio
-section** (original voiceover by default + rising CML/licensed picks, found in the 3–10 day window),
-the **captions section** (keyword-SEO overlays), the **community/first-hour section** (camp the post for
-~60 min), the **shadowban section** (the watermark + health-claim rules), and the **moms "film-once,
-post-three" repurposing flow**. Assume all of those. Here we answer the missing question: *what do you
-buy, how do you batch-shoot, how do you edit fast, how do you schedule without losing trending sound, and
-how much of one person's week does this actually cost?* The honest-health-claims guardrail in
-`.claude/agents/marketbot.md` is absolute — every demo uses the **example profiles (Theo/Mia)**, never a
-real child, and that *is itself* the privacy proof.
+The **factory** behind everything above — the system that lets one person *make* the videos. Assumes
+the cadence calendar, trending-audio section, captions overlays, the community first-hour camp, the
+shadowban watermark/health rules, and the film-once-post-three flow. Here: *what to buy, how to
+batch-shoot, edit fast, schedule without losing trending sound, and what it costs per week.* Every
+demo uses the example profiles, never a real child — itself the privacy proof.
 
 ### 1. The cheap solo setup — buy this, skip that
 
-The hard truth that saves you money: **over 85% of viral short-form was shot on a phone, and gear is the
-*least* important variable** behind hook, retention, and consistency. A 2022-or-newer phone already
-out-shoots what the platforms compress to. So the budget goes to the two things the phone *can't* fix on
-its own — **clean audio** and **controlled light** — and nothing else until those exist.
+**Over 85% of viral short-form was shot on a phone; gear is the *least* important variable** behind
+hook, retention, and consistency. A 2022-or-newer phone out-shoots what the platforms compress to.
+Spend only on the two things the phone can't fix — **clean audio** and **controlled light**.
 
 **Buy (in ROI order), with rough 2026 cost:**
 
@@ -1710,14 +1500,12 @@ the cards back-to-back. Efficiency tricks:
 - **Grab b-roll once.** A few seconds of a fridge opening, a hand scrolling the app, a number animating on
   the screen — reusable cutaways that kill dead air in future edits.
 
-**c) The core principle — capture modular, finish native per platform.** Shoot **raw, vertical 9:16,
-caption-free, with NO on-screen text and NO music baked in.** A clean master is the whole point: it lets
-each platform's edit be *native* (no foreign watermark — shadowban section), and crucially it lets the
-**trending sound be added natively at post time** rather than welded into the file. You are capturing a
-*neutral master* and finishing it per platform — that's what makes one shoot feed TikTok + Reel +
-carousel + a Facebook contribution (the moms repurposing flow). **How the sound gets added — original
-voiceover by default, rising CML/licensed picks for mood — is the trending-audio section; don't re-solve
-it here.** Production's only job is to *hand that section a clean, music-free, text-free master.*
+**c) Capture modular, finish native.** Shoot **raw, vertical 9:16, caption-free, NO on-screen text,
+NO music baked in.** A clean master lets each platform's edit be native (no foreign watermark) and
+lets the trending sound be added natively at post time rather than welded in. That neutral master is
+what makes one shoot feed TikTok + Reel + carousel + a Facebook contribution. *How* the sound gets
+added is the trending-audio section; production's only job is to hand it a clean, music-free,
+text-free master.
 
 ### 3. Editing workflow — fast, captioned, watermark-clean
 
@@ -1747,32 +1535,23 @@ The goal is **minutes, not hours**, per video. Two tools, used deliberately:
 
 ### 4. Posting & scheduling — the trending-sound trade-off
 
-There's a real, unavoidable tension for a solo founder, and you resolve it **per video**:
+A real tension, resolved **per video**. Schedulers **can't add TikTok/Reels *trending* audio** —
+it's only selectable in-app at post time. So:
+- **Audio-driven post (want a rising trending sound):** **post natively, live.** No scheduler.
+- **Voiceover-led post (your narration IS the audio):** no trending sound to lose, so **schedule it**.
+  Since GrowWell defaults to original voiceover, *most of your catalogue is schedulable* — the quiet
+  advantage of voiceover-first.
+- **Want a trending sound *and* to schedule?** Bake it in via CapCut before uploading — workable, but
+  you lose the native-sound reach nuance, so reserve it for *mood* music, not a reach-bet.
 
-**The trade-off:** third-party schedulers (and even some native scheduling) **cannot add TikTok/Reels
-*trending* audio** — trending sound is only selectable inside the app at the moment of posting. So:
-- **Audio-driven post (you want a rising trending sound for reach):** you **must post natively**, live,
-  from the app. No scheduler. This is most of GrowWell's *music-mood* posts.
-- **Voiceover-led post (your own narration IS the audio):** there's no trending sound to lose, so it's
-  **safe to schedule** — and since GrowWell's **default is original voiceover** (audio section), *most of
-  your catalogue is schedulable.* That's the quiet advantage of the voiceover-first strategy: it removes
-  the scheduler's biggest limitation.
-- **Want a trending sound but also want to schedule?** Bake the sound in via **CapCut** (it shares
-  TikTok's library) *before* uploading to the scheduler — workable, but you lose the native-sound reach
-  nuance, so reserve it for music that's *mood*, not *reach-bet*.
-
-**Scheduling does NOT hurt reach by itself** — weak hook, low retention, and no first-hour engagement do.
-Which is the bridge to the rule that governs *when* you post: **only post (native or scheduled-to-fire)
-at a time you can sit with it for ~60 minutes.** The first-hour camp — seed comment, reply fast, pin —
-is the **community/first-hour section**; production's job is just to make sure your posting choice
-*preserves* that hour. Net: **schedule the voiceover catalogue to protect your calendar; go live and camp
-it for the trending-sound and emotional posts.**
+**Scheduling doesn't hurt reach by itself** — weak hook, low retention, and no first-hour engagement
+do. So **only post (native or scheduled) at a time you can camp for ~60 minutes.** Net: schedule the
+voiceover catalogue to protect your calendar; go live and camp the trending-sound and emotional posts.
 
 ### 5. Asset organization + a realistic weekly time budget
 
-**a) One source of truth, named so you never preview to find a clip.** The moms flow says "keep raw clips
-+ hook/caption variants in one folder/note." Make it concrete with a dead-simple structure and naming —
-30 minutes of organization saves hours of digging:
+**a) One source of truth, named so you never preview to find a clip.** A dead-simple structure and
+naming — 30 minutes of organization saves hours of digging:
 
 ```
 GrowWell-content/
@@ -1800,11 +1579,9 @@ GrowWell-content/
 | **First-hour camp** | per drop, ~3 drops | **2–3 hrs** | The community routine — seed, reply, pin (community section). |
 | **Analytics glance** | weekly | **~0.5 hr** | Read native retention/saves; pick next week's winners to repeat. |
 
-That lands around **6–9 hours/week** — heavier (10–15 hrs) for the first couple of months while you build
-the bank and find your rhythm, lighter once the systems exist. The **first-hour camp is the largest line
-item**, which is correct: distribution is won in the comments, not the edit suite. Keep the shoot to one
-session and the cadence under the §C ceiling so this is a number a solo founder can carry for the **60–90
-days** it takes to see traction (cadence + TikTok playbook).
+Around **6–9 hours/week** — heavier (10–15 hrs) the first couple of months, lighter once the systems
+exist. The **first-hour camp is the largest line item**, which is correct: distribution is won in
+the comments, not the edit suite. A number a solo founder can carry for the 60–90 days to traction.
 
 ### The GrowWell production system (the repeatable weekly loop)
 
@@ -1857,41 +1634,30 @@ repurposing, scheduling) the rest of this playbook depends on.
 
 ## AI vs. personal video
 
-The 2026 question every solo founder asks: *can I scale short-form with AI avatars and faceless
-content instead of putting my own face on camera?* This section answers it for GrowWell
-specifically. It **builds on and does not repeat** the **TikTok playbook (§C** — the five pillars,
-including pillar 5 *indie founder story* and the *privacy wedge*), the **hooks** library, the
-**shadowban section** (AI/duplicate/low-effort throttling mechanics are detailed there — here we
-only tie disclosure to it), and the **production & batching** factory. Assume those. The
-honest-health-claims guardrail in `.claude/agents/marketbot.md` is absolute throughout, and in this
-section it does more work than anywhere else in the file.
+*Can I scale short-form with AI avatars and faceless content instead of my own face?* Assumes §C
+(the five pillars), the hooks library, the shadowban AI/duplicate throttling mechanics, and the
+production factory. The honest-claims guardrail does more work here than anywhere in the file.
 
 ### 1. The core trade-off — and the verdict
 
-The real tension is genuine, not strawman: **AI/faceless content scales output and shields a
-camera-shy solo founder's privacy** (you can make 20 videos a week from a desk, never show your
-face); **but real founder/personal video builds the one thing AI cannot — trust — and trust is not
-a nice-to-have in the kids-health vertical, it is the entire moat.** GrowWell's whole pitch is
-*"a real parent built a private, honest app and won't surveil your child."* The proof of that claim
-**is a real human being saying it on camera.** An AI avatar mouthing the same words is a
-self-refuting ad: the medium contradicts the message.
+The tension is real: **AI/faceless content scales output and shields a camera-shy founder** (20
+videos a week from a desk, no face); **but real founder video builds the one thing AI cannot —
+trust — which in the kids-health vertical is the entire moat.** GrowWell's pitch is *"a real parent
+built a private, honest app and won't surveil your child."* The proof **is a real human saying it on
+camera.** An AI avatar mouthing the words is self-refuting: the medium contradicts the message.
 
-**Verdict (decisive, not a hedge): the founder's face and voice are GrowWell's single highest-trust
-asset — use them as the centrepiece. AI is a legitimate *force-multiplier* (scripting, editing,
-captioning, repurposing) and an *acceptable substitute for a face* only in honest faceless formats
-(hands/screen + a real, disclosed voice). AI is *never* the on-camera "talent," and *never* a fake
-person.** Do not build the channel on AI avatars to dodge the camera; build it on the founder, and
-let AI carry the parts of the workload that have nothing to do with looking a parent in the eye.
+**Verdict (decisive): the founder's face and voice are GrowWell's single highest-trust asset — use
+them as the centrepiece. AI is a legitimate force-multiplier (scripting, editing, captioning,
+repurposing) and an acceptable face-substitute only in honest faceless formats (hands/screen + a
+real, disclosed voice). AI is never the on-camera talent, never a fake person.** Don't build the
+channel on avatars to dodge the camera; build on the founder, let AI carry the rest.
 
-The data backs the verdict, hard. **2026 is the authenticity-correction year:** ~83% of consumers
-can now spot AI video, **36% say an AI video *lowers* their trust in the brand**, and **58% say they
-trust brands *less* for using AI-generated content** — with the trust hit *largest* in
-health/emotional categories, which is exactly GrowWell's. Cialdini's **authority + liking** are the
-levers here, and both run on *realness*: authority comes from a credible human citing CDC/WHO (§C),
-liking comes from a parent who is visibly *like the viewer*. An avatar forfeits both. Godin's frame
-seals it — GrowWell's identity badge is *"a parent like us, who refuses to sell our kids' data."*
-That identity **cannot be delegated to a synthetic actor**; the founder's realness *is* the privacy
-and honesty proof.
+The data backs it: ~83% of consumers can spot AI video, **36% say it *lowers* brand trust**, **58%
+trust brands *less* for using AI-generated content** — and the hit is *largest* in health/emotional
+categories, exactly GrowWell's. Authority comes from a credible human citing CDC/WHO; liking comes
+from a parent visibly *like the viewer* — an avatar forfeits both. GrowWell's identity badge ("a
+parent like us, who refuses to sell our kids' data") **cannot be delegated to a synthetic actor**;
+the founder's realness *is* the proof.
 
 ### 2. The AI toolkit — what each is actually for (sharply distinguished)
 
@@ -1910,9 +1676,8 @@ column is the talent (off-limits); the last column is the crew (use freely).
 
 ### 3. Platform rules & reach in 2026 (disclosure, not just etiquette)
 
-All three platforms now run mandatory or automatic AI-labeling, tied to **C2PA Content
-Credentials**, invisible watermarking, and detection models — TikTok alone has auto-labeled **1.3B+**
-AI videos. The disclosure rules converge:
+All three run mandatory/automatic AI-labeling tied to **C2PA Content Credentials**, watermarking,
+and detection — TikTok alone has auto-labeled **1.3B+** AI videos. The rules converge:
 
 - **TikTok / Meta / YouTube all require a disclosure label** when AI **realistically depicts a
   person, place, or event** (a synthetic spokesperson, a fake "parent," a deepfaked scene). YouTube
@@ -1932,28 +1697,20 @@ AI videos. The disclosure rules converge:
 
 ### 4. The trust/ethics line — GrowWell-specific, and the most important rule here
 
-This is the part that overrides every efficiency argument. In a children's-health brand whose entire
-value proposition is *honesty and privacy*, certain AI uses aren't merely sub-optimal — they are
-**brand poison and a guardrail breach**:
+This overrides every efficiency argument. For a children's-health brand built on honesty and
+privacy, certain AI uses are **brand poison and a guardrail breach**:
 
-- **NEVER fake a parent or a testimonial with AI.** An Arcads/Creatify "UGC mom" raving about
-  GrowWell, an AI-generated "parent review," a synthetic before/after — these are **fabricated social
-  proof.** Cialdini's social proof only works when it's *real*; a faked endorsement isn't a weak
-  version of proof, it's a lie that, once spotted (and 83% now spot AI), detonates the trust it was
-  meant to build. It also collides with **FTC rules on fake endorsements** and the platforms'
-  manipulated-media policies.
-- **NEVER let an AI avatar read health-adjacent claims.** "Here's what your toddler needs in a day,"
-  spoken by a synthetic face, pairs a *medical-adjacent statement* with a *deceptive medium* — the
-  worst possible combination for a screening-not-diagnosis tool. Pharma/health marketing research is
-  explicit that swapping real people for AI testimonials erodes exactly the authenticity and empathy
-  these categories run on.
-- **Disclose AI where the rules require it (§3), and where honesty suggests it even when not
-  required.** A privacy-and-honesty brand that *hides* its AI use is living a contradiction. If a
-  video uses a realistic AI element, label it — transparency here is on-brand, not a confession.
-- **The founder's realness *is* the proof.** "No servers, no tracking, a real parent built this" is
-  only credible from a real parent. The honest move and the high-converting move are the same one
-  (the through-line of the moms §5 and shadowban § hard-line): in this vertical, **real isn't the
-  expensive option — it's the only one that works.**
+- **NEVER fake a parent or testimonial with AI.** An Arcads/Creatify "UGC mom," an AI "parent
+  review," a synthetic before/after are **fabricated social proof** — a lie that, once spotted (83%
+  now spot AI), detonates the trust it was meant to build, and collides with FTC fake-endorsement
+  rules and platform manipulated-media policies.
+- **NEVER let an AI avatar read health-adjacent claims.** "Here's what your toddler needs in a day"
+  from a synthetic face pairs a medical-adjacent statement with a deceptive medium — the worst
+  combination for a screening-not-diagnosis tool.
+- **Disclose AI where the rules require it (§3), and where honesty suggests it.** A privacy brand
+  that hides its AI use is living a contradiction; labeling is on-brand, not a confession.
+- **The founder's realness *is* the proof.** "No servers, a real parent built this" is only credible
+  from a real parent. In this vertical, real isn't the expensive option — it's the only one that works.
 
 ### 5. The pragmatic hybrid — what's real-founder, where AI helps, and the camera-shy path
 
@@ -1974,15 +1731,12 @@ Map every GrowWell format to one of three lanes:
 
 **Lane C — Honest faceless, for the camera-shy (the real answer to "I don't want my face out there"):**
 - **Screen-record demos** — the app UI, logging a day, the growth chart, the planner→shopping-list
-  tap. Shot on the **example profiles (Theo/Mia)**, never a real child — which *itself* demonstrates
-  the privacy promise.
-- **Hands / POV / B-roll** — a fridge opening, a meal being plated, a phone in-hand. Face never
-  appears.
-- **Voice options, in order of trust:** (1) **the founder's own real voiceover** — best; keeps full
-  authenticity with zero face; (2) a **clearly-disclosed** AI/text-to-speech voiceover, used only for
-  neutral demo narration **never for testimonials or first-person claims**, and labeled if it's a
-  realistic AI voice. A real voice over real screen-record is the camera-shy founder's home base: it
-  is honest, on-brand, requires no face, and sidesteps every AI-trust penalty.
+  tap. On the example profiles, which *itself* demonstrates the privacy promise.
+- **Hands / POV / B-roll** — a fridge opening, a meal plated, a phone in-hand. Face never appears.
+- **Voice, in order of trust:** (1) **the founder's own real voiceover** — best, full authenticity,
+  zero face; (2) a **clearly-disclosed** AI/TTS voiceover, only for neutral demo narration, never
+  testimonials or first-person claims. A real voice over real screen-record is the camera-shy
+  founder's home base: honest, on-brand, no face, sidesteps every AI-trust penalty.
 
 **The hybrid in one line:** *Founder's real face on the story/privacy/reassurance content; founder's
 real voice over honest screen-record demos for everything else; AI does the writing, cutting,

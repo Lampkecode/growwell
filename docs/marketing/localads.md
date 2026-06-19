@@ -1,54 +1,38 @@
 # GrowWell — Local Marketing Playbook (cheap, grassroots, parent-facing)
 
-How a solo founder in **North Carolina** can use *local* tactics to seed a
-*global* app — to manufacture the first reviews, the first word-of-mouth, and
-the first press, without spending much money or much time. This is a
-**seeding** playbook, not a growth engine. Read the verdict first; it tells you
-when to bother and when to skip.
+How a solo founder in **North Carolina** uses *local* tactics to seed a *global* app — the first
+reviews, word-of-mouth, and press, cheaply. A **seeding** playbook, not a growth engine. Read the
+verdict first.
 
-> **Guardrail (applies to every tactic below):** GrowWell gives **population
-> estimates for general guidance — not medical advice, not a diagnosis.** Never
-> imply a clinic, pediatrician, dietitian, daycare, or any health professional
-> *endorses* the app unless they've explicitly agreed in writing. No
-> fear-mongering ("is your child malnourished?"), no invented stats, no implied
-> clinical authority. See the medical-setting LANDMINE section — it's the part
-> most likely to get you in real trouble.
+> **Guardrail (every tactic below):** general guidance, not medical advice or diagnosis. Never imply
+> a clinic, pediatrician, dietitian, daycare, or any health professional *endorses* the app without
+> explicit written agreement. No fear-mongering, invented stats, or implied clinical authority. The
+> medical-setting LANDMINE is the part most likely to get you in real trouble.
 
 ---
 
 ## The honest verdict: is local even worth it?
 
-**Short answer: yes, but only as launch-seeding — and only the cheap, high-trust
-slices of it. It is not your growth engine.**
+**Yes, but only as launch-seeding — the cheap, high-trust slices. It is not your growth engine.**
 
-GrowWell is a digital app available everywhere, so geography is *not* a
-distribution advantage. Your scalable channels are the ones already documented
-in `shortform-apps.md` and `general-marketing.md`: **ASO, short-form social
-(TikTok/Reels), parenting communities online, and PR/newsletters.** That's where
-a solo dev's scarce hours should mostly go.
+GrowWell is a digital app available everywhere, so geography is *not* a distribution advantage.
+Your scalable channels (ASO, short-form social, online parenting communities, PR/newsletters) are
+documented elsewhere, and that's where a solo dev's hours mostly go.
 
-So why touch local at all? Because three things that online struggles to give
-you early are *cheap to get locally*:
+So why touch local? Three things online struggles to give early are cheap to get locally:
 
-1. **The first 10–25 real reviews.** A brand-new App Store listing with zero
-   ratings converts terribly. You can't buy reviews and you shouldn't fake them
-   (Apple bans it, and reviews + authority are GrowWell's whole moat). But ten
-   real local parents you handed the app to *can* leave honest first reviews.
-   This is the single biggest reason to do local.
-2. **High-trust word-of-mouth.** A recommendation from a parent at story-time or
-   a daycare pickup carries trust that a TikTok ad never will. Parents are a
-   famously referral-driven, trust-gated audience — exactly Cialdini's *social
-   proof* + *unity* ("parents like us").
-3. **The local-founder PR angle.** Local news, papers, and parenting blogs love
-   a hometown-founder story — and "NC dad builds a kids' health app that keeps
-   children's data 100% private" is a genuinely good one. That coverage then
+1. **The first 10–25 real reviews.** A zero-rating listing converts terribly; you can't buy or
+   fake reviews (Apple bans it; reviews + authority are the moat). Ten local parents you handed the
+   app to *can* leave honest first reviews. The single biggest reason to do local.
+2. **High-trust word-of-mouth.** A recommendation at story-time or daycare pickup carries trust a
+   TikTok ad never will — parents are a referral-driven, trust-gated audience ("parents like us").
+3. **The local-founder PR angle.** Local news and parenting blogs love a hometown-founder story,
+   and "NC dad builds a kids' health app that keeps children's data 100% private" is a good one. It
    lives online forever as a credibility link.
 
-**Reality check from the research:** even strong word-of-mouth still needs a
-solid *online* reputation to convert the referral — the person who hears about
-you still checks the App Store before downloading. So local and online aren't
-either/or; local *feeds* online. Treat every local touch as a way to generate an
-**online review or a piece of social content** (see the flywheel section).
+**Reality check:** even strong word-of-mouth needs a solid *online* reputation to convert — people
+check the App Store before downloading. Local *feeds* online; treat every local touch as a way to
+generate an online review or a piece of social content (see the flywheel).
 
 ### When to do local vs. skip it
 
@@ -67,10 +51,9 @@ either/or; local *feeds* online. Treat every local touch as a way to generate an
 - It requires a **medical/childcare setting** that creates endorsement risk (see
   LANDMINE). The downside there outweighs the handful of installs.
 
-**Bullseye framing:** of all the local sub-channels, only **(A) seeding the app
-to ~20 friendly local parents for reviews** and **(B) the free local-founder PR
-pitch** clearly earn a solo dev's time. Everything else is opportunistic — do it
-*only* when it's nearly free and on your way. Don't spray.
+**Bottom line:** of all local sub-channels, only **(A) seeding ~20 friendly local parents for
+reviews** and **(B) the free local-founder PR pitch** clearly earn a solo dev's time. Everything
+else is opportunistic — only when it's nearly free and on your way.
 
 ---
 
@@ -81,8 +64,8 @@ Ranked by **leverage ÷ effort** for one person with little money and less time.
 ### Rank 1 — Free local PR: the hometown-founder + privacy-for-kids story
 **Cost: $0. Effort: a half-day to research + write pitches. Highest leverage.**
 
-This is the best local play because one good hit produces a permanent,
-credible, *online* backlink and social proof you can quote forever.
+The best local play: one good hit produces a permanent, credible *online* backlink and social
+proof you can quote forever.
 
 **Who to pitch (NC-specific):**
 - Your **local newspaper / city paper** small-business or "local makers" desk.
@@ -99,20 +82,16 @@ kids' health apps quietly harvesting children's data, so he built one where
 nothing ever leaves the phone." Privacy-for-children is a real, timely,
 emotional hook; the founder-next-door angle makes it *theirs*.
 
-**How to pitch (2026 reality — inboxes are flooded with AI pitches, reporters
-reject most in seconds):**
-1. Personalize: name the reporter, reference a recent piece they wrote. Generic
-   = deleted.
-2. Subject line carries 80% of the work: *"Local dad built a kids' nutrition app
-   that keeps children's data off the internet."*
-3. Keep it to ~150 words: the hook, why-now, one verifiable detail (on-device,
-   CDC/WHO charts), and a clear offer (interview, demo, screenshots).
-4. Lead with value to *their* audience (privacy-conscious local parents), not
-   your launch.
-5. Include publishable assets: a headshot, app screenshots, the one-line.
-6. **Honest-claims check:** describe it as "general nutrition guidance based on
-   CDC/WHO charts and the Dietary Guidelines — not medical advice." Never let a
-   headline imply it diagnoses or that doctors recommend it.
+**How to pitch (2026 — inboxes flooded with AI pitches, reporters reject most in seconds):**
+1. Personalize: name the reporter, reference a recent piece. Generic = deleted.
+2. Subject line carries it: *"Local dad built a kids' nutrition app that keeps children's data off
+   the internet."*
+3. ~150 words: hook, why-now, one verifiable detail (on-device, CDC/WHO charts), a clear offer
+   (interview, demo, screenshots).
+4. Lead with value to *their* audience (privacy-conscious local parents), not your launch.
+5. Include publishable assets: headshot, screenshots, the one-line.
+6. Honest-claims check: "general nutrition guidance based on CDC/WHO charts — not medical advice."
+   Never imply it diagnoses or that doctors recommend it.
 
 ### Rank 2 — Seed the app to local parents where they already gather (for the first reviews)
 **Cost: ~$0–$20 (a few QR cards). Effort: low-medium, ongoing & casual.**
@@ -138,23 +117,20 @@ word-of-mouth**. Show up *helpfully*, never as a pitch.
 - **Playgrounds, farmers markets, kids' consignment sales** — opportunistic,
   free, low-yield-per-hour but zero-cost if you're already there.
 
-**QR mechanics:** a **dynamic** QR code (so you can repoint/track it) on a small
-card → your landing page `growwellnutrition.netlify.app` (not straight to the
-App Store, so non-iOS folks and "let me read first" parents aren't lost). QR
-codes convert far better than display ads when someone's already interested.
-Print a starter batch only (see Rank 4).
+**QR mechanics:** a **dynamic** QR (repointable/trackable) on a small card → your landing page
+`growwellnutrition.netlify.app` (not straight to the App Store, so non-iOS and "let me read first"
+parents aren't lost). QR converts far better than display ads when someone's already interested.
+Print a starter batch only (Rank 4).
 
-**Cialdini, used honestly:** *social proof* (other local parents using it),
-*liking* (you're one of them), *reciprocity* (you helped before you asked),
-*unity* ("parents like us keep our kids' data private"). Never *scarcity* or
-fear.
+The honest levers here: social proof (other local parents using it), liking (you're one of them),
+reciprocity (you helped before asking), unity ("parents like us keep our kids' data private"). Never
+scarcity or fear.
 
 ### Rank 3 — Partnerships with local parent-serving businesses
 **Cost: $0–$30 (flyers/cards you supply). Effort: medium (outreach + follow-up).**
 
-A trusted local business vouching for you is borrowed *authority* and *social
-proof*. Best targets are **non-medical** parent businesses (medical ones are the
-LANDMINE — handle separately and cautiously):
+A trusted local business vouching for you is borrowed authority and social proof. Best targets are
+**non-medical** parent businesses (medical ones are the LANDMINE — handle separately):
 
 - **Kids' gyms / music & movement classes / "mommy & me" / family-photo studios**
   — low regulatory risk, parent-dense, love value-adds for their families.
@@ -198,109 +174,61 @@ batch; don't over-invest.
 
 ### Effectiveness: bumper stickers, flyers, cheap signs
 
-Rank 4 above says "print is a support asset, not a channel." Here's the hard data
-behind that, item by item, for the specific job of **driving App Store installs
-of a digital subscription app**. Verdicts are decisive on purpose.
+The hard data behind "print is a support asset, not a channel," for the job of **driving App Store
+installs of a digital subscription app.**
 
-**The killer is the funnel, not the print.** Every printed item for a digital app
-has to survive the same chain: *see it → bother to scan → land → tap through →
-App Store page → download → start trial → keep the sub past day 7.* Each hop sheds
-most of the people. The realistic per-step numbers (2026):
+**The killer is the funnel, not the print.** Every printed item must survive: *see it → bother to
+scan → land → tap through → App Store → download → start trial → keep the sub past day 7.* Each hop
+sheds most people. The 2026 per-step numbers:
 
-- **Scan rate on passive print is tiny.** A flyer/poster on a community board
-  converts roughly **~0.7% of the people who pass it** into a scan; in raw terms
-  that's about **2–8 scans/week on a busy board, 5–20/week on a high-traffic
-  poster** (QRbuild). Across *all* QR codes, the **median code gets just 2 scans
-  in its entire life, 34% are never scanned once**, and the average is dragged up
-  only by a tiny top tier (QRLynx, 5M+ scans, Dec 2025–Apr 2026). Scanning did
-  *not* keep climbing in 2026 — the post-COVID novelty plateaued; a QR earns
-  scans only with a real reason and a stationary, interested reader.
-- **App Store page-view → download ≈ 25%** on iOS (the other ~75% bounce at the
-  listing). 
-- **Download → paid** for a hard-paywalled app like GrowWell is **~12% at best**,
-  and freemium-style **2–5%** is more typical for cold, low-intent traffic — and
-  print-scanned strangers are about as cold as it gets.
+- **Scan rate on passive print is tiny** — a community-board flyer converts ~**0.7% of passers** to
+  a scan (~2–8 scans/week on a busy board, 5–20 on a high-traffic poster). Across all QR codes the
+  **median gets 2 scans in its life, 34% are never scanned**; a QR earns scans only with a real
+  reason and a stationary, interested reader.
+- **App Store page-view → download ≈ 25%** on iOS.
+- **Download → paid** for a hard-paywalled app is **~12% at best**, often 2–5% for cold traffic —
+  and print-scanned strangers are about as cold as it gets.
 
-Chain it out for a flyer seen by **10,000 parents**: ~70 scans → maybe ~35 tap
-from the landing page to the App Store → ~9 installs → **~1 paying subscriber.**
-That is the honest order of magnitude: **single-digit installs and roughly one
-paid conversion per ~10,000 impressions** of passive print. Cheap QR cards handed
-to an *already-interested* parent (Rank 2) convert far better because you've
-skipped the "bother to scan" and "is this for me" losses — which is exactly why
-print belongs *inside* Ranks 2–3, not on its own.
+Chain it for a flyer seen by **10,000 parents**: ~70 scans → ~35 tap to the App Store → ~9 installs
+→ **~1 paying subscriber.** So: single-digit installs and ~one paid conversion per ~10,000
+impressions of passive print. Cheap QR cards handed to an *already-interested* parent (Rank 2)
+convert far better — they skip the "bother to scan" and "is this for me" losses. That's why print
+belongs *inside* Ranks 2–3.
 
-**1. Bumper stickers — brand/novelty only. Near-zero measurable installs. SKIP.**
-- The format is a non-response medium: "bumper ads are not a direct-response
-  format and should not be measured on click-through or immediate conversions"
-  (Demand Local). Vehicle graphics rack up *impressions* (a wrap can see
-  30k–70k/day) but those are glances, not actions.
-- The digital-app problem is fatal here. **You cannot scan a moving car.** The
-  near-unanimous expert view: scanning a QR while driving is unsafe and basically
-  impractical — you can't notice, raise the phone, and aim before the car's gone
-  ("You can't scan a QR code while you're driving by a billboard… before the ad
-  flips" — OOH Today). The only scan window is a stoplight or parked car, i.e. a
-  rounding error of your impressions, against an audience that then still has to
-  clear the entire 25%/12% funnel above.
-- Verdict: a bumper sticker is *yours-on-your-own-car* identity/novelty at most.
-  As an install channel it produces effectively **zero trackable, paying users**.
-  Don't print a batch for distribution. (One on your own car, pointing a
-  campaign-tagged QR at the landing page, is a $0 "why not" — just don't count on
-  it.)
+**1. Bumper stickers — brand/novelty only. Near-zero installs. SKIP.** A non-response medium (high
+*impressions* — a wrap sees 30k–70k/day — but glances, not actions), and **you cannot scan a moving
+car** (the only window is a stoplight, a rounding error). One on your own car pointing a
+campaign-tagged QR at the landing page is a $0 "why not" — don't count on it.
 
-**2. Flyers / mini-posters — worth it in 2–3 high-context parent spots, with a
-real scan reason. Otherwise skip.**
-- Print's *headline* response numbers (direct mail averages ~4.4%, flyers ~7.2%
-  drive a store visit per Postalytics-style data) are for **mailed, addressed,
-  often coupon-bearing** pieces to a warm list — **not** an unaddressed poster on
-  a corkboard, and not for an install action. A community-board flyer lives at the
-  ~0.7%-scan reality above.
-- The digital-app problem is survivable *only* where the parent is **stationary,
-  has idle time, and is in a parenting headspace** — pediatric-adjacent waiting
-  areas (mind the LANDMINE), library kids' sections, family-café boards, MOPS/
-  church mom-group rooms, kids'-gym lobbies. High context cuts the "bother to
-  scan / is this for me" losses that kill bumper stickers.
-- Verdict: **the best of the three, but still a support asset.** Put up a handful
-  (literally 2–3 boards where parents linger), not a print run. Every flyer must
-  carry a *reason to scan now* (the privacy hook + free 7-day trial), one CTA, one
-  campaign-tagged QR. If it's a generic "check out my app," it converts ~nothing.
+**2. Flyers / mini-posters — worth it in 2–3 high-context parent spots with a real scan reason.
+Otherwise skip.** Print's headline response rates (direct mail ~4.4%, flyers ~7.2%) are for
+*mailed, addressed, coupon-bearing* pieces to a warm list — not a corkboard poster, which lives at
+the ~0.7%-scan reality. It's survivable only where the parent is **stationary, idle, and in a
+parenting headspace**: library kids' sections, family-café boards, MOPS/church mom-group rooms,
+kids'-gym lobbies (mind the LANDMINE near pediatric areas). **The best of the three, still a support
+asset** — a handful of boards, not a print run; every flyer needs a reason to scan now (privacy hook
++ free trial), one CTA, one campaign-tagged QR.
 
-**3. Cheap signs (yard signs, community-board / coffee-shop posters) — minimal.
-Skip yard signs; treat posters as the upper end of #2.**
-- Yard-sign ROI claims in the industry are real **for local, physical, geo-bound
-  services** (realtors, lawn care, "we're hiring") — the sign and the business
-  occupy the same neighborhood. GrowWell is a global digital download with **no
-  geographic catchment**, so the core premise that makes yard signs work doesn't
-  apply. You'd be paying for impressions from people who can't act on the spot and
-  won't stop a car to scan.
-- A *poster* (the indoor, stationary cousin) is just the high-context flyer in #2
-  — fine in the same 2–3 spots, same rules.
-- Verdict: **yard signs = no.** Posters = only as part of #2. No standalone value.
+**3. Cheap signs — minimal. Skip yard signs; posters = the upper end of #2.** Yard-sign ROI is real
+for **geo-bound physical services** (realtors, lawn care), where sign and business share a
+neighborhood — GrowWell has no geographic catchment, so the premise doesn't apply. A poster is just
+the high-context flyer in #2.
 
-**Ranking (for installs of a digital app):**
-`flyers in 2–3 high-context parent spots > doing nothing > cheap signs/posters
-(≈ the flyer, no extra value) > bumper stickers (≈ doing nothing, with a print
-bill).` And note where this whole tier sits on the **Bullseye board**: it does
-not. The two local plays that earn a solo dev's hours are **Rank 1 (free founder
-PR)** and **Rank 2 (seeding ~20 local parents for the first reviews)**. Print only
-matters as the QR card you hand someone inside those.
+**Ranking (digital-app installs):** `flyers in 2–3 high-context parent spots > doing nothing > cheap
+signs/posters > bumper stickers (≈ nothing, with a print bill).` This whole tier sits on no priority
+board — the two local plays that earn a solo dev's hours are **Rank 1 (founder PR)** and **Rank 2
+(seeding ~20 parents for reviews)**; print only matters as the QR card you hand someone inside those.
 
-**If you print anything, the non-negotiables (what makes it convert vs. fail):**
-- **One reason to scan + one CTA + one campaign-tagged QR.** Point the QR at the
-  **landing page** (so non-iOS and "let me read first" parents aren't lost), with
-  a tracked/UTM'd link to the App Store, so you can actually tell whether the
-  piece did anything. Dynamic QR so you can repoint it.
-- **High-context placement where parents linger and are idle.** A board nobody
-  reads = the median 0–2 scans. Permission always.
-- **Guaranteed-to-fail patterns:** dense feature lists, multiple CTAs, no reason
-  to act now, a QR on anything moving, sticker-bombing without permission, big
-  print runs "to be safe."
-- **Honest-claims guardrail (same as everywhere):** any health reference on print
-  must be **"tracks / estimates / shows percentiles against CDC/WHO charts,"**
-  never **"improves / ensures / catches"** — and **no** implied clinical
-  endorsement ("recommended by pediatricians") without explicit written sign-off.
-  A flyer's *placement* can itself create an implied claim (see LANDMINE). Safe
-  line: *"A private, on-device nutrition & growth tracker — general guidance, not
-  medical advice. No account. Free 7-day trial."*
+**If you print anything, the non-negotiables:**
+- **One reason to scan + one CTA + one campaign-tagged dynamic QR**, pointed at the landing page
+  (with a tracked link to the App Store) so you can tell whether it did anything.
+- **High-context placement where parents linger** — permission always; a board nobody reads = 0–2 scans.
+- **Guaranteed-to-fail:** dense feature lists, multiple CTAs, no reason to act now, a QR on anything
+  moving, sticker-bombing, big "to be safe" print runs.
+- **Honest-claims:** "tracks / estimates / shows percentiles against CDC/WHO charts," never
+  "improves / ensures / catches," and no implied clinical endorsement without written sign-off
+  (placement itself can imply a claim — see LANDMINE). Safe line: *"A private, on-device nutrition &
+  growth tracker — general guidance, not medical advice. No account. Free 7-day trial."*
 
 #### Sources (print effectiveness)
 - QR Code Scan Rate Benchmarks by placement (QRbuild): https://www.qrbuild.io/blog/qr-code-scan-rate-benchmarks
@@ -326,14 +254,12 @@ matters as the QR card you hand someone inside those.
 tempting local venues — and the riskiest. Lean hard toward caution. For most of
 these, the right answer is: don't.**
 
-GrowWell is **general guidance, not medical advice**, and that line is legally
-and reputationally load-bearing. The moment marketing materials sit in a clinical
-setting, they can *imply* a medical endorsement or a health-benefit claim you
-can't substantiate — and the **FTC's Health Products Compliance Guidance** treats
-apps like any other health product: every claim (express *or implied*, including
-ones created by *context, images, or placement*) must be truthful and backed by
-appropriate substantiation. A flyer on a pediatrician's counter can itself be the
-"implied claim" that the doctor endorses it.
+The "general guidance, not medical advice" line is legally and reputationally load-bearing. The
+moment materials sit in a clinical setting they can *imply* a medical endorsement or an
+unsubstantiated health-benefit claim — and the **FTC's Health Products Compliance Guidance** treats
+apps like any health product: every claim (express *or implied*, including ones created by context,
+images, or placement) must be truthful and substantiated. A flyer on a pediatrician's counter can
+itself be the implied claim that the doctor endorses it.
 
 **What is NOT allowed / will get you in trouble:**
 - Saying or implying **"recommended by pediatricians / doctors / [clinic]"**
@@ -360,37 +286,28 @@ appropriate substantiation. A flyer on a pediatrician's counter can itself be th
   paediatrician" — which positions GrowWell as *supporting* the clinical
   relationship, not replacing it. That's the safe posture.
 
-**Default stance:** skip clinical placement at launch. The handful of installs
-isn't worth an FTC-style claims problem or a damaged "honest, evidence-based"
-brand that is your entire differentiation. If a clinician *volunteers* support
-later, great — let it come to you, in their words, in writing.
+**Default stance:** skip clinical placement at launch. The handful of installs isn't worth an
+FTC-style claims problem or a damaged honest-evidence-based brand. If a clinician *volunteers*
+support later, let it come to you — in their words, in writing.
 
 ---
 
 ## The local → online flywheel (make every local touch feed an online asset)
 
-Local seeding only matters if it compounds online. Wire each local action to a
-digital output:
+Local seeding only matters if it compounds online. Wire each local action to a digital output:
 
-1. **Local user → App Store review.** When you hand the app to a local parent,
-   the goal is an honest rating once they've used it a week. The in-app ratings
-   prompt should fire at a genuinely good moment (e.g., after they've logged a
-   few days). First reviews are the whole point of Rank 2.
-2. **Local moment → social content.** A farmers-market chat, a library
-   story-time, a daycare-pickup conversation, the founder pinning up a flyer —
-   each is raw material for a TikTok/Reel ("I built a private kids' nutrition app
-   — here's me handing it to real parents in my town"). Feeds the channel that
-   *does* scale.
-3. **Local PR hit → permanent credibility.** A local news/blog story becomes a
-   "featured in" badge on the landing page and a link you cite in pitches to
-   bigger outlets and in App Store featuring requests.
-4. **Word-of-mouth → online reputation → more word-of-mouth.** Referrals only
-   convert if the App Store page looks trustworthy; early local reviews make it
-   so, which makes the *next* referral convert. The loop closes.
+1. **Local user → App Store review.** Hand the app to a local parent; the in-app ratings prompt
+   fires at a good moment (after a few logged days). First reviews are the whole point of Rank 2.
+2. **Local moment → social content.** A farmers-market chat, a library story-time, the founder
+   pinning a flyer — raw material for a TikTok/Reel ("here's me handing it to real parents in my
+   town"). Feeds the channel that scales.
+3. **Local PR hit → permanent credibility.** A local story becomes a "featured in" badge on the
+   landing page and a link you cite in pitches to bigger outlets and App Store featuring requests.
+4. **Word-of-mouth → online reputation → more word-of-mouth.** Referrals convert only if the App
+   Store page looks trustworthy; early local reviews make it so, which converts the next referral.
 
-**The throughline:** local gets you the first 10–25 honest reviews and one good
-press hit; those make your *online* channels (ASO, social, PR) actually work.
-Spend local effort *only* where it produces a review, a story, or a piece of
+**Throughline:** local gets you the first 10–25 honest reviews and one good press hit; those make
+your online channels work. Spend local effort *only* where it produces a review, story, or piece of
 content — never local for local's sake.
 
 ---

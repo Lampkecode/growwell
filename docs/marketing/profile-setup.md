@@ -4,20 +4,15 @@ Practical setup of the social accounts/pages (TikTok, Instagram, Facebook): acco
 
 ## Setting up the social accounts
 
-The strategy sections above ("Marketing to moms," TikTok playbook, hooks) tell you
-*what to post and where.* This section is the **plumbing**: the actual account-type
-choice, the click-by-click setup, the handle/bio/link to lock in, and what to do
-**now** vs. **at launch** — for one person, in an afternoon. It does **not** repeat
-the content strategy; pair it with those sections. Honest-health-claims guardrail
-applies to every bio below: no medical claims, no fear, no diagnosis.
+The **plumbing** behind the content strategy (in shortform-apps.md): account-type choice,
+click-by-click setup, the handle/bio/link to lock in, and what to do **now** vs. **at launch** —
+one person, one afternoon. Guardrail applies to every bio below: no medical claims, no fear.
 
 ### 0. The one decision that governs everything: account type
 
-The single most consequential setup choice is **Business vs. Creator** on TikTok and
-Instagram — because **Business accounts are locked out of the trending-sound
-library** that drives organic reach, while Creator accounts get the full catalogue.
-For an indie whose entire growth plan is *organic* short-form (TikTok playbook §C,
-hooks, moms §6), that restriction directly kneecaps the one channel you're betting on.
+The most consequential choice is **Business vs. Creator** on TikTok and Instagram — **Business is
+locked out of the trending-sound library** that drives organic reach; Creator gets the full
+catalogue. For an indie betting on organic short-form, that kneecaps your one channel.
 
 | Platform | The two options | What "Business" costs you | **Pick for GrowWell** |
 |---|---|---|---|
@@ -25,32 +20,26 @@ hooks, moms §6), that restriction directly kneecaps the one channel you're bett
 | **Instagram** | Professional → **Creator** vs. **Business** | Business is restricted to the **Meta Sound Collection** (~14k commercial tracks) — **no trending sounds**, which throttles Reels reach. | **Creator account** (it's still a "Professional" account — full analytics + ads). |
 | **Facebook** | **Page** vs. personal profile | A personal profile for a brand violates Meta's terms and has no analytics, ads, scheduling, or roles. | **Facebook Page** (the only correct option). |
 
-**Why Creator wins for a solo indie, point by point:**
-- **Music/sound library (the deciding factor).** Creator = full trending-audio access
-  on both TikTok and IG; Business = commercial-only. Riding trending sounds is the
-  cheapest organic-reach lever you have, so don't trade it away.
-- **Link-in-bio.** Both TikTok Creator and IG Professional accounts can put a clickable
-  link in bio (IG supports up to **5 native links** — see §3), so Business buys you
-  nothing here.
-- **Analytics.** Creator accounts get full native analytics (the per-video 3-second
-  retention curve you need for the hooks workflow). No disadvantage vs. Business.
-- **Ads eligibility.** You can still **boost/Spark-Ads a proven organic winner** from a
-  Creator account when the time comes (the hybrid model in §C). You do **not** need a
-  Business account to run the small, late-stage paid boosts GrowWell plans.
-- **What Business is actually for** — physical-storefront features: a street address,
-  "Book/Call" buttons, product catalogues, automated DMs at scale. GrowWell is a
-  no-storefront digital app, so none of that applies.
+**Why Creator wins for a solo indie:**
+- **Sound library (the deciding factor):** Creator = full trending-audio; Business =
+  commercial-only. Don't trade away your cheapest organic-reach lever.
+- **Link-in-bio:** both Creator/Professional accounts get a clickable bio link (IG up to **5
+  native links** — §3), so Business buys nothing.
+- **Analytics:** Creator gets full native analytics (the 3-second retention curve the hooks
+  workflow needs). No disadvantage.
+- **Ads:** you can still Spark-Ads a proven organic winner from a Creator account; no Business
+  account needed for GrowWell's small late-stage boosts.
+- **What Business is for:** physical-storefront features (address, Book/Call buttons, catalogues,
+  bulk DM automation) — none apply to a no-storefront digital app.
 
-> **Net recommendation:** **TikTok Creator + Instagram Creator (Professional) +
-> a Facebook Page.** Switching is free and instant (≈30 seconds) and you keep all
-> followers/content, so if a future need ever demands Business features you can flip —
+> **Net:** **TikTok Creator + Instagram Creator (Professional) + a Facebook Page.** Switching is
+> free and instant and keeps all followers/content, so you can flip to Business later if needed —
 > but start on Creator to protect organic reach.
 
 ### 1. Step-by-step creation (2026 flows)
 
-Do these on the **phone app** (TikTok/IG are mobile-first); the Facebook Page is easier
-on desktop. Use the support email **growwell.app.help@gmail.com** as the account email
-for all three so there's one inbox to manage, and **turn on two-factor auth** on each.
+Do these on the **phone app** (TikTok/IG are mobile-first); the Facebook Page is easier on desktop.
+Use **growwell.app.help@gmail.com** for all three (one inbox), and **turn on 2FA** on each.
 
 **TikTok (→ Creator account):**
 1. Install TikTok → **Sign up** with the growwell email (or "Use phone/email").
@@ -100,11 +89,9 @@ named is enough for now; treat it as a parking spot.)
 
 ### 3. Profile optimization — handle, name, photo, link
 
-**One handle, claimed everywhere (do this first, today).** Cross-platform consistency
-is the whole game: same handle, same icon, same bio voice, so a mom who discovers you
-on TikTok finds the *same* you on Instagram (moms §1 — discover→research→trust spans
-all three). Propose, in order of preference — **check availability on all four
-platforms (TikTok, IG, FB, YouTube) before committing to one:**
+**One handle, claimed everywhere (today).** Consistency is the game: same handle, icon, and bio
+voice, so a mom who discovers you on TikTok finds the *same* you on Instagram. In order of
+preference — **check availability on all four platforms (TikTok, IG, FB, YouTube) first:**
 
 1. **`@growwell`** — cleanest, but likely taken on at least one platform.
 2. **`@growwellapp`** — explicit, search-friendly, and "app" reads as legitimate.
@@ -137,67 +124,43 @@ platforms (TikTok, IG, FB, YouTube) before committing to one:**
 
 ### Bio link: App Store vs. website
 
-The decisive question: once GrowWell is live, should the bio link go **directly to the
-App Store**, or to the website / a landing page / a link-in-bio tool? Recommendation,
-no hedging:
+Once GrowWell is live, should the bio link go to the **App Store** or the website? No hedging:
 
-**Pre-launch (now): website. At launch: a campaign-tagged App Store link, per platform.
-Never a Linktree, never a custom-built device-router page.**
+**Pre-launch (now): website. At launch: a campaign-tagged App Store link, per platform. Never a
+Linktree, never a custom device-router page.**
 
-**Why direct-to-App-Store wins at launch.** The single action you want is *install →
-start the 7-day trial*, and the App Store product page **is** the sales surface — your
-screenshots, subtitle, description and (later) ratings already do the selling there.
-Sending a primed viewer to the website first inserts a hop that converts nobody and
-sheds many: each extra click loses clickers, and a Netlify page inside the Instagram/
-TikTok in-app browser can take 2–4s to load (every 100ms of delay ≈ ~7% conversion
-drop in Unbounce's data) versus the App Store opening near-instantly. This is the
-direct-response single-destination rule applied literally: one CTA, one tap, the store.
+**Why direct-to-App-Store wins at launch.** The one action you want is *install → start the
+trial*, and the App Store product page **is** the sales surface. Routing a primed viewer through
+the website first inserts a hop that converts nobody and sheds many: each extra click loses
+clickers, and a Netlify page in the in-app browser takes 2–4s to load (every 100ms ≈ ~7%
+conversion drop) vs. the near-instant App Store. One CTA, one tap, the store.
 
-**Don't use a *raw* App Store URL — use a free campaign-tagged one.** GrowWell has no
-analytics and no backend, so App Store Connect **campaign links** are the only free
-read you'll get on which channel drives installs. They're a standard product-page URL
-with tracking params — `https://apps.apple.com/app/apple-store/idXXXXXXXXX?pt=PROVIDER&ct=tiktok&mt=8`
-— **free, no custom product page required**, and they route to your normal listing.
-Use a different `ct=` per platform (`ct=tiktok`, `ct=instagram`, `ct=facebook`) so
-App Store Connect → Analytics → Acquisition shows installs/subscriptions per channel
-(needs ≥24h and ≥5 first-time downloads to populate; 24h attribution window). This is
-the highest-value upgrade over a plain link and costs nothing.
+**Use a free campaign-tagged URL, not a raw one.** With no backend, App Store Connect **campaign
+links** are the only free read on which channel drives installs:
+`https://apps.apple.com/app/apple-store/idXXXXXXXXX?pt=PROVIDER&ct=tiktok&mt=8` — free, routes to
+your normal listing. Different `ct=` per platform (`ct=tiktok/instagram/facebook`) so Analytics →
+Acquisition shows installs/subscriptions per channel (needs ≥24h and ≥5 downloads; 24h window).
+The highest-value upgrade over a plain link, at no cost.
 
-**On Apple's other link tools.** The **App Store Marketing Tools** short link
-(`appstore.com/...`) and **Smart App Banners** are real but the wrong fit here: the
-short link is built for *offline/print* memorability (billboards, radio) and carries
-**no per-channel attribution**, so the campaign link beats it for social bios; Smart
-App Banners belong on the *website*, not in a bio. **Custom Product Pages** (up to 70,
-free) are worth it later if you want a parenting-specific creative variant per channel —
-but a CPP is an enhancement layered onto a campaign link, not a reason to delay launch;
-start with one campaign link per platform and add CPPs only once a channel is proven.
+**Apple's other tools:** the **Marketing Tools** short link (`appstore.com/...`) is for
+offline/print (no per-channel attribution); **Smart App Banners** belong on the website, not a bio.
+**Custom Product Pages** (up to 70, free) are worth adding later as a per-channel creative variant —
+layered onto a campaign link, not a reason to delay launch.
 
 **The caveats, and why they don't change the call:**
-- **Non-iOS visitors (Android/desktop):** an iOS App Store link is a dead end for them —
-  they'll see "not available" rather than auto-routing to Play. This sounds bad but is
-  near-irrelevant for GrowWell: it's **iOS-only**, and bio-link traffic from TikTok/IG/FB
-  is overwhelmingly in-app on a phone, where the iOS share clicking-through is what you
-  care about. Don't build a device-router page to rescue a handful of Android taps for an
-  app they can't install — that's effort spent serving the wrong audience.
-- **In-app browsers (TikTok/IG, 2026):** they reliably hand off App Store/`apps.apple.com`
-  links to the native App Store app (this is the *desired* behaviour — App Store links
-  open cleanly; it's *other* deep links, e.g. one social app→another, that misfire). One
-  honest friction point remains: a first tap can open the in-app browser, needing an
-  "Open in App Store" confirm — but a website link suffers the same in-app-browser tax
-  *plus* the load-time hit, so direct is still strictly better.
-- **Losing the website's SEO / press / privacy-story / email capture:** real, but these
-  don't belong on the *post-launch bio link*. SEO and press serve **cold** search/referral
-  traffic; bio-link traffic is **warm** (they just watched your video) and wants to install.
-  Keep the website working hard as your SEO/press/privacy home and your one email-capture
-  point — link it from the **YouTube description, the FB "About," pinned-comment, and
-  Stories** — just don't make the primary bio CTA detour through it once the store is live.
+- **Non-iOS visitors:** an iOS link is a dead end for them, but GrowWell is iOS-only and bio-link
+  traffic is overwhelmingly in-app on a phone — don't build a router to rescue a few Android taps
+  for an app they can't install.
+- **In-app browsers:** reliably hand `apps.apple.com` links to the native App Store (the desired
+  behaviour). A first tap may need an "Open in App Store" confirm — but a website link has the same
+  tax *plus* the load-time hit, so direct is still better.
+- **Losing the website's SEO/press/email-capture:** real, but those serve *cold* traffic; bio-link
+  traffic is *warm* and wants to install. Keep the website as your SEO/press/email home and link it
+  from the YouTube description, FB "About," pinned comments, and Stories — just not the primary bio CTA.
 
-**The website-as-router option (one-tap page that device-routes + carries the pitch):
-not worth it for GrowWell.** For a solo, no-backend brand it adds a hop, a load delay,
-and maintenance to solve a problem you mostly don't have (almost no installable non-iOS
-traffic), and it *breaks* App Store Connect campaign attribution (the install looks like
-it came from the website, not TikTok vs. IG). Skip the router. The one place the website
-still earns the click is **pre-launch**, when there's no store URL yet.
+A **website-as-router** page isn't worth it: it adds a hop, a load delay, and maintenance to solve
+a problem you mostly don't have, and it *breaks* campaign attribution. The website earns the bio
+click only pre-launch, when there's no store URL yet.
 
 **Per-platform at launch:**
 - **TikTok** — single bio link → `...?ct=tiktok&mt=8`.
@@ -207,21 +170,17 @@ still earns the click is **pre-launch**, when there's no store URL yet.
   the website in the Page's "About"/Website field.
 - **YouTube** (parking spot) — App Store link + website both in the description.
 
-**Pre-launch reality + the exact switch plan.** There's no App Store URL until the app
-clears review, so **now** the bio link is the **website** (with a "notify me at launch"
-line). At launch, in one sitting: grab the live `apps.apple.com` URL, append `?pt=...&ct=<platform>&mt=8`
-per platform, and swap it into the TikTok bio link, the IG primary link, and the FB CTA
-button; update each bio's CTA line from "Coming soon / link below" to "Free 7-day trial
-on iOS →"; post and pin a launch announcement. (This mirrors §5's flip list — the only
-addition is *tag the link per platform* instead of pasting one raw URL.)
+**Switch plan.** Now: website bio link (+ "notify me at launch"). At launch, in one sitting: grab
+the live `apps.apple.com` URL, append `?pt=...&ct=<platform>&mt=8` per platform, swap into the
+TikTok bio link / IG primary link / FB CTA button; update each CTA line to "Free 7-day trial on iOS
+→"; post and pin a launch announcement. (Mirrors §5's flip list, tagged per platform.)
 
 ### 4. Ready-to-paste bios (honest CTA, no medical claims)
 
-Positioning is fixed (Dunford): the **private, evidence-based** alternative to
-data-hungry tracking apps; the parent is the hero, GrowWell the calm guide. Each bio =
-benefit + the privacy wedge + an honest CTA, inside each platform's limit and norm.
-Swap the CTA's "Free on iOS →" for "Coming to the App Store — link below" until launch
-(§5).
+Positioning: the **private, evidence-based** alternative to data-hungry tracking apps; parent is
+the hero, GrowWell the calm guide. Each bio = benefit + privacy wedge + honest CTA, inside each
+platform's limit. Swap the CTA's "Free on iOS →" for "Coming to the App Store — link below" until
+launch (§5).
 
 **TikTok** (bio limit ~80 chars; tight, emoji-friendly, link in the bio field):
 - **Primary:**
@@ -251,18 +210,15 @@ Swap the CTA's "Free on iOS →" for "Coming to the App Store — link below" un
   no ads. Built by a parent. 7-day free trial on iOS. Not medical advice — always ask
   your paediatrician.`
 
-> Every bio pairs a benefit with the wedge and an honest CTA, and none claims to
-> diagnose or treat. "Based on CDC/WHO" is true (authority moat, Cialdini); "not
+> None of these claims to diagnose or treat. "Based on CDC/WHO" is true (the authority moat); "not
 > medical advice" keeps it honest and clears platform health-claim review.
 
 ### 5. The pre-launch question — what to do NOW vs. AT LAUNCH
 
-GrowWell is in App Store review, so there's **no App Store URL yet** — but that's no
-reason to wait. New accounts need **7–14 days of real activity to earn the platform's
-trust signals** (skip it and a brand-new account posting cold gets rate-limited/sand-
-boxed), and you want **1–2 months of consistent posting *before* launch** to warm the
-algorithm and have an audience the day you go live. So the accounts are an *asset to
-build now*, not a launch-day chore.
+No App Store URL yet, but that's no reason to wait. New accounts need **7–14 days of activity to
+earn trust signals** (post cold and a brand-new account gets rate-limited), and you want **1–2
+months of consistent posting before launch** to warm the algorithm and have an audience on day one.
+Build the accounts now.
 
 **DO NOW (this week):**
 - **Claim the handle on all four platforms** (TikTok, IG, FB, YouTube) immediately —
@@ -297,29 +253,20 @@ build now*, not a launch-day chore.
 - [ ] **2FA** on; email = growwell.app.help@gmail.com; password manager saved.
 - [ ] First 3 posts (the §C pillars) filmed and queued.
 
-**Verification — where it matters:** Meta offers paid **verification** (Meta Verified)
-for the IG account and FB Page; **skip it pre-launch** (it's a recurring cost, not worth
-it at zero followers). The free, higher-value move is **claiming a custom Facebook Page
-URL** (`facebook.com/growwell…`) once the name is set, and keeping the handle identical
-everywhere — consistency *is* your authenticity signal at this stage. Revisit paid
-verification only if impersonation becomes a real problem post-launch.
+**Verification:** **skip Meta Verified pre-launch** (a recurring cost, not worth it at zero
+followers). The free, higher-value move: claim a custom Facebook Page URL (`facebook.com/growwell…`)
+and keep the handle identical everywhere. Revisit paid verification only if impersonation becomes a
+problem post-launch.
 
-**Free tooling + a one-person posting workflow:**
-- **Native first for short-form.** Finish each video in the *posting* platform's own
-  editor (caption, trending sound) so the algorithm reads it as native — never post with
-  another platform's watermark (moms §6 repurposing flow). This matters more than any
-  scheduler.
-- **Scheduling: Meta Business Suite (free)** for Instagram + Facebook — connect the IG
-  Creator account to the Page and schedule both feeds/Reels from one place at $0.
-- **TikTok**: use the **native scheduler** in TikTok Studio (free, web) — but for
-  trending-sound videos, posting *manually* from the app gives the best sound access and
-  reach.
-- **If you ever want all three in one dashboard**, **Buffer's free plan** (3 channels)
-  covers exactly TikTok + IG + FB for a solo operator — start there before paying for
-  anything.
-- **Consistency is the system:** same handle, same icon, same bio voice, one shoot →
-  TikTok + Reel + carousel + FB contribution (moms §6). Batch-film, finish native, and a
-  sustainable **3×/week for 8+ weeks** beats a heroic week you can't repeat (§C).
+**Free tooling + one-person workflow:**
+- **Native first for short-form** — finish each video in the *posting* platform's own editor
+  (caption, trending sound); never post another platform's watermark. Matters more than any scheduler.
+- **Scheduling: Meta Business Suite (free)** for IG + FB (connect the Creator account to the Page).
+- **TikTok**: the native scheduler in TikTok Studio (free) — but post trending-sound videos
+  *manually* from the app for the best sound access.
+- **All three in one dashboard:** Buffer's free plan (3 channels) covers TikTok + IG + FB.
+- **Consistency is the system:** same handle/icon/voice, one shoot → TikTok + Reel + carousel + FB
+  contribution. A sustainable 3×/week for 8+ weeks beats a heroic week you can't repeat.
 
 **Highest-leverage next action:** **today, check `@growwell` / `@growwellapp` /
 `@growwellnutrition` across all four platforms, claim the best available one

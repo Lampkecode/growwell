@@ -1,19 +1,15 @@
 # GrowWell — General marketing knowledge
 
-Transferable marketing theory applied to GrowWell: the B2C subscription funnel and direct-response discipline. Pairs with the playbooks in shortform-apps.md and profile-setup.md.
+Transferable marketing theory applied to GrowWell: the B2C subscription funnel, direct-response discipline, and persuasive ad language. Pairs with shortform-apps.md and profile-setup.md. The honest-claims guardrail (README / marketbot.md) applies throughout.
 
 ## B2C marketing
 
-The honest-health-claims guardrail and frameworks in `.claude/agents/marketbot.md` apply
-throughout. This section is the consumer-marketing playbook for a $9.99/mo, 7-day-trial,
-no-account iOS app run by one person. Frameworks are applied silently; named only where the
-"why" matters.
+The consumer-marketing playbook for a $9.99/mo, 7-day-trial, no-account iOS app run by one person.
 
 ### 1. The B2C funnel — and where to spend your scarce hours
 
-The modern consumer-subscription funnel is **awareness → consideration → conversion →
-retention → referral**. For GrowWell, the math says spend disproportionately on the back
-half, because that's where the money and the leverage are.
+The funnel is **awareness → consideration → conversion → retention → referral.** Spend
+disproportionately on the back half — that's where the money and leverage are.
 
 Benchmarks that set the priorities (RevenueCat 2026; Adapty 2026):
 - **Trial-to-paid** under a hard paywall: median **~10.7% at Day 35** (vs 2.1% freemium).
@@ -26,26 +22,21 @@ Benchmarks that set the priorities (RevenueCat 2026; Adapty 2026):
   and the **first renewal** carries 15–40% churn. Annual plans retain far better
   (top-quartile yearly plans keep **60–75%**).
 
-What this means for GrowWell, ranked:
-1. **Conversion (highest leverage).** A solo dev can move trial→paid from ~10% toward ~40%+
-   with onboarding + paywall + trial-reminder work alone. This is the single best use of
-   engineering time. *Most-aware/Product-aware copy lives here.*
-2. **Retention.** Because there's no CRM to win people back, retention has to be *built into
-   the product* (habit, genuine weekly value) and **packaged into the price** — see §3 and §5.
-3. **Awareness** matters but is the slowest, noisiest lever for one person; pick *few*
-   channels (§2), don't spray.
-4. **Referral** is cheap and on-brand (the privacy stance is shareable) but only pays off
-   once conversion + retention are solid — do it third, not first.
+For GrowWell, ranked:
+1. **Conversion (highest leverage).** A solo dev can move trial→paid from ~10% toward ~40%+ with
+   onboarding + paywall + trial-reminder work alone — the single best use of engineering time.
+2. **Retention.** No CRM to win people back, so retention must be *built into the product* (habit,
+   weekly value) and **packaged into the price** (§3, §5).
+3. **Awareness** matters but is the slowest, noisiest lever for one person; pick few channels (§2).
+4. **Referral** is cheap and on-brand but only pays off once conversion + retention are solid — third.
 
-> Schwartz read: most prospects are **problem-aware** ("am I feeding them right? are they
-> growing okay?") and don't know a private, evidence-based tool exists. So awareness assets
-> lead with the *problem + the privacy reveal*; conversion assets (paywall) can be
-> product-aware and concrete.
+> Most prospects are **problem-aware** ("am I feeding them right? growing okay?") and don't know a
+> private, evidence-based tool exists. So awareness assets lead with the *problem + privacy reveal*;
+> conversion assets (paywall) can be product-aware and concrete.
 
-### 2. Channel mix — Bullseye, ranked for one person
+### 2. Channel mix — ranked for one person
 
-Bullseye/Traction discipline: brainstorm every channel, **test three cheaply, then pour into
-the one that moves the needle.** Ranked for a solo indie with ~$0 paid budget:
+Brainstorm every channel, **test three cheaply, pour into the winner.** For a solo indie, ~$0 paid:
 
 | Rank | Channel | Why it fits GrowWell | Effort/cost |
 |---|---|---|---|
@@ -85,17 +76,15 @@ mid-trial, and ~24h before charge — honest, not manipulative: *"Your free tria
 tomorrow. Cancel anytime in Settings; no charge if you cancel first."* Transparency here
 *raises* trust-category conversion and heads off angry "surprise charge" 1-star reviews.
 
-**Retention built into the product (no CRM to lean on):** a healthy weekly habit — log a day,
-check the growth trend, plan next week's meals → shopping list. Hooked-with-ethics-cap:
-gentle, parent-serving reminders and streaks that *help*, **never** anxiety or
-"is your child malnourished?" pressure. If a tactic only works by making a parent feel worse,
-don't ship it.
+**Retention built into the product (no CRM):** a healthy weekly habit — log a day, check the growth
+trend, plan next week's meals → shopping list. Gentle, parent-serving reminders and streaks that
+*help*, never anxiety or "is your child malnourished?" pressure. If a tactic only works by making a
+parent feel worse, don't ship it.
 
 ### 4. Retention & referral with **no backend** — the privacy constraint as the feature
 
-Standard B2C lifecycle (server email/push, behavioral retargeting) is impossible here. That's
-fine — reframe it: **"We can't email you because we don't know who you are. Nothing leaves
-your phone. That's the point."** Concrete no-server playbook:
+Server email/push and behavioral retargeting are impossible here. Reframe it: **"We can't email you
+because we don't know who you are. Nothing leaves your phone. That's the point."** No-server playbook:
 
 - **Local notifications = your entire lifecycle channel.** Already in the app (water, vit D,
   weigh-in, meals). Add: trial-end reminder (§3), a gentle weekly "plan next week" nudge, and
@@ -107,22 +96,19 @@ your phone. That's the point."** Concrete no-server playbook:
 - **App Store mechanisms** are your CRM substitute: ratings/reviews (ranking + proof),
   **What's New** notes (re-engage existing users on update), **promotional text** (updatable
   any time without review), and **subscription-management** deep links for honest churn UX.
-- **Referral without tracking:** there's no referral *code* infrastructure, so make sharing
-  **content, not codes.** A one-tap **"share what a [age] needs in a day"** card (no child
-  data, just the educational target) → recipient sees value, finds the app via ASO. This is
-  STEPPS in action: social currency (sharer looks caring/smart), practical value, public.
-- **Community as owned audience:** since you can't own an email list, a small **subreddit / a
-  "build-in-public" account** is the closest thing to a list you can own without collecting
-  anyone's data.
+- **Referral without tracking:** no referral-*code* infrastructure, so share **content, not codes.**
+  A one-tap **"share what a [age] needs in a day"** card (no child data, just the educational target)
+  → recipient sees value, finds the app via ASO. Social currency + practical value, public.
+- **Community as owned audience:** with no email list, a small **subreddit / build-in-public account**
+  is the closest thing to a list you can own without collecting anyone's data.
 
-> Positioning frame (Dunford): GrowWell is the **private, evidence-based alternative to
-> data-hungry tracking apps.** The no-account limitation *is* the differentiator — every
-> "missing" CRM feature is a privacy promise kept. Lead with it.
+> Positioning frame: GrowWell is the **private, evidence-based alternative to data-hungry tracking
+> apps.** The no-account limitation *is* the differentiator — every "missing" CRM feature is a
+> privacy promise kept. Lead with it.
 
 ### 5. Pricing, packaging & trust signals for a health/parenting buyer
 
-Trust outweighs everything in the kids vertical (Cialdini: proof + authority). What moves a
-parent, honestly:
+Trust (proof + authority) outweighs everything in the kids vertical. What moves a parent, honestly:
 
 - **Show proof before price** on the paywall: "**4.x from N reviews**" framing makes $9.99
   read as reasonable. Aim for authentic **4.2–4.5**; a lone **5.0 with few reviews reads
@@ -135,32 +121,25 @@ parent, honestly:
 - **Packaging:** add an **annual plan** beside the monthly (retention + cash, §3). Keep the
   **Small Business Program** 15% rate. Resist discounting the *monthly* — it attracts churn;
   if you discount, discount the *annual* to pull people onto the stickier plan.
-- **Cancel-anytime clarity is a conversion tactic, not fine print.** State plainly on the
-  paywall and in the trial-end notification: *"7 days free. $9.99/mo after. Cancel anytime in
-  Settings — cancel before day 7 and you're never charged."* Transparency lifted conversions
-  ~50% in trust-sensitive categories and prevents refund/1-star blowback. There's no true
-  "money-back guarantee" mechanism (Apple handles refunds), so don't claim one — the honest,
-  stronger signal is the **7-day trial + cancel-anytime** itself.
+- **Cancel-anytime clarity is a conversion tactic, not fine print.** State plainly on the paywall
+  and trial-end notification: *"7 days free. $9.99/mo after. Cancel anytime in Settings — cancel
+  before day 7 and you're never charged."* Transparency lifted conversions ~50% in trust-sensitive
+  categories and prevents refund/1-star blowback. There's no true "money-back guarantee" (Apple
+  handles refunds), so don't claim one — the trial + cancel-anytime is the honest, stronger signal.
 
 ### 6. Three honest campaign ideas (privacy + family nutrition)
 
-1. **"It never leaves your phone."** (Privacy wedge — strongest, most shareable.) A short
-   organic-TikTok + screenshot series: *"Most kids' apps quietly collect your child's data. I
-   built one that has no account and no servers — everything stays on your phone."* Demo with
-   the **example profiles** (proves the claim live). STEPPS: social currency + high-arousal
-   (righteous concern) + story (parent building for parents). CTA inside the story, not
-   "download now."
-2. **"A full day, in 15 seconds."** (Practical-value engine — drives saves/shares + ASO.) A
-   repeatable format: pick an age, show *exactly* what a child that age needs in a day and log
-   it in the app in seconds. Each video is a shareable card and a long-tail ASO match
-   (*toddler nutrition, teen nutrition*). Framed as **general guidance, talk to your
-   paediatrician** — never diagnosis. Doubles as the in-app onboarding aha.
-3. **"Reassurance, not alarm — reading a growth chart."** (Authority + empathy, anti-fear.)
-   Calmly explain percentiles as **screening/reassurance, not a diagnosis**, on official
-   CDC/WHO bands. Deliberately the *opposite* of fear-mongering competitors — that contrast
-   *is* the brand. Lands the authority moat and the StoryBrand "guide" role (empathy +
-   authority), and works as a landing-page SEO guide that pulls problem-aware search traffic
-   to the download.
+1. **"It never leaves your phone."** (Privacy wedge — strongest, most shareable.) Organic-TikTok +
+   screenshot series: *"Most kids' apps quietly collect your child's data. I built one with no
+   account and no servers — everything stays on your phone."* Demo with the example profiles
+   (proves it live). CTA inside the story.
+2. **"A full day, in 15 seconds."** (Practical-value engine — saves/shares + ASO.) Pick an age,
+   show *exactly* what that age needs in a day and log it in seconds. Each video is a shareable card
+   and a long-tail ASO match. Framed as general guidance, never diagnosis. Doubles as the onboarding aha.
+3. **"Reassurance, not alarm — reading a growth chart."** (Authority + empathy, anti-fear.) Calmly
+   explain percentiles as **screening, not diagnosis**, on official CDC/WHO bands. The opposite of
+   fear-mongering competitors — that contrast *is* the brand. Works as a landing-page SEO guide
+   pulling problem-aware search traffic to the download.
 
 ### Sources (B2C)
 - [RevenueCat — subscription app trends & benchmarks 2026](https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026/)
@@ -178,30 +157,24 @@ parent, honestly:
 
 ## Direct-response marketing
 
-This section applies **direct-response (DR) discipline** to GrowWell's two real "sales pages":
-the **App Store product page** and the **in-app paywall**. It builds on — and does not repeat —
-the B2C funnel, channel mix, and trial→paid tactics already covered above; read those first.
-DR's whole creed is *accountability*: every element earns its place by driving **one measurable
-action**, and you can prove what works. Frameworks from `.claude/agents/marketbot.md` (Schwartz
-awareness, Ogilvy directness, Cialdini proof/authority, StoryBrand guide) are applied throughout.
+**Direct-response (DR) discipline** applied to GrowWell's two real sales pages: the **App Store
+product page** and the **in-app paywall.** Assumes the B2C funnel, channel mix, and trial→paid
+tactics above. DR's creed is *accountability*: every element earns its place by driving **one
+measurable action.**
 
-**The non-negotiable for this brand, stated up front:** classic DR leans on manufactured urgency,
-scarcity, and fear. For a children's-health app that is **off-limits** — it breaks trust (the
-brand) *and* App Store rules. This brief shows how to get DR's conversion lift the **honest** way:
-specificity, real proof, genuine risk reversal, and clarity. See §5, which is the most important
-part of this section.
+**Stated up front:** classic DR leans on manufactured urgency, scarcity, and fear — **off-limits**
+here (breaks the brand *and* App Store rules). This shows how to get DR's lift the honest way:
+specificity, real proof, genuine risk reversal, clarity. §5 is the most important part.
 
 ### 1. DR fundamentals mapped onto GrowWell's surfaces
 
-A DR sales page is a single argument with a single ask. The canonical structure —
-**hook/promise → problem → mechanism → proof → offer → risk reversal → one CTA** — maps cleanly
-onto both surfaces. GrowWell's **one measurable action is: start the free trial.** Nothing else
-on either surface should compete with that ask.
+A DR sales page is a single argument with a single ask. The structure — **hook/promise → problem →
+mechanism → proof → offer → risk reversal → one CTA** — maps onto both surfaces. GrowWell's **one
+action: start the free trial.** Nothing should compete with that ask.
 
-**A coherence test, run it first (the single cheapest DR win).** Pull, in sequence: your strongest
-ad/TikTok hook → the store listing's first line → the app's first onboarding screen → the paywall
-headline → the CTA. Read them aloud as one story. Most apps fail this badly — four disconnected
-messages — and lose the prospect at each seam. GrowWell's through-line is fixed:
+**Run the coherence test first (cheapest DR win).** Read aloud in sequence: strongest ad hook →
+store listing's first line → first onboarding screen → paywall headline → CTA. Most apps fail this —
+four disconnected messages, losing the prospect at each seam. GrowWell's through-line is fixed:
 *"Know exactly what your child needs — privately."* Make every surface a beat in that one story.
 
 **The App Store product page (cold traffic, problem-aware):**
@@ -227,83 +200,74 @@ Day 0** (see B2C §1). Recommended top-to-bottom DR order, single screen, no scr
 5. **Risk reversal** (one line, under the button) — cancel-anytime clarity (§3).
 6. **Single CTA** — "Start my 7-day free trial." One button. No competing links above it.
 
-> Note the structural reality from the 2026 data: **structural** tests (trial length, plan mix,
-> placement) beat **copy-only** tests on revenue (~60% vs ~35% win rate). So treat the copy below as
-> the *honest baseline that makes the structural levers legible* — then test the levers in §4.
+> Note from the 2026 data: **structural** tests (trial length, plan mix, placement) beat
+> **copy-only** tests on revenue (~60% vs ~35% win rate). Treat the copy below as the honest
+> baseline that makes the structural levers legible — then test the levers in §4.
 
-### 2. Copy formulas + rewritten examples (Schwartz: problem-aware)
+### 2. Copy formulas + rewritten examples
 
-Most GrowWell prospects are **problem-aware** — they feel the worry but don't know a private,
-evidence-based tool exists. So copy leads with the **problem and the privacy reveal**, not features.
-Two workhorse formulas, plus the **one-reader / one-action** rule (write to a single parent; ask for
-a single tap — never "explore our features").
+Most prospects are **problem-aware** — they feel the worry but don't know a private, evidence-based
+tool exists. So copy leads with the **problem and the privacy reveal**, not features. Two formulas,
+plus the **one-reader / one-action** rule (one parent, one tap — never "explore our features"):
 
-- **PAS** (Problem → Agitate *gently* → Solution): best for cold/awareness assets.
-- **AIDA** (Attention → Interest → Desire → Action): best for the paywall, where attention is already won.
+- **PAS** (Problem → Agitate *gently* → Solution): cold/awareness assets.
+- **AIDA** (Attention → Interest → Desire → Action): the paywall, where attention is already won.
 
-**Example A — Paywall headline + subhead (AIDA, product-aware moment).**
+**Example A — Paywall headline + subhead (AIDA).**
 - *Generic (avoid):* "Unlock GrowWell Premium. Get full access to all features."
-- **GrowWell DR rewrite:**
+- **DR rewrite:**
   > **Know exactly what your child needs in a day.**
   > Targets from CDC, WHO and the National Academies — figured out for your child's age and weight.
   > Nothing leaves your phone. No account.
   >
   > **Start my 7-day free trial** · then $9.99/mo · cancel anytime before day 7 and you're never charged
 
-  *Why:* benefit-first headline (Ogilvy); mechanism = specific real sources (authority, Cialdini);
-  privacy reveal; single CTA with risk reversal inline. No hype, no exclamation marks.
+  Benefit-first headline; mechanism = specific real sources; privacy reveal; single CTA with risk
+  reversal inline. No hype.
 
-**Example B — Store listing first two lines (PAS, problem-aware cold traffic).**
+**Example B — Store listing first two lines (PAS, cold traffic).**
 - *Generic (avoid):* "GrowWell is a nutrition and growth tracking app for children with many features."
-- **GrowWell DR rewrite:**
+- **DR rewrite:**
   > **Wondering if your child is eating enough — and growing okay?**
   > GrowWell gives you their daily targets and growth percentiles from official CDC/WHO charts —
   > and keeps every bit of it on your phone. No account, no tracking.
 
-  *Why:* opens on the parent's actual question (P), names the stakes lightly (A), resolves with the
-  mechanism + wedge (S). Works collapsed, before the "more" fold.
+  Opens on the parent's question, names the stakes lightly, resolves with mechanism + wedge. Works
+  collapsed, before the "more" fold.
 
-**Example C — Paywall for the privacy-led prospect (StoryBrand guide voice).**
+**Example C — Paywall for the privacy-led prospect.**
   > **A private place to know your child is on track.**
   > Daily nutrition targets and growth percentiles, on official charts — all on your device.
   > We can't email you or sell your data, because we never collect it. That's the point.
   >
   > **Start my 7-day free trial** · $9.99/mo after · cancel anytime in Settings
 
-  *Why:* parent is the hero, GrowWell is the calm guide (empathy + authority); the "missing" CRM is
-  reframed as the promise kept (Dunford positioning). One ask.
+  Parent is the hero, GrowWell the calm guide; the "missing" CRM reframed as the promise kept. One ask.
 
 ### 3. Risk reversal & the offer — the trial *is* the DR risk-reversal
 
-In DR, the **risk reversal** is what makes a cold prospect act: it moves the risk from buyer to
-seller. GrowWell already has a strong, *true* one — **7 days free + cancel anytime** — so the job is
-to **present it honestly and prominently**, not to invent a stronger-sounding one.
+The **risk reversal** is what makes a cold prospect act — it moves risk from buyer to seller.
+GrowWell already has a strong, *true* one (**7 days free + cancel anytime**), so the job is to
+present it honestly and prominently, not invent a stronger-sounding one.
 
-- **Transparency is the risk-reverser, and it lifts conversion.** Stating plainly what happens when
-  they tap — *"7 days free. $9.99/mo after. Cancel anytime in Settings — cancel before day 7 and
-  you're never charged."* — removes the buyer's fear of a surprise charge. This *raises* conversion
-  in trust-sensitive categories and pre-empts the angry "surprise charge" 1-star reviews that sink an
-  indie's rating. Put it **directly under the CTA**, not in fine print.
-- **What a guarantee can and can't be on the App Store.** Apple owns billing and refunds, so **you
-  cannot offer or imply a "money-back guarantee."** Don't claim one — it's false and risks rejection.
-  The honest, and actually *stronger*, signal is the **free trial + cancel-anytime** itself: the
-  parent risks nothing because no money changes hands until day 7.
-- **Honest, not a dark pattern.** The cynical read of "cancel anytime" is that it works only because
-  cancelling is *just* hard enough to miss the date. GrowWell does the opposite on purpose: the
-  **trial-end local notification** (~24h before charge, scheduled on-device — see B2C §3/§4) actively
-  reminds the parent to cancel if it isn't for them. That looks like leaving money on the table; it
-  is in fact the brand's whole trust proposition, and it converts better over the lifetime by killing
-  refunds and 1-star reviews. (EU pre-billing-notification mandates already point this direction;
-  doing it voluntarily is on-brand and future-proof.)
-- **Offer structure (from B2C §5, in DR terms):** add an **annual plan beside monthly** on the
-  paywall. Trial on the annual is the higher-LTV structure; the monthly is the low-commitment entry.
-  Present price as the *last* element, after proof — proof reframes $9.99 as reasonable.
+- **Transparency is the risk-reverser, and it lifts conversion.** Stating plainly what happens on
+  tap — *"7 days free. $9.99/mo after. Cancel anytime in Settings — cancel before day 7 and you're
+  never charged."* — removes the surprise-charge fear, raises conversion in trust-sensitive
+  categories, and pre-empts the 1-star reviews that sink an indie. Put it **under the CTA**, not in
+  fine print.
+- **No "money-back guarantee."** Apple owns billing/refunds, so you can't offer or imply one — don't
+  claim it (false, risks rejection). The trial + cancel-anytime is the honest, stronger signal.
+- **Honest, not a dark pattern.** Instead of relying on people missing the cancel date, the
+  **trial-end local notification** (~24h before charge, on-device) actively reminds them to cancel.
+  Looks like leaving money on the table; converts better over the lifetime by killing refunds and
+  1-star reviews. (EU pre-billing mandates point this way; doing it voluntarily is future-proof.)
+- **Offer structure:** add an **annual plan beside monthly**; trial-on-annual is higher-LTV, monthly
+  is the low-commitment entry. Present price *last*, after proof reframes $9.99 as reasonable.
 
 ### 4. Measurability & testing — DR is accountable, with **no in-app analytics**
 
-DR's defining virtue is that it's *measured*. GrowWell collects nothing in-app (no SDK, no events —
-that's the privacy promise), so **all testing runs through App Store Connect's own metrics and
-Custom Product Pages (CPPs)** — never an in-app tracker. This is a real constraint, not a blocker.
+DR's virtue is that it's *measured*. GrowWell collects nothing in-app, so **all testing runs through
+App Store Connect's metrics and Custom Product Pages (CPPs)** — a constraint, not a blocker.
 
 **What you *can* measure, server-free:**
 - **App Store Connect** now exposes 100+ metrics per page: impressions, product-page views,
@@ -332,10 +296,9 @@ window before calling them — App Store traffic is noisy at indie volume.
 
 ### 5. The ethics line — DR's directness, *honestly* (the part that protects the brand)
 
-Classic DR's urgency/scarcity/fear toolkit is **banned here** — by the brand, and increasingly by
-Apple and consumer regulators. For a children's-health app, a manipulative tactic that nudges
-conversion 2% today will cost you the rating, the App Store relationship, and the trust that *is* the
-moat. Hard rules:
+Classic DR's urgency/scarcity/fear toolkit is **banned** — by the brand, and increasingly by Apple
+and regulators. A manipulative tactic that nudges conversion 2% today costs you the rating, the App
+Store relationship, and the trust that *is* the moat. Hard rules:
 
 **Never ship, in any surface:**
 - **No fake countdowns or "offer ends in 10:00" timers.** Apple penalizes deceptive/remotely-toggled
@@ -360,11 +323,11 @@ moat. Hard rules:
 | Invented social proof | **Real proof** — authentic rating + count, real parent reviews, CDC/WHO authority you actually use. |
 | Pressure / dark-pattern cancel | **Risk reversal done right** — visible cancel-anytime + a trial-end reminder that helps them leave (§3). |
 
-The throughline: DR's *power* comes from **directness, specificity, real proof, and genuine risk
-reversal** — every one of which GrowWell can deploy truthfully. The *manipulation* (fake urgency,
-scarcity, fear) is the discardable part. Keep the engine, drop the dark patterns. For this brand,
-honesty isn't the compliance tax on conversion — given Cialdini's proof+authority dominance in the
-kids vertical, it **is** the conversion strategy.
+The throughline: DR's power comes from **directness, specificity, real proof, and genuine risk
+reversal** — all of which GrowWell can deploy truthfully. The manipulation (fake urgency, scarcity,
+fear) is the discardable part. Keep the engine, drop the dark patterns. Given proof+authority's
+dominance in the kids vertical, honesty isn't the compliance tax on conversion — it **is** the
+conversion strategy.
 
 ### Sources (DR)
 - [Rob Palmer — The 2026 State of Direct-Response Copywriting](https://robpalmer.com/blog/state-of-direct-response-copywriting-2026)
@@ -390,22 +353,16 @@ kids vertical, it **is** the conversion strategy.
 
 ## The language of persuasive ad copy
 
-This section is about the **words, sentences, sound, and rhythm** of GrowWell copy — the craft
-*below* the formulas. The B2C and Direct-response sections above give you the **structure** (PAS,
-AIDA, one-reader/one-action, awareness states, the paywall/listing order). This one gives you the
-**language** that fills those structures: which words move a parent, which devices make a line
-land and stick, how a sentence should be built and how it should *sound* read aloud. Frameworks
-from `.claude/agents/marketbot.md` apply throughout — especially **Ogilvy** (specificity, the
-benefit, clarity over cleverness), **Schwartz** (mechanism over louder claims in a noisy category),
-and **StoryBrand** (the parent is the hero, GrowWell the calm guide). The honest-health guardrail
-is not a tax on any of this; §6 shows it is the *source* of GrowWell's language edge.
+The **words, sentences, sound, and rhythm** of GrowWell copy — the craft *below* the formulas. The
+sections above give the structure; this gives the language: which words move a parent, which devices
+make a line stick, how a sentence is built and how it *sounds* read aloud. The honest-health
+guardrail isn't a tax on this — §6 shows it's the *source* of GrowWell's language edge.
 
-> **The core tension to design around.** Modern consumers default to **skepticism** — only ~1 in 3
-> trust what a seller says about its own product, but ~88% buy from a seller they see as a *trusted
-> advisor*. So the job of GrowWell's language is two-handed: be **vivid enough to be felt** and
-> **specific/true enough to be believed**. Hype words win attention and lose belief; for a kids'
-> health app, losing belief loses everything. Every choice below resolves that tension toward
-> *credible vividness*.
+> **The core tension.** Consumers default to **skepticism** — only ~1 in 3 trust what a seller says
+> about its own product, but ~88% buy from a seller they see as a *trusted advisor*. So GrowWell's
+> language must be **vivid enough to be felt** and **specific/true enough to be believed**. Hype
+> wins attention and loses belief; for a kids' health app, losing belief loses everything. Every
+> choice below resolves toward *credible vividness*.
 
 ### 1. Power words & persuasive vocabulary — the safe list and the banned list
 
@@ -451,17 +408,16 @@ surface):
 > correct · diagnose · "is your child malnourished?" · "are they falling behind?" · any line that
 > implies treatment, diagnosis, or a guaranteed outcome.
 
-Why banned, not just discouraged: superlatives invite the skeptic's "says who?" and have no proof
-behind them; urgency words ("now," "instantly") read as manipulation to a 2026 audience; and the
-health-claim words are both untrue (GrowWell gives *population estimates for general guidance*) and
-reviewable by Apple. The swap is always the same direction — **replace the adjective with a number,
-a source, or a verb.**
+Why banned, not just discouraged: superlatives invite "says who?" with no proof; urgency words read
+as manipulation; and the health-claim words are both untrue (GrowWell gives *population estimates
+for general guidance*) and reviewable by Apple. The swap is always the same — **replace the
+adjective with a number, a source, or a verb.**
 
 ### 2. Rhetorical devices that sell — each with a GrowWell line
 
-Devices are not decoration; they make a true sentence **easier to process and easier to remember**,
-which makes it more believed (processing fluency). Use them on the lines that must stick — headline,
-CTA, the one-liner a parent repeats to a friend. Don't lacquer every sentence.
+Devices aren't decoration; they make a true sentence **easier to process and remember** (and so
+more believed). Use them on lines that must stick — headline, CTA, the one-liner a parent repeats.
+Don't lacquer every sentence.
 
 - **Rule of three / tricolon** — three parallel items feel complete and rhythmic; the third lands.
   > *"No account. No servers. Nothing leaves your phone."*
@@ -537,29 +493,22 @@ one. The full stop is a persuasion tool.
 
 ### 4. Emotional vs. rational language — and honest loss-aversion
 
-For a **$9.99, health-adjacent, considered** purchase by a worried-but-skeptical parent, the
-evidence points one way: **emotion earns the attention; reason earns the money.** High-investment,
-high-trust decisions are won by facts, and rational/grounded appeals read as *more authentic and
-more authoritative* than emotional ones — which is exactly the brand. So:
+For a **$9.99, health-adjacent, considered** purchase by a worried-but-skeptical parent: **emotion
+earns the attention; reason earns the money.** High-trust decisions are won by facts, and grounded
+appeals read as more authentic and authoritative — exactly the brand. So:
 
-- **Lead emotional, close rational.** Open on the felt problem in the parent's own words —
-  *"Wondering if your child is eating enough — and growing okay?"* — then resolve with the
-  mechanism and the proof: *official charts, on-device, the real numbers.* Feeling opens the door;
-  specificity walks through it. (This maps onto PAS/AIDA above; here it's about *which register the
-  words are in*, sentence by sentence.)
-- **Gain-frame, not fear-frame.** Research is clear: for rational and positive-emotional appeals,
-  **gain-framed** lines beat loss-framed ones and provoke less reactance. So GrowWell phrases the
-  upside: *"know they're on track,"* not *"don't let them fall behind."*
-- **Loss-aversion done honestly — about money and data, never the child.** Loss aversion is real and
-  usable, but point it at things the parent can actually lose without it: their **privacy** and a
-  fair **trial**. Allowed: *"Most kids' apps quietly collect your child's data."* (true category
-  fact) · *"Cancel before day 7 and you're never charged."* (removes the loss of money). **Banned:**
-  any loss framing about the child's health — *"falling behind," "missing nutrients," "is your child
-  malnourished?"* That is fear-mongering, it breaks the guardrail, and it is the competitor's tell.
-- **Reassurance language is the brand's signature register.** Calm, present-tense, definite:
-  *"on track," "where they stand," "a map, not a verdict," "you'll know," "nothing leaves your
-  phone."* GrowWell is the **guide** (empathy + authority), so the words should lower a parent's
-  pulse, not raise it. The calm is the differentiator — competitors raise alarm; GrowWell answers it.
+- **Lead emotional, close rational.** Open on the felt problem in the parent's words — *"Wondering
+  if your child is eating enough — and growing okay?"* — then resolve with mechanism and proof:
+  official charts, on-device, the real numbers. Feeling opens the door; specificity walks through.
+- **Gain-frame, not fear-frame.** Gain-framed lines beat loss-framed ones and provoke less
+  reactance: *"know they're on track,"* not *"don't let them fall behind."*
+- **Loss-aversion honestly — about money and data, never the child.** Point it at what the parent
+  can lose without it: privacy and a fair trial. Allowed: *"Most kids' apps quietly collect your
+  child's data."* · *"Cancel before day 7 and you're never charged."* **Banned:** any loss framing
+  about the child's health — fear-mongering, breaks the guardrail, the competitor's tell.
+- **Reassurance is the brand's signature register.** Calm, present-tense, definite: *"on track,"
+  "where they stand," "a map, not a verdict," "nothing leaves your phone."* The words should lower a
+  parent's pulse, not raise it. Competitors raise alarm; GrowWell answers it.
 
 ### 5. What kills ad copy (and the brand-specific trap)
 
@@ -592,24 +541,21 @@ The fastest ways GrowWell copy goes dead — with the fix:
 
 ### 6. The honesty constraint as a craft advantage
 
-The honest-health guardrail reads like a handicap — no superlatives, no urgency, no fear, no
-guaranteed outcomes. It is the opposite. In a category where the **default is distrust** and where
-**proof + authority outweigh everything** (Cialdini, kids vertical), the hype words competitors lean
-on are the words a skeptical parent has been trained to discount. GrowWell's constraints *force* the
-three things that actually persuade this buyer:
+The guardrail reads like a handicap — no superlatives, urgency, fear, or guaranteed outcomes. It's
+the opposite. In a category where the **default is distrust** and **proof + authority outweigh
+everything**, the hype words competitors lean on are the words a skeptical parent is trained to
+discount. GrowWell's constraints *force* the three things that actually persuade this buyer:
 
 - **Specificity** — banned from "best," you reach for "CDC, WHO, the National Academies" and "$9.99,
-  7 days." Concrete and true is *more* persuasive than the superlative it replaced (Ogilvy).
-- **Concreteness** — banned from abstract hype, you write picture-making lines a parent can see:
-  "nothing leaves your phone," "a logged day," "the growth line."
-- **The privacy truth** — the one claim in this whole category a competitor **cannot copy and cannot
-  fake.** *"We can't email you or sell your data, because we never collect it. That's the point."*
-  is the strongest sentence GrowWell owns, and it is strong *only because it is literally true.*
+  7 days." Concrete and true out-persuades the superlative it replaced.
+- **Concreteness** — banned from abstract hype, you write lines a parent can see: "nothing leaves
+  your phone," "a logged day," "the growth line."
+- **The privacy truth** — the one claim a competitor **cannot copy or fake.** *"We can't email you
+  or sell your data, because we never collect it. That's the point."* is the strongest sentence
+  GrowWell owns, strong *only because it is literally true.*
 
-So the through-line for every line you write: **GrowWell wins on language precisely by being
-honest.** The hype is the discardable part; the specific, concrete, private truth is the engine.
-Write the true sentence, make it vivid, make it land — and it will out-persuade the hype it refused
-to use.
+Through-line: **GrowWell wins on language by being honest.** Hype is discardable; the specific,
+concrete, private truth is the engine.
 
 ### Sources (ad language)
 - [Effectiviology — The rhyme-as-reason effect: why rhyming makes messages more persuasive](https://effectiviology.com/rhyme-as-reason/)
