@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { FOODS, FoodNutrition } from '../../data/foodNutrition'
-import { getLoggedDates, getIntakeForDate, today, yesterday, IntakeEntry } from '../../lib/intake'
+import { getLoggedDates, getIntakeForDate, setIntakeForDate, today, yesterday, IntakeEntry } from '../../lib/intake'
 import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
@@ -81,6 +81,35 @@ export default function FoodHistoryScreen() {
     ? Math.round(days.reduce((s, d) => s + d.calories, 0) / days.length)
     : 0
 
+  // Edit a logged food on a past (or today's) day — adjust servings or remove it.
+  // Persists immediately and re-totals the day; a day with no foods left drops out.
+  async function editFood(date: string, foodId: string, action: 'inc' | 'dec' | 'remove') {
+    const day = days.find((d) => d.date === date)
+    if (!day) return
+    let entries: IntakeEntry[]
+    if (action === 'remove') {
+      entries = day.entries.filter((e) => e.foodId !== foodId)
+    } else {
+      entries = day.entries
+        .map((e) =>
+          e.foodId === foodId
+            ? { ...e, servings: Math.round((e.servings + (action === 'inc' ? 0.5 : -0.5)) * 2) / 2 }
+            : e
+        )
+        .filter((e) => e.servings > 0)
+    }
+    await setIntakeForDate(id, date, entries)
+    const calories = sumIntake(entries, [...FOODS, ...customFoods]).calories
+    setDays((prev) => {
+      const i = prev.findIndex((d) => d.date === date)
+      if (i < 0) return prev
+      const copy = [...prev]
+      if (entries.length === 0) copy.splice(i, 1)
+      else copy[i] = { ...prev[i], entries, calories }
+      return copy
+    })
+  }
+
   // One day card. Rendered by the FlatList, so a year of logged days virtualizes
   // instead of all mounting at once.
   const renderDay = ({ item: day }: { item: DayLog }) => {
@@ -139,11 +168,39 @@ export default function FoodHistoryScreen() {
                   key={e.foodId}
                   style={[styles.foodRow, i === day.entries.length - 1 && styles.rowLast]}
                 >
-                  <Text style={styles.foodName}>{food ? food.name : e.foodId}</Text>
-                  <Text style={styles.foodServing}>
-                    {e.servings} × {food ? food.serving : 'serving'}
-                    {food ? ` · ${Math.round(e.servings * food.calories)} kcal` : ''}
-                  </Text>
+                  <View style={styles.foodInfo}>
+                    <Text style={styles.foodName} numberOfLines={1}>
+                      {food ? food.name : e.foodId}
+                    </Text>
+                    <Text style={styles.foodServing}>
+                      {e.servings} × {food ? food.serving : 'serving'}
+                      {food ? ` · ${Math.round(e.servings * food.calories)} kcal` : ''}
+                    </Text>
+                  </View>
+                  <Pressable
+                    style={styles.stepBtn}
+                    onPress={() => editFood(day.date, e.foodId, 'dec')}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Reduce ${food ? food.name : e.foodId}`}
+                  >
+                    <Text style={styles.stepText}>−</Text>
+                  </Pressable>
+                  <Pressable
+                    style={styles.stepBtn}
+                    onPress={() => editFood(day.date, e.foodId, 'inc')}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add more ${food ? food.name : e.foodId}`}
+                  >
+                    <Text style={styles.stepText}>＋</Text>
+                  </Pressable>
+                  <Pressable
+                    style={styles.rmBtn}
+                    onPress={() => editFood(day.date, e.foodId, 'remove')}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Remove ${food ? food.name : e.foodId}`}
+                  >
+                    <Ionicons name="trash-outline" size={16} color={colors.danger} />
+                  </Pressable>
                 </View>
               )
             })}
@@ -184,7 +241,7 @@ export default function FoodHistoryScreen() {
       }
       ListFooterComponent={
         days.length > 0 ? (
-          <Text style={styles.note}>Past days are read-only. Tap a day to see what was logged.</Text>
+          <Text style={styles.note}>Tap a day to see — or fix — what was logged.</Text>
         ) : null
       }
       ListEmptyComponent={
@@ -274,14 +331,34 @@ const styles = StyleSheet.create({
   foodRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: 8,
     paddingVertical: 9,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
   rowLast: { borderBottomWidth: 0 },
-  foodName: { fontSize: 15, fontWeight: '600', color: colors.text, flex: 1 },
-  foodServing: { fontSize: 12, color: colors.textMuted, marginLeft: 12 },
+  foodInfo: { flex: 1, minWidth: 0 },
+  foodName: { fontSize: 15, fontWeight: '600', color: colors.text },
+  foodServing: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
+  stepBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepText: { fontSize: 16, fontWeight: '800', color: colors.textMuted },
+  rmBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.pill,
+    backgroundColor: colors.dangerSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   emptyWrap: { alignItems: 'center', paddingTop: 56, paddingHorizontal: 24 },
   emptyIcon: {
     width: 92,
