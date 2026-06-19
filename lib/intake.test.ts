@@ -12,7 +12,27 @@ import {
   clearIntake,
   setIntakeForDate,
   getLoggedDates,
+  slotForHour,
+  groupByMeal,
 } from './intake'
+
+describe('meal slots', () => {
+  it('maps the hour to a meal', () => {
+    expect(slotForHour(8)).toBe('breakfast')
+    expect(slotForHour(12)).toBe('lunch')
+    expect(slotForHour(18)).toBe('dinner')
+    expect(slotForHour(22)).toBe('snack')
+  })
+  it('groups entries by meal in order, with an "other" bucket for legacy entries', () => {
+    const groups = groupByMeal([
+      { foodId: 'a', servings: 1, meal: 'dinner' },
+      { foodId: 'b', servings: 1, meal: 'breakfast' },
+      { foodId: 'c', servings: 1 }, // no meal → other
+    ])
+    expect(groups.map((g) => g.slot)).toEqual(['breakfast', 'dinner', 'other'])
+    expect(groups[0].entries[0].foodId).toBe('b')
+  })
+})
 
 beforeAll(() => {
   jest.useFakeTimers()
@@ -28,7 +48,7 @@ describe('intake log', () => {
     await addIntakeEntry('c1', 'banana', 1)
     await addIntakeEntry('c1', 'banana', 2)
     const entries = await getIntake('c1')
-    expect(entries).toEqual([{ foodId: 'banana', servings: 3 }])
+    expect(entries).toMatchObject([{ foodId: 'banana', servings: 3 }])
   })
 
   it('removes an entry when servings drop to zero', async () => {
@@ -74,7 +94,7 @@ describe('copyYesterdayIntake', () => {
 
     const count = await copyYesterdayIntake('c1')
     expect(count).toBe(2)
-    expect(await getIntake('c1')).toEqual([
+    expect(await getIntake('c1')).toMatchObject([
       { foodId: 'banana', servings: 1 },
       { foodId: 'oatmeal', servings: 2 },
     ])
@@ -87,7 +107,7 @@ describe('copyYesterdayIntake', () => {
     await addIntakeEntry('c1', 'banana', 1) // already had one today
 
     await copyYesterdayIntake('c1')
-    expect(await getIntake('c1')).toEqual([{ foodId: 'banana', servings: 2 }])
+    expect(await getIntake('c1')).toMatchObject([{ foodId: 'banana', servings: 2 }])
   })
 
   it('returns 0 when there was nothing logged yesterday', async () => {

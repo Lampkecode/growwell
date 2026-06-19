@@ -22,6 +22,9 @@ import {
   today,
   yesterday,
   IntakeEntry,
+  groupByMeal,
+  MEAL_LABEL,
+  MEAL_EMOJI,
 } from '../../lib/intake'
 import { getRecentFoods, pushRecentFood } from '../../lib/recentFoods'
 import { getChildById } from '../../lib/storage'
@@ -342,49 +345,58 @@ export default function LogFoodScreen() {
               <Text style={styles.clearText}>Clear</Text>
             </Pressable>
           </View>
-          {entries.map((e, i) => {
-            const food = foodsById.get(e.foodId)
-            if (!food) return null
-            return (
-              <View
-                key={e.foodId}
-                style={[styles.loggedRow, i === entries.length - 1 && styles.rowLast]}
-              >
-                <View style={styles.loggedInfo}>
-                  <Text style={styles.foodName}>{food.name}</Text>
-                  <Text style={styles.foodServing}>
-                    {e.servings} × {food.serving} · {Math.round(e.servings * food.calories)} kcal
-                  </Text>
-                </View>
-                <View style={styles.stepper}>
-                  <Pressable
-                    style={styles.stepBtn}
-                    onPress={() => change(e.foodId, -1)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Remove a serving of ${food.name}`}
+          {groupByMeal(entries).map((group) => (
+            <View key={group.slot}>
+              <Text style={styles.mealHead}>
+                {group.slot === 'other'
+                  ? '🍽️ Other'
+                  : `${MEAL_EMOJI[group.slot]} ${MEAL_LABEL[group.slot]}`}
+              </Text>
+              {group.entries.map((e, i) => {
+                const food = foodsById.get(e.foodId)
+                if (!food) return null
+                return (
+                  <View
+                    key={e.foodId}
+                    style={[styles.loggedRow, i === group.entries.length - 1 && styles.rowLast]}
                   >
-                    <Text style={styles.stepText}>−</Text>
-                  </Pressable>
-                  <Pressable
-                    style={styles.stepBtn}
-                    onPress={() => change(e.foodId, 1)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Add a serving of ${food.name}`}
-                  >
-                    <Text style={styles.stepText}>＋</Text>
-                  </Pressable>
-                  <Pressable
-                    style={styles.stepBtn}
-                    onPress={() => remove(e.foodId)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Remove ${food.name} from today's log`}
-                  >
-                    <Ionicons name="trash-outline" size={16} color={colors.danger} />
-                  </Pressable>
-                </View>
-              </View>
-            )
-          })}
+                    <View style={styles.loggedInfo}>
+                      <Text style={styles.foodName}>{food.name}</Text>
+                      <Text style={styles.foodServing}>
+                        {e.servings} × {food.serving} · {Math.round(e.servings * food.calories)} kcal
+                      </Text>
+                    </View>
+                    <View style={styles.stepper}>
+                      <Pressable
+                        style={styles.stepBtn}
+                        onPress={() => change(e.foodId, -1)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Remove a serving of ${food.name}`}
+                      >
+                        <Text style={styles.stepText}>−</Text>
+                      </Pressable>
+                      <Pressable
+                        style={styles.stepBtn}
+                        onPress={() => change(e.foodId, 1)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Add a serving of ${food.name}`}
+                      >
+                        <Text style={styles.stepText}>＋</Text>
+                      </Pressable>
+                      <Pressable
+                        style={styles.stepBtn}
+                        onPress={() => remove(e.foodId)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Remove ${food.name} from today's log`}
+                      >
+                        <Ionicons name="trash-outline" size={16} color={colors.danger} />
+                      </Pressable>
+                    </View>
+                  </View>
+                )
+              })}
+            </View>
+          ))}
         </View>
       )}
 
@@ -726,6 +738,15 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 4,
+  },
+  mealHead: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginTop: 12,
+    marginBottom: 2,
   },
   loggedRow: {
     flexDirection: 'row',

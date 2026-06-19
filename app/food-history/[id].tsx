@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { FOODS, FoodNutrition } from '../../data/foodNutrition'
-import { getLoggedDates, getIntakeForDate, setIntakeForDate, today, yesterday, IntakeEntry } from '../../lib/intake'
+import { getLoggedDates, getIntakeForDate, setIntakeForDate, today, yesterday, IntakeEntry, groupByMeal, MEAL_LABEL, MEAL_EMOJI } from '../../lib/intake'
 import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
@@ -161,13 +161,20 @@ export default function FoodHistoryScreen() {
 
         {isOpen && (
           <View style={styles.dayBody}>
-            {day.entries.map((e, i) => {
-              const food = foodsById.get(e.foodId)
-              return (
-                <View
-                  key={e.foodId}
-                  style={[styles.foodRow, i === day.entries.length - 1 && styles.rowLast]}
-                >
+            {groupByMeal(day.entries).map((group) => (
+              <View key={group.slot}>
+                <Text style={styles.mealHead}>
+                  {group.slot === 'other'
+                    ? '🍽️ Other'
+                    : `${MEAL_EMOJI[group.slot]} ${MEAL_LABEL[group.slot]}`}
+                </Text>
+                {group.entries.map((e, i) => {
+                  const food = foodsById.get(e.foodId)
+                  return (
+                    <View
+                      key={e.foodId}
+                      style={[styles.foodRow, i === group.entries.length - 1 && styles.rowLast]}
+                    >
                   <View style={styles.foodInfo}>
                     <Text style={styles.foodName} numberOfLines={1}>
                       {food ? food.name : e.foodId}
@@ -201,9 +208,11 @@ export default function FoodHistoryScreen() {
                   >
                     <Ionicons name="trash-outline" size={16} color={colors.danger} />
                   </Pressable>
-                </View>
-              )
-            })}
+                    </View>
+                  )
+                })}
+              </View>
+            ))}
           </View>
         )}
       </View>
@@ -327,6 +336,15 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.border,
     paddingTop: 4,
+  },
+  mealHead: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginTop: 10,
+    marginBottom: 2,
   },
   foodRow: {
     flexDirection: 'row',

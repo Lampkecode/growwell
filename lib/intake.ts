@@ -1,9 +1,50 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { dateToString } from './utils'
 
+export type MealSlot = 'breakfast' | 'lunch' | 'dinner' | 'snack'
+
+export const MEAL_SLOTS: MealSlot[] = ['breakfast', 'lunch', 'dinner', 'snack']
+export const MEAL_LABEL: Record<MealSlot, string> = {
+  breakfast: 'Breakfast',
+  lunch: 'Lunch',
+  dinner: 'Dinner',
+  snack: 'Snacks',
+}
+export const MEAL_EMOJI: Record<MealSlot, string> = {
+  breakfast: '🌅',
+  lunch: '🍽️',
+  dinner: '🌙',
+  snack: '🍎',
+}
+
+// Which meal a food logged "now" belongs to, by time of day. Imperfect (snacks
+// happen any time) but a sensible default so foods organise themselves.
+export function slotForHour(hour: number): MealSlot {
+  if (hour < 11) return 'breakfast'
+  if (hour < 15) return 'lunch'
+  if (hour < 21) return 'dinner'
+  return 'snack'
+}
+
 export interface IntakeEntry {
   foodId: string
   servings: number
+  meal?: MealSlot // when the food was logged (by time of day); optional on old logs
+}
+
+// Group a day's entries by meal, in meal order, with a trailing bucket for any
+// entries logged before meal slots existed.
+export function groupByMeal(
+  entries: IntakeEntry[]
+): { slot: MealSlot | 'other'; entries: IntakeEntry[] }[] {
+  const groups: { slot: MealSlot | 'other'; entries: IntakeEntry[] }[] = []
+  for (const slot of MEAL_SLOTS) {
+    const es = entries.filter((e) => e.meal === slot)
+    if (es.length) groups.push({ slot, entries: es })
+  }
+  const other = entries.filter((e) => e.meal == null || !MEAL_SLOTS.includes(e.meal))
+  if (other.length) groups.push({ slot: 'other', entries: other })
+  return groups
 }
 
 // Logged foods per child per day. Keyed by date so it resets each day.
@@ -76,7 +117,7 @@ export async function addIntakeEntry(
   if (existing) {
     existing.servings = Math.round((existing.servings + servings) * 10) / 10
   } else {
-    entries.push({ foodId, servings })
+    entries.push({ foodId, servings, meal: slotForHour(new Date().getHours()) })
   }
   await save(childId, entries.filter((e) => e.servings > 0))
 }

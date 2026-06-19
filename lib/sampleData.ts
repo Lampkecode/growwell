@@ -1,5 +1,5 @@
 import { addChild, addMeasurement } from './storage'
-import { setIntakeForDate, addIntakeEntry, IntakeEntry } from './intake'
+import { setIntakeForDate, addIntakeEntry, IntakeEntry, MEAL_SLOTS } from './intake'
 import { setWaterCups } from './water'
 import { setSugarGrams } from './sugar'
 import { pushRecentFood } from './recentFoods'
@@ -302,7 +302,7 @@ function pastFoodDays(pool: string[], customIds: string[]): { date: string; entr
     const entries: IntakeEntry[] = []
     for (let i = 0; i < count; i++) {
       const servings = i === 0 ? 1 : d % 4 === 0 ? 0.5 : d % 5 === 0 ? 2 : 1
-      entries.push({ foodId: pool[(start + i) % n], servings })
+      entries.push({ foodId: pool[(start + i) % n], servings, meal: MEAL_SLOTS[i % MEAL_SLOTS.length] })
     }
     // Sprinkle a custom food into roughly every tenth recent day.
     if (customIds.length > 0 && d % 10 === 0) {
