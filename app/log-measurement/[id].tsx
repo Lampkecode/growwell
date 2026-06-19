@@ -53,6 +53,8 @@ export default function LogMeasurementScreen() {
   const [heightUnit, setHeightUnit] = useState<'cm' | 'in'>('cm')
   const [headInput, setHeadInput] = useState('')
   const [showHead, setShowHead] = useState(false) // infants only (head circ is a 0–3 metric)
+  const [birthDate, setBirthDate] = useState<string | null>(null)
+  const [childName, setChildName] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -62,7 +64,10 @@ export default function LogMeasurementScreen() {
       setHeightUnit(s.heightUnit)
     })
     getChildById(id).then((c) => {
-      if (c) setShowHead(ageInMonths(c.birth_date) < 36)
+      if (!c) return
+      setShowHead(ageInMonths(c.birth_date) < 36)
+      setBirthDate(c.birth_date)
+      setChildName(c.name)
     })
   }, [id])
 
@@ -73,6 +78,10 @@ export default function LogMeasurementScreen() {
 
   async function handleSave() {
     setError(null)
+    if (birthDate && dateToString(date) < birthDate) {
+      setError(`Date can't be before ${childName ? `${childName}'s` : 'their'} birth date.`)
+      return
+    }
     const rawWeight = parseFloat(weightInput)
     if (isNaN(rawWeight) || rawWeight <= 0) {
       setError('Please enter a valid weight.')
@@ -177,6 +186,7 @@ export default function LogMeasurementScreen() {
             mode="date"
             display={Platform.OS === 'ios' ? 'spinner' : 'default'}
             maximumDate={new Date()}
+            minimumDate={birthDate ? new Date(`${birthDate}T00:00:00`) : undefined}
             onChange={onDateChange}
           />
         )}

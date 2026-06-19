@@ -430,17 +430,17 @@ export default function HomeScreen() {
                 Let's get started
               </Display>
               <Text style={styles.emptyHeroText}>
-                Add your child to get daily nutrition targets, growth percentiles, and food ideas
-                from official guidance.
+                Add a profile — child or adult — to get daily nutrition targets, growth tracking,
+                and food ideas from official guidance.
               </Text>
               <Pressable
                 style={styles.emptyCta}
                 onPress={() => router.push('/add-child')}
                 accessibilityRole="button"
-                accessibilityLabel="Add your first child"
+                accessibilityLabel="Add your first profile"
               >
                 <Ionicons name="add" size={20} color="#FFFFFF" />
-                <Text style={styles.emptyCtaText}>Add your first child</Text>
+                <Text style={styles.emptyCtaText}>Add your first profile</Text>
               </Pressable>
             </LinearGradient>
 
