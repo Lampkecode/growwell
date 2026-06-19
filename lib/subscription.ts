@@ -3,9 +3,18 @@ import Constants, { ExecutionEnvironment } from 'expo-constants'
 // module load — safe to import even in Expo Go.
 import type { ProductSubscription, Purchase } from 'react-native-iap'
 
-// Single auto-renewable subscription that unlocks the whole app. The same
-// product ID is configured in App Store Connect and Google Play Console.
+// Auto-renewable subscriptions that unlock the whole app. Both live in one
+// subscription group; the same product IDs are configured in App Store Connect
+// and Google Play Console. Monthly ships in 1.0.0; annual is added in 1.1.0.
 export const PREMIUM_SKU = 'growwell_premium_monthly'
+export const PREMIUM_ANNUAL_SKU = 'growwell_premium_annual'
+export const PREMIUM_SKUS = [PREMIUM_SKU, PREMIUM_ANNUAL_SKU]
+
+export type PlanId = 'monthly' | 'annual'
+export const SKU_FOR_PLAN: Record<PlanId, string> = {
+  monthly: PREMIUM_SKU,
+  annual: PREMIUM_ANNUAL_SKU,
+}
 
 // react-native-iap is a native (Nitro) module that Expo Go can't load. Detect
 // Expo Go so we only ever lazy-load the module inside real dev/production builds.
@@ -30,27 +39,33 @@ export async function disconnectStore(): Promise<void> {
   await endConnection()
 }
 
-// The subscription product (for live price/title display). Null if the store
-// hasn't returned it (Expo Go, offline, not yet configured, or sandbox hiccup).
-export async function fetchPremiumProduct(): Promise<ProductSubscription | null> {
-  if (!storeAvailable) return null
+// The subscription products (for live price/title display). Empty if the store
+// hasn't returned them (Expo Go, offline, not yet configured, or sandbox hiccup).
+// The annual SKU only exists once configured in the stores — the array may hold
+// just the monthly product until then.
+export async function fetchPremiumProducts(): Promise<ProductSubscription[]> {
+  if (!storeAvailable) return []
   const { fetchProducts } = await iap()
-  const result = await fetchProducts({ skus: [PREMIUM_SKU], type: 'subs' })
-  const list = (result ?? []) as ProductSubscription[]
-  return list[0] ?? null
+  const result = await fetchProducts({ skus: PREMIUM_SKUS, type: 'subs' })
+  return (result ?? []) as ProductSubscription[]
 }
 
-// True when the store reports an active (incl. trial / grace) subscription.
+// True when the store reports an active (incl. trial / grace) subscription on
+// either plan.
 export async function isPremiumActive(): Promise<boolean> {
   if (!storeAvailable) return false
   const { getActiveSubscriptions } = await iap()
-  const active = await getActiveSubscriptions([PREMIUM_SKU])
+  const active = await getActiveSubscriptions(PREMIUM_SKUS)
   return active.some((s) => s.isActive)
 }
 
-// Kicks off the purchase. The result arrives asynchronously via the listeners
-// registered in addPurchaseListeners().
-export async function buyPremium(product: ProductSubscription | null): Promise<void> {
+// Kicks off the purchase of a specific plan's SKU. The result arrives
+// asynchronously via the listeners registered in addPurchaseListeners().
+// `product` is that plan's product (used for the Android offer token).
+export async function buyPremium(
+  product: ProductSubscription | null,
+  sku: string = PREMIUM_SKU
+): Promise<void> {
   if (!storeAvailable) return
   const { requestPurchase } = await iap()
   // Android subscriptions must be purchased against a specific offer token.
@@ -62,12 +77,10 @@ export async function buyPremium(product: ProductSubscription | null): Promise<v
   await requestPurchase({
     type: 'subs',
     request: {
-      apple: { sku: PREMIUM_SKU },
+      apple: { sku },
       google: {
-        skus: [PREMIUM_SKU],
-        subscriptionOffers: offerToken
-          ? [{ sku: PREMIUM_SKU, offerToken }]
-          : undefined,
+        skus: [sku],
+        subscriptionOffers: offerToken ? [{ sku, offerToken }] : undefined,
       },
     },
   })

@@ -26,21 +26,51 @@ const BENEFITS = [
   { icon: 'notifications-outline', text: 'Reminders for water, meals & weigh-ins' },
 ] as const
 
+const PROOF = [
+  { icon: 'shield-checkmark-outline', text: 'WHO & CDC growth standards' },
+  { icon: 'lock-closed-outline', text: 'Private — stays on your device' },
+  { icon: 'ban-outline', text: 'No ads, ever' },
+] as const
+
+type PlanId = 'monthly' | 'annual'
+
+// Pull the leading currency symbol off a localized price string ("$59.99" → "$",
+// "59,99 €" → "" then fall back). Best-effort; only used for the derived
+// per-month figure, never for the charged amount.
+function currencySymbol(displayPrice: string): string {
+  const m = displayPrice.match(/^[^\d\s]+/)
+  return m ? m[0] : '$'
+}
+
 export default function Paywall() {
   const insets = useSafeAreaInsets()
-  const { product, purchase, restore, purchasing, redeem } = useSubscription()
+  const { products, purchase, restore, purchasing, redeem } = useSubscription()
 
+  const [plan, setPlan] = useState<PlanId>('annual') // annual recommended by default
   const [showCode, setShowCode] = useState(false)
   const [code, setCode] = useState('')
   const [codeError, setCodeError] = useState<string | null>(null)
 
   // displayPrice is the localized amount only (e.g. "$9.99"); pair it with the
   // billing period so the renewal terms are always shown — Apple 3.1.2 requires
-  // the price AND duration, and the period would otherwise vanish once the live
-  // product loads. The SKU (growwell_premium_monthly) is monthly. NOTE: the real
-  // charged price is the one set on the App Store Connect / Play product — this
-  // fallback only shows before the live product loads (Expo Go, offline).
-  const priceLabel = `${product?.displayPrice ?? '$9.99'} / month`
+  // the price AND duration. NOTE: the real charged price is the one set on the
+  // App Store Connect / Play product — these fallbacks only show before the live
+  // products load (Expo Go, offline) or before the annual SKU is configured.
+  const monthlyPrice = products.monthly?.displayPrice ?? '$9.99'
+  const annualPrice = products.annual?.displayPrice ?? '$59.99'
+
+  // Numeric prices (when the store exposes them) drive the "~$X/mo" and savings
+  // figures so they stay correct if the configured prices ever change.
+  const numPrice = (p: typeof products.monthly): number | null => {
+    const v = (p as { price?: unknown } | null)?.price
+    return typeof v === 'number' ? v : null
+  }
+  const monthlyNum = numPrice(products.monthly) ?? 9.99
+  const annualNum = numPrice(products.annual) ?? 59.99
+  const perMonth = annualNum / 12
+  const savingsPct = Math.max(0, Math.round((1 - perMonth / monthlyNum) * 100))
+  const sym = currencySymbol(annualPrice)
+  const perMonthLabel = `${sym}${perMonth.toFixed(2)}/mo`
 
   async function applyCode() {
     setCodeError(null)
@@ -66,16 +96,18 @@ export default function Paywall() {
         <View style={styles.logoWrap}>
           <Logo size={56} />
         </View>
-        <Text style={styles.kicker}>GrowWell</Text>
+        <Text style={styles.kicker}>GrowWell Premium</Text>
         <Display variant="l" weight="bold" color={colors.onInk} style={styles.title}>
-          Premium
+          Feed them with confidence
         </Display>
         <Text style={styles.subtitle}>
-          Everything you need to track and support your child's nutrition.
+          Track growth and nutrition against WHO & CDC standards — and see exactly what to do next.
         </Text>
       </LinearGradient>
 
       <View style={styles.body}>
+        {/* Mechanism — what unlocks */}
+        <Text style={styles.sectionLabel}>Everything unlocks</Text>
         <View style={styles.card}>
           {BENEFITS.map((b) => (
             <View key={b.text} style={styles.benefitRow}>
@@ -87,14 +119,68 @@ export default function Paywall() {
           ))}
         </View>
 
-        <View style={styles.priceWrap}>
-          <Text style={styles.trialLine}>7 days free, then {priceLabel}</Text>
-          <Text style={styles.priceSub}>Cancel anytime before the trial ends and you won't be charged.</Text>
+        {/* Proof / trust — before the price */}
+        <View style={styles.proofRow}>
+          {PROOF.map((p) => (
+            <View key={p.text} style={styles.proofItem}>
+              <Ionicons name={p.icon} size={16} color={colors.primary} />
+              <Text style={styles.proofText}>{p.text}</Text>
+            </View>
+          ))}
         </View>
+
+        {/* Plan selector — annual recommended */}
+        <View style={styles.planWrap}>
+          <Pressable
+            style={[styles.planCard, plan === 'annual' && styles.planCardActive]}
+            onPress={() => setPlan('annual')}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: plan === 'annual' }}
+            accessibilityLabel={`Annual plan, ${annualPrice} per year, about ${perMonthLabel}`}
+          >
+            {savingsPct > 0 && (
+              <View style={styles.bestBadge}>
+                <Text style={styles.bestBadgeText}>BEST VALUE · SAVE {savingsPct}%</Text>
+              </View>
+            )}
+            <View style={styles.planMain}>
+              <View style={styles.radio}>
+                {plan === 'annual' && <View style={styles.radioDot} />}
+              </View>
+              <View style={styles.planText}>
+                <Text style={styles.planName}>Annual</Text>
+                <Text style={styles.planSub}>{annualPrice} / year · just {perMonthLabel}</Text>
+              </View>
+            </View>
+          </Pressable>
+
+          <Pressable
+            style={[styles.planCard, plan === 'monthly' && styles.planCardActive]}
+            onPress={() => setPlan('monthly')}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: plan === 'monthly' }}
+            accessibilityLabel={`Monthly plan, ${monthlyPrice} per month`}
+          >
+            <View style={styles.planMain}>
+              <View style={styles.radio}>
+                {plan === 'monthly' && <View style={styles.radioDot} />}
+              </View>
+              <View style={styles.planText}>
+                <Text style={styles.planName}>Monthly</Text>
+                <Text style={styles.planSub}>{monthlyPrice} / month</Text>
+              </View>
+            </View>
+          </Pressable>
+        </View>
+
+        <Text style={styles.trialLine}>
+          7 days free, then {plan === 'annual' ? `${annualPrice}/year` : `${monthlyPrice}/month`}
+        </Text>
+        <Text style={styles.priceSub}>Cancel anytime before the trial ends and you won't be charged.</Text>
 
         <Pressable
           style={[styles.cta, purchasing && styles.ctaDisabled]}
-          onPress={purchase}
+          onPress={() => purchase(plan)}
           disabled={purchasing}
           accessibilityRole="button"
           accessibilityLabel="Start 7 day free trial"
@@ -204,15 +290,69 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   body: { paddingHorizontal: 24, paddingTop: space.xl, alignItems: 'center' },
+  sectionLabel: {
+    alignSelf: 'flex-start',
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: space.sm,
+  },
   card: {
     alignSelf: 'stretch',
     backgroundColor: colors.surface,
     borderRadius: radius.card,
     padding: 18,
     gap: 14,
-    marginBottom: 22,
+    marginBottom: 18,
     ...shadow,
   },
+  proofRow: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 14,
+    marginBottom: 22,
+  },
+  proofItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  proofText: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
+  planWrap: { alignSelf: 'stretch', gap: 12, marginBottom: 18 },
+  planCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.card,
+    borderWidth: 2,
+    borderColor: colors.border,
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    ...shadow,
+  },
+  planCardActive: { borderColor: colors.pop, backgroundColor: colors.successSoft },
+  bestBadge: {
+    position: 'absolute',
+    top: -10,
+    right: 14,
+    backgroundColor: colors.pop,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  bestBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
+  planMain: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  radio: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.pop },
+  planText: { flex: 1 },
+  planName: { fontSize: 16, fontWeight: '800', color: colors.text },
+  planSub: { fontSize: 13, color: colors.textMuted, fontWeight: '600', marginTop: 2 },
   benefitRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   benefitChip: {
     width: 34,
@@ -223,13 +363,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   benefitText: { flex: 1, fontSize: 15, color: colors.text, fontWeight: '600' },
-  priceWrap: { alignItems: 'center', marginBottom: 16 },
-  trialLine: { fontSize: 18, fontWeight: '800', color: colors.text },
+  trialLine: { fontSize: 18, fontWeight: '800', color: colors.text, textAlign: 'center' },
   priceSub: {
     fontSize: 13,
     color: colors.textMuted,
     textAlign: 'center',
     marginTop: 4,
+    marginBottom: 16,
     paddingHorizontal: 12,
   },
   cta: {

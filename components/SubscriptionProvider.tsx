@@ -7,12 +7,14 @@ import {
   storeAvailable,
   connectStore,
   disconnectStore,
-  fetchPremiumProduct,
+  fetchPremiumProducts,
   isPremiumActive,
   buyPremium,
   completePurchase,
   openManageSubscriptions,
   addPurchaseListeners,
+  SKU_FOR_PLAN,
+  type PlanId,
 } from '../lib/subscription'
 import { hasCompAccess, redeemCompCode } from '../lib/compAccess'
 import { showToast } from '../lib/toast'
@@ -23,8 +25,10 @@ interface SubscriptionContextValue {
   isPremium: boolean
   loading: boolean // true until the first entitlement check resolves
   purchasing: boolean
-  product: ProductSubscription | null
-  purchase: () => Promise<void>
+  // Live store products keyed by plan; null until fetched (Expo Go/offline) or
+  // for a plan not yet configured in the store (annual before 1.1.0 release).
+  products: Record<PlanId, ProductSubscription | null>
+  purchase: (plan: PlanId) => Promise<void>
   restore: () => Promise<void>
   manage: () => Promise<void>
   redeem: (code: string) => Promise<boolean> // free-access promo code
@@ -42,7 +46,10 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
   const [isPremium, setIsPremium] = useState(false)
   const [loading, setLoading] = useState(true)
   const [purchasing, setPurchasing] = useState(false)
-  const [product, setProduct] = useState<ProductSubscription | null>(null)
+  const [products, setProducts] = useState<Record<PlanId, ProductSubscription | null>>({
+    monthly: null,
+    annual: null,
+  })
   const connected = useRef(false)
 
   // Refresh entitlement from the store; falls back to the cached value on failure
@@ -110,7 +117,15 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
           },
         })
 
-        fetchPremiumProduct().then(setProduct).catch(() => {})
+        fetchPremiumProducts()
+          .then((list) => {
+            const byId = (id: string) => list.find((p) => p.id === id) ?? null
+            setProducts({
+              monthly: byId(SKU_FOR_PLAN.monthly),
+              annual: byId(SKU_FOR_PLAN.annual),
+            })
+          })
+          .catch(() => {})
         await refresh()
       } catch {
         // Store unavailable: keep cached value.
@@ -134,11 +149,11 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
     }
   }, [refresh])
 
-  const purchase = useCallback(async () => {
+  const purchase = useCallback(async (plan: PlanId) => {
     if (!storeAvailable) return
     setPurchasing(true)
     try {
-      await buyPremium(product)
+      await buyPremium(products[plan], SKU_FOR_PLAN[plan])
     } catch {
       showToast('Could not start the purchase.')
     } finally {
@@ -148,7 +163,7 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
       // app), so we must never keep spinning while waiting on it.
       setPurchasing(false)
     }
-  }, [product])
+  }, [products])
 
   const restore = useCallback(async () => {
     const active = await refresh()
@@ -175,7 +190,7 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
 
   return (
     <SubscriptionContext.Provider
-      value={{ isPremium, loading, purchasing, product, purchase, restore, manage, redeem }}
+      value={{ isPremium, loading, purchasing, products, purchase, restore, manage, redeem }}
     >
       {children}
     </SubscriptionContext.Provider>

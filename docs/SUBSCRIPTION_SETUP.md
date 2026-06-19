@@ -1,12 +1,15 @@
 # GrowWell Premium — store & build setup
 
-The app is **fully premium**: a single auto-renewable subscription with a **7-day free trial** unlocks everything. This doc covers the parts that live **outside the code** — without them the paywall renders but no purchase can complete.
+The app is **fully premium**: an auto-renewable subscription with a **7-day free trial** unlocks everything. The paywall offers **two plans in one subscription group** — monthly and annual — with annual recommended. This doc covers the parts that live **outside the code** — without them the paywall renders but no purchase can complete.
 
-Product ID (same string on both stores), defined in [lib/subscription.ts](../lib/subscription.ts):
+Product IDs (same strings on both stores), defined in [lib/subscription.ts](../lib/subscription.ts):
 
 ```
-growwell_premium_monthly
+growwell_premium_monthly   # $9.99 / month  — ships in 1.0.0
+growwell_premium_annual    # $59.99 / year (~$5/mo, ~50% off) — add for 1.1.0
 ```
+
+> **Annual = the 1.1.0 release.** The annual SKU does **not** exist in the stores yet. The code already fetches it and shows the annual option *only if the store returns it* (otherwise it falls back to the `$59.99` placeholder and the live price won't load). Create the product (step 2/3 below), then ship the build that contains this paywall as the **next app version** — don't attach the new product to the 1.0.0 version that's already in review.
 
 ---
 
@@ -34,6 +37,12 @@ Install the resulting build on a **physical device**, then `npx expo start --dev
    - Duration: 1 month, set price.
    - **Introductory Offer** → Free trial, 7 days, new subscribers.
    - Add a localized display name + description + review screenshot.
+5b. **Annual plan (1.1.0):** in the *same* subscription group add a second subscription:
+   - Product ID: `growwell_premium_annual`
+   - Duration: 1 year, price `$59.99`.
+   - **Introductory Offer** → Free trial, 7 days, new subscribers.
+   - Display name + description + screenshot.
+   - Submit it **with the 1.1.0 app version** (not the in-review 1.0.0). Until released it sits "Ready to Submit" and won't affect the live monthly plan.
 5. **Sandbox tester:** Users and Access → Sandbox → add a test Apple ID. On the device, sign in with it under Settings → App Store → Sandbox Account (or when prompted at purchase).
 
 ## 3. Google Play Console (Android)
