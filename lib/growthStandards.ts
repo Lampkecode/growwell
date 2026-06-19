@@ -5,7 +5,7 @@ import {
   LmsRow,
   LmsTable,
 } from '../data/growthLms'
-import { WHO_WEIGHT_FOR_AGE, WHO_HEIGHT_FOR_AGE } from '../data/whoLms'
+import { WHO_WEIGHT_FOR_AGE, WHO_HEIGHT_FOR_AGE, WHO_HEAD_CIRC_FOR_AGE } from '../data/whoLms'
 import { Sex } from '../types'
 
 interface Lms {
@@ -120,8 +120,11 @@ export function zForPercentile(p: number): number {
 // means the z-score / percentile maths is identical for both sources.
 const WHO_MAX_MONTHS = 24
 
-function tableFor(metric: 'weight' | 'height' | 'bmi', months: number): LmsTable {
+type AgeMetric = 'weight' | 'height' | 'bmi' | 'headCirc'
+
+function tableFor(metric: AgeMetric, months: number): LmsTable {
   if (metric === 'bmi') return BMI_FOR_AGE
+  if (metric === 'headCirc') return WHO_HEAD_CIRC_FOR_AGE // WHO only (0–24 months)
   if (months < WHO_MAX_MONTHS) {
     return metric === 'weight' ? WHO_WEIGHT_FOR_AGE : WHO_HEIGHT_FOR_AGE
   }
@@ -131,13 +134,14 @@ function tableFor(metric: 'weight' | 'height' | 'bmi', months: number): LmsTable
 // The reference measurement (native units: kg / cm / BMI) at a given age and
 // percentile — the inverse of the percentile lookup, for drawing CDC curves.
 export function referenceValue(
-  metric: 'weight' | 'height' | 'bmi',
+  metric: AgeMetric,
   sex: Sex,
   months: number,
   percentile: number
 ): number | null {
   if (metric === 'bmi' && months < 24) return null
-  if (months > 240) return null
+  if (metric === 'headCirc' && months > WHO_MAX_MONTHS) return null // WHO head-circ ends at 24mo
+  if (metric !== 'headCirc' && months > 240) return null
   const lms = lmsAt(tableFor(metric, months)[sex], months)
   if (!lms) return null
   const { L, M, S } = lms
@@ -173,6 +177,13 @@ export function heightForAgePercentile(months: number, sex: Sex, cm: number) {
 export function bmiForAgePercentile(months: number, sex: Sex, bmiValue: number) {
   if (months < 24) return null
   return percentileFor(BMI_FOR_AGE, sex, months, bmiValue)
+}
+
+// Head-circumference-for-age (WHO) is defined for ages 0–24 months only.
+export function headCircForAgePercentile(months: number, sex: Sex, cm: number) {
+  if (months > WHO_MAX_MONTHS) return null
+  const lms = lmsAt(WHO_HEAD_CIRC_FOR_AGE[sex], months)
+  return lms ? zToPercentile(lmsZScore(cm, lms)) : null
 }
 
 export function classifyBmiPercentile(p: number): string {

@@ -56,7 +56,7 @@ export function buildReferenceBands(
 
   const toDisplay = (native: number): number => {
     if (metric === 'weight') return weightUnit === 'lbs' ? kgToLbs(native) : native
-    if (metric === 'height') return heightUnit === 'in' ? cmToInches(native) : native
+    if (metric === 'height' || metric === 'headCirc') return heightUnit === 'in' ? cmToInches(native) : native
     return native // BMI is unitless
   }
 

@@ -41,6 +41,7 @@ const METRIC_COLOR: Record<GrowthMetric, string> = {
   weight: chartPalette[0],
   height: chartPalette[2],
   bmi: chartPalette[4],
+  headCirc: chartPalette[5],
 }
 
 function longDate(iso: string): string {
@@ -194,7 +195,17 @@ export default function GrowthScreen() {
   )
   const unitLabel = metricUnitLabel(metric, weightUnit, heightUnit)
   const metricTitle =
-    metric === 'weight' ? 'Weight over time' : metric === 'height' ? 'Height over time' : 'BMI over time'
+    metric === 'weight'
+      ? 'Weight over time'
+      : metric === 'height'
+        ? 'Height over time'
+        : metric === 'headCirc'
+          ? 'Head size over time'
+          : 'BMI over time'
+  // Head circumference is an infant metric (WHO 0–24mo). Offer the tab for young
+  // children, or whenever a head reading has been recorded.
+  const showHead =
+    ageInMonths(child.birth_date) < 36 || child.measurements.some((m) => m.head_cm != null)
   const gain =
     series.length > 1 ? Math.round((series[series.length - 1].value - series[0].value) * 10) / 10 : 0
   // Percentile trend for youth; a plain value trend for adults (20+), where the
@@ -366,9 +377,10 @@ export default function GrowthScreen() {
             value={metric}
             onChange={setMetric}
             options={[
-              { label: 'Weight', value: 'weight' },
-              { label: 'Height', value: 'height' },
-              { label: 'BMI', value: 'bmi' },
+              { label: 'Weight', value: 'weight' as GrowthMetric },
+              { label: 'Height', value: 'height' as GrowthMetric },
+              { label: 'BMI', value: 'bmi' as GrowthMetric },
+              ...(showHead ? [{ label: 'Head', value: 'headCirc' as GrowthMetric }] : []),
             ]}
           />
           <View style={styles.chartHead}>

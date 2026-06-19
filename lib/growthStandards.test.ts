@@ -5,11 +5,12 @@ import {
   bmiForAgePercentile,
   classifyBmiPercentile,
   classifyAdultBmi,
+  headCircForAgePercentile,
   ordinal,
   suggestedHealthyWeight,
 } from './growthStandards'
 import { BMI_FOR_AGE, WEIGHT_FOR_AGE } from '../data/growthLms'
-import { WHO_WEIGHT_FOR_AGE } from '../data/whoLms'
+import { WHO_WEIGHT_FOR_AGE, WHO_HEAD_CIRC_FOR_AGE } from '../data/whoLms'
 
 describe('zToPercentile', () => {
   it('maps the median to the 50th percentile', () => {
@@ -43,6 +44,15 @@ describe('percentiles against the real reference tables', () => {
   })
   it('has no BMI-for-age below 2 years', () => {
     expect(bmiForAgePercentile(12, 'male', 17)).toBeNull()
+  })
+
+  it('returns ~50th at the WHO median head circumference (under 2)', () => {
+    const [months, , M] = WHO_HEAD_CIRC_FOR_AGE.female[9] // 9 months
+    expect(headCircForAgePercentile(months, 'female', M)).toBeCloseTo(50, 0)
+  })
+
+  it('has no head-circ percentile beyond 24 months', () => {
+    expect(headCircForAgePercentile(30, 'male', 50)).toBeNull()
   })
 })
 

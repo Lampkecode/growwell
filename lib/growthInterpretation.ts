@@ -5,6 +5,7 @@ import {
   weightForAgePercentile,
   heightForAgePercentile,
   bmiForAgePercentile,
+  headCircForAgePercentile,
   ordinal,
 } from './growthStandards'
 
@@ -19,6 +20,7 @@ const METRIC_NOUN: Record<GrowthMetric, string> = {
   weight: 'Weight',
   height: 'Height',
   bmi: 'BMI',
+  headCirc: 'Head size',
 }
 
 function monthsAtDate(birth: string, dateStr: string): number {
@@ -36,6 +38,9 @@ function percentileAt(
 ): number | null {
   const months = monthsAtDate(birth, m.date)
   if (metric === 'weight') return weightForAgePercentile(months, sex, m.weight_kg)
+  if (metric === 'headCirc') {
+    return m.head_cm != null ? headCircForAgePercentile(months, sex, m.head_cm) : null
+  }
   if (metric === 'height') {
     return m.height_cm != null ? heightForAgePercentile(months, sex, m.height_cm) : null
   }

@@ -11,7 +11,8 @@ import {
 } from 'react-native'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { addMeasurement } from '../../lib/storage'
+import { addMeasurement, getChildById } from '../../lib/storage'
+import { ageInMonths } from '../../lib/nutrition'
 import { getSettings } from '../../lib/settings'
 import {
   lbsToKg,
@@ -50,6 +51,8 @@ export default function LogMeasurementScreen() {
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightInput, setHeightInput] = useState('')
   const [heightUnit, setHeightUnit] = useState<'cm' | 'in'>('cm')
+  const [headInput, setHeadInput] = useState('')
+  const [showHead, setShowHead] = useState(false) // infants only (head circ is a 0–3 metric)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -58,7 +61,10 @@ export default function LogMeasurementScreen() {
       setUnit(s.weightUnit)
       setHeightUnit(s.heightUnit)
     })
-  }, [])
+    getChildById(id).then((c) => {
+      if (c) setShowHead(ageInMonths(c.birth_date) < 36)
+    })
+  }, [id])
 
   function onDateChange(_event: DateTimePickerEvent, selected?: Date) {
     if (Platform.OS === 'android') setShowPicker(false)
@@ -92,11 +98,26 @@ export default function LogMeasurementScreen() {
       }
     }
 
+    let head_cm: number | undefined
+    if (showHead && headInput.trim()) {
+      const rawHead = parseFloat(headInput)
+      if (isNaN(rawHead) || rawHead <= 0) {
+        setError('Please enter a valid head circumference, or leave it blank.')
+        return
+      }
+      head_cm = heightUnit === 'in' ? inchesToCm(rawHead) : Math.round(rawHead * 10) / 10
+      if (head_cm < 25 || head_cm > 65) {
+        setError('Head circumference should be between 25–65 cm.')
+        return
+      }
+    }
+
     setSaving(true)
     await addMeasurement(id, {
       date: dateToString(date),
       weight_kg: weightKg,
       height_cm,
+      head_cm,
     })
     setSaving(false)
     showToast('Measurement saved')
@@ -219,6 +240,27 @@ export default function LogMeasurementScreen() {
           </View>
         </View>
 
+        {showHead && (
+          <>
+            <Text style={styles.label}>Head circumference (optional)</Text>
+            <View style={styles.row}>
+              <TextInput
+                style={[styles.input, styles.rowInput]}
+                placeholder={heightUnit === 'cm' ? 'e.g. 46' : 'e.g. 18'}
+                placeholderTextColor={colors.placeholder}
+                value={headInput}
+                onChangeText={setHeadInput}
+                keyboardType="decimal-pad"
+                inputAccessoryViewID={INPUT_ACCESSORY_ID}
+                accessibilityLabel={`Head circumference in ${heightUnit}`}
+              />
+              <View style={styles.unitStatic}>
+                <Text style={styles.unitText}>{heightUnit}</Text>
+              </View>
+            </View>
+          </>
+        )}
+
         <Pressable
           style={[styles.button, saving && styles.buttonDisabled]}
           onPress={handleSave}
@@ -290,6 +332,14 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   unitBtn: { paddingHorizontal: 16, paddingVertical: 14 },
+  unitStatic: {
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    backgroundColor: colors.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   unitBtnActive: { backgroundColor: colors.primary },
   unitText: { fontSize: 15, fontWeight: '600', color: colors.textMuted },
   unitTextActive: { color: '#FFFFFF' },

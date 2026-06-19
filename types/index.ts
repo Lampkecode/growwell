@@ -17,6 +17,7 @@ export interface Measurement {
   date: string // YYYY-MM-DD
   weight_kg: number
   height_cm?: number
+  head_cm?: number // head circumference (infants); WHO percentile 0–24 months
 }
 
 export interface Child {

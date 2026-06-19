@@ -30,6 +30,8 @@ export interface ExampleSpec {
   height_cm: number // current
   monthlyWeightKg: number // approx gain per month at this age
   monthlyHeightCm: number
+  head_cm?: number // infants: current head circumference (cm)
+  monthlyHeadCm?: number
   foodPool: string[] // age-appropriate, allergy-safe foodIds (from data/foodNutrition.ts)
   waterCups: number
   sugarGrams?: number // today's added sugar in grams (omitted under 2)
@@ -50,6 +52,8 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
     height_cm: 84,
     monthlyWeightKg: 0.18,
     monthlyHeightCm: 0.8,
+    head_cm: 48,
+    monthlyHeadCm: 0.15,
     foodPool: [
       'banana', 'oatmeal', 'milk-whole', 'yogurt-plain', 'egg', 'sweet-potato',
       'broccoli', 'apple', 'peas', 'avocado', 'carrot', 'pear', 'blueberries',
@@ -277,6 +281,9 @@ function measurementSchedule(spec: ExampleSpec): Measurement[] {
         date: daysAgo(d),
         weight_kg: round1(spec.weight_kg - months * spec.monthlyWeightKg),
         height_cm: round1(spec.height_cm - months * spec.monthlyHeightCm),
+        ...(spec.head_cm != null
+          ? { head_cm: round1(spec.head_cm - months * (spec.monthlyHeadCm ?? 0)) }
+          : {}),
       }
     })
 }

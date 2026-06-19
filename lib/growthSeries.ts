@@ -2,7 +2,7 @@ import { Measurement } from '../types'
 import { bmi, kgToLbs, cmToInches } from './utils'
 import { WeightUnit, HeightUnit } from './settings'
 
-export type GrowthMetric = 'weight' | 'height' | 'bmi'
+export type GrowthMetric = 'weight' | 'height' | 'bmi' | 'headCirc'
 
 export interface SeriesPoint {
   date: string // YYYY-MM-DD
@@ -27,6 +27,13 @@ export function buildGrowthSeries(
         date: m.date,
         value: weightUnit === 'lbs' ? kgToLbs(m.weight_kg) : m.weight_kg,
       })
+    } else if (metric === 'headCirc') {
+      if (m.head_cm != null) {
+        points.push({
+          date: m.date,
+          value: heightUnit === 'in' ? cmToInches(m.head_cm) : m.head_cm,
+        })
+      }
     } else if (m.height_cm != null) {
       if (metric === 'height') {
         points.push({
@@ -48,6 +55,6 @@ export function metricUnitLabel(
   heightUnit: HeightUnit
 ): string {
   if (metric === 'weight') return weightUnit === 'lbs' ? 'lbs' : 'kg'
-  if (metric === 'height') return heightUnit === 'in' ? 'in' : 'cm'
+  if (metric === 'height' || metric === 'headCirc') return heightUnit === 'in' ? 'in' : 'cm'
   return 'BMI'
 }
