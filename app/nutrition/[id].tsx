@@ -43,7 +43,8 @@ import StatNumeral from '../../components/StatNumeral'
 import TickLabel from '../../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../../components/GrowthCurveHero'
 import ChildNavBar from '../../components/ChildNavBar'
-import { getIntake, addIntakeEntry, slotForHour } from '../../lib/intake'
+import { getIntake, slotForHour } from '../../lib/intake'
+import { logMeal } from '../../lib/meals'
 import { sumIntake, buildProgress, buildLimits, ProgressRow, LimitRow } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
 import { getCalorieProjection } from '../../lib/calorieProjection'
@@ -200,9 +201,7 @@ export default function NutritionScreen() {
   }, [id])
 
   async function handleLogMeal(reco: MealReco) {
-    for (const item of reco.template.items) {
-      await addIntakeEntry(id, item.foodId, item.servings)
-    }
+    await logMeal(id, reco.template)
     // Refresh progress and recos after logging
     if (needs && child) {
       const [entries, custom] = await Promise.all([getIntake(id), getCustomFoods()])
