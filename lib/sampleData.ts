@@ -1,5 +1,8 @@
 import { addChild, addMeasurement } from './storage'
-import { setIntakeForDate, addIntakeEntry, IntakeEntry, MEAL_SLOTS } from './intake'
+import { setIntakeForDate, addIntakeEntry, IntakeEntry, MEAL_SLOTS, MealSlot } from './intake'
+import { toggleFavorite } from './mealFavorites'
+import { toggleDislike } from './mealDislikes'
+import { addCustomMeal } from './customMeals'
 import { setWaterCups } from './water'
 import { setSugarGrams } from './sugar'
 import { pushRecentFood } from './recentFoods'
@@ -39,6 +42,9 @@ export interface ExampleSpec {
   shopping?: { name: string; category: ShoppingCategory }[] // per-child grocery list
   goal?: { targetWeightKg: number; startWeightKg: number } // optional weight goal
   drinks?: { beer?: number; wine?: number; liquor?: number } // this week's drinks (adults)
+  mealFavorites?: string[] // MEAL_TEMPLATES ids hearted by the parent
+  mealDislikes?: string[] // MEAL_TEMPLATES ids marked "not for us" (hidden)
+  customMeals?: { name: string; time: MealSlot; items: { foodId: string; servings: number }[] }[]
 }
 
 export const EXAMPLE_CHILDREN: ExampleSpec[] = [
@@ -73,6 +79,7 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
       { name: 'Plain yogurt', category: 'Dairy' },
       { name: 'Eggs', category: 'Protein' },
     ],
+    mealFavorites: ['bfast-oatmeal-banana', 'lunch-chicken-rice'],
   },
   {
     name: 'Mia',
@@ -105,6 +112,8 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
       { name: 'Broccoli', category: 'Produce' },
       { name: 'Eggs', category: 'Protein' },
     ],
+    mealFavorites: ['lunch-chicken-rice'],
+    mealDislikes: ['dinner-tofu-rice'],
   },
   {
     name: 'Dennis',
@@ -139,6 +148,8 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
     ],
     // Paediatrician-guided: ease toward a healthier weight as he grows taller.
     goal: { targetWeightKg: 37.5, startWeightKg: 39.5 },
+    mealFavorites: ['dinner-chicken-pasta', 'lunch-chicken-rice'],
+    mealDislikes: ['dinner-salmon-sweet-potato'], // shows the "Hidden" list
   },
   {
     name: 'Ella',
@@ -171,6 +182,7 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
       { name: 'Almonds', category: 'Other' },
       { name: 'Strawberries', category: 'Produce' },
     ],
+    mealFavorites: ['lunch-lentil-rice', 'dinner-black-bean-rice'],
   },
   {
     name: 'Mom',
@@ -205,6 +217,18 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
     ],
     goal: { targetWeightKg: 65, startWeightKg: 68 },
     drinks: { wine: 2, beer: 1 }, // a few this week — under the moderate range
+    mealFavorites: ['dinner-salmon-rice-broccoli'],
+    customMeals: [
+      {
+        name: 'Sheet-pan chicken & veg',
+        time: 'dinner',
+        items: [
+          { foodId: 'chicken-breast', servings: 1 },
+          { foodId: 'broccoli', servings: 1 },
+          { foodId: 'sweet-potato', servings: 1 },
+        ],
+      },
+    ],
   },
   {
     name: 'Grandma',
@@ -237,6 +261,18 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
       { name: 'Lentils', category: 'Other' },
     ],
     drinks: { wine: 1 }, // a glass of wine this week
+    mealFavorites: ['bfast-oatmeal-blueberry'],
+    customMeals: [
+      {
+        name: 'Veggie barley soup',
+        time: 'lunch',
+        items: [
+          { foodId: 'lentils', servings: 1 },
+          { foodId: 'carrot', servings: 1 },
+          { foodId: 'green-beans', servings: 1 },
+        ],
+      },
+    ],
   },
 ]
 
@@ -390,6 +426,12 @@ async function seedExampleChild(spec: ExampleSpec): Promise<void> {
       createdAt: new Date().toISOString(),
     })
   }
+
+  // Meal preferences — favourites, "not for us" dislikes, and parent-built meals,
+  // so the Meals tab demonstrates those features on a fresh demo.
+  for (const mealId of spec.mealFavorites ?? []) await toggleFavorite(child.id, mealId)
+  for (const mealId of spec.mealDislikes ?? []) await toggleDislike(child.id, mealId)
+  for (const meal of spec.customMeals ?? []) await addCustomMeal(child.id, meal)
 }
 
 // Seeds the 4 example children (home empty state + Settings).

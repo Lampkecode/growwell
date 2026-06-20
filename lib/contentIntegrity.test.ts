@@ -170,6 +170,25 @@ describe('example children', () => {
     expect(sexes.has('male')).toBe(true)
     expect(sexes.has('female')).toBe(true)
   })
+
+  it('favourite/disliked meals reference real meal templates', () => {
+    const mealIds = new Set(MEAL_TEMPLATES.map((t) => t.id))
+    for (const spec of EXAMPLE_CHILDREN) {
+      for (const id of [...(spec.mealFavorites ?? []), ...(spec.mealDislikes ?? [])]) {
+        expect(mealIds.has(id)).toBe(true)
+      }
+    }
+  })
+
+  it('custom-meal items reference foods that exist', () => {
+    for (const spec of EXAMPLE_CHILDREN) {
+      for (const meal of spec.customMeals ?? []) {
+        for (const item of meal.items) {
+          expect(foodIds.has(item.foodId)).toBe(true)
+        }
+      }
+    }
+  })
 })
 
 describe('age info', () => {
