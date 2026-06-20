@@ -15,7 +15,7 @@ import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/dat
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById, removeMeasurement, addMeasurement } from '../../lib/storage'
-import { getGoal, setGoal as saveGoal, clearGoal, WeightGoal } from '../../lib/goals'
+import { getGoal, setGoal as saveGoal, clearGoal, goalPace, WeightGoal } from '../../lib/goals'
 import { showToast } from '../../lib/toast'
 import { Child } from '../../types'
 import { bmi, formatWeight, lbsToKg, dateToString, timeAgo, MIN_WEIGHT_KG, MAX_WEIGHT_KG } from '../../lib/utils'
@@ -297,30 +297,59 @@ export default function GrowthScreen() {
                 (goal.targetWeightKg <= goal.startWeightKg && child.weight_kg <= goal.targetWeightKg)
               const denom = goal.targetWeightKg - goal.startWeightKg
               const progress = denom === 0 ? 1 : Math.min(1, Math.max(0, (child.weight_kg - goal.startWeightKg) / denom))
+              const pct = Math.round(progress * 100)
+              const pace = goalPace(goal, child.weight_kg)
               return (
-                <>
-                  <View style={styles.statBlock}>
+                <View style={styles.goalPanel}>
+                  <View style={styles.statRow}>
+                    <Text style={styles.statLabel}>Target</Text>
+                    <Text style={styles.statValue}>{formatWeight(goal.targetWeightKg, weightUnit)}</Text>
+                  </View>
+                  <View style={styles.statRow}>
+                    <Text style={styles.statLabel}>To go</Text>
+                    <Text style={[styles.statValue, reached ? styles.goalReached : styles.goalRemaining]}>
+                      {reached ? 'Reached 🎉' : `${toDisp(Math.abs(remainingKg))} ${wUnit}`}
+                    </Text>
+                  </View>
+                  {goal.targetDate && (
                     <View style={styles.statRow}>
-                      <Text style={styles.statLabel}>Target</Text>
-                      <Text style={styles.statValue}>{formatWeight(goal.targetWeightKg, weightUnit)}</Text>
+                      <Text style={styles.statLabel}>By</Text>
+                      <Text style={styles.statValue}>{longDate(goal.targetDate)}</Text>
                     </View>
-                    <View style={styles.statRow}>
-                      <Text style={styles.statLabel}>To go</Text>
-                      <Text style={[styles.statValue, reached ? styles.goalReached : styles.goalRemaining]}>
-                        {reached ? 'Reached 🎉' : `${toDisp(Math.abs(remainingKg))} ${wUnit}`}
-                      </Text>
-                    </View>
-                    {goal.targetDate && (
-                      <View style={styles.statRow}>
-                        <Text style={styles.statLabel}>By</Text>
-                        <Text style={styles.statValue}>{longDate(goal.targetDate)}</Text>
-                      </View>
-                    )}
+                  )}
+
+                  <View style={styles.barLabels}>
+                    <Text style={styles.barEnd}>Start {formatWeight(goal.startWeightKg, weightUnit)}</Text>
+                    <Text style={styles.barPct}>{pct}% there</Text>
+                    <Text style={styles.barEnd}>Target {formatWeight(goal.targetWeightKg, weightUnit)}</Text>
                   </View>
                   <View style={styles.goalTrack}>
-                    <View style={[styles.goalFill, { width: `${Math.round(progress * 100)}%` }]} />
+                    <View style={[styles.goalFill, { width: `${pct}%` }]} />
                   </View>
-                </>
+
+                  {pace && (
+                    <View
+                      style={[
+                        styles.paceChip,
+                        pace.status === 'behind' ? styles.statusChipWarn : styles.statusChipOk,
+                      ]}
+                    >
+                      <Ionicons
+                        name={pace.status === 'behind' ? 'time-outline' : 'checkmark-circle-outline'}
+                        size={13}
+                        color={pace.status === 'behind' ? colors.warn : colors.success}
+                      />
+                      <Text
+                        style={[
+                          styles.statusChipText,
+                          { color: pace.status === 'behind' ? colors.warn : colors.success },
+                        ]}
+                      >
+                        {pace.text}
+                      </Text>
+                    </View>
+                  )}
+                </View>
               )
             })()
           ) : (
@@ -650,6 +679,31 @@ const styles = StyleSheet.create({
   statusChipText: { fontSize: 12, fontWeight: '700' },
   goalRemaining: { color: colors.pop },
   goalReached: { color: colors.accent },
+  goalPanel: {
+    backgroundColor: colors.primarySofter,
+    borderRadius: radius.card,
+    padding: 14,
+    gap: 7,
+    marginBottom: 4,
+  },
+  barLabels: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  barEnd: { fontSize: 11, color: colors.textMuted },
+  barPct: { fontSize: 11, fontWeight: '800', color: colors.text },
+  paceChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    alignSelf: 'flex-start',
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    marginTop: 4,
+  },
   goalTrack: {
     height: 10,
     borderRadius: radius.pill,
