@@ -390,17 +390,17 @@ export default function LogFoodScreen() {
                     <View style={styles.stepper}>
                       <Pressable
                         style={styles.stepBtn}
-                        onPress={() => change(e.foodId, -1)}
+                        onPress={() => change(e.foodId, -0.5)}
                         accessibilityRole="button"
-                        accessibilityLabel={`Remove a serving of ${food.name}`}
+                        accessibilityLabel={`Remove half a serving of ${food.name}`}
                       >
                         <Text style={styles.stepText}>−</Text>
                       </Pressable>
                       <Pressable
                         style={styles.stepBtn}
-                        onPress={() => change(e.foodId, 1)}
+                        onPress={() => change(e.foodId, 0.5)}
                         accessibilityRole="button"
-                        accessibilityLabel={`Add a serving of ${food.name}`}
+                        accessibilityLabel={`Add half a serving of ${food.name}`}
                       >
                         <Text style={styles.stepText}>＋</Text>
                       </Pressable>

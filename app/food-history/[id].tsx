@@ -3,8 +3,9 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useFocusEffect, useLocalSearchParams } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { FOODS, FoodNutrition } from '../../data/foodNutrition'
-import { getLoggedDates, getIntakeForDate, setIntakeForDate, today, yesterday, IntakeEntry, groupByMeal, MEAL_LABEL, MEAL_EMOJI } from '../../lib/intake'
+import { getLoggedDates, getIntakeForDate, setIntakeForDate, today, yesterday, IntakeEntry, groupByMeal, MEAL_SLOTS, MEAL_LABEL, MEAL_EMOJI } from '../../lib/intake'
 import { getChildById } from '../../lib/storage'
+import { showToast } from '../../lib/toast'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
@@ -86,6 +87,7 @@ export default function FoodHistoryScreen() {
   async function editFood(date: string, foodId: string, action: 'inc' | 'dec' | 'remove') {
     const day = days.find((d) => d.date === date)
     if (!day) return
+    const prevEntries = day.entries
     let entries: IntakeEntry[]
     if (action === 'remove') {
       entries = day.entries.filter((e) => e.foodId !== foodId)
@@ -99,6 +101,34 @@ export default function FoodHistoryScreen() {
         .filter((e) => e.servings > 0)
     }
     await setIntakeForDate(id, date, entries)
+    applyDayEntries(date, entries)
+    if (action === 'remove') {
+      const name = foodsById.get(foodId)?.name ?? 'food'
+      showToast(`Removed ${name}`, {
+        label: 'Undo',
+        onPress: async () => {
+          await setIntakeForDate(id, date, prevEntries)
+          load()
+        },
+      })
+    }
+  }
+
+  // Move a logged food to the next meal slot (breakfast → lunch → dinner → snack).
+  async function cycleMeal(date: string, foodId: string) {
+    const day = days.find((d) => d.date === date)
+    if (!day) return
+    const entries = day.entries.map((e) => {
+      if (e.foodId !== foodId) return e
+      const cur = e.meal && MEAL_SLOTS.includes(e.meal) ? MEAL_SLOTS.indexOf(e.meal) : -1
+      return { ...e, meal: MEAL_SLOTS[(cur + 1) % MEAL_SLOTS.length] }
+    })
+    await setIntakeForDate(id, date, entries)
+    applyDayEntries(date, entries)
+  }
+
+  // Persist-then-render helper: re-total the day and drop it if it's now empty.
+  function applyDayEntries(date: string, entries: IntakeEntry[]) {
     const calories = sumIntake(entries, [...FOODS, ...customFoods]).calories
     setDays((prev) => {
       const i = prev.findIndex((d) => d.date === date)
@@ -184,6 +214,16 @@ export default function FoodHistoryScreen() {
                       {food ? ` · ${Math.round(e.servings * food.calories)} kcal` : ''}
                     </Text>
                   </View>
+                  <Pressable
+                    style={styles.mealPill}
+                    onPress={() => cycleMeal(day.date, e.foodId)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Move ${food ? food.name : e.foodId} to the next meal`}
+                  >
+                    <Text style={styles.mealPillText}>
+                      {e.meal && MEAL_EMOJI[e.meal] ? MEAL_EMOJI[e.meal] : '🍽️'}
+                    </Text>
+                  </Pressable>
                   <Pressable
                     style={styles.stepBtn}
                     onPress={() => editFood(day.date, e.foodId, 'dec')}
@@ -358,6 +398,15 @@ const styles = StyleSheet.create({
   foodInfo: { flex: 1, minWidth: 0 },
   foodName: { fontSize: 15, fontWeight: '600', color: colors.text },
   foodServing: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
+  mealPill: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.sm,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mealPillText: { fontSize: 15 },
   stepBtn: {
     width: 34,
     height: 34,
