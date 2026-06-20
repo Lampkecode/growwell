@@ -518,8 +518,15 @@ export default function MealPlanScreen() {
           setPlanningOpen(false)
         }}
       >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalSheet}>
+        <Pressable
+          style={styles.modalBackdrop}
+          onPress={() => {
+            setDetail(null)
+            setPlanningOpen(false)
+          }}
+          accessibilityLabel="Close meal details"
+        >
+          <Pressable style={styles.modalSheet} onPress={() => {}}>
            <ScrollView showsVerticalScrollIndicator={false}>
             {detail && <MealDetail meal={detail} mult={mult} />}
             {detail && (
@@ -632,8 +639,8 @@ export default function MealPlanScreen() {
               </>
             )}
            </ScrollView>
-          </View>
-        </View>
+          </Pressable>
+        </Pressable>
       </Modal>
 
       <ChildNavBar childId={id} />
