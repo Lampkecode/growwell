@@ -1,8 +1,11 @@
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import Constants from 'expo-constants'
 import Logo from '../components/Logo'
 import Display from '../components/Display'
 import { colors, radius, shadow } from '../lib/theme'
+
+const APP_VERSION = Constants.expoConfig?.version ?? '1.0'
 
 // GrowWell's privacy stance, as glanceable trust chips under the tagline.
 const TRUST: { icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
@@ -90,8 +93,8 @@ export default function AboutScreen() {
         </Display>
       </View>
       <Text style={styles.tagline}>
-        Trustworthy daily nutrition targets for your children, based on official
-        public-health guidance.
+        Trustworthy daily nutrition targets and growth tracking for your whole
+        family — children and adults — based on official public-health guidance.
       </Text>
       <View style={styles.trustRow}>
         {TRUST.map((t) => (
@@ -158,7 +161,7 @@ export default function AboutScreen() {
         </Text>
       </Card>
 
-      <Text style={styles.version}>GrowWell • v1.0</Text>
+      <Text style={styles.version}>GrowWell • v{APP_VERSION}</Text>
     </ScrollView>
   )
 }

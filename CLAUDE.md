@@ -85,11 +85,11 @@ and friends — run the test suite after editing.
 - Profile photos for kids.
 - Green color palette.
 
-🚧 **Known Deferred**: Backend sync, BMI-for-age percentiles, backup/restore (scaffolded but not integrated into shopping yet).
+🚧 **Known Deferred**: Backend/cloud sync (the app is intentionally local-only). Backup/restore (full-snapshot file export/import) and BMI-for-age percentiles are now shipped.
 
 ## Security
 
-⚠️ `.env` contains real Supabase credentials — **NEVER commit**. Only `.env.example` (with placeholders) is tracked.
+⚠️ The app is **local-only** — no backend, no accounts, no Supabase (removed). All data lives in AsyncStorage on the device. There are no secrets to commit; if a `.env` is ever reintroduced for a service key, it must be git-ignored and **NEVER committed**.
 
 ## Git Workflow
 

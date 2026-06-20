@@ -31,6 +31,7 @@ import { buildHero } from '../lib/growthHero'
 import { Child } from '../types'
 import Display from '../components/Display'
 import TickLabel from '../components/TickLabel'
+import EmptyState from '../components/EmptyState'
 import GrowthCurveHero from '../components/GrowthCurveHero'
 import { avatarColors, brandGradient, colors, radius, shadow, space } from '../lib/theme'
 
@@ -94,6 +95,27 @@ export default function GrowthOverviewScreen() {
   const ordered = [...children].sort(
     (a, b) => ageInMonths(a.birth_date) - ageInMonths(b.birth_date)
   )
+  const allKids = children.every((c) => ageInMonths(c.birth_date) < 216)
+  const sectionLabel =
+    ordered.length === 1
+      ? allKids
+        ? 'Your child'
+        : 'Your profile'
+      : allKids
+        ? 'Every child'
+        : 'Everyone'
+
+  // A glanceable cross-profile summary: how many tracked, how many have a recent
+  // weigh-in, and how many are due for one.
+  const needWeigh = ordered.filter((c) => {
+    const w = lastWeighIn(c)
+    return !w || w.stale
+  }).length
+  const summary = [
+    { value: ordered.length, label: ordered.length === 1 ? 'profile' : 'profiles' },
+    { value: ordered.length - needWeigh, label: 'up to date' },
+    { value: needWeigh, label: 'need a weigh-in' },
+  ]
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -145,9 +167,27 @@ export default function GrowthOverviewScreen() {
         </View>
       )}
 
+      {ordered.length >= 2 && (
+        <View style={styles.summaryCard}>
+          {summary.map((s, i) => (
+            <View key={s.label} style={[styles.summaryItem, i > 0 && styles.summaryDivider]}>
+              <Text
+                style={[
+                  styles.summaryValue,
+                  s.label === 'need a weigh-in' && s.value > 0 && styles.summaryValueWarn,
+                ]}
+              >
+                {s.value}
+              </Text>
+              <Text style={styles.summaryLabel}>{s.label}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
       {ordered.length > 0 ? (
         <View style={styles.section}>
-          <TickLabel>{ordered.length === 1 ? 'Your child' : 'Every child'}</TickLabel>
+          <TickLabel>{sectionLabel}</TickLabel>
           {ordered.map((c) => {
             const months = ageInMonths(c.birth_date)
             const wPct = weightForAgePercentile(months, c.sex, c.weight_kg)
@@ -222,14 +262,12 @@ export default function GrowthOverviewScreen() {
           })}
         </View>
       ) : (
-        <View style={styles.emptyCard}>
-          <View style={styles.emptyDisc}>
-            <Ionicons name="trending-up" size={24} color={colors.accent} />
-          </View>
-          <Text style={styles.emptyText}>
-            Add a child and log a measurement to see their growth here.
-          </Text>
-        </View>
+        <EmptyState
+          icon="trending-up"
+          title="No growth data yet"
+          subtitle="Add a profile and log a measurement to see growth tracked here."
+          cta={{ label: 'Add a profile', icon: 'add', onPress: () => router.push('/add-child') }}
+        />
       )}
 
       <Text style={styles.disclaimer}>
@@ -282,6 +320,19 @@ const styles = StyleSheet.create({
   },
   attnDotWarn: { backgroundColor: colors.warnSoft, borderColor: colors.warn },
   attnText: { flex: 1, fontSize: 14, color: colors.text, fontWeight: '600' },
+  summaryCard: {
+    flexDirection: 'row',
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    paddingVertical: space.lg,
+    marginBottom: space.lg,
+    ...shadow,
+  },
+  summaryItem: { flex: 1, alignItems: 'center' },
+  summaryDivider: { borderLeftWidth: 1, borderLeftColor: colors.border },
+  summaryValue: { fontSize: 24, fontWeight: '900', color: colors.primary },
+  summaryValueWarn: { color: colors.warn },
+  summaryLabel: { fontSize: 12, color: colors.textMuted, marginTop: 2, textAlign: 'center' },
   section: { marginBottom: space.sm },
   childCard: {
     backgroundColor: colors.surface,
@@ -318,23 +369,6 @@ const styles = StyleSheet.create({
   },
   chipStale: { backgroundColor: colors.warnSoft },
   chipText: { fontSize: 12, fontWeight: '700' },
-  emptyCard: {
-    backgroundColor: colors.primarySofter,
-    borderRadius: radius.card,
-    padding: space.xl,
-    alignItems: 'center',
-    marginBottom: space.lg,
-  },
-  emptyDisc: {
-    width: 52,
-    height: 52,
-    borderRadius: radius.pill,
-    backgroundColor: colors.successSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: space.md,
-  },
-  emptyText: { fontSize: 15, color: colors.text, textAlign: 'center', lineHeight: 21 },
   disclaimer: {
     fontSize: 12,
     color: colors.textFaint,
