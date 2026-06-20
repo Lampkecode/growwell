@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import {
   ActivityIndicator,
   Alert,
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -18,13 +19,31 @@ import {
   WeekPlan,
   getPlan,
   toggleFood,
+  addFoodsToDay,
   copyDay,
   buildShoppingList,
 } from '../../lib/mealPlanner'
-import { addFromPlan } from '../../lib/shopping'
+import { mealsBySlot, mealTotals } from '../../lib/mealLibrary'
+import { getDislikes } from '../../lib/mealDislikes'
+import { MealTemplate } from '../../data/mealTemplates'
+import { addFromPlan, FOOD_META } from '../../lib/shopping'
+import { FOODS } from '../../data/foodNutrition'
 import { showToast } from '../../lib/toast'
 import PrimaryButton from '../../components/PrimaryButton'
 import { colors, fabShadow, radius, shadow } from '../../lib/theme'
+
+const SLOT_LABEL: Record<string, string> = {
+  breakfast: 'Breakfast',
+  lunch: 'Lunch',
+  dinner: 'Dinner',
+  snack: 'Snacks',
+}
+const FOOD_NAME = new Map(FOODS.map((f) => [f.id, f.name]))
+// A meal's ingredients as shopping/planner food names (canonical FOOD_META name
+// so they merge cleanly into the shopping list).
+function mealFoodNames(meal: MealTemplate): string[] {
+  return meal.items.map((it) => FOOD_META[it.foodId]?.name ?? FOOD_NAME.get(it.foodId) ?? it.foodId)
+}
 
 export default function PlannerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -33,12 +52,15 @@ export default function PlannerScreen() {
   const [plan, setPlan] = useState<WeekPlan>({})
   const [day, setDay] = useState(0)
   const [loading, setLoading] = useState(true)
+  const [dislikes, setDislikes] = useState<string[]>([])
+  const [mealPickerOpen, setMealPickerOpen] = useState(false)
 
   useFocusEffect(
     useCallback(() => {
-      Promise.all([getChildById(id), getPlan(id)]).then(([c, p]) => {
+      Promise.all([getChildById(id), getPlan(id), getDislikes(id)]).then(([c, p, d]) => {
         setChild(c)
         setPlan(p)
+        setDislikes(d)
         setLoading(false)
       })
     }, [id])
@@ -47,6 +69,10 @@ export default function PlannerScreen() {
   const foods = useMemo(
     () => (child ? getFoodGuide(child.birth_date, child.allergens).foods : []),
     [child]
+  )
+  const mealGroups = useMemo(
+    () => (child ? mealsBySlot(child.birth_date, child.allergens, undefined, dislikes) : []),
+    [child, dislikes]
   )
   const shopping = useMemo(() => buildShoppingList(plan), [plan])
 
@@ -74,6 +100,12 @@ export default function PlannerScreen() {
       },
       { text: 'Cancel', style: 'cancel' },
     ])
+  }
+
+  async function addMeal(meal: MealTemplate) {
+    setMealPickerOpen(false)
+    setPlan(await addFoodsToDay(id, day, mealFoodNames(meal)))
+    showToast(`Added ${meal.name} to ${DAYS[day]}`)
   }
 
   async function sendToShopping() {
@@ -145,6 +177,17 @@ export default function PlannerScreen() {
             </View>
             <Text style={styles.cardTitle}>Tap foods for {DAYS[day]}</Text>
           </View>
+          {mealGroups.length > 0 && (
+            <Pressable
+              style={styles.addMealBtn}
+              onPress={() => setMealPickerOpen(true)}
+              accessibilityRole="button"
+              accessibilityLabel={`Add a whole meal to ${DAYS[day]}`}
+            >
+              <Ionicons name="add-circle-outline" size={16} color={colors.primary} />
+              <Text style={styles.addMealText}>Add a meal — drops its ingredients in</Text>
+            </Pressable>
+          )}
           <View style={styles.chips}>
             {foods.map((f) => {
               const on = daySel.includes(f.name)
@@ -211,6 +254,50 @@ export default function PlannerScreen() {
           </>
         )}
       </View>
+
+      <Modal
+        visible={mealPickerOpen}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setMealPickerOpen(false)}
+      >
+        <Pressable style={styles.modalBackdrop} onPress={() => setMealPickerOpen(false)}>
+          <Pressable style={styles.modalSheet} onPress={() => {}}>
+            <View style={styles.modalHandle} />
+            <Text style={styles.modalTitle}>Add a meal to {DAYS[day]}</Text>
+            <Text style={styles.modalSub}>
+              Its ingredients drop onto the day and flow into your shopping list.
+            </Text>
+            <ScrollView style={styles.modalScroll}>
+              {mealGroups.map((g) => (
+                <View key={g.slot} style={styles.mealGroup}>
+                  <Text style={styles.mealSlot}>{SLOT_LABEL[g.slot] ?? g.slot}</Text>
+                  {g.meals.map((meal) => {
+                    const cals = Math.round(mealTotals(meal).calories)
+                    return (
+                      <Pressable
+                        key={meal.id}
+                        style={styles.mealRow}
+                        onPress={() => addMeal(meal)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Add ${meal.name}, about ${cals} calories`}
+                      >
+                        <View style={styles.mealRowText}>
+                          <Text style={styles.mealName}>{meal.name}</Text>
+                          <Text style={styles.mealMeta}>
+                            {meal.items.length} ingredient{meal.items.length === 1 ? '' : 's'} · ~{cals} cal
+                          </Text>
+                        </View>
+                        <Ionicons name="add-circle" size={22} color={colors.primary} />
+                      </Pressable>
+                    )
+                  })}
+                </View>
+              ))}
+            </ScrollView>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </ScrollView>
   )
 }
@@ -289,6 +376,18 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
+  addMealBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    alignSelf: 'flex-start',
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingVertical: 9,
+    paddingHorizontal: 14,
+    marginBottom: 14,
+  },
+  addMealText: { fontSize: 13, fontWeight: '800', color: colors.primary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     backgroundColor: colors.surface,
@@ -314,4 +413,45 @@ const styles = StyleSheet.create({
     ...fabShadow,
   },
   shopBtnText: { fontSize: 14, fontWeight: '800', color: '#FFFFFF' },
+  modalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
+  modalSheet: {
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 28,
+    maxHeight: '82%',
+  },
+  modalHandle: {
+    alignSelf: 'center',
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: colors.border,
+    marginBottom: 14,
+  },
+  modalTitle: { fontSize: 19, fontWeight: '800', color: colors.text },
+  modalSub: { fontSize: 13, color: colors.textMuted, marginTop: 4, marginBottom: 12, lineHeight: 18 },
+  modalScroll: { flexGrow: 0 },
+  mealGroup: { marginBottom: 14 },
+  mealSlot: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.textFaint,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 6,
+  },
+  mealRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  mealRowText: { flex: 1 },
+  mealName: { fontSize: 15, fontWeight: '700', color: colors.text },
+  mealMeta: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
 })
