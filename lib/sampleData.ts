@@ -3,7 +3,7 @@ import { setIntakeForDate, addIntakeEntry, IntakeEntry, MEAL_SLOTS, MealSlot } f
 import { toggleFavorite } from './mealFavorites'
 import { toggleDislike } from './mealDislikes'
 import { addCustomMeal } from './customMeals'
-import { setWaterCups } from './water'
+import { setWaterCups, setWaterTarget } from './water'
 import { setSugarGrams } from './sugar'
 import { pushRecentFood } from './recentFoods'
 import { addCustomItem, toggleItem, ShoppingCategory } from './shopping'
@@ -37,6 +37,7 @@ export interface ExampleSpec {
   monthlyHeadCm?: number
   foodPool: string[] // age-appropriate, allergy-safe foodIds (from data/foodNutrition.ts)
   waterCups: number
+  waterTarget?: number // custom daily cup goal overriding the age default
   sugarGrams?: number // today's added sugar in grams (omitted under 2)
   customFoods?: CustomFoodInput[] // parent-added foods, also logged
   shopping?: { name: string; category: ShoppingCategory }[] // per-child grocery list
@@ -168,6 +169,7 @@ export const EXAMPLE_CHILDREN: ExampleSpec[] = [
       'black-beans', 'avocado',
     ],
     waterCups: 6,
+    waterTarget: 10, // active teen — a higher custom hydration goal than the default
     sugarGrams: 28,
     customFoods: [
       { name: 'Spinach & lentil power bowl', calories: 340, protein: 19, serving: '1 bowl' },
@@ -386,6 +388,9 @@ async function seedExampleChild(spec: ExampleSpec): Promise<void> {
     await pushRecentFood(child.id, foodId)
   }
   await setWaterCups(child.id, spec.waterCups)
+  if (spec.waterTarget != null) {
+    await setWaterTarget(child.id, spec.waterTarget)
+  }
   if (spec.sugarGrams != null) {
     await setSugarGrams(child.id, spec.sugarGrams)
   }

@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
+import { Ionicons } from '@expo/vector-icons'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { getWaterCups, setWaterCups } from '../lib/water'
+import {
+  getWaterCups,
+  setWaterCups,
+  getWaterTarget,
+  setWaterTarget,
+  clearWaterTarget,
+} from '../lib/water'
 import { colors, radius, shadow } from '../lib/theme'
 
 interface Props {
@@ -10,10 +17,16 @@ interface Props {
 
 export default function WaterTracker({ childId, targetCups }: Props) {
   const [cups, setCups] = useState(0)
+  const [override, setOverride] = useState<number | null>(null)
+  const [editing, setEditing] = useState(false)
 
   useEffect(() => {
     getWaterCups(childId).then(setCups)
+    getWaterTarget(childId).then(setOverride)
   }, [childId])
+
+  // The goal actually used: a custom override if set, else the age default.
+  const target = override ?? targetCups
 
   function update(next: number) {
     const clamped = Math.max(0, next)
@@ -25,23 +38,77 @@ export default function WaterTracker({ childId, targetCups }: Props) {
     update(cups + delta)
   }
 
+  function changeTarget(delta: number) {
+    const next = Math.min(20, Math.max(1, target + delta))
+    setOverride(next)
+    setWaterTarget(childId, next)
+  }
+
+  function resetTarget() {
+    setOverride(null)
+    clearWaterTarget(childId)
+  }
+
   // Tapping a dot jumps straight to that count; tapping the last filled dot
   // clears it — far quicker than pressing ＋ a handful of times.
   function tapDot(index: number) {
     update(cups === index + 1 ? index : index + 1)
   }
 
-  const reached = cups >= targetCups
-  const dots = Math.min(targetCups, 12)
+  const reached = cups >= target
+  const dots = Math.min(target, 12)
 
   return (
     <View style={styles.card}>
       <View style={styles.headRow}>
         <Text style={styles.title}>💧 Water today</Text>
-        <Text style={[styles.count, reached && styles.countDone]}>
-          {cups} / {targetCups} cups
-        </Text>
+        <Pressable
+          onPress={() => setEditing((e) => !e)}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={`Daily goal ${target} cups. Tap to change.`}
+          style={styles.countBtn}
+        >
+          <Text style={[styles.count, reached && styles.countDone]}>
+            {cups} / {target} cups
+          </Text>
+          <Ionicons
+            name={editing ? 'chevron-up' : 'create-outline'}
+            size={14}
+            color={colors.textFaint}
+          />
+        </Pressable>
       </View>
+
+      {editing && (
+        <View style={styles.editRow}>
+          <Text style={styles.editLabel}>Daily goal</Text>
+          <View style={styles.editSteppers}>
+            <Pressable
+              style={styles.stepBtn}
+              onPress={() => changeTarget(-1)}
+              accessibilityRole="button"
+              accessibilityLabel="Lower the daily water goal"
+            >
+              <Text style={styles.stepText}>−</Text>
+            </Pressable>
+            <Text style={styles.editValue}>{target}</Text>
+            <Pressable
+              style={styles.stepBtn}
+              onPress={() => changeTarget(1)}
+              accessibilityRole="button"
+              accessibilityLabel="Raise the daily water goal"
+            >
+              <Text style={styles.stepText}>＋</Text>
+            </Pressable>
+          </View>
+          {override != null && (
+            <Pressable onPress={resetTarget} hitSlop={6} accessibilityRole="button">
+              <Text style={styles.resetText}>Use age default</Text>
+            </Pressable>
+          )}
+        </View>
+      )}
 
       <View style={styles.segments}>
         {Array.from({ length: dots }).map((_, i) => {
@@ -99,8 +166,34 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: { fontSize: 15, fontWeight: '700', color: colors.text },
+  countBtn: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   count: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
   countDone: { color: colors.primary },
+  editRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginBottom: 14,
+  },
+  editLabel: { fontSize: 13, fontWeight: '700', color: colors.text },
+  editSteppers: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  stepBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.surface,
+  },
+  stepText: { fontSize: 16, fontWeight: '800', color: colors.primary },
+  editValue: { fontSize: 16, fontWeight: '800', color: colors.text, minWidth: 22, textAlign: 'center' },
+  resetText: { fontSize: 12, fontWeight: '700', color: colors.primary, marginLeft: 'auto' },
   segments: { flexDirection: 'row', gap: 5, marginBottom: 16 },
   seg: {
     flex: 1,
