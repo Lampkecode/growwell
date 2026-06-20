@@ -133,6 +133,19 @@ export default function GrowthLineChart({
   const tipLeft = sel ? Math.min(Math.max(sel.px - tipWidth / 2, 4), width - tipWidth - 4) : 0
 
   const hasBands = bands.length > 0
+  // Show each reading's value next to its dot when there are only a few, so the
+  // numbers are legible at a glance; with many readings that would be clutter.
+  const showValueLabels = points.length <= 7
+
+  // Faint "healthy corridor" filled between the 3rd and 97th percentile curves,
+  // so the child's line is clearly read as sitting inside the normal range.
+  const band3 = bands.find((b) => b.percentile === 3)
+  const band97 = bands.find((b) => b.percentile === 97)
+  const rangeFill =
+    band3 && band97
+      ? `M ${band97.points.map((p) => `${xByDate(p.date)},${y(p.value)}`).join(' L ')} ` +
+        `L ${[...band3.points].reverse().map((p) => `${xByDate(p.date)},${y(p.value)}`).join(' L ')} Z`
+      : null
 
   const first = points[0]
   const last = points[points.length - 1]
@@ -163,14 +176,19 @@ export default function GrowthLineChart({
               y2={gy}
               stroke={colors.border}
               strokeWidth={1}
+              strokeOpacity={0.45}
             />
           )
         })}
 
+        {/* Healthy corridor: faint fill between the 3rd and 97th percentile. */}
+        {rangeFill && <Path d={rangeFill} fill={colors.success} fillOpacity={0.1} />}
+
         {/* Gradient area under the child's line (behind the bands + line). */}
         <Path d={areaD} fill="url(#chartArea)" />
 
-        {/* CDC percentile reference curves, behind the child's own line. */}
+        {/* CDC percentile reference curves: the 50th as a clear median line, the
+            3rd & 97th as the light edges of the shaded corridor. */}
         {bands.map((band) => {
           const isMedian = band.percentile === 50
           const pts = band.points.map((p) => `${xByDate(p.date)},${y(p.value)}`).join(' ')
@@ -179,26 +197,12 @@ export default function GrowthLineChart({
               key={`band${band.percentile}`}
               points={pts}
               fill="none"
-              stroke={isMedian ? colors.borderStrong : colors.border}
+              stroke={isMedian ? colors.borderStrong : colors.success}
+              strokeOpacity={isMedian ? 1 : 0.55}
               strokeWidth={isMedian ? 1.5 : 1}
-              strokeDasharray={isMedian ? undefined : [4, 4]}
+              strokeDasharray={isMedian ? [5, 4] : undefined}
               strokeLinejoin="round"
             />
-          )
-        })}
-        {bands.map((band) => {
-          const last = band.points[band.points.length - 1]
-          return (
-            <SvgText
-              key={`bandlbl${band.percentile}`}
-              x={xByDate(last.date) - 2}
-              y={y(last.value) - 3}
-              fontSize={9}
-              fill={colors.textFaint}
-              textAnchor="end"
-            >
-              {band.percentile}
-            </SvgText>
           )
         })}
         {gridValues.map((gv, i) => (
@@ -236,7 +240,7 @@ export default function GrowthLineChart({
           points={polyPoints}
           fill="none"
           stroke={color}
-          strokeWidth={2.5}
+          strokeWidth={3}
           strokeLinejoin="round"
           strokeLinecap="round"
         />
@@ -248,13 +252,29 @@ export default function GrowthLineChart({
               key={`pt${i}`}
               cx={c.px}
               cy={c.py}
-              r={active ? 6 : 4}
+              r={active ? 7 : 4.5}
               fill={active ? color : '#FFFFFF'}
               stroke={color}
               strokeWidth={2}
             />
           )
         })}
+
+        {/* Each reading's value above its dot (only when few, to stay legible). */}
+        {showValueLabels &&
+          coords.map((c, i) => (
+            <SvgText
+              key={`vl${i}`}
+              x={c.px}
+              y={Math.max(11, c.py - 10)}
+              fontSize={10}
+              fontWeight="bold"
+              fill={color}
+              textAnchor="middle"
+            >
+              {fmt(points[i].value)}
+            </SvgText>
+          ))}
 
         {/* Enlarged transparent hit targets for easy tapping. */}
         {coords.map((c, i) => (
@@ -293,9 +313,15 @@ export default function GrowthLineChart({
         </View>
       )}
 
+      {hasBands && (
+        <View style={styles.legendRow}>
+          <View style={styles.legendBand} />
+          <Text style={styles.legendText}>Shaded = healthy range (3rd–97th percentile)</Text>
+        </View>
+      )}
       <Text style={styles.hint}>
         {hasBands
-          ? 'Dashed lines are the CDC 3rd–97th percentile range. Tap a point for its value.'
+          ? 'The middle dashed line is the 50th percentile. Tap a point for its value.'
           : 'Tap a point to see its value.'}
       </Text>
     </View>
@@ -330,5 +356,15 @@ const styles = StyleSheet.create({
   },
   tipDate: { color: colors.textMuted, fontSize: 11 },
   tipValue: { color: colors.text, fontSize: 15, fontWeight: '800', marginTop: 1 },
-  hint: { fontSize: 11, color: colors.textFaint, marginTop: 6, textAlign: 'center' },
+  hint: { fontSize: 11, color: colors.textFaint, marginTop: 4, textAlign: 'center' },
+  legendRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 8 },
+  legendBand: {
+    width: 18,
+    height: 11,
+    borderRadius: 3,
+    backgroundColor: colors.success + '22',
+    borderWidth: 1,
+    borderColor: colors.success + '88',
+  },
+  legendText: { fontSize: 11, color: colors.textMuted },
 })
