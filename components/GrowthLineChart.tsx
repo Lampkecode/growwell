@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import Svg, { Circle, Defs, Line, LinearGradient, Path, Polyline, Stop, Text as SvgText } from 'react-native-svg'
 import { SeriesPoint } from '../lib/growthSeries'
 import { ReferenceBand } from '../lib/growthReference'
@@ -51,6 +52,7 @@ export default function GrowthLineChart({
 }: Props) {
   const { width: winWidth } = useWindowDimensions()
   const [selected, setSelected] = useState<number | null>(null)
+  const [showBand, setShowBand] = useState(true) // toggled by the legend
 
   if (points.length === 0) {
     return (
@@ -181,15 +183,18 @@ export default function GrowthLineChart({
           )
         })}
 
-        {/* Healthy corridor: faint fill between the 3rd and 97th percentile. */}
-        {rangeFill && <Path d={rangeFill} fill={colors.success} fillOpacity={0.1} />}
+        {/* Healthy corridor: faint fill between the 3rd and 97th percentile.
+            Toggled via the legend; the median + line stay either way. */}
+        {showBand && rangeFill && <Path d={rangeFill} fill={colors.success} fillOpacity={0.1} />}
 
         {/* Gradient area under the child's line (behind the bands + line). */}
         <Path d={areaD} fill="url(#chartArea)" />
 
-        {/* CDC percentile reference curves: the 50th as a clear median line, the
-            3rd & 97th as the light edges of the shaded corridor. */}
-        {bands.map((band) => {
+        {/* CDC percentile reference curves: the 50th median always; the 3rd & 97th
+            corridor edges only when the band is shown. */}
+        {bands
+          .filter((b) => showBand || b.percentile === 50)
+          .map((band) => {
           const isMedian = band.percentile === 50
           const pts = band.points.map((p) => `${xByDate(p.date)},${y(p.value)}`).join(' ')
           return (
@@ -231,7 +236,7 @@ export default function GrowthLineChart({
               strokeDasharray={[5, 4]}
             />
             <SvgText x={PAD.left + 3} y={y(target) - 4} fontSize={10} fontWeight="bold" fill={colors.pop}>
-              Goal
+              Goal {fmt(target)} {unitLabel}
             </SvgText>
           </>
         ) : null}
@@ -314,10 +319,21 @@ export default function GrowthLineChart({
       )}
 
       {hasBands && (
-        <View style={styles.legendRow}>
-          <View style={styles.legendBand} />
-          <Text style={styles.legendText}>Shaded = healthy range (3rd–97th percentile)</Text>
-        </View>
+        <Pressable
+          style={styles.legendRow}
+          onPress={() => setShowBand((v) => !v)}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: showBand }}
+          accessibilityLabel="Toggle the healthy range band"
+        >
+          <View style={[styles.legendBand, !showBand && styles.legendBandOff]} />
+          <Text style={styles.legendText}>Healthy range (3rd–97th percentile)</Text>
+          <Ionicons
+            name={showBand ? 'eye-outline' : 'eye-off-outline'}
+            size={15}
+            color={colors.textMuted}
+          />
+        </Pressable>
       )}
       <Text style={styles.hint}>
         {hasBands
@@ -365,6 +381,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.success + '22',
     borderWidth: 1,
     borderColor: colors.success + '88',
+  },
+  legendBandOff: {
+    backgroundColor: 'transparent',
+    borderColor: colors.textFaint,
   },
   legendText: { fontSize: 11, color: colors.textMuted },
 })
