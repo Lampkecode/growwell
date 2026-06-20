@@ -7,6 +7,8 @@ export type SortBy = 'recent' | 'name' | 'age'
 export interface ReminderSettings {
   water: boolean
   waterTime: string // 'HH:MM'
+  waterTopUp: boolean // afternoon water nudge
+  waterTopUpTime: string // 'HH:MM'
   vitaminD: boolean
   vitaminDTime: string // 'HH:MM'
   weighIn: boolean
@@ -14,6 +16,8 @@ export interface ReminderSettings {
   breakfastTime: string // 'HH:MM'
   lunchTime: string // 'HH:MM'
   dinnerTime: string // 'HH:MM'
+  windDown: boolean // evening wind-down / added-sugar check
+  windDownTime: string // 'HH:MM'
 }
 
 export interface Settings {
@@ -35,6 +39,8 @@ const DEFAULTS: Settings = {
   reminders: {
     water: false,
     waterTime: '10:00',
+    waterTopUp: false,
+    waterTopUpTime: '15:00',
     vitaminD: false,
     vitaminDTime: '09:00',
     weighIn: false,
@@ -42,6 +48,8 @@ const DEFAULTS: Settings = {
     breakfastTime: '08:00',
     lunchTime: '12:00',
     dinnerTime: '18:00',
+    windDown: false,
+    windDownTime: '19:30',
   },
 }
 

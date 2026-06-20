@@ -1,12 +1,6 @@
 import { TIP_BANDS } from '../data/tips'
 import { ageInMonths } from './nutrition'
-
-// Day-of-year (1–366) in local time — the seed for the tip of the day.
-function dayOfYear(d: Date): number {
-  const start = new Date(d.getFullYear(), 0, 0)
-  const diff = d.getTime() - start.getTime()
-  return Math.floor(diff / 86_400_000)
-}
+import { dayOfYear } from './dayOfYear'
 
 // Returns one tip appropriate for the age. Pass an index to pick a specific one;
 // omit it for the tip of the day — deterministic within a calendar day, rotating

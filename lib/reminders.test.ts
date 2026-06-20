@@ -12,6 +12,8 @@ import { ReminderSettings } from './settings'
 const off: ReminderSettings = {
   water: false,
   waterTime: '10:00',
+  waterTopUp: false,
+  waterTopUpTime: '15:00',
   vitaminD: false,
   vitaminDTime: '09:00',
   weighIn: false,
@@ -19,6 +21,8 @@ const off: ReminderSettings = {
   breakfastTime: '08:00',
   lunchTime: '12:00',
   dinnerTime: '18:00',
+  windDown: false,
+  windDownTime: '19:30',
 }
 
 describe('buildReminderRequests', () => {
@@ -55,6 +59,31 @@ describe('buildReminderRequests', () => {
     expect(specs[0].trigger).toEqual({ kind: 'daily', hour: 7, minute: 30 })
     expect(specs[1].trigger).toEqual({ kind: 'daily', hour: 12, minute: 15 })
     expect(specs[2].trigger).toEqual({ kind: 'daily', hour: 18, minute: 0 })
+  })
+
+  it('schedules an afternoon water top-up at the chosen time', () => {
+    const specs = buildReminderRequests({ ...off, waterTopUp: true, waterTopUpTime: '15:30' })
+    expect(specs).toHaveLength(1)
+    expect(specs[0].key).toBe('waterTopUp')
+    expect(specs[0].trigger).toEqual({ kind: 'daily', hour: 15, minute: 30 })
+  })
+
+  it('schedules an evening wind-down at the chosen time', () => {
+    const specs = buildReminderRequests({ ...off, windDown: true, windDownTime: '20:00' })
+    expect(specs).toHaveLength(1)
+    expect(specs[0].key).toBe('windDown')
+    expect(specs[0].trigger).toEqual({ kind: 'daily', hour: 20, minute: 0 })
+  })
+
+  it('rotates reminder copy by day but stays stable within a day', () => {
+    const on: ReminderSettings = { ...off, water: true }
+    const d1a = buildReminderRequests(on, new Date(2026, 0, 1))[0].body
+    const d1b = buildReminderRequests(on, new Date(2026, 0, 1))[0].body
+    expect(d1a).toBe(d1b)
+    const bodies = new Set(
+      Array.from({ length: 6 }, (_, k) => buildReminderRequests(on, new Date(2026, 0, 1 + k))[0].body)
+    )
+    expect(bodies.size).toBeGreaterThan(1)
   })
 })
 

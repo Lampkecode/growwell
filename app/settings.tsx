@@ -34,6 +34,8 @@ import { colors, radius, shadow } from '../lib/theme'
 const DEFAULT_REMINDERS: ReminderSettings = {
   water: false,
   waterTime: '10:00',
+  waterTopUp: false,
+  waterTopUpTime: '15:00',
   vitaminD: false,
   vitaminDTime: '09:00',
   weighIn: false,
@@ -41,9 +43,11 @@ const DEFAULT_REMINDERS: ReminderSettings = {
   breakfastTime: '08:00',
   lunchTime: '12:00',
   dinnerTime: '18:00',
+  windDown: false,
+  windDownTime: '19:30',
 }
 
-type PickerKey = 'water' | 'vitaminD' | 'breakfast' | 'lunch' | 'dinner'
+type PickerKey = 'water' | 'waterTopUp' | 'vitaminD' | 'breakfast' | 'lunch' | 'dinner' | 'windDown'
 
 function timeToDate(hhmm: string): Date {
   const [h, m] = hhmm.split(':').map(Number)
@@ -62,17 +66,21 @@ function displayTime(hhmm: string): string {
 
 function pickerValue(key: PickerKey, r: ReminderSettings): string {
   if (key === 'water') return r.waterTime
+  if (key === 'waterTopUp') return r.waterTopUpTime
   if (key === 'vitaminD') return r.vitaminDTime
   if (key === 'breakfast') return r.breakfastTime
   if (key === 'lunch') return r.lunchTime
+  if (key === 'windDown') return r.windDownTime
   return r.dinnerTime
 }
 
 function applyPickerChange(key: PickerKey, time: string, r: ReminderSettings): ReminderSettings {
   if (key === 'water') return { ...r, waterTime: time }
+  if (key === 'waterTopUp') return { ...r, waterTopUpTime: time }
   if (key === 'vitaminD') return { ...r, vitaminDTime: time }
   if (key === 'breakfast') return { ...r, breakfastTime: time }
   if (key === 'lunch') return { ...r, lunchTime: time }
+  if (key === 'windDown') return { ...r, windDownTime: time }
   return { ...r, dinnerTime: time }
 }
 
@@ -121,7 +129,13 @@ export default function SettingsScreen() {
   async function applyReminders(next: ReminderSettings) {
     setReminders(next)
     await updateSettings({ reminders: next })
-    const anyOn = next.water || next.vitaminD || next.weighIn || next.mealtime
+    const anyOn =
+      next.water ||
+      next.waterTopUp ||
+      next.vitaminD ||
+      next.weighIn ||
+      next.mealtime ||
+      next.windDown
     const ok = await syncReminders(next)
     if (!ok && anyOn) {
       notificationsBlockedAlert('Notifications are off')
@@ -362,7 +376,7 @@ export default function SettingsScreen() {
           <Ionicons name="notifications-outline" size={15} color={colors.textMuted} />
           <Text style={styles.cardTitle}>Reminders</Text>
         </View>
-        <Text style={styles.cardHint}>Gentle reminders for water, vitamin D, meals, and monthly weigh-ins. Turn on any you'd like.</Text>
+        <Text style={styles.cardHint}>Gentle reminders for water, vitamin D, meals, an evening wind-down, and monthly weigh-ins. Turn on any you'd like.</Text>
 
         {notifBlocked && (
           <Pressable
@@ -391,6 +405,25 @@ export default function SettingsScreen() {
           <Switch
             value={reminders.water}
             onValueChange={(v) => applyReminders({ ...reminders, water: v })}
+            trackColor={{ true: colors.accent }}
+          />
+        </View>
+
+        <View style={styles.remRow}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="water-outline" size={18} color={colors.primary} />
+          </View>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Afternoon water top-up</Text>
+            {reminders.waterTopUp && (
+              <Pressable onPress={() => setPicker('waterTopUp')}>
+                <Text style={styles.remTime}>{displayTime(reminders.waterTopUpTime)}</Text>
+              </Pressable>
+            )}
+          </View>
+          <Switch
+            value={reminders.waterTopUp}
+            onValueChange={(v) => applyReminders({ ...reminders, waterTopUp: v })}
             trackColor={{ true: colors.accent }}
           />
         </View>
@@ -428,7 +461,7 @@ export default function SettingsScreen() {
           />
         </View>
 
-        <View style={[styles.remRow, styles.remRowLast]}>
+        <View style={styles.remRow}>
           <View style={styles.rowIcon}>
             <Ionicons name="restaurant-outline" size={18} color={colors.primary} />
           </View>
@@ -463,6 +496,26 @@ export default function SettingsScreen() {
             ))}
           </View>
         )}
+
+        <View style={[styles.remRow, styles.remRowLast]}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="moon-outline" size={18} color={colors.primary} />
+          </View>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Evening wind-down</Text>
+            <Text style={styles.remSubLabel}>A gentle added-sugar check before bed</Text>
+            {reminders.windDown && (
+              <Pressable onPress={() => setPicker('windDown')}>
+                <Text style={styles.remTime}>{displayTime(reminders.windDownTime)}</Text>
+              </Pressable>
+            )}
+          </View>
+          <Switch
+            value={reminders.windDown}
+            onValueChange={(v) => applyReminders({ ...reminders, windDown: v })}
+            trackColor={{ true: colors.accent }}
+          />
+        </View>
 
         {picker && (
           <DateTimePicker
