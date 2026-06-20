@@ -51,6 +51,11 @@ describe('intake log', () => {
     expect(entries).toMatchObject([{ foodId: 'banana', servings: 3 }])
   })
 
+  it('stamps an explicit meal slot when given one', async () => {
+    await addIntakeEntry('c1', 'oatmeal', 1, 'breakfast')
+    expect(await getIntake('c1')).toMatchObject([{ foodId: 'oatmeal', meal: 'breakfast' }])
+  })
+
   it('removes an entry when servings drop to zero', async () => {
     await addIntakeEntry('c1', 'milk', 1)
     await addIntakeEntry('c1', 'milk', -1)

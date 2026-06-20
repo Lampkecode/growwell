@@ -107,17 +107,21 @@ export async function getLoggedDates(childId: string): Promise<string[]> {
 }
 
 // Adds servings of a food, merging with an existing entry for the same food.
+// Pass `meal` to stamp a specific slot (e.g. logging a whole breakfast meal);
+// otherwise the slot is inferred from the time of day.
 export async function addIntakeEntry(
   childId: string,
   foodId: string,
-  servings = 1
+  servings = 1,
+  meal?: MealSlot
 ): Promise<void> {
   const entries = await getIntake(childId)
   const existing = entries.find((e) => e.foodId === foodId)
   if (existing) {
     existing.servings = Math.round((existing.servings + servings) * 10) / 10
+    if (meal) existing.meal = meal
   } else {
-    entries.push({ foodId, servings, meal: slotForHour(new Date().getHours()) })
+    entries.push({ foodId, servings, meal: meal ?? slotForHour(new Date().getHours()) })
   }
   await save(childId, entries.filter((e) => e.servings > 0))
 }

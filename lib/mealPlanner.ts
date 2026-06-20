@@ -34,6 +34,21 @@ export async function toggleFood(
   return plan
 }
 
+// Adds foods to a day without removing what's already there (union), so a meal's
+// ingredients can be dropped onto a planner day in one go.
+export async function addFoodsToDay(
+  childId: string,
+  day: number,
+  names: string[]
+): Promise<WeekPlan> {
+  const plan = await getPlan(childId)
+  const set = new Set(plan[day] ?? [])
+  for (const n of names) set.add(n)
+  plan[day] = [...set]
+  await AsyncStorage.setItem(key(childId), JSON.stringify(plan))
+  return plan
+}
+
 // Copies one day's planned foods onto each target day (overwriting them).
 export async function copyDay(
   childId: string,
