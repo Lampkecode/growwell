@@ -254,14 +254,41 @@ export default function GrowthScreen() {
           )}
         </View>
 
-        {suggestion && (
-          <Text style={styles.goalSuggest}>
-            Typical for this age: about{' '}
-            <Text style={styles.goalSuggestStrong}>{formatWeight(suggestion.typical, weightUnit)}</Text> —
-            most children are around {toDisp(suggestion.low)}–{toDisp(suggestion.high)} {wUnit}. {child.name} is{' '}
-            {formatWeight(child.weight_kg, weightUnit)}.
-          </Text>
-        )}
+        {suggestion &&
+          (() => {
+            const inRange =
+              child.weight_kg >= suggestion.low && child.weight_kg <= suggestion.high
+            const status = inRange
+              ? 'In the healthy range'
+              : child.weight_kg < suggestion.low
+                ? 'Below typical'
+                : 'Above typical'
+            return (
+              <View style={styles.statBlock}>
+                <View style={[styles.statusChip, inRange ? styles.statusChipOk : styles.statusChipWarn]}>
+                  <Text
+                    style={[styles.statusChipText, { color: inRange ? colors.success : colors.warn }]}
+                  >
+                    {status}
+                  </Text>
+                </View>
+                <View style={styles.statRow}>
+                  <Text style={styles.statLabel}>Typical for this age</Text>
+                  <Text style={styles.statValue}>~{formatWeight(suggestion.typical, weightUnit)}</Text>
+                </View>
+                <View style={styles.statRow}>
+                  <Text style={styles.statLabel}>Healthy range</Text>
+                  <Text style={styles.statValue}>
+                    {toDisp(suggestion.low)}–{toDisp(suggestion.high)} {wUnit}
+                  </Text>
+                </View>
+                <View style={styles.statRow}>
+                  <Text style={styles.statLabel}>{child.name} now</Text>
+                  <Text style={styles.statValue}>{formatWeight(child.weight_kg, weightUnit)}</Text>
+                </View>
+              </View>
+            )
+          })()}
 
         {!editingGoal ? (
           goal ? (
@@ -274,16 +301,27 @@ export default function GrowthScreen() {
               const progress = denom === 0 ? 1 : Math.min(1, Math.max(0, (child.weight_kg - goal.startWeightKg) / denom))
               return (
                 <>
-                  <View style={styles.goalRow}>
-                    <Text style={styles.goalTarget}>Target {formatWeight(goal.targetWeightKg, weightUnit)}</Text>
-                    <Text style={[styles.goalRemaining, reached && styles.goalReached]}>
-                      {reached ? 'Reached 🎉' : `${toDisp(Math.abs(remainingKg))} ${wUnit} to go`}
-                    </Text>
+                  <View style={styles.statBlock}>
+                    <View style={styles.statRow}>
+                      <Text style={styles.statLabel}>Target</Text>
+                      <Text style={styles.statValue}>{formatWeight(goal.targetWeightKg, weightUnit)}</Text>
+                    </View>
+                    <View style={styles.statRow}>
+                      <Text style={styles.statLabel}>To go</Text>
+                      <Text style={[styles.statValue, reached ? styles.goalReached : styles.goalRemaining]}>
+                        {reached ? 'Reached 🎉' : `${toDisp(Math.abs(remainingKg))} ${wUnit}`}
+                      </Text>
+                    </View>
+                    {goal.targetDate && (
+                      <View style={styles.statRow}>
+                        <Text style={styles.statLabel}>By</Text>
+                        <Text style={styles.statValue}>{longDate(goal.targetDate)}</Text>
+                      </View>
+                    )}
                   </View>
                   <View style={styles.goalTrack}>
                     <View style={[styles.goalFill, { width: `${Math.round(progress * 100)}%` }]} />
                   </View>
-                  {goal.targetDate && <Text style={styles.goalDate}>by {longDate(goal.targetDate)}</Text>}
                 </>
               )
             })()
@@ -595,11 +633,21 @@ const styles = StyleSheet.create({
   },
   goalTitle: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
   goalEdit: { fontSize: 14, fontWeight: '700', color: colors.primary },
-  goalSuggest: { fontSize: 13, color: colors.textMuted, lineHeight: 19, marginBottom: 12 },
-  goalSuggestStrong: { color: colors.text, fontWeight: '700' },
-  goalRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  goalTarget: { fontSize: 15, fontWeight: '700', color: colors.text },
-  goalRemaining: { fontSize: 14, fontWeight: '700', color: colors.pop },
+  statBlock: { marginBottom: 12, gap: 7 },
+  statRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  statLabel: { fontSize: 13, color: colors.textMuted },
+  statValue: { fontSize: 14, fontWeight: '700', color: colors.text },
+  statusChip: {
+    alignSelf: 'flex-start',
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    marginBottom: 4,
+  },
+  statusChipOk: { backgroundColor: colors.successSoft },
+  statusChipWarn: { backgroundColor: colors.warnSoft },
+  statusChipText: { fontSize: 12, fontWeight: '700' },
+  goalRemaining: { color: colors.pop },
   goalReached: { color: colors.accent },
   goalTrack: {
     height: 10,
@@ -617,7 +665,6 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 3,
   },
-  goalDate: { fontSize: 12, color: colors.textMuted, marginTop: 8 },
   goalAddBtn: {
     flexDirection: 'row',
     alignItems: 'center',
