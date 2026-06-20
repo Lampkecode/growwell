@@ -135,6 +135,7 @@ export const space = {
 export const radius = {
   sm: 12,
   md: 14,
+  card: 16, // the standard content-card corner (one source of truth)
   lg: 18,
   xl: 24,
   pill: 999,
