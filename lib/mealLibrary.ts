@@ -8,19 +8,23 @@ import { computeMealNutrition } from './mealRecommend'
 
 const SLOTS: MealSlot[] = ['breakfast', 'lunch', 'dinner', 'snack']
 
-// Meals suitable for a profile: within the age range and free of their allergens.
+// Meals suitable for a profile: within the age range, free of their allergens,
+// and not on the "not for us" (dislikes) list.
 export function mealsForChild(
   birthDate: string,
   allergens: Allergen[],
-  templates: MealTemplate[] = MEAL_TEMPLATES
+  templates: MealTemplate[] = MEAL_TEMPLATES,
+  dislikes: string[] = []
 ): MealTemplate[] {
   const months = ageInMonths(birthDate)
   const set = new Set(allergens)
+  const hidden = new Set(dislikes)
   return templates.filter(
     (t) =>
       months >= t.minAgeMonths &&
       months <= t.maxAgeMonths &&
-      !t.avoidAllergens.some((a) => set.has(a))
+      !t.avoidAllergens.some((a) => set.has(a)) &&
+      !hidden.has(t.id)
   )
 }
 
@@ -28,12 +32,30 @@ export function mealsForChild(
 export function mealsBySlot(
   birthDate: string,
   allergens: Allergen[],
-  templates: MealTemplate[] = MEAL_TEMPLATES
+  templates: MealTemplate[] = MEAL_TEMPLATES,
+  dislikes: string[] = []
 ): { slot: MealSlot; meals: MealTemplate[] }[] {
-  const all = mealsForChild(birthDate, allergens, templates)
+  const all = mealsForChild(birthDate, allergens, templates, dislikes)
   return SLOTS.map((slot) => ({ slot, meals: all.filter((m) => m.time === slot) })).filter(
     (g) => g.meals.length > 0
   )
+}
+
+// Per-slot candidate lists for the sample day, favourites ordered first (so the
+// default pick is a favourite) and dislikes excluded. The screen holds a pick
+// index per slot and rotates it to swap a single meal.
+export function sampleDayCandidates(
+  birthDate: string,
+  allergens: Allergen[],
+  opts: { favorites?: string[]; dislikes?: string[] } = {},
+  templates: MealTemplate[] = MEAL_TEMPLATES
+): { slot: MealSlot; meals: MealTemplate[] }[] {
+  const favs = new Set(opts.favorites ?? [])
+  return mealsBySlot(birthDate, allergens, templates, opts.dislikes ?? []).map((g) => ({
+    slot: g.slot,
+    // Stable sort keeps original order within each group; favourites bubble up.
+    meals: [...g.meals].sort((a, b) => (favs.has(b.id) ? 1 : 0) - (favs.has(a.id) ? 1 : 0)),
+  }))
 }
 
 // Full per-nutrient totals for a meal (calories, protein, sat-fat, sugar, …).

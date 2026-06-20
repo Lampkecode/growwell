@@ -13,9 +13,10 @@ import { Ionicons } from '@expo/vector-icons'
 import { getChildById } from '../../lib/storage'
 import { ageInMonths } from '../../lib/nutrition'
 import { getMealPlan, logMeal } from '../../lib/meals'
-import { mealsBySlot, buildSampleDay, mealTotals } from '../../lib/mealLibrary'
+import { mealsBySlot, mealsForChild, sampleDayCandidates, mealTotals } from '../../lib/mealLibrary'
 import { computeMealNutrition } from '../../lib/mealRecommend'
 import { getFavorites, toggleFavorite } from '../../lib/mealFavorites'
+import { getDislikes, toggleDislike } from '../../lib/mealDislikes'
 import { addFromRecos } from '../../lib/shopping'
 import { addFoodsToDay, DAYS } from '../../lib/mealPlanner'
 import { MEAL_EMOJI, MEAL_LABEL, MealSlot } from '../../lib/intake'
@@ -81,19 +82,23 @@ export default function MealPlanScreen() {
   const [child, setChild] = useState<Child | null>(null)
   const [plan, setPlan] = useState<MealPlan | null>(null)
   const [favorites, setFavorites] = useState<string[]>([])
-  const [seed, setSeed] = useState(0)
+  const [dislikes, setDislikes] = useState<string[]>([])
+  const [picks, setPicks] = useState<Record<string, number>>({}) // sample-day pick index per slot
   const [detail, setDetail] = useState<MealTemplate | null>(null)
+  const [mult, setMult] = useState(1) // servings multiplier in the detail sheet
   const [planningOpen, setPlanningOpen] = useState(false) // day picker inside detail
+  const [showHidden, setShowHidden] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useFocusEffect(
     useCallback(() => {
-      Promise.all([getChildById(id), getFavorites(id)]).then(([c, favs]) => {
+      Promise.all([getChildById(id), getFavorites(id), getDislikes(id)]).then(([c, favs, dis]) => {
         if (c) {
           setChild(c)
           setPlan(getMealPlan(c.birth_date))
         }
         setFavorites(favs)
+        setDislikes(dis)
         setLoading(false)
       })
     }, [id])
@@ -101,31 +106,92 @@ export default function MealPlanScreen() {
 
   const months = child ? ageInMonths(child.birth_date) : 0
   const slots = useMemo(
-    () => (child && months >= 12 ? mealsBySlot(child.birth_date, child.allergens) : []),
-    [child, months]
+    () => (child && months >= 12 ? mealsBySlot(child.birth_date, child.allergens, undefined, dislikes) : []),
+    [child, months, dislikes]
   )
-  const sampleDay = useMemo(
-    () => (child && months >= 12 ? buildSampleDay(child.birth_date, child.allergens, seed) : null),
-    [child, months, seed]
+  // Per-slot candidate lists (favourites first, dislikes out); picks index into them.
+  const candidates = useMemo(
+    () =>
+      child && months >= 12
+        ? sampleDayCandidates(child.birth_date, child.allergens, { favorites, dislikes })
+        : [],
+    [child, months, favorites, dislikes]
   )
+  const dayMeals = useMemo(
+    () => candidates.map((c) => c.meals[(picks[c.slot] ?? 0) % c.meals.length]),
+    [candidates, picks]
+  )
+  const dayTotals = useMemo(() => {
+    let calories = 0
+    let protein = 0
+    for (const meal of dayMeals) {
+      const n = computeMealNutrition(meal, FOODS)
+      calories += n.calories
+      protein += n.protein
+    }
+    return { calories: Math.round(calories), protein: Math.round(protein * 10) / 10 }
+  }, [dayMeals])
   const favMeals = useMemo(
     () => slots.flatMap((g) => g.meals).filter((m) => favorites.includes(m.id)),
     [slots, favorites]
   )
+  // Disliked meals that would otherwise be relevant (age + allergen ok) — for the
+  // "Hidden" restore list.
+  const hiddenMeals = useMemo(
+    () =>
+      child
+        ? mealsForChild(child.birth_date, child.allergens).filter((m) => dislikes.includes(m.id))
+        : [],
+    [child, dislikes]
+  )
 
+  function openDetail(meal: MealTemplate) {
+    setMult(1)
+    setPlanningOpen(false)
+    setDetail(meal)
+  }
+
+  function swapSlot(slot: string) {
+    setPicks((p) => ({ ...p, [slot]: (p[slot] ?? 0) + 1 }))
+  }
+
+  function shuffleDay() {
+    const next: Record<string, number> = {}
+    for (const c of candidates) next[c.slot] = Math.floor(Math.random() * c.meals.length)
+    setPicks(next)
+  }
+
+  // Favourite/dislike are mutually exclusive.
   async function onToggleFav(mealId: string) {
-    setFavorites(await toggleFavorite(id, mealId))
+    const nextFavs = await toggleFavorite(id, mealId)
+    if (nextFavs.includes(mealId) && dislikes.includes(mealId)) {
+      setDislikes(await toggleDislike(id, mealId))
+    }
+    setFavorites(nextFavs)
+  }
+
+  async function notForUs(meal: MealTemplate) {
+    const nextDis = await toggleDislike(id, meal.id)
+    if (nextDis.includes(meal.id) && favorites.includes(meal.id)) {
+      setFavorites(await toggleFavorite(id, meal.id))
+    }
+    setDislikes(nextDis)
+    setDetail(null)
+    showToast(`Hidden ${meal.name}`)
+  }
+
+  async function restore(mealId: string) {
+    setDislikes(await toggleDislike(id, mealId))
   }
 
   async function logOne(meal: MealTemplate) {
-    await logMeal(id, meal)
-    showToast(`Logged ${meal.name}`)
+    await logMeal(id, meal, mult)
+    showToast(`Logged ${meal.name}${mult !== 1 ? ` (×${mult})` : ''}`)
     setDetail(null)
   }
 
   async function logSampleDay() {
-    if (!sampleDay) return
-    for (const meal of sampleDay.meals) await logMeal(id, meal)
+    for (const meal of dayMeals) await logMeal(id, meal)
     showToast("Logged today's sample day")
   }
 
@@ -201,33 +267,53 @@ export default function MealPlanScreen() {
           <Text style={styles.headerSub}>{plan.intro}</Text>
         </View>
 
-        {/* Sample day */}
-        {sampleDay && sampleDay.meals.length > 0 && (
+        {/* Sample day — swap any slot, or shuffle the whole day */}
+        {candidates.length > 0 && (
           <View style={styles.sampleCard}>
             <View style={styles.sampleHead}>
               <Text style={styles.sampleTitle}>Today's sample day</Text>
               <Pressable
-                onPress={() => setSeed((s) => s + 1)}
+                onPress={shuffleDay}
                 hitSlop={8}
                 accessibilityRole="button"
-                accessibilityLabel="Shuffle the sample day"
+                accessibilityLabel="Shuffle the whole day"
               >
                 <Text style={styles.shuffle}>🎲 Shuffle</Text>
               </Pressable>
             </View>
-            {sampleDay.meals.map((meal) => (
-              <Pressable key={meal.id} style={styles.sampleRow} onPress={() => setDetail(meal)}>
-                <Text style={styles.sampleSlot}>{MEAL_EMOJI[meal.time]}</Text>
-                <View style={styles.sampleRowMain}>
-                  <Text style={styles.sampleMeal}>{meal.name}</Text>
-                  <Text style={styles.sampleIngredients} numberOfLines={1}>
-                    {ingredientLine(meal)}
-                  </Text>
+            {candidates.map((c) => {
+              const meal = c.meals[(picks[c.slot] ?? 0) % c.meals.length]
+              return (
+                <View key={c.slot} style={styles.sampleRow}>
+                  <Pressable
+                    style={styles.sampleRowTap}
+                    onPress={() => openDetail(meal)}
+                    accessibilityRole="button"
+                  >
+                    <Text style={styles.sampleSlot}>{MEAL_EMOJI[meal.time]}</Text>
+                    <View style={styles.sampleRowMain}>
+                      <Text style={styles.sampleMeal}>{meal.name}</Text>
+                      <Text style={styles.sampleIngredients} numberOfLines={1}>
+                        {ingredientLine(meal)}
+                      </Text>
+                    </View>
+                  </Pressable>
+                  {c.meals.length > 1 && (
+                    <Pressable
+                      style={styles.swapBtn}
+                      onPress={() => swapSlot(c.slot)}
+                      hitSlop={6}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Swap the ${MEAL_LABEL[c.slot]} meal`}
+                    >
+                      <Ionicons name="swap-horizontal" size={18} color={colors.primary} />
+                    </Pressable>
+                  )}
                 </View>
-              </Pressable>
-            ))}
+              )
+            })}
             <Text style={styles.sampleTotal}>
-              Day total ~{sampleDay.calories} kcal · {sampleDay.protein} g protein
+              Day total ~{dayTotals.calories} kcal · {dayTotals.protein} g protein
             </Text>
             <Pressable style={styles.logDayBtn} onPress={logSampleDay} accessibilityRole="button">
               <Ionicons name="add-circle-outline" size={18} color="#FFFFFF" />
@@ -251,7 +337,7 @@ export default function MealPlanScreen() {
                 meal={meal}
                 faved
                 onToggleFav={() => onToggleFav(meal.id)}
-                onOpen={() => setDetail(meal)}
+                onOpen={() => openDetail(meal)}
               />
             ))}
           </View>
@@ -269,11 +355,41 @@ export default function MealPlanScreen() {
                 meal={meal}
                 faved={favorites.includes(meal.id)}
                 onToggleFav={() => onToggleFav(meal.id)}
-                onOpen={() => setDetail(meal)}
+                onOpen={() => openDetail(meal)}
               />
             ))}
           </View>
         ))}
+
+        {/* Hidden ("not for us") — restore */}
+        {hiddenMeals.length > 0 && (
+          <View style={styles.section}>
+            <Pressable
+              style={styles.hiddenHead}
+              onPress={() => setShowHidden((v) => !v)}
+              accessibilityRole="button"
+            >
+              <Text style={styles.sectionLabel}>🚫 Hidden ({hiddenMeals.length})</Text>
+              <Text style={styles.hiddenToggle}>{showHidden ? 'Hide' : 'Show'}</Text>
+            </Pressable>
+            {showHidden &&
+              hiddenMeals.map((meal) => (
+                <View key={meal.id} style={styles.hiddenRow}>
+                  <Text style={styles.hiddenName} numberOfLines={1}>
+                    {meal.name}
+                  </Text>
+                  <Pressable
+                    onPress={() => restore(meal.id)}
+                    hitSlop={6}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Restore ${meal.name}`}
+                  >
+                    <Text style={styles.hiddenRestore}>Restore</Text>
+                  </Pressable>
+                </View>
+              ))}
+          </View>
+        )}
 
         {/* Portion guide */}
         <View style={styles.portions}>
@@ -299,7 +415,7 @@ export default function MealPlanScreen() {
       >
         <View style={styles.modalBackdrop}>
           <View style={styles.modalSheet}>
-            {detail && <MealDetail meal={detail} />}
+            {detail && <MealDetail meal={detail} mult={mult} />}
             {detail && (
               <>
                 {planningOpen ? (
@@ -320,23 +436,71 @@ export default function MealPlanScreen() {
                     </View>
                   </View>
                 ) : (
-                  <View style={styles.actionRow}>
-                    <Pressable
-                      style={[styles.actionBtn, styles.actionPrimary]}
-                      onPress={() => logOne(detail)}
-                    >
-                      <Ionicons name="add-circle-outline" size={18} color="#FFFFFF" />
-                      <Text style={styles.actionPrimaryText}>Log it</Text>
-                    </Pressable>
-                    <Pressable style={styles.actionBtn} onPress={() => setPlanningOpen(true)}>
-                      <Ionicons name="calendar-outline" size={18} color={colors.primary} />
-                      <Text style={styles.actionText}>Plan</Text>
-                    </Pressable>
-                    <Pressable style={styles.actionBtn} onPress={() => addToShopping(detail)}>
-                      <Ionicons name="cart-outline" size={18} color={colors.primary} />
-                      <Text style={styles.actionText}>Shop</Text>
-                    </Pressable>
-                  </View>
+                  <>
+                    <View style={styles.servRow}>
+                      <Text style={styles.servLabel}>Servings</Text>
+                      <View style={styles.stepper}>
+                        <Pressable
+                          style={styles.stepBtn}
+                          onPress={() => setMult((m) => Math.max(0.5, Math.round((m - 0.5) * 2) / 2))}
+                          accessibilityRole="button"
+                          accessibilityLabel="Fewer servings"
+                        >
+                          <Text style={styles.stepText}>−</Text>
+                        </Pressable>
+                        <Text style={styles.servVal}>×{mult}</Text>
+                        <Pressable
+                          style={styles.stepBtn}
+                          onPress={() => setMult((m) => Math.round((m + 0.5) * 2) / 2)}
+                          accessibilityRole="button"
+                          accessibilityLabel="More servings"
+                        >
+                          <Text style={styles.stepText}>＋</Text>
+                        </Pressable>
+                      </View>
+                    </View>
+                    <View style={styles.actionRow}>
+                      <Pressable
+                        style={[styles.actionBtn, styles.actionPrimary]}
+                        onPress={() => logOne(detail)}
+                      >
+                        <Ionicons name="add-circle-outline" size={18} color="#FFFFFF" />
+                        <Text style={styles.actionPrimaryText}>Log it</Text>
+                      </Pressable>
+                      <Pressable style={styles.actionBtn} onPress={() => setPlanningOpen(true)}>
+                        <Ionicons name="calendar-outline" size={18} color={colors.primary} />
+                        <Text style={styles.actionText}>Plan</Text>
+                      </Pressable>
+                      <Pressable style={styles.actionBtn} onPress={() => addToShopping(detail)}>
+                        <Ionicons name="cart-outline" size={18} color={colors.primary} />
+                        <Text style={styles.actionText}>Shop</Text>
+                      </Pressable>
+                    </View>
+                    <View style={styles.prefRow}>
+                      <Pressable
+                        style={styles.prefBtn}
+                        onPress={() => onToggleFav(detail.id)}
+                        accessibilityRole="button"
+                      >
+                        <Ionicons
+                          name={favorites.includes(detail.id) ? 'heart' : 'heart-outline'}
+                          size={18}
+                          color={favorites.includes(detail.id) ? colors.pop : colors.textMuted}
+                        />
+                        <Text style={styles.prefText}>
+                          {favorites.includes(detail.id) ? 'Favorited' : 'Favorite'}
+                        </Text>
+                      </Pressable>
+                      <Pressable
+                        style={styles.prefBtn}
+                        onPress={() => notForUs(detail)}
+                        accessibilityRole="button"
+                      >
+                        <Ionicons name="close-circle-outline" size={18} color={colors.textMuted} />
+                        <Text style={styles.prefText}>Not for us</Text>
+                      </Pressable>
+                    </View>
+                  </>
                 )}
                 <Pressable
                   style={styles.closeBtn}
@@ -360,16 +524,17 @@ export default function MealPlanScreen() {
 }
 
 // ── Meal detail contents (ingredients + full nutrition) ──────────────────────
-function MealDetail({ meal }: { meal: MealTemplate }) {
+function MealDetail({ meal, mult }: { meal: MealTemplate; mult: number }) {
   const t = mealTotals(meal, FOODS)
+  const g = (n: number) => Math.round(n * mult * 10) / 10
   const rows: { label: string; value: string }[] = [
-    { label: 'Calories', value: `${Math.round(t.calories)} kcal` },
-    { label: 'Protein', value: `${t.protein} g` },
-    { label: 'Fat', value: `${t.fat} g` },
-    { label: 'Saturated fat', value: `${t.saturatedFat} g` },
-    { label: 'Carbs', value: `${t.carbs} g` },
-    { label: 'Sugar', value: `${t.sugar} g` },
-    { label: 'Fiber', value: `${t.fiber} g` },
+    { label: 'Calories', value: `${Math.round(t.calories * mult)} kcal` },
+    { label: 'Protein', value: `${g(t.protein)} g` },
+    { label: 'Fat', value: `${g(t.fat)} g` },
+    { label: 'Saturated fat', value: `${g(t.saturatedFat)} g` },
+    { label: 'Carbs', value: `${g(t.carbs)} g` },
+    { label: 'Sugar', value: `${g(t.sugar)} g` },
+    { label: 'Fiber', value: `${g(t.fiber)} g` },
   ]
   return (
     <View>
@@ -383,7 +548,7 @@ function MealDetail({ meal }: { meal: MealTemplate }) {
         const f = FOOD.get(it.foodId)
         return (
           <Text key={it.foodId} style={styles.detailItem}>
-            • {it.servings} × {f?.serving ?? 'serving'} {f?.name ?? it.foodId}
+            • {g(it.servings)} × {f?.serving ?? 'serving'} {f?.name ?? it.foodId}
           </Text>
         )
       })}
@@ -394,7 +559,7 @@ function MealDetail({ meal }: { meal: MealTemplate }) {
         </Text>
       )}
 
-      <Text style={styles.detailSub}>Nutrition (whole meal)</Text>
+      <Text style={styles.detailSub}>Nutrition{mult !== 1 ? ` (×${mult})` : ' (whole meal)'}</Text>
       <View style={styles.nutriGrid}>
         {rows.map((r) => (
           <View key={r.label} style={styles.nutriCell}>
@@ -441,7 +606,9 @@ const styles = StyleSheet.create({
   },
   sampleTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
   shuffle: { fontSize: 13, fontWeight: '700', color: colors.primary },
-  sampleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
+  sampleRow: { flexDirection: 'row', alignItems: 'center' },
+  sampleRowTap: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
+  swapBtn: { padding: 6, marginLeft: 4 },
   sampleSlot: { fontSize: 20, width: 26, textAlign: 'center' },
   sampleRowMain: { flex: 1 },
   sampleMeal: { fontSize: 15, fontWeight: '600', color: colors.text },
@@ -546,6 +713,37 @@ const styles = StyleSheet.create({
   },
   nutriValue: { fontSize: 15, fontWeight: '800', color: colors.text },
   nutriLabel: { fontSize: 11, color: colors.textMuted, marginTop: 1 },
+  servRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 18,
+  },
+  servLabel: { fontSize: 15, fontWeight: '700', color: colors.text },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.pill,
+    paddingHorizontal: 6,
+  },
+  stepBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  stepText: { fontSize: 20, fontWeight: '700', color: colors.primary },
+  servVal: { fontSize: 16, fontWeight: '800', color: colors.text, minWidth: 32, textAlign: 'center' },
+  prefRow: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 14 },
+  prefBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6 },
+  prefText: { fontSize: 13, fontWeight: '700', color: colors.textMuted },
+  hiddenHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  hiddenToggle: { fontSize: 13, fontWeight: '700', color: colors.primary, marginBottom: 8 },
+  hiddenRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
+  },
+  hiddenName: { flex: 1, fontSize: 14, color: colors.textMuted },
+  hiddenRestore: { fontSize: 13, fontWeight: '700', color: colors.primary },
   actionRow: { flexDirection: 'row', gap: 10, marginTop: 18 },
   actionBtn: {
     flex: 1,

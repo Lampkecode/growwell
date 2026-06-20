@@ -2,13 +2,51 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 )
 
-import { getMealPlan } from './meals'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import { getMealPlan, logMeal } from './meals'
+import { getIntake } from './intake'
+import { MealTemplate } from '../data/mealTemplates'
 
 beforeAll(() => {
   jest.useFakeTimers()
   jest.setSystemTime(new Date('2026-06-15T12:00:00'))
 })
 afterAll(() => jest.useRealTimers())
+
+describe('logMeal', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear()
+  })
+
+  const meal: MealTemplate = {
+    id: 'm',
+    name: 'Test meal',
+    time: 'breakfast',
+    minAgeMonths: 0,
+    maxAgeMonths: 999,
+    avoidAllergens: [],
+    items: [
+      { foodId: 'egg', servings: 2 },
+      { foodId: 'oatmeal', servings: 1 },
+    ],
+  }
+
+  it('logs each item stamped with the meal slot', async () => {
+    await logMeal('c1', meal)
+    expect(await getIntake('c1')).toMatchObject([
+      { foodId: 'egg', servings: 2, meal: 'breakfast' },
+      { foodId: 'oatmeal', servings: 1, meal: 'breakfast' },
+    ])
+  })
+
+  it('scales servings by the multiplier', async () => {
+    await logMeal('c1', meal, 1.5)
+    expect(await getIntake('c1')).toMatchObject([
+      { foodId: 'egg', servings: 3 }, // 2 × 1.5
+      { foodId: 'oatmeal', servings: 1.5 },
+    ])
+  })
+})
 
 describe('getMealPlan', () => {
   it('returns an age-appropriate plan with intro copy and meals', () => {
