@@ -65,6 +65,14 @@ export async function copyDay(
   return plan
 }
 
+// Empties a single day, leaving the rest of the week untouched.
+export async function clearDay(childId: string, day: number): Promise<WeekPlan> {
+  const plan = await getPlan(childId)
+  plan[day] = []
+  await AsyncStorage.setItem(key(childId), JSON.stringify(plan))
+  return plan
+}
+
 export async function clearPlan(childId: string): Promise<void> {
   await AsyncStorage.removeItem(key(childId))
 }

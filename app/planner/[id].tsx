@@ -20,10 +20,11 @@ import {
   getPlan,
   toggleFood,
   addFoodsToDay,
+  clearDay,
   copyDay,
   buildShoppingList,
 } from '../../lib/mealPlanner'
-import { mealsBySlot, mealTotals } from '../../lib/mealLibrary'
+import { mealsBySlot, mealTotals, buildSampleDay } from '../../lib/mealLibrary'
 import { getDislikes } from '../../lib/mealDislikes'
 import { MealTemplate } from '../../data/mealTemplates'
 import { addFromPlan, FOOD_META } from '../../lib/shopping'
@@ -108,6 +109,31 @@ export default function PlannerScreen() {
     showToast(`Added ${meal.name} to ${DAYS[day]}`)
   }
 
+  // Drops a deterministic balanced day (one meal per slot) onto the selected day.
+  // A fresh seed each tap rotates the picks so repeated taps offer variety.
+  async function fillBalancedDay() {
+    if (!child) return
+    const { meals } = buildSampleDay(child.birth_date, child.allergens, Date.now() % 997)
+    if (meals.length === 0) return
+    const names = meals.flatMap(mealFoodNames)
+    setPlan(await addFoodsToDay(id, day, names))
+    showToast(`Filled ${DAYS[day]} with a balanced day`)
+  }
+
+  function onClearDay() {
+    Alert.alert(`Clear ${DAYS[day]}?`, "This removes that day's planned foods.", [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Clear',
+        style: 'destructive',
+        onPress: async () => {
+          setPlan(await clearDay(id, day))
+          showToast(`Cleared ${DAYS[day]}`)
+        },
+      },
+    ])
+  }
+
   async function sendToShopping() {
     await addFromPlan(id, plan)
     router.push(`/shopping/${id}`)
@@ -188,6 +214,30 @@ export default function PlannerScreen() {
               <Text style={styles.addMealText}>Add a meal — drops its ingredients in</Text>
             </Pressable>
           )}
+          <View style={styles.dayActions}>
+            {mealGroups.length > 0 && (
+              <Pressable
+                style={styles.dayActionBtn}
+                onPress={fillBalancedDay}
+                accessibilityRole="button"
+                accessibilityLabel={`Fill ${DAYS[day]} with a balanced day`}
+              >
+                <Ionicons name="sparkles-outline" size={15} color={colors.primary} />
+                <Text style={styles.dayActionText}>Fill balanced day</Text>
+              </Pressable>
+            )}
+            {daySel.length > 0 && (
+              <Pressable
+                style={styles.dayActionBtn}
+                onPress={onClearDay}
+                accessibilityRole="button"
+                accessibilityLabel={`Clear ${DAYS[day]}`}
+              >
+                <Ionicons name="trash-outline" size={15} color={colors.danger} />
+                <Text style={[styles.dayActionText, { color: colors.danger }]}>Clear day</Text>
+              </Pressable>
+            )}
+          </View>
           <View style={styles.chips}>
             {foods.map((f) => {
               const on = daySel.includes(f.name)
@@ -388,6 +438,18 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   addMealText: { fontSize: 13, fontWeight: '800', color: colors.primary },
+  dayActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 },
+  dayActionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.pill,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  dayActionText: { fontSize: 13, fontWeight: '700', color: colors.primary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     backgroundColor: colors.surface,

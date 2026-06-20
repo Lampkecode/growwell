@@ -3,7 +3,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 )
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { addFoodsToDay, buildShoppingList, copyDay, getPlan, toggleFood, WeekPlan } from './mealPlanner'
+import { addFoodsToDay, buildShoppingList, clearDay, copyDay, getPlan, toggleFood, WeekPlan } from './mealPlanner'
 
 describe('addFoodsToDay', () => {
   beforeEach(async () => {
@@ -39,6 +39,21 @@ describe('copyDay', () => {
     const plan = await copyDay('c1', 0, [0, 1])
     expect(plan[0]).toEqual(['Eggs'])
     expect(plan[1]).toEqual(['Eggs'])
+  })
+})
+
+describe('clearDay', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear()
+  })
+
+  it('empties one day and leaves the rest of the week untouched', async () => {
+    await toggleFood('c1', 0, 'Eggs')
+    await toggleFood('c1', 1, 'Banana')
+    const plan = await clearDay('c1', 0)
+    expect(plan[0]).toEqual([])
+    expect(plan[1]).toEqual(['Banana'])
+    expect(await getPlan('c1')).toEqual(plan)
   })
 })
 
