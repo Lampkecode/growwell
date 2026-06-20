@@ -1,4 +1,10 @@
-import { mealsForChild, mealsBySlot, buildSampleDay, mealTotals } from './mealLibrary'
+import {
+  mealsForChild,
+  mealsBySlot,
+  buildSampleDay,
+  mealTotals,
+  sampleDayCandidates,
+} from './mealLibrary'
 import { MealTemplate } from '../data/mealTemplates'
 import { FoodNutrition } from '../data/foodNutrition'
 import { MealSlot } from './intake'
@@ -40,6 +46,34 @@ describe('mealsBySlot', () => {
     const templates = [tmpl('b', 'breakfast'), tmpl('d', 'dinner')]
     const groups = mealsBySlot(BIRTH, [], templates)
     expect(groups.map((g) => g.slot)).toEqual(['breakfast', 'dinner'])
+  })
+
+  it('excludes disliked meals', () => {
+    const templates = [tmpl('keep', 'lunch'), tmpl('nope', 'lunch')]
+    const ids = mealsForChild(BIRTH, [], templates, ['nope']).map((m) => m.id)
+    expect(ids).toEqual(['keep'])
+  })
+})
+
+describe('sampleDayCandidates', () => {
+  const templates = [
+    tmpl('b1', 'breakfast'),
+    tmpl('b2', 'breakfast'),
+    tmpl('l1', 'lunch'),
+    tmpl('l-bad', 'lunch'),
+  ]
+
+  it('orders favourites first within a slot and drops dislikes', () => {
+    const groups = sampleDayCandidates(
+      BIRTH,
+      [],
+      { favorites: ['b2'], dislikes: ['l-bad'] },
+      templates
+    )
+    const bfast = groups.find((g) => g.slot === 'breakfast')!
+    expect(bfast.meals[0].id).toBe('b2') // favourite picked first
+    const lunch = groups.find((g) => g.slot === 'lunch')!
+    expect(lunch.meals.map((m) => m.id)).toEqual(['l1']) // disliked excluded
   })
 })
 
