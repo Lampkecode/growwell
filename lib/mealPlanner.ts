@@ -34,6 +34,22 @@ export async function toggleFood(
   return plan
 }
 
+// Copies one day's planned foods onto each target day (overwriting them).
+export async function copyDay(
+  childId: string,
+  from: number,
+  targets: number[]
+): Promise<WeekPlan> {
+  const plan = await getPlan(childId)
+  const src = plan[from] ?? []
+  for (const t of targets) {
+    if (t === from) continue
+    plan[t] = [...src]
+  }
+  await AsyncStorage.setItem(key(childId), JSON.stringify(plan))
+  return plan
+}
+
 export async function clearPlan(childId: string): Promise<void> {
   await AsyncStorage.removeItem(key(childId))
 }

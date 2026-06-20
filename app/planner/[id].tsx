@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -17,9 +18,11 @@ import {
   WeekPlan,
   getPlan,
   toggleFood,
+  copyDay,
   buildShoppingList,
 } from '../../lib/mealPlanner'
 import { addFromPlan } from '../../lib/shopping'
+import { showToast } from '../../lib/toast'
 import { colors, fabShadow, radius, shadow } from '../../lib/theme'
 
 export default function PlannerScreen() {
@@ -50,6 +53,28 @@ export default function PlannerScreen() {
     setPlan(await toggleFood(id, day, food))
   }
 
+  function onCopyDay() {
+    const weekdays = [0, 1, 2, 3, 4].filter((d) => d !== day)
+    const everyDay = [0, 1, 2, 3, 4, 5, 6].filter((d) => d !== day)
+    Alert.alert(`Copy ${DAYS[day]}'s foods to…`, undefined, [
+      {
+        text: 'Weekdays (Mon–Fri)',
+        onPress: async () => {
+          setPlan(await copyDay(id, day, weekdays))
+          showToast(`Copied ${DAYS[day]} to weekdays`)
+        },
+      },
+      {
+        text: 'Every other day',
+        onPress: async () => {
+          setPlan(await copyDay(id, day, everyDay))
+          showToast(`Copied ${DAYS[day]} to every day`)
+        },
+      },
+      { text: 'Cancel', style: 'cancel' },
+    ])
+  }
+
   async function sendToShopping() {
     await addFromPlan(id, plan)
     router.push(`/shopping/${id}`)
@@ -72,12 +97,15 @@ export default function PlannerScreen() {
   }
 
   const daySel = plan[day] ?? []
+  // Prep guidance for the foods picked for this day (only those with a note).
+  const selectedNotes = foods.filter((f) => daySel.includes(f.name) && f.note)
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>
         Tap foods onto each day, then turn the week into a shopping list.
       </Text>
+      <Text style={styles.autosave}>Changes save automatically.</Text>
 
       <View style={styles.dayRow}>
         {DAYS.map((d, i) => {
@@ -135,6 +163,28 @@ export default function PlannerScreen() {
               )
             })}
           </View>
+
+          {daySel.length > 0 && (
+            <Pressable
+              style={styles.copyBtn}
+              onPress={onCopyDay}
+              accessibilityRole="button"
+              accessibilityLabel={`Copy ${DAYS[day]}'s foods to other days`}
+            >
+              <Ionicons name="copy-outline" size={15} color={colors.primary} />
+              <Text style={styles.copyBtnText}>Copy {DAYS[day]} to other days</Text>
+            </Pressable>
+          )}
+
+          {selectedNotes.length > 0 && (
+            <View style={styles.notes}>
+              {selectedNotes.map((f) => (
+                <Text key={f.name} style={styles.noteLine}>
+                  <Text style={styles.noteName}>{f.emoji} {f.name}:</Text> {f.note}
+                </Text>
+              ))}
+            </View>
+          )}
         </View>
       )}
 
@@ -169,7 +219,26 @@ const styles = StyleSheet.create({
   content: { padding: 20, paddingBottom: 48 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
   muted: { fontSize: 14, color: colors.textMuted },
-  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 21, marginBottom: 16 },
+  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 21, marginBottom: 4 },
+  autosave: { fontSize: 12, color: colors.textFaint, marginBottom: 16 },
+  copyBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'flex-start',
+    marginTop: 14,
+    paddingVertical: 6,
+  },
+  copyBtnText: { fontSize: 13, fontWeight: '700', color: colors.primary },
+  notes: {
+    marginTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    paddingTop: 10,
+    gap: 6,
+  },
+  noteLine: { fontSize: 12, color: colors.textMuted, lineHeight: 17 },
+  noteName: { fontWeight: '700', color: colors.text },
   dayRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 16 },
   dayTab: {
     flex: 1,
