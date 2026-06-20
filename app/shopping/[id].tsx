@@ -39,6 +39,7 @@ import {
 } from '../../lib/shopping'
 import { FOODS } from '../../data/foodNutrition'
 import ChildNavBar from '../../components/ChildNavBar'
+import EmptyState from '../../components/EmptyState'
 import { colors, radius, shadow } from '../../lib/theme'
 
 const CATEGORY_ICON: Record<ShoppingCategory, string> = {
@@ -324,15 +325,11 @@ export default function ShoppingScreen() {
       </Pressable>
 
       {items.length === 0 ? (
-        <View style={styles.empty}>
-          <View style={styles.emptyIcon}>
-            <Text style={styles.emptyEmoji}>🛒</Text>
-          </View>
-          <Text style={styles.emptyTitle}>List is empty</Text>
-          <Text style={styles.emptyText}>
-            Tap the banner above to add ingredients from meal suggestions, or type something below.
-          </Text>
-        </View>
+        <EmptyState
+          emoji="🛒"
+          title="List is empty"
+          subtitle="Add ingredients from meal suggestions above, or type something in below."
+        />
       ) : (
         <FlatList
           data={grouped}

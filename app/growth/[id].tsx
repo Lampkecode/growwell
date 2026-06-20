@@ -30,6 +30,7 @@ import {
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
 import PrimaryButton from '../../components/PrimaryButton'
+import EmptyState from '../../components/EmptyState'
 import ChildNavBar from '../../components/ChildNavBar'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
@@ -517,17 +518,20 @@ export default function GrowthScreen() {
           )}
         </View>
       ) : (
-        <View style={styles.emptyCard}>
-          <View style={styles.emptyIcon}>
-            <Ionicons name="trending-up" size={24} color={colors.accent} />
-          </View>
-          {trendNote && <Text style={styles.emptyInterpretation}>{trendNote}</Text>}
-          <Text style={styles.emptyText}>
-            {history.length === 0
-              ? `Log ${child.name}'s first measurement to start tracking growth.`
-              : `Log another measurement on a later date to see ${child.name}'s growth trend here.`}
-          </Text>
-        </View>
+        <EmptyState
+          icon="trending-up"
+          title={`Track ${child.name}'s growth`}
+          subtitle={
+            history.length === 0
+              ? `Log a height & weight to see ${child.name}'s percentiles and trend.`
+              : `Log another measurement on a later date to see the growth trend here.`
+          }
+          cta={{
+            label: 'Log a measurement',
+            icon: 'add',
+            onPress: () => router.push(`/log-measurement/${id}`),
+          }}
+        />
       )}
 
       {history.length > 0 && (

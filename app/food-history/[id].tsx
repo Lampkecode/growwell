@@ -6,6 +6,7 @@ import { FOODS, FoodNutrition } from '../../data/foodNutrition'
 import { getLoggedDates, getIntakeForDate, setIntakeForDate, today, yesterday, IntakeEntry, groupByMeal, MEAL_SLOTS, MEAL_LABEL, MEAL_EMOJI } from '../../lib/intake'
 import { getChildById } from '../../lib/storage'
 import { showToast } from '../../lib/toast'
+import EmptyState from '../../components/EmptyState'
 import { getNutritionNeeds } from '../../lib/nutrition'
 import { sumIntake } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
@@ -295,15 +296,11 @@ export default function FoodHistoryScreen() {
       }
       ListEmptyComponent={
         loading ? null : (
-          <View style={styles.emptyWrap}>
-            <View style={styles.emptyIcon}>
-              <Ionicons name="calendar-outline" size={26} color={colors.textMuted} />
-            </View>
-            <Text style={styles.emptyTitle}>Nothing logged yet</Text>
-            <Text style={styles.empty}>
-              Days you log food will show up here so you can look back.
-            </Text>
-          </View>
+          <EmptyState
+            icon="calendar-outline"
+            title="Nothing logged yet"
+            subtitle="Days you log food will show up here so you can look back."
+          />
         )
       }
     />
