@@ -52,6 +52,10 @@ function longDate(iso: string): string {
   })
 }
 
+function shortDate(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
 // Signed weight change from the previous reading, in the parent's unit.
 function deltaWeight(curKg: number, prevKg: number, unit: WeightUnit): { up: boolean; text: string } {
   const factor = unit === 'lbs' ? 2.2046226 : 1
@@ -387,12 +391,28 @@ export default function GrowthScreen() {
             ]}
           />
           <View style={styles.chartHead}>
-            <Text style={[styles.cardTitle, styles.noMargin]}>{metricTitle}</Text>
-            {series.length > 0 && (
-              <Text style={[styles.latestVal, { color: METRIC_COLOR[metric] }]}>
-                {Math.round(series[series.length - 1].value * 10) / 10} {unitLabel}
-              </Text>
-            )}
+            <Text style={styles.metricEyebrow}>{metricTitle}</Text>
+            {series.length > 0 &&
+              (() => {
+                const firstP = series[0]
+                const lastP = series[series.length - 1]
+                const lastV = Math.round(lastP.value * 10) / 10
+                const delta = Math.round((lastP.value - firstP.value) * 10) / 10
+                const up = delta >= 0
+                return (
+                  <View style={styles.latestRow}>
+                    <Text style={[styles.latestBig, { color: METRIC_COLOR[metric] }]}>{lastV}</Text>
+                    <Text style={styles.latestUnit}>{unitLabel}</Text>
+                    {series.length > 1 && (
+                      <View style={[styles.deltaChip, up ? styles.deltaUp : styles.deltaDown]}>
+                        <Text style={[styles.deltaText, { color: up ? colors.accent : colors.info }]}>
+                          {up ? '▲' : '▼'} {Math.abs(delta)} {unitLabel} since {shortDate(firstP.date)}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                )
+              })()}
           </View>
           {metric === 'bmi' &&
             child.height_cm != null &&
@@ -693,7 +713,18 @@ const styles = StyleSheet.create({
   },
   cardTitle: { fontSize: 13, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 },
   noMargin: { marginBottom: 0 },
-  chartHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 10 },
+  chartHead: { marginBottom: 12 },
+  metricEyebrow: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 4,
+  },
+  latestRow: { flexDirection: 'row', alignItems: 'flex-end', flexWrap: 'wrap', gap: 8 },
+  latestBig: { fontSize: 32, fontWeight: '800', fontVariant: ['tabular-nums'], lineHeight: 34 },
+  latestUnit: { fontSize: 16, fontWeight: '700', color: colors.textMuted, marginBottom: 3 },
   latestVal: { fontSize: 18, fontWeight: '800', fontVariant: ['tabular-nums'] },
   bmiBadge: {
     alignSelf: 'flex-start',
