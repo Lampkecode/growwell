@@ -26,7 +26,8 @@ import {
 import { syncReminders, sendTestReminder } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
-import { exportData, importData } from '../lib/backup'
+import { exportData, importData, getLastBackupAt } from '../lib/backup'
+import { timeAgo } from '../lib/utils'
 import { TERMS_URL, PRIVACY_URL, SUPPORT_EMAIL } from '../lib/legal'
 import { useSubscription } from '../components/SubscriptionProvider'
 import { colors, radius, shadow } from '../lib/theme'
@@ -98,6 +99,7 @@ export default function SettingsScreen() {
   // True once the OS reports notifications are blocked, so reminders silently
   // won't fire — we surface a one-tap route into system Settings.
   const [notifBlocked, setNotifBlocked] = useState(false)
+  const [lastBackup, setLastBackup] = useState<string | null>(null)
 
   useFocusEffect(
     useCallback(() => {
@@ -108,6 +110,7 @@ export default function SettingsScreen() {
         setShowHomeReminders(s.showHomeReminders)
         setReminders(s.reminders)
       })
+      getLastBackupAt().then(setLastBackup)
     }, [])
   )
 
@@ -216,6 +219,7 @@ export default function SettingsScreen() {
   async function handleBackup() {
     try {
       await exportData()
+      setLastBackup(await getLastBackupAt())
     } catch {
       Alert.alert('Backup failed', 'Sorry, the backup could not be created.')
     }
@@ -564,12 +568,19 @@ export default function SettingsScreen() {
           style={styles.dataRow}
           onPress={handleBackup}
           accessibilityRole="button"
-          accessibilityLabel="Back up data"
+          accessibilityLabel={
+            lastBackup ? `Back up data. Last backed up ${timeAgo(lastBackup)}.` : 'Back up data. Never backed up yet.'
+          }
         >
           <View style={styles.rowIcon}>
             <Ionicons name="cloud-upload-outline" size={18} color={colors.primary} />
           </View>
-          <Text style={styles.dataText}>Back up data</Text>
+          <View style={styles.dataRowText}>
+            <Text style={styles.dataText}>Back up data</Text>
+            <Text style={[styles.dataSub, !lastBackup && styles.dataSubWarn]}>
+              {lastBackup ? `Last backed up ${timeAgo(lastBackup)}` : 'Never backed up yet'}
+            </Text>
+          </View>
         </Pressable>
         <Pressable
           style={[styles.dataRow, styles.dataRowLast]}
@@ -751,7 +762,10 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   dataRowLast: { borderBottomWidth: 0, paddingBottom: 2 },
+  dataRowText: { flex: 1 },
   dataText: { fontSize: 15, fontWeight: '600', color: colors.text },
+  dataSub: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
+  dataSubWarn: { color: colors.warn },
   remRow: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -4,6 +4,7 @@ import * as Sharing from 'expo-sharing'
 import * as DocumentPicker from 'expo-document-picker'
 import { Child } from '../types'
 import { normalizeChild } from './storage'
+import { dateToString } from './utils'
 
 // A backup is a snapshot of every GrowWell key in storage — profiles AND all the
 // day-keyed history (food logs, water, sugar, weight goals, shopping, meal plans,
@@ -15,10 +16,14 @@ const PREFIX = 'kidnutri_'
 const CHILDREN_KEY = 'kidnutri_children'
 const SETTINGS_KEY = 'kidnutri_settings'
 
+// When the user last exported — device-local, so it's not carried in a backup
+// file (a restore on a new phone shouldn't claim it was "backed up today").
+const LAST_BACKUP_KEY = 'kidnutri_last_backup_at'
+
 // Entitlement keys never travel in a backup: a file shared between people must
 // not unlock Premium for someone who didn't buy it, and the store reconciles the
-// real entitlement on launch anyway.
-const EXCLUDE = new Set(['kidnutri_premium', 'kidnutri_comp_access'])
+// real entitlement on launch anyway. The last-backup marker is device-local too.
+const EXCLUDE = new Set(['kidnutri_premium', 'kidnutri_comp_access', LAST_BACKUP_KEY])
 
 const backupKey = (k: string) => k.startsWith(PREFIX) && !EXCLUDE.has(k)
 
@@ -96,6 +101,7 @@ export async function exportData(): Promise<void> {
   const json = serializeBackup(storage)
   const uri = `${FileSystem.cacheDirectory}growwell-backup-${Date.now()}.json`
   await FileSystem.writeAsStringAsync(uri, json)
+  await AsyncStorage.setItem(LAST_BACKUP_KEY, dateToString(new Date()))
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri, {
       mimeType: 'application/json',
@@ -103,6 +109,12 @@ export async function exportData(): Promise<void> {
       UTI: 'public.json',
     })
   }
+}
+
+// When the most recent export happened (a YYYY-MM-DD string for timeAgo), or
+// null if the user has never backed up on this device.
+export async function getLastBackupAt(): Promise<string | null> {
+  return AsyncStorage.getItem(LAST_BACKUP_KEY)
 }
 
 // Picks a backup file and replaces all data. Returns the number of profiles

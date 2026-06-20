@@ -20,7 +20,7 @@ jest.mock('expo-document-picker', () => ({
 }))
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { serializeBackup, parseBackup, exportData, importData } from './backup'
+import { serializeBackup, parseBackup, exportData, importData, getLastBackupAt } from './backup'
 
 const child = { id: '1', name: 'Noah', sex: 'male', allergens: ['peanuts'], measurements: [] }
 const fullStorage: Record<string, string> = {
@@ -107,5 +107,22 @@ describe('export / import (IO round-trip)', () => {
     expect(await AsyncStorage.getItem('kidnutri_stale_99')).toBeNull()
     // Entitlement is left exactly as it was.
     expect(await AsyncStorage.getItem('kidnutri_premium')).toBe('1')
+  })
+
+  it('records the last-backup date on export but never writes it into the file', async () => {
+    await AsyncStorage.multiSet(Object.entries(fullStorage))
+    expect(await getLastBackupAt()).toBeNull()
+
+    await exportData()
+    const stamp = await getLastBackupAt()
+    expect(stamp).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    // The marker is device-local — it must not travel in the backup file, or a
+    // restore would claim the new device was "backed up" already.
+    expect(JSON.parse(mockFile.json).storage.kidnutri_last_backup_at).toBeUndefined()
+  })
+
+  it('does not restore a last-backup marker from a tampered file', () => {
+    const tampered = serializeBackup({ ...fullStorage, kidnutri_last_backup_at: '2000-01-01' })
+    expect(parseBackup(tampered).storage.kidnutri_last_backup_at).toBeUndefined()
   })
 })
