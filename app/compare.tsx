@@ -4,8 +4,8 @@ import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { getChildren } from '../lib/storage'
 import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
-import { getSettings, WeightUnit } from '../lib/settings'
-import { formatWeight } from '../lib/utils'
+import { getSettings, WeightUnit, HeightUnit } from '../lib/settings'
+import { formatWeight, formatHeight, bmi } from '../lib/utils'
 import { weightForAgePercentile, ordinal } from '../lib/growthStandards'
 import { Child, NutritionNeeds } from '../types'
 import { avatarColors, colors, radius, shadow } from '../lib/theme'
@@ -48,6 +48,33 @@ interface RenderRow {
   muted?: boolean // growth facts read quieter than the nutrition targets
   alt: boolean // zebra striping
 }
+
+// The highest and lowest cell in a row, so a difference reads at a glance. Parses
+// the leading number from each value ("12 g", "1.3 L", "85th pct" → 12, 1.3, 85).
+// Returns -1/-1 when there's nothing meaningful to highlight (one child, all equal).
+function standout(values: string[], enabled: boolean): { high: number; low: number } {
+  if (!enabled) return { high: -1, low: -1 }
+  let high = -1
+  let low = -1
+  let hi = -Infinity
+  let lo = Infinity
+  let finite = 0
+  values.forEach((v, i) => {
+    const n = parseFloat(v)
+    if (!Number.isFinite(n)) return
+    finite++
+    if (n > hi) {
+      hi = n
+      high = i
+    }
+    if (n < lo) {
+      lo = n
+      low = i
+    }
+  })
+  if (finite < 2 || hi === lo) return { high: -1, low: -1 }
+  return { high, low }
+}
 type RenderItem =
   | { kind: 'section'; title: string; icon: IconName }
   | ({ kind: 'row' } & RenderRow)
@@ -62,10 +89,14 @@ export default function CompareScreen() {
   const router = useRouter()
   const [children, setChildren] = useState<Child[]>([])
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
+  const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    getSettings().then((s) => setWeightUnit(s.weightUnit))
+    getSettings().then((s) => {
+      setWeightUnit(s.weightUnit)
+      setHeightUnit(s.heightUnit)
+    })
     getChildren().then((data) => {
       // Order kids → adults → seniors (like the home screen), then by age.
       const stage = (bd: string) => {
@@ -128,6 +159,18 @@ export default function CompareScreen() {
       muted: true,
     },
     {
+      label: 'Height',
+      icon: 'resize-outline',
+      values: children.map((c) => (c.height_cm ? formatHeight(c.height_cm, heightUnit) : '—')),
+      muted: true,
+    },
+    {
+      label: 'BMI',
+      icon: 'body-outline',
+      values: children.map((c) => (c.height_cm ? bmi(c.weight_kg, c.height_cm).toFixed(1) : '—')),
+      muted: true,
+    },
+    {
       label: 'Weight %ile',
       icon: 'stats-chart-outline',
       values: children.map((c) => {
@@ -185,21 +228,32 @@ export default function CompareScreen() {
         it.kind === 'section' ? (
           <View key={`ss-${i}`} style={[styles.secSpacer, { height: SEC_H }]} />
         ) : (
-          <View key={`v-${i}`} style={[styles.valueRow, { height: ROW_H }, it.alt && styles.rowAlt]}>
-            {it.values.map((v, ci) => (
-              <View key={ci} style={[styles.valueCell, cellStyle]}>
-                <Text
-                  style={[
-                    styles.valueText,
-                    it.strong && styles.valueStrong,
-                    it.muted && styles.valueMuted,
-                  ]}
-                >
-                  {v}
-                </Text>
+          (() => {
+            const so = standout(it.values, children.length >= 2)
+            return (
+              <View key={`v-${i}`} style={[styles.valueRow, { height: ROW_H }, it.alt && styles.rowAlt]}>
+                {it.values.map((v, ci) => {
+                  const high = ci === so.high
+                  const low = ci === so.low
+                  return (
+                    <View key={ci} style={[styles.valueCell, cellStyle]}>
+                      <Text
+                        style={[
+                          styles.valueText,
+                          it.strong && styles.valueStrong,
+                          it.muted && styles.valueMuted,
+                          high && styles.valueHigh,
+                          low && styles.valueLow,
+                        ]}
+                      >
+                        {v}
+                      </Text>
+                    </View>
+                  )
+                })}
               </View>
-            ))}
-          </View>
+            )
+          })()
         )
       )}
     </View>
@@ -263,6 +317,19 @@ export default function CompareScreen() {
           )}
         </View>
       </View>
+
+      {children.length >= 2 && (
+        <View style={styles.legend}>
+          <View style={styles.legendItem}>
+            <View style={[styles.legendDot, { backgroundColor: colors.accent }]} />
+            <Text style={styles.legendText}>highest in row</Text>
+          </View>
+          <View style={styles.legendItem}>
+            <View style={[styles.legendDot, { backgroundColor: colors.pop }]} />
+            <Text style={styles.legendText}>lowest in row</Text>
+          </View>
+        </View>
+      )}
 
       <Text style={styles.disclaimer}>
         Differences reflect each {allKids ? "child's" : "profile's"} age, sex, weight, and activity
@@ -379,6 +446,28 @@ const styles = StyleSheet.create({
   valueText: { fontSize: 15, fontWeight: '700', color: colors.primary },
   valueStrong: { fontSize: 17, fontWeight: '900' },
   valueMuted: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
+  // The highest / lowest cell in a row get a soft tinted chip so the standout
+  // reads instantly. Colour marks position only — not "good" or "bad".
+  valueHigh: {
+    color: colors.accent,
+    backgroundColor: colors.successSoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 2,
+    overflow: 'hidden',
+  },
+  valueLow: {
+    color: colors.pop,
+    backgroundColor: colors.popSoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 2,
+    overflow: 'hidden',
+  },
+  legend: { flexDirection: 'row', gap: 16, marginTop: 14 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendDot: { width: 9, height: 9, borderRadius: radius.pill },
+  legendText: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
   disclaimer: {
     fontSize: 12,
     color: colors.textFaint,
