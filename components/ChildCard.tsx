@@ -65,7 +65,7 @@ interface Props {
   onLog?: () => void
   weightUnit?: WeightUnit
   highlight?: GrowthHighlight
-  today?: { calories: number; target: number }
+  today?: { calories: number; target: number; water: number; waterTarget: number }
 }
 
 export default function ChildCard({
@@ -156,9 +156,14 @@ export default function ChildCard({
             <View style={styles.todayInfo}>
               <View style={styles.todayLabelRow}>
                 <Text style={styles.todayLabel}>Today</Text>
-                <Text style={styles.todayCal}>
-                  {today.calories} / {today.target} cal
-                </Text>
+                <View style={styles.todayMetrics}>
+                  <Text style={styles.todayCal}>
+                    {today.calories} / {today.target} cal
+                  </Text>
+                  <Text style={[styles.todayWater, today.water >= today.waterTarget && styles.todayWaterDone]}>
+                    💧 {today.water}/{today.waterTarget}
+                  </Text>
+                </View>
               </View>
               <View style={styles.todayTrack}>
                 <View
@@ -261,7 +266,10 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
+  todayMetrics: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   todayCal: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
+  todayWater: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
+  todayWaterDone: { color: colors.info },
   todayTrack: {
     height: 6,
     borderRadius: 3,

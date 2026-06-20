@@ -19,7 +19,8 @@ import { getIntake } from '../lib/intake'
 import { getCustomFoods } from '../lib/customFoods'
 import { sumIntake } from '../lib/intakeTotals'
 import { FOODS } from '../data/foodNutrition'
-import { ageInMonths, getNutritionNeeds } from '../lib/nutrition'
+import { getWaterCups, getWaterTarget } from '../lib/water'
+import { ageInMonths, getNutritionNeeds, drinkWaterCups } from '../lib/nutrition'
 import { addSampleChildren } from '../lib/sampleData'
 import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings'
 import {
@@ -95,7 +96,9 @@ export default function HomeScreen() {
   const [sortBy, setSortBy] = useState<SortBy>('recent')
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heroWidth, setHeroWidth] = useState(0)
-  const [today, setToday] = useState<Map<string, { calories: number; target: number }>>(new Map())
+  const [today, setToday] = useState<
+    Map<string, { calories: number; target: number; water: number; waterTarget: number }>
+  >(new Map())
   const router = useRouter()
 
   const load = useCallback(async () => {
@@ -107,14 +110,22 @@ export default function HomeScreen() {
     // Which children have nothing logged today → feeds the attention list;
     // and each child's calories-logged-vs-target for the home card's today row.
     const unlogged = new Set<string>()
-    const todayMap = new Map<string, { calories: number; target: number }>()
+    const todayMap = new Map<
+      string,
+      { calories: number; target: number; water: number; waterTarget: number }
+    >()
     await Promise.all(
       data.map(async (c) => {
-        const entries = await getIntake(c.id)
+        const [entries, water, waterOverride] = await Promise.all([
+          getIntake(c.id),
+          getWaterCups(c.id),
+          getWaterTarget(c.id),
+        ])
         if (entries.length === 0) unlogged.add(c.id)
         const calories = Math.round(sumIntake(entries, allFoods).calories)
-        const target = getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level).calories
-        todayMap.set(c.id, { calories, target })
+        const needs = getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level)
+        const waterTarget = waterOverride ?? drinkWaterCups(needs.water)
+        todayMap.set(c.id, { calories, target: needs.calories, water, waterTarget })
       })
     )
     setAlerts(buildAlerts(data, unlogged))
