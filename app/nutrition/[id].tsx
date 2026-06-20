@@ -44,6 +44,7 @@ import TickLabel from '../../components/TickLabel'
 import GrowthCurveHero, { CurveNode } from '../../components/GrowthCurveHero'
 import ChildNavBar from '../../components/ChildNavBar'
 import { getIntake, addIntakeEntry, slotForHour } from '../../lib/intake'
+import { sumAddedSugar } from '../../lib/addedSugar'
 import { sumIntake, buildProgress, buildLimits, ProgressRow, LimitRow } from '../../lib/intakeTotals'
 import { getCustomFoods } from '../../lib/customFoods'
 import { getCalorieProjection } from '../../lib/calorieProjection'
@@ -154,6 +155,7 @@ export default function NutritionScreen() {
   const [progress, setProgress] = useState<ProgressRow[]>([])
   const [limits, setLimits] = useState<LimitRow[]>([])
   const [sugarTotal, setSugarTotal] = useState(0)
+  const [loggedAddedSugar, setLoggedAddedSugar] = useState(0)
   const [weekly, setWeekly] = useState<WeeklySummary | null>(null)
   const [recos, setRecos] = useState<MealReco[]>([])
   const [ageInfoOpen, setAgeInfoOpen] = useState(false) // "about this age" bubble
@@ -169,6 +171,7 @@ export default function NutritionScreen() {
         setProgress(buildProgress(totals, needs))
         setLimits(buildLimits(totals, needs))
         setSugarTotal(Math.round(totals.sugar))
+        setLoggedAddedSugar(sumAddedSugar(entries))
         setRecos(
           getRecommendedMeals(
             child.birth_date,
@@ -211,6 +214,7 @@ export default function NutritionScreen() {
       setProgress(buildProgress(totals, needs))
       setLimits(buildLimits(totals, needs))
       setSugarTotal(Math.round(totals.sugar))
+      setLoggedAddedSugar(sumAddedSugar(entries))
       setRecos(
         getRecommendedMeals(
           child.birth_date,
@@ -434,7 +438,11 @@ export default function NutritionScreen() {
 
       {/* Added sugar — a manual day tally vs the daily limit, or a firm
           "avoid entirely" warning for under-2s. */}
-      <SugarTracker childId={child.id} addedSugarMax={needs.addedSugarMax} />
+      <SugarTracker
+        childId={child.id}
+        addedSugarMax={needs.addedSugarMax}
+        loggedAddedSugar={loggedAddedSugar}
+      />
 
       {/* Weekly standard-drink counter — adults only (21+); never shown for minors. */}
       {months >= 252 && <AlcoholTracker childId={child.id} sex={child.sex} />}

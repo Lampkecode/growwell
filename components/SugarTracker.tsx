@@ -8,6 +8,9 @@ interface Props {
   childId: string
   // Daily added-sugar limit in grams, or null for under-2s (avoid entirely).
   addedSugarMax: number | null
+  // Added sugar (g) auto-counted from today's logged foods. The parent's manual
+  // taps add on top of this, so the meter reflects food log + extras.
+  loggedAddedSugar?: number
 }
 
 // For under-2s the guidance isn't "stay under a number" — it's none at all. A
@@ -29,8 +32,8 @@ function UnderTwoWarning() {
   )
 }
 
-export default function SugarTracker({ childId, addedSugarMax }: Props) {
-  const [grams, setGrams] = useState(0)
+export default function SugarTracker({ childId, addedSugarMax, loggedAddedSugar = 0 }: Props) {
+  const [grams, setGrams] = useState(0) // manual "added by you" grams
   const [text, setText] = useState('0') // editable mirror, so the field can be typed
 
   useEffect(() => {
@@ -60,26 +63,18 @@ export default function SugarTracker({ childId, addedSugarMax }: Props) {
   }
 
   const limit = addedSugarMax
-  const over = grams > limit
-  const pct = limit > 0 ? Math.min(100, Math.round((grams / limit) * 100)) : 0
-  const teaspoons = Math.round((grams / TSP_GRAMS) * 10) / 10
+  const total = grams + loggedAddedSugar // food log + manual
+  const over = total > limit
+  const pct = limit > 0 ? Math.min(100, Math.round((total / limit) * 100)) : 0
+  const teaspoons = Math.round((total / TSP_GRAMS) * 10) / 10
 
   return (
     <View style={styles.card}>
       <View style={styles.headRow}>
         <Text style={styles.title}>🍬 Added sugar today</Text>
-        <View style={styles.countWrap}>
-          <TextInput
-            style={[styles.countInput, over && styles.countOver]}
-            value={text}
-            onChangeText={onType}
-            keyboardType="number-pad"
-            selectTextOnFocus
-            maxLength={3}
-            accessibilityLabel="Grams of added sugar logged today"
-          />
-          <Text style={[styles.count, over && styles.countOver]}> / {limit} g</Text>
-        </View>
+        <Text style={[styles.count, over && styles.countOver]}>
+          {total} / {limit} g
+        </Text>
       </View>
 
       <View style={[styles.track, over && styles.trackOver]}>
@@ -89,6 +84,27 @@ export default function SugarTracker({ childId, addedSugarMax }: Props) {
       <Text style={styles.sub}>
         ≈ {teaspoons} tsp · keep under ~{limit} g/day (under 10% of calories)
       </Text>
+
+      {loggedAddedSugar > 0 && (
+        <Text style={styles.breakdown}>
+          🍴 {loggedAddedSugar} g from logged foods
+          {grams > 0 ? ` · ${grams} g added by you` : ''}
+        </Text>
+      )}
+
+      <View style={styles.manualRow}>
+        <Text style={styles.manualLabel}>Added by you</Text>
+        <TextInput
+          style={styles.countInput}
+          value={text}
+          onChangeText={onType}
+          keyboardType="number-pad"
+          selectTextOnFocus
+          maxLength={3}
+          accessibilityLabel="Grams of added sugar you logged manually"
+        />
+        <Text style={styles.manualUnit}>g</Text>
+      </View>
 
       <View style={styles.controls}>
         <Pressable
@@ -134,7 +150,6 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: { fontSize: 15, fontWeight: '700', color: colors.text },
-  countWrap: { flexDirection: 'row', alignItems: 'center' },
   countInput: {
     minWidth: 44,
     textAlign: 'right',
@@ -146,8 +161,12 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: colors.text,
   },
-  count: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
+  count: { fontSize: 15, fontWeight: '800', color: colors.text },
   countOver: { color: colors.pop },
+  breakdown: { fontSize: 12, color: colors.textMuted, marginBottom: 12 },
+  manualRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
+  manualLabel: { flex: 1, fontSize: 13, fontWeight: '600', color: colors.textMuted },
+  manualUnit: { fontSize: 13, fontWeight: '600', color: colors.textMuted },
   track: {
     height: 10,
     borderRadius: radius.pill,
