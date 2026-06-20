@@ -259,9 +259,23 @@ export default function RootLayout() {
           name="meal-plan/[id]"
           options={{
             headerShown: true,
-            title: 'Sample Day',
+            title: 'Meals',
             headerBackTitle: 'Back',
             ...baseHeader,
+          }}
+        />
+        <Stack.Screen
+          name="build-meal/[id]"
+          options={{
+            headerShown: true,
+            presentation: 'modal',
+            title: 'Create a meal',
+            ...baseHeader,
+            headerLeft: () => (
+              <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button">
+                <Text style={{ color: colors.primary, fontSize: 16, fontWeight: '600' }}>Cancel</Text>
+              </Pressable>
+            ),
           }}
         />
         <Stack.Screen
