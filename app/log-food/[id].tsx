@@ -705,7 +705,7 @@ const styles = StyleSheet.create({
   content: { padding: 20, paddingBottom: 48 },
   summary: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     paddingVertical: 14,
     paddingHorizontal: 16,
     marginBottom: 16,
@@ -783,7 +783,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     backgroundColor: colors.primarySofter,
-    borderRadius: 16,
+    borderRadius: radius.card,
     paddingVertical: 14,
     paddingHorizontal: 16,
     marginBottom: 16,
@@ -805,7 +805,7 @@ const styles = StyleSheet.create({
   copySub: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 16,
     ...shadow,
@@ -877,7 +877,7 @@ const styles = StyleSheet.create({
   qaHalf: {
     width: 36,
     height: 32,
-    borderRadius: 16,
+    borderRadius: radius.card,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.primarySofter,
@@ -886,7 +886,7 @@ const styles = StyleSheet.create({
   qaAdd: {
     flex: 1,
     height: 32,
-    borderRadius: 16,
+    borderRadius: radius.card,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.primary,

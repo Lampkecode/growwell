@@ -138,7 +138,7 @@ export default function SugarTracker({ childId, addedSugarMax, loggedAddedSugar 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 24,
     ...shadow,
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 14,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     borderWidth: 1,
     borderColor: colors.danger + '55',
     padding: 16,

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import { Allergen } from '../types'
 import { getFoodGuide } from '../lib/foods'
 import { ALLERGEN_OPTIONS } from '../data/allergens'
-import { colors, shadow } from '../lib/theme'
+import { colors, radius, shadow } from '../lib/theme'
 import Chip from './Chip'
 
 function allergenLabel(a: Allergen): string {
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   allergyLabel: { fontSize: 13, color: colors.textMuted, fontWeight: '600' },
   milkCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 20,
     alignItems: 'center',
     marginBottom: 14,
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 12,
     ...shadow,

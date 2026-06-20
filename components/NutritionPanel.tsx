@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native'
 import { NutritionNeeds } from '../types'
 import { formatCalorieRange, totalWaterCups, drinkWaterCups } from '../lib/nutrition'
-import { colors, shadow } from '../lib/theme'
+import { colors, radius, shadow } from '../lib/theme'
 import { NUTRIENT_INFO } from '../data/nutrientInfo'
 
 interface Row {
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   badgeText: { color: colors.primary, fontSize: 13, fontWeight: '600' },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 14,
     ...shadow,

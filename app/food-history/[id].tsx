@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
   content: { padding: 20, paddingBottom: 48 },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 12,
     ...shadow,
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 12,
     ...shadow,

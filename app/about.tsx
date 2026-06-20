@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   trustChipText: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 14,
     ...shadow,

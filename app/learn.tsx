@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     paddingHorizontal: 16,
     ...shadow,
   },

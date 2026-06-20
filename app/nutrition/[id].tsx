@@ -668,7 +668,7 @@ const styles = StyleSheet.create({
   heroPillText: { fontSize: 13, fontWeight: '700', color: colors.onInk },
   todayCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,
@@ -715,14 +715,14 @@ const styles = StyleSheet.create({
   todayEmpty: { fontSize: 14, color: colors.textMuted, lineHeight: 20, marginTop: 12 },
   growthCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,
   },
   limitsCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,
@@ -783,7 +783,7 @@ const styles = StyleSheet.create({
   growthNote: { fontSize: 12, color: colors.textMuted, lineHeight: 17, marginTop: 10 },
   ageCard: {
     backgroundColor: colors.primarySofter,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 16,
   },

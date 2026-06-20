@@ -703,7 +703,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 12,
     backgroundColor: colors.primarySofter,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 16,
   },
@@ -711,7 +711,7 @@ const styles = StyleSheet.create({
   // Sample day
   sampleCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,
@@ -815,7 +815,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 10,
     ...shadow,
@@ -827,7 +827,7 @@ const styles = StyleSheet.create({
   // Static (infant)
   staticCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 12,
     ...shadow,
@@ -835,7 +835,7 @@ const styles = StyleSheet.create({
   staticName: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 4 },
   staticIdea: { fontSize: 14, color: colors.textMuted, lineHeight: 21 },
   // Portions
-  portions: { backgroundColor: colors.primarySofter, borderRadius: 16, padding: 18, marginBottom: 14 },
+  portions: { backgroundColor: colors.primarySofter, borderRadius: radius.card, padding: 18, marginBottom: 14 },
   portionsTitle: { fontSize: 15, fontWeight: '700', color: colors.primary, marginBottom: 6 },
   portionsText: { fontSize: 14, color: colors.text, lineHeight: 21 },
   disclaimer: { fontSize: 12, color: colors.textFaint, lineHeight: 17, fontStyle: 'italic' },

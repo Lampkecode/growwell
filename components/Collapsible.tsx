@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     paddingVertical: 16,
     paddingHorizontal: 18,
     ...shadow,

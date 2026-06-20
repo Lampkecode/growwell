@@ -63,7 +63,7 @@ export default function WeeklyCalories({ summary, target }: Props) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,

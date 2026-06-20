@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 16 },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     ...shadow,
   },

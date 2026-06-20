@@ -111,7 +111,7 @@ export default function AlcoholTracker({ childId, sex }: Props) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 24,
     ...shadow,

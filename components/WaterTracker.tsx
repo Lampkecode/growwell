@@ -87,7 +87,7 @@ export default function WaterTracker({ childId, targetCups }: Props) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 24,
     ...shadow,

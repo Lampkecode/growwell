@@ -618,7 +618,7 @@ const styles = StyleSheet.create({
   },
   goalCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,
@@ -754,7 +754,7 @@ const styles = StyleSheet.create({
   trendBadgeText: { fontSize: 12, fontWeight: '700', color: colors.accent },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,
@@ -793,7 +793,7 @@ const styles = StyleSheet.create({
   },
   emptyCard: {
     backgroundColor: colors.primarySofter,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
   },

@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   badgeSpacer: { height: 16, marginTop: 4 },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 18,
     marginBottom: 16,
     ...shadow,

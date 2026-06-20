@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
   section: { marginBottom: space.sm },
   childCard: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 16,
     marginBottom: 12,
     ...shadow,
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 12, fontWeight: '700' },
   emptyCard: {
     backgroundColor: colors.primarySofter,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: space.xl,
     alignItems: 'center',
     marginBottom: space.lg,

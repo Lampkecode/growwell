@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
   addHintText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 19 },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 16,
+    borderRadius: radius.card,
     padding: 10,
     ...shadow,
   },

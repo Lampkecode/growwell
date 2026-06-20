@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
   frame: {
     width: FRAME_W,
     height: FRAME_H,
-    borderRadius: 16,
+    borderRadius: radius.card,
     overflow: 'hidden',
   },
   corner: { position: 'absolute', width: 28, height: 28, borderColor: colors.pop },
