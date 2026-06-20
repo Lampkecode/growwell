@@ -4,6 +4,7 @@ import {
   buildSampleDay,
   mealTotals,
   sampleDayCandidates,
+  dayFit,
 } from './mealLibrary'
 import { MealTemplate } from '../data/mealTemplates'
 import { FoodNutrition } from '../data/foodNutrition'
@@ -99,6 +100,17 @@ describe('buildSampleDay', () => {
     const shuffled = buildSampleDay(BIRTH, [], 1, foods, templates)
     expect(again.meals[0].id).toBe(a.meals[0].id) // stable
     expect(shuffled.meals[0].id).not.toBe(a.meals[0].id) // two breakfasts → rotates
+  })
+})
+
+describe('dayFit', () => {
+  it('labels light / on track / hearty by % of target', () => {
+    expect(dayFit(700, 1000)).toEqual({ pct: 70, label: 'Light' })
+    expect(dayFit(1000, 1000)).toEqual({ pct: 100, label: 'On track' })
+    expect(dayFit(1300, 1000)).toEqual({ pct: 130, label: 'Hearty' })
+  })
+  it('returns null without a usable target', () => {
+    expect(dayFit(1000, 0)).toBeNull()
   })
 })
 

@@ -70,6 +70,19 @@ export interface SampleDay {
   protein: number
 }
 
+// How a sample day's calories sit against the child's daily target: a percentage
+// and a gentle label (it's an example day, not their actual log, so the bands are
+// forgiving). Returns null when there's no usable target.
+export function dayFit(
+  dayCalories: number,
+  targetCalories: number
+): { pct: number; label: 'Light' | 'On track' | 'Hearty' } | null {
+  if (!targetCalories || targetCalories <= 0) return null
+  const pct = Math.round((dayCalories / targetCalories) * 100)
+  const label = pct < 85 ? 'Light' : pct > 115 ? 'Hearty' : 'On track'
+  return { pct, label }
+}
+
 // One meal per slot, picked deterministically from the suitable set. Bumping the
 // seed rotates the picks (the "shuffle" action); the same seed always yields the
 // same day, so it's stable to render and to test.
