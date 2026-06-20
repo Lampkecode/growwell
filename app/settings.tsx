@@ -80,7 +80,7 @@ const APP_VERSION = Constants.expoConfig?.version ?? '1.0'
 
 export default function SettingsScreen() {
   const router = useRouter()
-  const { isPremium, manage } = useSubscription()
+  const { isPremium, manage, restore } = useSubscription()
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
@@ -251,6 +251,7 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={[styles.sectionLabel, styles.sectionLabelFirst]}>Subscription</Text>
       <View style={styles.card}>
         <View style={styles.sectionHead}>
           <Ionicons name="star-outline" size={15} color={colors.textMuted} />
@@ -266,7 +267,7 @@ export default function SettingsScreen() {
           </View>
         </View>
         <Pressable
-          style={[styles.dataRow, styles.dataRowLast]}
+          style={styles.dataRow}
           onPress={manage}
           accessibilityRole="button"
           accessibilityLabel="Manage subscription"
@@ -274,7 +275,18 @@ export default function SettingsScreen() {
           <Ionicons name="card-outline" size={20} color={colors.primary} />
           <Text style={styles.dataText}>Manage subscription</Text>
         </Pressable>
+        <Pressable
+          style={[styles.dataRow, styles.dataRowLast]}
+          onPress={restore}
+          accessibilityRole="button"
+          accessibilityLabel="Restore purchases"
+        >
+          <Ionicons name="refresh-outline" size={20} color={colors.primary} />
+          <Text style={styles.dataText}>Restore purchases</Text>
+        </Pressable>
       </View>
+
+      <Text style={styles.sectionLabel}>Preferences</Text>
 
       <View style={styles.card}>
         <View style={styles.sectionHead}>
@@ -325,6 +337,7 @@ export default function SettingsScreen() {
         />
       </View>
 
+      <Text style={styles.sectionLabel}>Reminders</Text>
       <View style={styles.card}>
         <View style={styles.toggleRow}>
           <View style={styles.rowIcon}>
@@ -476,6 +489,7 @@ export default function SettingsScreen() {
         </Pressable>
       </View>
 
+      <Text style={styles.sectionLabel}>Your data</Text>
       <View style={styles.card}>
         <View style={styles.sectionHead}>
           <Ionicons name="server-outline" size={15} color={colors.textMuted} />
@@ -517,6 +531,7 @@ export default function SettingsScreen() {
         </Pressable>
       </View>
 
+      <Text style={styles.sectionLabel}>About & support</Text>
       <Pressable
         style={styles.linkRow}
         onPress={() => router.push('/learn')}
@@ -622,6 +637,17 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     ...shadow,
   },
+  sectionLabel: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.textFaint,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    marginTop: 8,
+    marginBottom: 10,
+    marginLeft: 4,
+  },
+  sectionLabelFirst: { marginTop: 0 },
   cardTitle: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 4 },
   sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cardHint: { fontSize: 13, color: colors.textMuted, marginBottom: 14 },
