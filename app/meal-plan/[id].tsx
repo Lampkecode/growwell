@@ -11,19 +11,20 @@ import {
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById } from '../../lib/storage'
-import { ageInMonths } from '../../lib/nutrition'
+import { ageInMonths, getNutritionNeeds } from '../../lib/nutrition'
 import { getMealPlan, logMeal } from '../../lib/meals'
-import { mealsBySlot, mealsForChild, sampleDayCandidates, mealTotals } from '../../lib/mealLibrary'
+import { mealsBySlot, mealsForChild, sampleDayCandidates, mealTotals, dayFit } from '../../lib/mealLibrary'
 import { computeMealNutrition } from '../../lib/mealRecommend'
 import { getFavorites, toggleFavorite } from '../../lib/mealFavorites'
 import { getDislikes, toggleDislike } from '../../lib/mealDislikes'
+import { getCustomMeals, removeCustomMeal, isCustomMeal } from '../../lib/customMeals'
 import { addFromRecos } from '../../lib/shopping'
 import { addFoodsToDay, DAYS } from '../../lib/mealPlanner'
 import { MEAL_EMOJI, MEAL_LABEL, MealSlot } from '../../lib/intake'
 import { FOODS } from '../../data/foodNutrition'
 import { FOOD_META } from '../../lib/shopping'
 import { ALLERGEN_OPTIONS } from '../../data/allergens'
-import { MealTemplate } from '../../data/mealTemplates'
+import { MEAL_TEMPLATES, MealTemplate } from '../../data/mealTemplates'
 import { Child } from '../../types'
 import { showToast } from '../../lib/toast'
 import ChildNavBar from '../../components/ChildNavBar'
@@ -40,11 +41,13 @@ const allergenLabel = (a: string) => ALLERGEN_OPTIONS.find((o) => o.value === a)
 function MealCard({
   meal,
   faved,
+  custom,
   onToggleFav,
   onOpen,
 }: {
   meal: MealTemplate
   faved: boolean
+  custom?: boolean
   onToggleFav: () => void
   onOpen: () => void
 }) {
@@ -52,7 +55,14 @@ function MealCard({
   return (
     <Pressable style={styles.mealCard} onPress={onOpen} accessibilityRole="button">
       <View style={styles.mealMain}>
-        <Text style={styles.mealName}>{meal.name}</Text>
+        <View style={styles.mealNameRow}>
+          <Text style={styles.mealName}>{meal.name}</Text>
+          {custom && (
+            <View style={styles.customBadge}>
+              <Text style={styles.customBadgeText}>Custom</Text>
+            </View>
+          )}
+        </View>
         <Text style={styles.mealIngredients} numberOfLines={2}>
           {ingredientLine(meal)}
         </Text>
@@ -83,39 +93,50 @@ export default function MealPlanScreen() {
   const [plan, setPlan] = useState<MealPlan | null>(null)
   const [favorites, setFavorites] = useState<string[]>([])
   const [dislikes, setDislikes] = useState<string[]>([])
+  const [customMeals, setCustomMeals] = useState<MealTemplate[]>([])
   const [picks, setPicks] = useState<Record<string, number>>({}) // sample-day pick index per slot
   const [detail, setDetail] = useState<MealTemplate | null>(null)
   const [mult, setMult] = useState(1) // servings multiplier in the detail sheet
   const [planningOpen, setPlanningOpen] = useState(false) // day picker inside detail
+  const [planDayOpen, setPlanDayOpen] = useState(false) // day picker for the whole sample day
   const [showHidden, setShowHidden] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useFocusEffect(
     useCallback(() => {
-      Promise.all([getChildById(id), getFavorites(id), getDislikes(id)]).then(([c, favs, dis]) => {
-        if (c) {
-          setChild(c)
-          setPlan(getMealPlan(c.birth_date))
+      Promise.all([getChildById(id), getFavorites(id), getDislikes(id), getCustomMeals(id)]).then(
+        ([c, favs, dis, custom]) => {
+          if (c) {
+            setChild(c)
+            setPlan(getMealPlan(c.birth_date))
+          }
+          setFavorites(favs)
+          setDislikes(dis)
+          setCustomMeals(custom)
+          setLoading(false)
         }
-        setFavorites(favs)
-        setDislikes(dis)
-        setLoading(false)
-      })
+      )
     }, [id])
   )
 
   const months = child ? ageInMonths(child.birth_date) : 0
+  // Built-in templates plus the parent's own meals.
+  const allTemplates = useMemo(() => [...MEAL_TEMPLATES, ...customMeals], [customMeals])
+  const needs = useMemo(
+    () => (child ? getNutritionNeeds(child.birth_date, child.weight_kg, child.sex, child.activity_level) : null),
+    [child]
+  )
   const slots = useMemo(
-    () => (child && months >= 12 ? mealsBySlot(child.birth_date, child.allergens, undefined, dislikes) : []),
-    [child, months, dislikes]
+    () => (child && months >= 12 ? mealsBySlot(child.birth_date, child.allergens, allTemplates, dislikes) : []),
+    [child, months, dislikes, allTemplates]
   )
   // Per-slot candidate lists (favourites first, dislikes out); picks index into them.
   const candidates = useMemo(
     () =>
       child && months >= 12
-        ? sampleDayCandidates(child.birth_date, child.allergens, { favorites, dislikes })
+        ? sampleDayCandidates(child.birth_date, child.allergens, { favorites, dislikes }, allTemplates)
         : [],
-    [child, months, favorites, dislikes]
+    [child, months, favorites, dislikes, allTemplates]
   )
   const dayMeals = useMemo(
     () => candidates.map((c) => c.meals[(picks[c.slot] ?? 0) % c.meals.length]),
@@ -140,10 +161,13 @@ export default function MealPlanScreen() {
   const hiddenMeals = useMemo(
     () =>
       child
-        ? mealsForChild(child.birth_date, child.allergens).filter((m) => dislikes.includes(m.id))
+        ? mealsForChild(child.birth_date, child.allergens, allTemplates).filter((m) =>
+            dislikes.includes(m.id)
+          )
         : [],
-    [child, dislikes]
+    [child, dislikes, allTemplates]
   )
+  const fit = needs ? dayFit(dayTotals.calories, needs.calories) : null
 
   function openDetail(meal: MealTemplate) {
     setMult(1)
@@ -193,6 +217,32 @@ export default function MealPlanScreen() {
   async function logSampleDay() {
     for (const meal of dayMeals) await logMeal(id, meal)
     showToast("Logged today's sample day")
+  }
+
+  async function addDayToShopping() {
+    await addFromRecos(
+      id,
+      dayMeals.map((m) => {
+        const n = computeMealNutrition(m, FOODS)
+        return { template: m, calories: n.calories, protein: n.protein }
+      })
+    )
+    showToast("Added the day's ingredients to shopping")
+  }
+
+  async function addDayToPlanner(day: number) {
+    const names = dayMeals.flatMap((m) =>
+      m.items.map((it) => FOOD_META[it.foodId]?.name ?? foodName(it.foodId))
+    )
+    await addFoodsToDay(id, day, names)
+    setPlanDayOpen(false)
+    showToast(`Added the day to ${DAYS[day]}`)
+  }
+
+  async function deleteCustom(meal: MealTemplate) {
+    setCustomMeals(await removeCustomMeal(id, meal.id))
+    setDetail(null)
+    showToast(`Deleted ${meal.name}`)
   }
 
   async function addToShopping(meal: MealTemplate) {
@@ -312,15 +362,70 @@ export default function MealPlanScreen() {
                 </View>
               )
             })}
-            <Text style={styles.sampleTotal}>
-              Day total ~{dayTotals.calories} kcal · {dayTotals.protein} g protein
-            </Text>
+            <View style={styles.sampleTotalRow}>
+              <Text style={styles.sampleTotal}>
+                ~{dayTotals.calories} kcal · {dayTotals.protein} g protein
+                {needs ? ` · ${fit?.pct ?? 0}% of ${needs.calories}` : ''}
+              </Text>
+              {fit && (
+                <View
+                  style={[
+                    styles.fitChip,
+                    fit.label === 'On track'
+                      ? styles.fitOk
+                      : fit.label === 'Light'
+                        ? styles.fitLight
+                        : styles.fitHearty,
+                  ]}
+                >
+                  <Text style={styles.fitText}>{fit.label}</Text>
+                </View>
+              )}
+            </View>
             <Pressable style={styles.logDayBtn} onPress={logSampleDay} accessibilityRole="button">
               <Ionicons name="add-circle-outline" size={18} color="#FFFFFF" />
               <Text style={styles.logDayBtnText}>Log this day</Text>
             </Pressable>
+            <View style={styles.dayActionRow}>
+              <Pressable
+                style={styles.dayActionBtn}
+                onPress={addDayToShopping}
+                accessibilityRole="button"
+              >
+                <Ionicons name="cart-outline" size={16} color={colors.primary} />
+                <Text style={styles.dayActionText}>Shop this day</Text>
+              </Pressable>
+              <Pressable
+                style={styles.dayActionBtn}
+                onPress={() => setPlanDayOpen((v) => !v)}
+                accessibilityRole="button"
+              >
+                <Ionicons name="calendar-outline" size={16} color={colors.primary} />
+                <Text style={styles.dayActionText}>Plan this day</Text>
+              </Pressable>
+            </View>
+            {planDayOpen && (
+              <View style={styles.dayChips}>
+                {DAYS.map((d, i) => (
+                  <Pressable
+                    key={d}
+                    style={styles.dayChip}
+                    onPress={() => addDayToPlanner(i)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add the day to ${d}`}
+                  >
+                    <Text style={styles.dayChipText}>{d}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            )}
           </View>
         )}
+
+        <Pressable style={styles.createBtn} onPress={() => router.push(`/build-meal/${id}`)}>
+          <Ionicons name="add-circle-outline" size={18} color={colors.primary} />
+          <Text style={styles.createBtnText}>Create a meal</Text>
+        </Pressable>
 
         <Pressable style={styles.planBtn} onPress={() => router.push(`/planner/${id}`)}>
           <Ionicons name="calendar-outline" size={18} color="#FFFFFF" />
@@ -335,6 +440,7 @@ export default function MealPlanScreen() {
               <MealCard
                 key={meal.id}
                 meal={meal}
+                custom={isCustomMeal(meal.id)}
                 faved
                 onToggleFav={() => onToggleFav(meal.id)}
                 onOpen={() => openDetail(meal)}
@@ -353,6 +459,7 @@ export default function MealPlanScreen() {
               <MealCard
                 key={meal.id}
                 meal={meal}
+                custom={isCustomMeal(meal.id)}
                 faved={favorites.includes(meal.id)}
                 onToggleFav={() => onToggleFav(meal.id)}
                 onOpen={() => openDetail(meal)}
@@ -492,14 +599,25 @@ export default function MealPlanScreen() {
                           {favorites.includes(detail.id) ? 'Favorited' : 'Favorite'}
                         </Text>
                       </Pressable>
-                      <Pressable
-                        style={styles.prefBtn}
-                        onPress={() => notForUs(detail)}
-                        accessibilityRole="button"
-                      >
-                        <Ionicons name="close-circle-outline" size={18} color={colors.textMuted} />
-                        <Text style={styles.prefText}>Not for us</Text>
-                      </Pressable>
+                      {isCustomMeal(detail.id) ? (
+                        <Pressable
+                          style={styles.prefBtn}
+                          onPress={() => deleteCustom(detail)}
+                          accessibilityRole="button"
+                        >
+                          <Ionicons name="trash-outline" size={18} color={colors.danger} />
+                          <Text style={[styles.prefText, { color: colors.danger }]}>Delete</Text>
+                        </Pressable>
+                      ) : (
+                        <Pressable
+                          style={styles.prefBtn}
+                          onPress={() => notForUs(detail)}
+                          accessibilityRole="button"
+                        >
+                          <Ionicons name="close-circle-outline" size={18} color={colors.textMuted} />
+                          <Text style={styles.prefText}>Not for us</Text>
+                        </Pressable>
+                      )}
                     </View>
                   </>
                 )}
@@ -615,7 +733,53 @@ const styles = StyleSheet.create({
   sampleRowMain: { flex: 1 },
   sampleMeal: { fontSize: 15, fontWeight: '600', color: colors.text },
   sampleIngredients: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
-  sampleTotal: { fontSize: 12, color: colors.textMuted, marginTop: 6, marginBottom: 12 },
+  sampleTotalRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginTop: 6,
+    marginBottom: 12,
+  },
+  sampleTotal: { flex: 1, fontSize: 12, color: colors.textMuted },
+  fitChip: { borderRadius: radius.pill, paddingHorizontal: 9, paddingVertical: 3 },
+  fitOk: { backgroundColor: colors.successSoft },
+  fitLight: { backgroundColor: colors.warnSoft },
+  fitHearty: { backgroundColor: colors.surfaceAlt },
+  fitText: { fontSize: 11, fontWeight: '800', color: colors.text },
+  dayActionRow: { flexDirection: 'row', gap: 10, marginTop: 10 },
+  dayActionBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 10,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  dayActionText: { fontSize: 13, fontWeight: '700', color: colors.primary },
+  createBtn: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 13,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.primary,
+    marginBottom: 12,
+  },
+  createBtnText: { color: colors.primary, fontSize: 14, fontWeight: '800' },
+  mealNameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  customBadge: {
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 7,
+    paddingVertical: 1,
+  },
+  customBadgeText: { fontSize: 10, fontWeight: '800', color: colors.primary },
   logDayBtn: {
     flexDirection: 'row',
     justifyContent: 'center',
