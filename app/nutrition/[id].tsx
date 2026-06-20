@@ -16,6 +16,7 @@ import { getNutritionNeeds, ageInMonths, formatCalorieRange, drinkWaterCups } fr
 import { bmi, formatWeight, formatHeight } from '../../lib/utils'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import { getTip } from '../../lib/tips'
+import { dayOfYear } from '../../lib/dayOfYear'
 import { getFocus } from '../../lib/focus'
 import { getAgeInfo } from '../../data/ageInfo'
 import { getFoodGuide } from '../../lib/foods'
@@ -150,7 +151,9 @@ export default function NutritionScreen() {
   const router = useRouter()
   const [child, setChild] = useState<Child | null>(null)
   const [needs, setNeeds] = useState<NutritionNeeds | null>(null)
-  const [tip, setTip] = useState('')
+  // tipN advances the tip-of-the-day (index = day-of-year + n) when the parent
+  // taps "Another tip", cycling through the band without leaving the screen.
+  const [tipN, setTipN] = useState(0)
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [progress, setProgress] = useState<ProgressRow[]>([])
@@ -193,7 +196,6 @@ export default function NutritionScreen() {
       if (c) {
         setChild(c)
         setNeeds(getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level))
-        setTip(getTip(c.birth_date))
       }
       setLoading(false)
     })
@@ -257,6 +259,7 @@ export default function NutritionScreen() {
 
   const months = ageInMonths(child.birth_date)
   const focus = getFocus(child.birth_date, child.sex)
+  const tipText = getTip(child.birth_date, dayOfYear() + tipN)
   const ageInfo = getAgeInfo(needs.ageGroup)
   const guide = getFoodGuide(child.birth_date, child.allergens)
   const foodsSubtitle = guide.milkPrimary
@@ -534,7 +537,21 @@ export default function NutritionScreen() {
         <Text style={styles.ageText}>
           <Text style={styles.ageBold}>Focus: {focus.nutrient}</Text> — {focus.reason}
         </Text>
-        {!!tip && <Text style={styles.ageTip}>💡 {tip}</Text>}
+        {!!tipText && (
+          <View style={styles.tipBox}>
+            <Text style={styles.tipText}>💡 {tipText}</Text>
+            <Pressable
+              onPress={() => setTipN((n) => n + 1)}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Show another tip"
+              style={styles.tipMoreBtn}
+            >
+              <Ionicons name="shuffle" size={13} color={colors.primary} />
+              <Text style={styles.tipMoreText}>Another tip</Text>
+            </Pressable>
+          </View>
+        )}
       </View>
 
       {/* Reference (one tap away, out of the way — collapsed by default) */}
@@ -830,7 +847,16 @@ const styles = StyleSheet.create({
   ageDivider: { height: 1, backgroundColor: colors.border, marginVertical: 12 },
   ageText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   ageBold: { fontWeight: '700', color: colors.primary },
-  ageTip: { fontSize: 13, color: colors.textMuted, lineHeight: 19, marginTop: 8 },
+  tipBox: {
+    marginTop: 10,
+    backgroundColor: colors.primarySofter,
+    borderRadius: radius.sm,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  tipText: { fontSize: 13, color: colors.text, lineHeight: 19 },
+  tipMoreBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', marginTop: 8 },
+  tipMoreText: { fontSize: 12, fontWeight: '800', color: colors.primary },
   shareLink: {
     flexDirection: 'row',
     alignSelf: 'center',
