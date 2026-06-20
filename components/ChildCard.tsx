@@ -62,8 +62,10 @@ interface Props {
   onPress: () => void
   onLongPress?: () => void
   onMenu?: () => void
+  onLog?: () => void
   weightUnit?: WeightUnit
   highlight?: GrowthHighlight
+  today?: { calories: number; target: number }
 }
 
 export default function ChildCard({
@@ -71,8 +73,10 @@ export default function ChildCard({
   onPress,
   onLongPress,
   onMenu,
+  onLog,
   weightUnit = 'kg',
   highlight,
+  today,
 }: Props) {
   const sexLabel = child.sex === 'male' ? 'Boy' : 'Girl'
   const av = avatarColors(child.name)
@@ -142,6 +146,44 @@ export default function ChildCard({
           </View>
         )}
       </View>
+
+      {today && (() => {
+        const ratio = today.target > 0 ? today.calories / today.target : 0
+        const over = ratio > 1.08
+        const fill = over ? colors.warn : colors.accent
+        return (
+          <View style={styles.todayRow}>
+            <View style={styles.todayInfo}>
+              <View style={styles.todayLabelRow}>
+                <Text style={styles.todayLabel}>Today</Text>
+                <Text style={styles.todayCal}>
+                  {today.calories} / {today.target} cal
+                </Text>
+              </View>
+              <View style={styles.todayTrack}>
+                <View
+                  style={[
+                    styles.todayFill,
+                    { width: `${Math.min(1, ratio) * 100}%`, backgroundColor: fill },
+                  ]}
+                />
+              </View>
+            </View>
+            {onLog && (
+              <Pressable
+                onPress={onLog}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={`Log food for ${child.name}`}
+                style={styles.logBtn}
+              >
+                <Ionicons name="add" size={16} color={colors.primary} />
+                <Text style={styles.logBtnText}>Log</Text>
+              </Pressable>
+            )}
+          </View>
+        )
+      })()}
     </TouchableOpacity>
   )
 }
@@ -201,4 +243,41 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   trendText: { fontSize: 12, fontWeight: '700' },
+  todayRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    marginTop: space.md,
+    paddingTop: space.md,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+  },
+  todayInfo: { flex: 1 },
+  todayLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  todayLabel: {
+    fontSize: 12,
+    color: colors.textFaint,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+  },
+  todayCal: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
+  todayTrack: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.border,
+    marginTop: 6,
+    overflow: 'hidden',
+  },
+  todayFill: { height: 6, borderRadius: 3 },
+  logBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingVertical: 7,
+    paddingHorizontal: 13,
+  },
+  logBtnText: { fontSize: 13, fontWeight: '800', color: colors.primary },
 })

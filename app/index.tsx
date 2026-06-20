@@ -16,7 +16,10 @@ import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildren, deleteChild } from '../lib/storage'
 import { getIntake } from '../lib/intake'
-import { ageInMonths } from '../lib/nutrition'
+import { getCustomFoods } from '../lib/customFoods'
+import { sumIntake } from '../lib/intakeTotals'
+import { FOODS } from '../data/foodNutrition'
+import { ageInMonths, getNutritionNeeds } from '../lib/nutrition'
 import { addSampleChildren } from '../lib/sampleData'
 import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings'
 import {
@@ -92,21 +95,30 @@ export default function HomeScreen() {
   const [sortBy, setSortBy] = useState<SortBy>('recent')
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heroWidth, setHeroWidth] = useState(0)
+  const [today, setToday] = useState<Map<string, { calories: number; target: number }>>(new Map())
   const router = useRouter()
 
   const load = useCallback(async () => {
     const data = await getChildren()
     setChildren(data)
     setHighlights(buildGrowthHighlights(data))
-    // Which children have nothing logged today → feeds the attention list.
+    const customFoods = await getCustomFoods()
+    const allFoods = [...FOODS, ...customFoods]
+    // Which children have nothing logged today → feeds the attention list;
+    // and each child's calories-logged-vs-target for the home card's today row.
     const unlogged = new Set<string>()
+    const todayMap = new Map<string, { calories: number; target: number }>()
     await Promise.all(
       data.map(async (c) => {
         const entries = await getIntake(c.id)
         if (entries.length === 0) unlogged.add(c.id)
+        const calories = Math.round(sumIntake(entries, allFoods).calories)
+        const target = getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level).calories
+        todayMap.set(c.id, { calories, target })
       })
     )
     setAlerts(buildAlerts(data, unlogged))
+    setToday(todayMap)
   }, [])
 
   useFocusEffect(
@@ -252,9 +264,11 @@ export default function HomeScreen() {
               child={item.child}
               weightUnit={weightUnit}
               highlight={highlightById.get(item.child.id)}
+              today={today.get(item.child.id)}
               onPress={() => router.push(`/nutrition/${item.child.id}`)}
               onLongPress={() => onCardLongPress(item.child)}
               onMenu={() => onCardLongPress(item.child)}
+              onLog={() => router.push(`/log-food/${item.child.id}`)}
             />
           )
         }
