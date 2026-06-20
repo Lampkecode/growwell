@@ -16,6 +16,7 @@ import { sumIntake } from '../../lib/intakeTotals'
 import { addCustomMeal } from '../../lib/customMeals'
 import { MealSlot } from '../../lib/intake'
 import { showToast } from '../../lib/toast'
+import PrimaryButton from '../../components/PrimaryButton'
 import Segmented from '../../components/Segmented'
 import { colors, fabShadow, radius } from '../../lib/theme'
 
@@ -168,14 +169,7 @@ export default function BuildMealScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <Pressable
-          style={[styles.saveBtn, !canSave && styles.saveDisabled]}
-          onPress={save}
-          disabled={!canSave}
-          accessibilityRole="button"
-        >
-          <Text style={styles.saveText}>{saving ? 'Saving…' : 'Save meal'}</Text>
-        </Pressable>
+        <PrimaryButton label="Save meal" onPress={save} loading={saving} disabled={!canSave} />
       </View>
     </KeyboardAvoidingView>
   )

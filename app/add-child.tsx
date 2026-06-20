@@ -27,6 +27,7 @@ import {
 } from '../lib/utils'
 import { showToast } from '../lib/toast'
 import Segmented from '../components/Segmented'
+import PrimaryButton from '../components/PrimaryButton'
 import ChipToggleGroup from '../components/ChipToggleGroup'
 import DoneAccessory, { INPUT_ACCESSORY_ID } from '../components/DoneAccessory'
 import { ALLERGEN_OPTIONS } from '../data/allergens'
@@ -323,13 +324,11 @@ export default function AddChildScreen() {
           </>
         )}
 
-        <Pressable
-          style={[styles.button, loading && styles.buttonDisabled]}
+        <PrimaryButton
+          label="Save child profile"
           onPress={handleSave}
-          disabled={loading}
-        >
-          <Text style={styles.buttonText}>{loading ? 'Saving…' : 'Save child profile'}</Text>
-        </Pressable>
+          loading={loading}
+        />
       </ScrollView>
       <DoneAccessory />
     </KeyboardAvoidingView>

@@ -29,6 +29,7 @@ import {
 } from '../../lib/growthStandards'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
+import PrimaryButton from '../../components/PrimaryButton'
 import ChildNavBar from '../../components/ChildNavBar'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
@@ -227,15 +228,11 @@ export default function GrowthScreen() {
   return (
     <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Pressable
-        style={styles.logBtn}
+      <PrimaryButton
+        label="Log a measurement"
+        icon="add"
         onPress={() => router.push(`/log-measurement/${id}`)}
-        accessibilityRole="button"
-        accessibilityLabel="Log a measurement"
-      >
-        <Ionicons name="add" size={20} color="#FFFFFF" />
-        <Text style={styles.logBtnText}>Log a measurement</Text>
-      </Pressable>
+      />
       {history[0] && (
         <Text style={styles.lastMeasured}>Last measured {timeAgo(history[0].date)}</Text>
       )}

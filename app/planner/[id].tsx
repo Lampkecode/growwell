@@ -23,6 +23,7 @@ import {
 } from '../../lib/mealPlanner'
 import { addFromPlan } from '../../lib/shopping'
 import { showToast } from '../../lib/toast'
+import PrimaryButton from '../../components/PrimaryButton'
 import { colors, fabShadow, radius, shadow } from '../../lib/theme'
 
 export default function PlannerScreen() {
@@ -202,11 +203,11 @@ export default function PlannerScreen() {
             <Text style={styles.shopSummary}>
               {shopping.length} {shopping.length === 1 ? 'food' : 'foods'} planned this week
             </Text>
-            <Pressable style={styles.shopBtn} onPress={sendToShopping}>
-              <Ionicons name="cart-outline" size={18} color="#FFFFFF" />
-              <Text style={styles.shopBtnText}>Add this week's foods to shopping list</Text>
-              <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
-            </Pressable>
+            <PrimaryButton
+              label="Add this week's foods to shopping"
+              icon="cart-outline"
+              onPress={sendToShopping}
+            />
           </>
         )}
       </View>

@@ -29,6 +29,7 @@ import { Child } from '../../types'
 import { showToast } from '../../lib/toast'
 import ChildNavBar from '../../components/ChildNavBar'
 import Display from '../../components/Display'
+import PrimaryButton from '../../components/PrimaryButton'
 import { MealPlan } from '../../data/mealPlans'
 import { colors, fabShadow, radius, shadow } from '../../lib/theme'
 
@@ -382,10 +383,7 @@ export default function MealPlanScreen() {
                 </View>
               )}
             </View>
-            <Pressable style={styles.logDayBtn} onPress={logSampleDay} accessibilityRole="button">
-              <Ionicons name="add-circle-outline" size={18} color="#FFFFFF" />
-              <Text style={styles.logDayBtnText}>Log this day</Text>
-            </Pressable>
+            <PrimaryButton label="Log this day" icon="add-circle-outline" onPress={logSampleDay} />
             <View style={styles.dayActionRow}>
               <Pressable
                 style={styles.dayActionBtn}
