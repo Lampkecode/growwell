@@ -537,12 +537,12 @@ export default function NutritionScreen() {
         {!!tip && <Text style={styles.ageTip}>💡 {tip}</Text>}
       </View>
 
-      {/* Reference (one tap away, out of the way) */}
-      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" icon="list-outline" defaultOpen>
+      {/* Reference (one tap away, out of the way — collapsed by default) */}
+      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" icon="list-outline">
         <NutritionPanel needs={needs} />
       </Collapsible>
 
-      <Collapsible title="Suggested foods" subtitle={foodsSubtitle} icon="restaurant-outline" defaultOpen>
+      <Collapsible title="Suggested foods" subtitle={foodsSubtitle} icon="restaurant-outline">
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} hideHeading />
       </Collapsible>
 

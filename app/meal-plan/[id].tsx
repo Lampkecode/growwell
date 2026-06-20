@@ -415,6 +415,7 @@ export default function MealPlanScreen() {
       >
         <View style={styles.modalBackdrop}>
           <View style={styles.modalSheet}>
+           <ScrollView showsVerticalScrollIndicator={false}>
             {detail && <MealDetail meal={detail} mult={mult} />}
             {detail && (
               <>
@@ -514,6 +515,7 @@ export default function MealPlanScreen() {
                 </Pressable>
               </>
             )}
+           </ScrollView>
           </View>
         </View>
       </Modal>
@@ -683,6 +685,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 24,
     padding: 22,
     paddingBottom: 34,
+    maxHeight: '88%',
   },
   detailSlot: {
     fontSize: 12,
