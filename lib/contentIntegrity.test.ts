@@ -76,6 +76,14 @@ describe('shopping FOOD_META', () => {
       expect(CATEGORY_ORDER).toContain(meta.category)
     }
   })
+
+  it('has an aisle category for every food in the database', () => {
+    // Without a FOOD_META entry a food silently falls into "Other" in the log
+    // and shopping list — guard against forgetting one when adding foods.
+    for (const f of FOODS) {
+      expect(FOOD_META[f.id]).toBeDefined()
+    }
+  })
 })
 
 describe('learn articles', () => {
