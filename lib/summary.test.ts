@@ -39,4 +39,21 @@ describe('buildSummary', () => {
   it('cites the sources', () => {
     expect(text).toMatch(/Dietary Reference Intakes/)
   })
+
+  it('omits the weight goal when none is set', () => {
+    expect(text).not.toContain('Weight goal:')
+  })
+
+  it('includes the weight goal with distance to go when set', () => {
+    const withGoal = buildSummary(child, needs, {
+      targetWeightKg: 23,
+      startWeightKg: 21,
+      createdAt: '2026-06-15',
+      targetDate: '2026-09-01',
+    })
+    expect(withGoal).toContain('Weight goal:')
+    expect(withGoal).toContain('Target 23 kg')
+    expect(withGoal).toContain('2 kg to gain') // 23 - 21
+    expect(withGoal).toContain('2026-09-01')
+  })
 })

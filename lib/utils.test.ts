@@ -5,6 +5,7 @@ import {
   cmToInches,
   bmi,
   describeAge,
+  timeAgo,
   dateToString,
   formatWeight,
   formatHeight,
@@ -63,5 +64,27 @@ describe('describeAge', () => {
   })
   it('describes years and months', () => {
     expect(describeAge(new Date('2024-12-10'))).toBe('1y 6m old')
+  })
+})
+
+describe('timeAgo', () => {
+  beforeAll(() => {
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date('2026-06-15T12:00:00'))
+  })
+  afterAll(() => jest.useRealTimers())
+
+  it('handles today and yesterday', () => {
+    expect(timeAgo('2026-06-15')).toBe('today')
+    expect(timeAgo('2026-06-14')).toBe('yesterday')
+  })
+  it('handles days, weeks, months and years', () => {
+    expect(timeAgo('2026-06-12')).toBe('3 days ago')
+    expect(timeAgo('2026-06-01')).toBe('2 weeks ago')
+    expect(timeAgo('2026-04-15')).toBe('2 months ago')
+    expect(timeAgo('2024-06-15')).toBe('2 years ago')
+  })
+  it('treats a future date as today', () => {
+    expect(timeAgo('2026-07-01')).toBe('today')
   })
 })

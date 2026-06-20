@@ -55,3 +55,25 @@ export function describeAge(date: Date): string {
   if (rem === 0) return `${years} year${years !== 1 ? 's' : ''} old`
   return `${years}y ${rem}m old`
 }
+
+// Relative recency of a YYYY-MM-DD date, e.g. "today", "3 days ago",
+// "2 weeks ago", "5 months ago". Future/invalid dates fall back to "today".
+export function timeAgo(dateStr: string): string {
+  const then = new Date(`${dateStr}T00:00:00`)
+  if (isNaN(then.getTime())) return ''
+  const startOfDay = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())
+  const days = Math.floor((startOfDay(new Date()) - startOfDay(then)) / 86_400_000)
+  if (days <= 0) return 'today'
+  if (days === 1) return 'yesterday'
+  if (days < 7) return `${days} days ago`
+  if (days < 30) {
+    const w = Math.floor(days / 7)
+    return `${w} week${w !== 1 ? 's' : ''} ago`
+  }
+  if (days < 365) {
+    const m = Math.floor(days / 30)
+    return `${m} month${m !== 1 ? 's' : ''} ago`
+  }
+  const y = Math.floor(days / 365)
+  return `${y} year${y !== 1 ? 's' : ''} ago`
+}

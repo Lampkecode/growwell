@@ -18,7 +18,7 @@ import { getChildById, removeMeasurement, addMeasurement } from '../../lib/stora
 import { getGoal, setGoal as saveGoal, clearGoal, WeightGoal } from '../../lib/goals'
 import { showToast } from '../../lib/toast'
 import { Child } from '../../types'
-import { bmi, formatWeight, lbsToKg, dateToString, MIN_WEIGHT_KG, MAX_WEIGHT_KG } from '../../lib/utils'
+import { bmi, formatWeight, lbsToKg, dateToString, timeAgo, MIN_WEIGHT_KG, MAX_WEIGHT_KG } from '../../lib/utils'
 import { ageInMonths } from '../../lib/nutrition'
 import {
   bmiForAgePercentile,
@@ -232,6 +232,9 @@ export default function GrowthScreen() {
         <Ionicons name="add" size={20} color="#FFFFFF" />
         <Text style={styles.logBtnText}>Log a measurement</Text>
       </Pressable>
+      {history[0] && (
+        <Text style={styles.lastMeasured}>Last measured {timeAgo(history[0].date)}</Text>
+      )}
 
       {/* Weight goal */}
       <View style={styles.goalCard}>
@@ -548,6 +551,12 @@ const styles = StyleSheet.create({
     ...fabShadow,
   },
   logBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
+  lastMeasured: {
+    fontSize: 12,
+    color: colors.textMuted,
+    textAlign: 'center',
+    marginTop: 8,
+  },
   goalCard: {
     backgroundColor: colors.surface,
     borderRadius: 16,

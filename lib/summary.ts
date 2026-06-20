@@ -1,9 +1,11 @@
 import { Child, NutritionNeeds } from '../types'
+import { WeightGoal } from './goals'
 import { bmi, describeAge } from './utils'
 
 // Builds a plain-text summary of a child's daily targets, suitable for the
-// system share sheet (e.g. to send to a paediatrician).
-export function buildSummary(child: Child, n: NutritionNeeds): string {
+// system share sheet (e.g. to send to a paediatrician). An optional weight goal
+// is appended when one is set.
+export function buildSummary(child: Child, n: NutritionNeeds, goal?: WeightGoal | null): string {
   const lines: string[] = []
   lines.push('GrowWell — daily nutrition targets')
   lines.push('')
@@ -39,6 +41,18 @@ export function buildSummary(child: Child, n: NutritionNeeds): string {
   )
   if (n.sodiumLimit != null) lines.push(`Sodium: < ${n.sodiumLimit} mg`)
   lines.push('')
+
+  if (goal) {
+    const remaining = Math.round((goal.targetWeightKg - child.weight_kg) * 10) / 10
+    const progress =
+      remaining === 0
+        ? 'reached 🎉'
+        : `${Math.abs(remaining)} kg to ${remaining > 0 ? 'gain' : 'lose'}`
+    lines.push('Weight goal:')
+    lines.push(`Target ${goal.targetWeightKg} kg — currently ${child.weight_kg} kg (${progress})`)
+    if (goal.targetDate) lines.push(`Target date: ${goal.targetDate}`)
+    lines.push('')
+  }
 
   lines.push(
     'Estimates based on the National Academies Dietary Reference Intakes and the Dietary Guidelines for Americans. Consult a paediatrician for personalised advice.'

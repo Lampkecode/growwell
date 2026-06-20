@@ -20,6 +20,7 @@ import { getFocus } from '../../lib/focus'
 import { getAgeInfo } from '../../data/ageInfo'
 import { getFoodGuide } from '../../lib/foods'
 import { buildSummary } from '../../lib/summary'
+import { getGoal } from '../../lib/goals'
 import {
   weightForAgePercentile,
   heightForAgePercentile,
@@ -228,7 +229,8 @@ export default function NutritionScreen() {
   async function handleShare() {
     if (!child || !needs) return
     try {
-      await Share.share({ message: buildSummary(child, needs) })
+      const goal = await getGoal(id)
+      await Share.share({ message: buildSummary(child, needs, goal) })
     } catch {
       // user dismissed or sharing unavailable
     }
