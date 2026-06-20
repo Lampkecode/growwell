@@ -74,6 +74,12 @@ export default function LogFoodScreen() {
   const [newName, setNewName] = useState('')
   const [newCalories, setNewCalories] = useState('')
   const [newProtein, setNewProtein] = useState('')
+  const [showMoreNutrients, setShowMoreNutrients] = useState(false)
+  const [newFat, setNewFat] = useState('')
+  const [newSatFat, setNewSatFat] = useState('')
+  const [newCarbs, setNewCarbs] = useState('')
+  const [newSugar, setNewSugar] = useState('')
+  const [newFiber, setNewFiber] = useState('')
 
   const load = useCallback(async () => {
     const [e, r, prev, child, custom] = await Promise.all([
@@ -152,6 +158,12 @@ export default function LogFoodScreen() {
     setNewName(query.trim()) // prefill with whatever they searched
     setNewCalories('')
     setNewProtein('')
+    setShowMoreNutrients(false)
+    setNewFat('')
+    setNewSatFat('')
+    setNewCarbs('')
+    setNewSugar('')
+    setNewFiber('')
     setAdding(true)
   }
 
@@ -163,10 +175,19 @@ export default function LogFoodScreen() {
       return
     }
     const protein = parseFloat(newProtein)
+    const numOrUndef = (s: string) => {
+      const n = parseFloat(s)
+      return isNaN(n) ? undefined : n
+    }
     const food = await addCustomFood({
       name,
       calories,
       protein: isNaN(protein) ? 0 : protein,
+      fat: numOrUndef(newFat),
+      saturatedFat: numOrUndef(newSatFat),
+      carbs: numOrUndef(newCarbs),
+      sugar: numOrUndef(newSugar),
+      fiber: numOrUndef(newFiber),
     })
     setAdding(false)
     setQuery('')
@@ -478,6 +499,64 @@ export default function LogFoodScreen() {
               keyboardType="decimal-pad"
             />
           </View>
+
+          {showMoreNutrients ? (
+            <>
+              <View style={styles.formRow}>
+                <TextInput
+                  style={[styles.formInput, styles.formInputHalf]}
+                  placeholder="Fat g"
+                  placeholderTextColor={colors.placeholder}
+                  value={newFat}
+                  onChangeText={setNewFat}
+                  keyboardType="decimal-pad"
+                />
+                <TextInput
+                  style={[styles.formInput, styles.formInputHalf]}
+                  placeholder="Saturated fat g"
+                  placeholderTextColor={colors.placeholder}
+                  value={newSatFat}
+                  onChangeText={setNewSatFat}
+                  keyboardType="decimal-pad"
+                />
+              </View>
+              <View style={styles.formRow}>
+                <TextInput
+                  style={[styles.formInput, styles.formInputHalf]}
+                  placeholder="Carbs g"
+                  placeholderTextColor={colors.placeholder}
+                  value={newCarbs}
+                  onChangeText={setNewCarbs}
+                  keyboardType="decimal-pad"
+                />
+                <TextInput
+                  style={[styles.formInput, styles.formInputHalf]}
+                  placeholder="Sugar g"
+                  placeholderTextColor={colors.placeholder}
+                  value={newSugar}
+                  onChangeText={setNewSugar}
+                  keyboardType="decimal-pad"
+                />
+              </View>
+              <TextInput
+                style={styles.formInput}
+                placeholder="Fiber g"
+                placeholderTextColor={colors.placeholder}
+                value={newFiber}
+                onChangeText={setNewFiber}
+                keyboardType="decimal-pad"
+              />
+            </>
+          ) : (
+            <Pressable
+              onPress={() => setShowMoreNutrients(true)}
+              accessibilityRole="button"
+              hitSlop={8}
+            >
+              <Text style={styles.moreNutrientsLink}>+ More nutrients (optional)</Text>
+            </Pressable>
+          )}
+
           <View style={styles.formBtns}>
             <Pressable style={styles.formCancel} onPress={() => setAdding(false)}>
               <Text style={styles.formCancelText}>Cancel</Text>
@@ -487,7 +566,8 @@ export default function LogFoodScreen() {
             </Pressable>
           </View>
           <Text style={styles.formHint}>
-            Counts toward calories (and protein, if you add it). Other nutrients aren't tracked.
+            Counts toward calories and any nutrients you add. Add more for fuller tracking, or
+            leave them blank.
           </Text>
         </View>
       ) : (
@@ -877,6 +957,7 @@ const styles = StyleSheet.create({
   },
   formSaveText: { fontSize: 15, fontWeight: '700', color: '#FFFFFF' },
   formHint: { fontSize: 12, color: colors.textFaint, lineHeight: 17, marginTop: 10 },
+  moreNutrientsLink: { fontSize: 13, color: colors.primary, fontWeight: '700', marginTop: 4 },
   groupHead: {
     flexDirection: 'row',
     alignItems: 'center',

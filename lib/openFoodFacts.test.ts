@@ -27,6 +27,24 @@ describe('mapOffProduct', () => {
     expect(food!.sodium).toBe(61) // 0.036 g/100g × 1000 × 1.7 ≈ 61 mg
   })
 
+  it('maps saturated fat and total sugar, scaled to the serving', () => {
+    const food = mapOffProduct({
+      status: 1,
+      product: {
+        product_name: 'Choc bar',
+        serving_size: '50 g',
+        serving_quantity: 50,
+        nutriments: {
+          'energy-kcal_100g': 500,
+          'saturated-fat_100g': 12,
+          sugars_100g: 48,
+        },
+      },
+    })
+    expect(food!.saturatedFat).toBe(6) // 12 × 0.5
+    expect(food!.sugar).toBe(24) // 48 × 0.5
+  })
+
   it('falls back to per-100g when no serving quantity is given', () => {
     const food = mapOffProduct({
       status: 1,

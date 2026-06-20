@@ -81,6 +81,21 @@ const FOODS = [
   ["pancake", "Pancake", "Pancakes, plain, prepared from recipe", [], "1 pancake", 38],
   ["graham-crackers", "Graham crackers", "Cookies, graham crackers, plain or honey, lowfat", [], "2 squares", 14],
   ["couscous", "Couscous", "Couscous, cooked", [], "1/2 cup", 79],
+  // Whole-food "legacy" items, re-added so they carry saturated fat + sugar
+  // (previously generated from a non-SR-Legacy source). Only the items whose
+  // regenerated calories matched the originals within ~5% are kept here; the
+  // rest (steak, pork-chop, tuna, chicken-thigh, greek-yogurt, brown-rice, peas,
+  // corn) matched a different cut/form in SR Legacy, so they stay as their
+  // preserved originals with sat-fat/sugar left at 0.
+  ["turkey", "Turkey breast", "Turkey, all classes, breast, meat only, cooked, roasted", ["turkey", "breast", "meat only", "roasted"], "3 oz", 85],
+  ["shrimp", "Shrimp", "Crustaceans, shrimp, mixed species, cooked, moist heat", ["shrimp", "cooked"], "3 oz", 85],
+  ["mozzarella", "Mozzarella", "Cheese, mozzarella, whole milk", ["mozzarella", "whole milk"], "1 oz", 28],
+  ["milk-2percent", "2% milk", "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D", ["milk", "2%", "reduced fat"], "1 cup", 244],
+  ["quinoa", "Quinoa", "Quinoa, cooked", ["quinoa", "cooked"], "1/2 cup", 92],
+  ["green-beans", "Green beans", "Beans, snap, green, cooked, boiled, drained, without salt", ["snap", "green", "boiled", "without salt"], "1/2 cup", 63],
+  ["grapes", "Grapes", "Grapes, red or green (European type, such as Thompson seedless), raw", ["grapes", "raw"], "1 cup", 151],
+  ["pear", "Pear", "Pears, raw", ["pears", "raw"], "1 medium", 178],
+  ["mango", "Mango", "Mangos, raw", ["mango", "raw"], "1 cup", 165],
 ]
 
 // USDA nutrientId -> our field. Vitamin D µg (1114) is converted to IU (×40);

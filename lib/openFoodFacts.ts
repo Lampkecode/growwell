@@ -8,7 +8,9 @@ export interface ScannedFood {
   calories: number
   protein: number
   fat: number
+  saturatedFat: number
   carbs: number
+  sugar: number // total sugars (incl. natural)
   fiber: number
   sodium: number // mg
   allergens: Allergen[] // FDA major allergens detected in the OFF data
@@ -92,7 +94,9 @@ export function mapOffProduct(json: OffResponse): ScannedFood | null {
     calories: round(energy100 * factor),
     protein: round(per('proteins_100g'), 1),
     fat: round(per('fat_100g'), 1),
+    saturatedFat: round(per('saturated-fat_100g'), 1),
     carbs: round(per('carbohydrates_100g'), 1),
+    sugar: round(per('sugars_100g'), 1),
     fiber: round(per('fiber_100g'), 1),
     sodium: round(per('sodium_100g') * 1000), // OFF gives sodium in g → mg
     allergens: mapOffAllergens(p.allergens_tags),

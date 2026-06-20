@@ -108,7 +108,9 @@ export default function ScanFoodScreen() {
       calories: cal,
       protein: isNaN(p) ? 0 : p,
       fat: product.fat,
+      saturatedFat: product.saturatedFat,
       carbs: product.carbs,
+      sugar: product.sugar,
       fiber: product.fiber,
       sodium: product.sodium,
     })
@@ -153,7 +155,9 @@ export default function ScanFoodScreen() {
     const conflicts = product.allergens.filter((a) => childAllergens.includes(a))
     const nutri = [
       product.fat > 0 ? `Fat ${product.fat}g` : null,
+      product.saturatedFat > 0 ? `Sat fat ${product.saturatedFat}g` : null,
       product.carbs > 0 ? `Carbs ${product.carbs}g` : null,
+      product.sugar > 0 ? `Sugar ${product.sugar}g` : null,
       product.fiber > 0 ? `Fibre ${product.fiber}g` : null,
       product.sodium > 0 ? `Sodium ${product.sodium}mg` : null,
     ].filter((x): x is string => x != null)
