@@ -52,6 +52,28 @@ Nutrition values come from **National Academies DRI**, **NIH ODS**, **Dietary Gu
 - Mock AsyncStorage: Use the header from `lib/mealRecommend.test.ts` or `lib/shopping.test.ts`.
 - Fixture helper pattern: Define reusable builders (e.g. `reco(...)` in shopping.test.ts).
 
+## Example / test profiles
+
+The home screen's **"Add example profiles"** seeds a demo family from
+`EXAMPLE_CHILDREN` in [lib/sampleData.ts](lib/sampleData.ts) — kids (Theo, Mia,
+Dennis, Ella) plus adults/seniors (Mom, Grandma). Each spec seeds a full slice of
+the app: measurement history, logged food, water/sugar (and alcohol for 21+), a
+weight goal, recent + custom foods, a meal plan, and shopping items. They double as
+the App Store screenshot/demo fixtures **and** a manual smoke test.
+
+**Keep them current — update `EXAMPLE_CHILDREN` automatically whenever a change adds
+or alters something a demo profile should exercise**, e.g.:
+- a new tracked metric or new `Child` / `Measurement` field (e.g. head circumference),
+- a new life stage or audience (e.g. adults/seniors),
+- a new per-profile store or feature (favourites, dislikes, custom meals, goals, …),
+- any notable feature that looks empty/unconvincing without seeded data.
+
+Use realistic values (respect the **Accuracy** rules) and the existing date-offset
+helpers so seeded dates stay recent. **Skip** it for pure refactors, copy tweaks, or
+UI-only changes that need no seed data. If unsure whether a change warrants it, do it
+and mention it in the commit. Sample data is validated by `lib/contentIntegrity.test.ts`
+and friends — run the test suite after editing.
+
 ## Current State
 
 ✅ **Completed**: 
