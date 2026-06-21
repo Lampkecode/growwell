@@ -24,6 +24,7 @@ import {
   SortBy,
   ReminderSettings,
 } from '../lib/settings'
+import { ActivityLevel } from '../types'
 import { syncReminders, sendTestReminder, buildReminderRequests, nextReminder } from '../lib/reminders'
 import { clearAllChildren, getChildren } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
@@ -98,6 +99,7 @@ export default function SettingsScreen() {
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
+  const [defaultActivity, setDefaultActivity] = useState<ActivityLevel>('moderate')
   const [showHomeReminders, setShowHomeReminders] = useState(true)
   const [reminders, setReminders] = useState<ReminderSettings>(DEFAULT_REMINDERS)
   const [picker, setPicker] = useState<PickerKey | null>(null)
@@ -113,6 +115,7 @@ export default function SettingsScreen() {
         setUnit(s.weightUnit)
         setHeightUnit(s.heightUnit)
         setSortBy(s.sortBy)
+        setDefaultActivity(s.defaultActivity)
         setShowHomeReminders(s.showHomeReminders)
         setReminders(s.reminders)
       })
@@ -176,6 +179,11 @@ export default function SettingsScreen() {
   async function changeSort(next: SortBy) {
     setSortBy(next)
     await updateSettings({ sortBy: next })
+  }
+
+  async function changeDefaultActivity(next: ActivityLevel) {
+    setDefaultActivity(next)
+    await updateSettings({ defaultActivity: next })
   }
 
   // Ref guard so a quick double-tap can't seed two sets of example children
@@ -382,6 +390,23 @@ export default function SettingsScreen() {
             { label: 'Recent', value: 'recent' },
             { label: 'Name', value: 'name' },
             { label: 'Age', value: 'age' },
+          ]}
+        />
+      </View>
+
+      <View style={styles.card}>
+        <View style={styles.sectionHead}>
+          <Ionicons name="walk-outline" size={15} color={colors.textMuted} />
+          <Text style={styles.cardTitle}>Default activity level</Text>
+        </View>
+        <Text style={styles.cardHint}>The starting activity level when adding a new profile.</Text>
+        <Segmented<ActivityLevel>
+          value={defaultActivity}
+          onChange={changeDefaultActivity}
+          options={[
+            { label: 'Sedentary', value: 'sedentary' },
+            { label: 'Moderate', value: 'moderate' },
+            { label: 'Active', value: 'active' },
           ]}
         />
       </View>

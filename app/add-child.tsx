@@ -83,6 +83,7 @@ export default function AddChildScreen() {
       getSettings().then((s) => {
         setUnit(s.weightUnit)
         setHeightUnit(s.heightUnit)
+        setActivity(s.defaultActivity)
       })
     }, [])
   )

@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
+import { ActivityLevel } from '../types'
 
 export type WeightUnit = 'kg' | 'lbs'
 export type HeightUnit = 'cm' | 'in'
@@ -25,6 +26,7 @@ export interface Settings {
   weightUnit: WeightUnit
   heightUnit: HeightUnit
   sortBy: SortBy
+  defaultActivity: ActivityLevel // starting activity level when adding a profile
   seenWelcome: boolean
   showHomeReminders: boolean
   reminders: ReminderSettings
@@ -35,6 +37,7 @@ const DEFAULTS: Settings = {
   weightUnit: 'lbs',
   heightUnit: 'in',
   sortBy: 'recent',
+  defaultActivity: 'moderate',
   seenWelcome: false,
   showHomeReminders: true,
   reminders: {
