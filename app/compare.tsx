@@ -12,6 +12,7 @@ import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
 import { getSettings, WeightUnit, HeightUnit } from '../lib/settings'
 import { formatWeight, formatHeight, bmi } from '../lib/utils'
 import { weightForAgePercentile, ordinal } from '../lib/growthStandards'
+import { rowStats } from '../lib/compareRows'
 import { Child, NutritionNeeds } from '../types'
 import { avatarColors, colors, radius, shadow } from '../lib/theme'
 
@@ -62,32 +63,6 @@ interface RenderRow {
   alt: boolean // zebra striping
 }
 
-// The highest and lowest cell in a row, so a difference reads at a glance. Parses
-// the leading number from each value ("12 g", "1.3 L", "85th pct" → 12, 1.3, 85).
-// Returns -1/-1 when there's nothing meaningful to highlight (one child, all equal).
-function standout(values: string[], enabled: boolean): { high: number; low: number } {
-  if (!enabled) return { high: -1, low: -1 }
-  let high = -1
-  let low = -1
-  let hi = -Infinity
-  let lo = Infinity
-  let finite = 0
-  values.forEach((v, i) => {
-    const n = parseFloat(v)
-    if (!Number.isFinite(n)) return
-    finite++
-    if (n > hi) {
-      hi = n
-      high = i
-    }
-    if (n < lo) {
-      lo = n
-      low = i
-    }
-  })
-  if (finite < 2 || hi === lo) return { high: -1, low: -1 }
-  return { high, low }
-}
 type RenderItem =
   | { kind: 'section'; title: string; icon: IconName }
   | ({ kind: 'row' } & RenderRow)
@@ -104,6 +79,7 @@ export default function CompareScreen() {
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [todayById, setTodayById] = useState<Map<string, { calories: number; water: number }>>(new Map())
+  const [excluded, setExcluded] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -164,13 +140,18 @@ export default function CompareScreen() {
     )
   }
 
-  const needs = children.map((c) =>
+  // The profiles actually in the comparison (the selector can exclude some).
+  // Never let it fall to empty.
+  const picked = children.filter((c) => !excluded.has(c.id))
+  const shown = picked.length > 0 ? picked : children
+
+  const needs = shown.map((c) =>
     getNutritionNeeds(c.birth_date, c.weight_kg, c.sex, c.activity_level)
   )
-  const allKids = children.every((c) => ageInMonths(c.birth_date) < 216)
+  const allKids = shown.every((c) => ageInMonths(c.birth_date) < 216)
 
   // A few children fill the width; many scroll sideways at a fixed width.
-  const scroll = children.length > FIT_CHILDREN
+  const scroll = shown.length > FIT_CHILDREN
   const cellStyle = scroll ? { width: CELL_W } : styles.cellFlex
 
   // Build the flat render list (section headers + zebra-striped data rows) once,
@@ -179,25 +160,25 @@ export default function CompareScreen() {
     {
       label: 'Weight',
       icon: 'speedometer-outline',
-      values: children.map((c) => formatWeight(c.weight_kg, weightUnit)),
+      values: shown.map((c) => formatWeight(c.weight_kg, weightUnit)),
       muted: true,
     },
     {
       label: 'Height',
       icon: 'resize-outline',
-      values: children.map((c) => (c.height_cm ? formatHeight(c.height_cm, heightUnit) : '—')),
+      values: shown.map((c) => (c.height_cm ? formatHeight(c.height_cm, heightUnit) : '—')),
       muted: true,
     },
     {
       label: 'BMI',
       icon: 'body-outline',
-      values: children.map((c) => (c.height_cm ? bmi(c.weight_kg, c.height_cm).toFixed(1) : '—')),
+      values: shown.map((c) => (c.height_cm ? bmi(c.weight_kg, c.height_cm).toFixed(1) : '—')),
       muted: true,
     },
     {
       label: 'Weight %ile',
       icon: 'stats-chart-outline',
-      values: children.map((c) => {
+      values: shown.map((c) => {
         const p = weightForAgePercentile(ageInMonths(c.birth_date), c.sex, c.weight_kg)
         return p != null ? `${ordinal(p)} pct` : '—'
       }),
@@ -212,13 +193,13 @@ export default function CompareScreen() {
     {
       label: 'Calories',
       icon: 'flame-outline',
-      values: children.map((c) => `${todayById.get(c.id)?.calories ?? 0}`),
+      values: shown.map((c) => `${todayById.get(c.id)?.calories ?? 0}`),
       muted: true,
     },
     {
       label: 'Water',
       icon: 'water-outline',
-      values: children.map((c) => `${todayById.get(c.id)?.water ?? 0} cups`),
+      values: shown.map((c) => `${todayById.get(c.id)?.water ?? 0} cups`),
       muted: true,
     },
   ]
@@ -230,9 +211,38 @@ export default function CompareScreen() {
     { title: 'Daily limits', icon: 'shield-checkmark-outline', rows: toRows(LIMIT_ROWS) },
   ]
 
+  // At-a-glance: who leads on a few key rows (only with ≥2 shown).
+  const lead = (values: string[]) => {
+    const { high } = rowStats(values, true)
+    return high >= 0 ? shown[high].name : null
+  }
+  const summary: { label: string; name: string }[] = []
+  if (shown.length >= 2) {
+    const cals = lead(needs.map((n) => `${n.calories}`))
+    if (cals) summary.push({ label: 'most calories', name: cals })
+    const tall = lead(shown.map((c) => (c.height_cm ? `${c.height_cm}` : '—')))
+    if (tall) summary.push({ label: 'tallest', name: tall })
+    const prot = lead(needs.map((n) => `${n.protein}`))
+    if (prot) summary.push({ label: 'most protein', name: prot })
+  }
+
+  // Toggle a profile in/out of the comparison, but never remove the last one.
+  function toggleProfile(id: string) {
+    setExcluded((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        if (children.filter((c) => !next.has(c.id) && c.id !== id).length === 0) return prev
+        next.add(id)
+      }
+      return next
+    })
+  }
+
   // A plain-text version of the table for the share sheet.
   async function shareComparison() {
-    const lines = [`GrowWell — ${children.map((c) => c.name).join(' · ')}`, '']
+    const lines = [`GrowWell — ${shown.map((c) => c.name).join(' · ')}`, '']
     for (const s of sections) {
       lines.push(s.title.toUpperCase())
       for (const r of s.rows) lines.push(`  ${r.label}: ${r.values.join('  |  ')}`)
@@ -259,7 +269,7 @@ export default function CompareScreen() {
     <View style={scroll ? undefined : styles.valuesFill}>
       {/* Header — each child as a coloured identity */}
       <View style={[styles.headRow, { height: HEAD_H }]}>
-        {children.map((c) => {
+        {shown.map((c) => {
           const av = avatarColors(c.name)
           return (
             <Pressable
@@ -288,12 +298,13 @@ export default function CompareScreen() {
           <View key={`ss-${i}`} style={[styles.secSpacer, { height: SEC_H }]} />
         ) : (
           (() => {
-            const so = standout(it.values, children.length >= 2)
+            const rs = rowStats(it.values, shown.length >= 2)
             return (
               <View key={`v-${i}`} style={[styles.valueRow, { height: ROW_H }, it.alt && styles.rowAlt]}>
                 {it.values.map((v, ci) => {
-                  const high = ci === so.high
-                  const low = ci === so.low
+                  const high = ci === rs.high
+                  const low = ci === rs.low
+                  const frac = rs.fractions[ci]
                   return (
                     <View key={ci} style={[styles.valueCell, cellStyle]}>
                       <Text
@@ -307,6 +318,18 @@ export default function CompareScreen() {
                       >
                         {v}
                       </Text>
+                      {shown.length >= 2 && frac > 0 && (
+                        <View style={styles.cellTrack}>
+                          <View
+                            style={[
+                              styles.cellFill,
+                              { width: `${Math.round(frac * 100)}%` },
+                              high && styles.cellFillHigh,
+                              low && styles.cellFillLow,
+                            ]}
+                          />
+                        </View>
+                      )}
                     </View>
                   )
                 })}
@@ -323,7 +346,7 @@ export default function CompareScreen() {
       <Text style={styles.intro}>
         {children.length === 1
           ? `${children[0].name}'s daily targets.`
-          : `Daily targets for your ${children.length} ${allKids ? 'children' : 'profiles'}, side by side.`}
+          : `Daily targets for ${shown.length} ${allKids ? 'children' : 'profiles'}, side by side.`}
       </Text>
 
       {children.length === 1 && (
@@ -339,6 +362,43 @@ export default function CompareScreen() {
           <Text style={styles.addHintText}>Add another profile to compare them side by side.</Text>
           <Ionicons name="chevron-forward" size={16} color={colors.primary} />
         </Pressable>
+      )}
+
+      {children.length >= 2 && (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.selectorRow}
+          style={styles.selectorScroll}
+        >
+          {children.map((c) => {
+            const on = !excluded.has(c.id)
+            const av = avatarColors(c.name)
+            return (
+              <Pressable
+                key={c.id}
+                style={[styles.selChip, on && { borderColor: av.fg }, !on && styles.selChipOff]}
+                onPress={() => toggleProfile(c.id)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: on }}
+                accessibilityLabel={`${on ? 'Hide' : 'Show'} ${c.name} in the comparison`}
+              >
+                <View style={[styles.selDot, { backgroundColor: on ? av.fg : colors.textFaint }]} />
+                <Text style={[styles.selName, !on && styles.selNameOff]}>{c.name}</Text>
+              </Pressable>
+            )
+          })}
+        </ScrollView>
+      )}
+
+      {summary.length > 0 && (
+        <View style={styles.summary}>
+          {summary.map((s) => (
+            <Text key={s.label} style={styles.summaryItem}>
+              <Text style={styles.summaryName}>{s.name}</Text> {s.label}
+            </Text>
+          ))}
+        </View>
       )}
 
       <View style={styles.card}>
@@ -377,7 +437,7 @@ export default function CompareScreen() {
         </View>
       </View>
 
-      {children.length >= 2 && (
+      {shown.length >= 2 && (
         <Pressable
           style={styles.shareBtn}
           onPress={shareComparison}
@@ -389,7 +449,7 @@ export default function CompareScreen() {
         </Pressable>
       )}
 
-      {children.length >= 2 && (
+      {shown.length >= 2 && (
         <View style={styles.legend}>
           <View style={styles.legendItem}>
             <View style={[styles.legendDot, { backgroundColor: colors.accent }]} />
@@ -459,6 +519,35 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addHintText: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 19 },
+  selectorScroll: { marginHorizontal: -20, marginBottom: 14 },
+  selectorRow: { paddingHorizontal: 20, gap: 8 },
+  selChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+  },
+  selChipOff: { opacity: 0.5 },
+  selDot: { width: 9, height: 9, borderRadius: radius.pill },
+  selName: { fontSize: 13, fontWeight: '700', color: colors.text },
+  selNameOff: { color: colors.textMuted },
+  summary: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    backgroundColor: colors.primarySofter,
+    borderRadius: radius.md,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    marginBottom: 14,
+  },
+  summaryItem: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
+  summaryName: { color: colors.text, fontWeight: '800' },
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.card,
@@ -514,6 +603,19 @@ const styles = StyleSheet.create({
   headAge: { fontSize: 12, color: colors.textMuted, marginTop: -2 },
   valueRow: { flexDirection: 'row', alignItems: 'center' },
   valueCell: { alignItems: 'center', justifyContent: 'center' },
+  // A thin bar under each value sized to its share of the row's max, so magnitude
+  // reads visually. Colour is neutral except the row's high/low.
+  cellTrack: {
+    width: '60%',
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: colors.border,
+    marginTop: 5,
+    overflow: 'hidden',
+  },
+  cellFill: { height: 3, borderRadius: 2, backgroundColor: colors.textFaint },
+  cellFillHigh: { backgroundColor: colors.accent },
+  cellFillLow: { backgroundColor: colors.pop },
   valueText: { fontSize: 15, fontWeight: '700', color: colors.primary, fontVariant: ['tabular-nums'] },
   valueStrong: { fontSize: 17, fontWeight: '900' },
   valueMuted: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
