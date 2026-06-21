@@ -19,7 +19,7 @@ import { getIntake } from '../lib/intake'
 import { getCustomFoods } from '../lib/customFoods'
 import { sumIntake } from '../lib/intakeTotals'
 import { FOODS } from '../data/foodNutrition'
-import { getWaterCups, getWaterTarget } from '../lib/water'
+import { getWaterCups, getWaterTarget, setWaterCups } from '../lib/water'
 import { ageInMonths, getNutritionNeeds, drinkWaterCups } from '../lib/nutrition'
 import { addSampleChildren } from '../lib/sampleData'
 import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings'
@@ -223,6 +223,15 @@ export default function HomeScreen() {
     await updateSettings({ sortBy: value })
   }
 
+  // Log a cup of water straight from the home card — optimistic bump, then persist.
+  async function addWater(childId: string) {
+    const prev = today.get(childId)
+    if (!prev) return
+    const next = prev.water + 1
+    setToday((m) => new Map(m).set(childId, { ...prev, water: next }))
+    await setWaterCups(childId, next)
+  }
+
   function onCardLongPress(child: Child) {
     Alert.alert(child.name, 'What would you like to do?', [
       { text: 'Edit profile', onPress: () => router.push(`/edit-child/${child.id}`) },
@@ -280,6 +289,7 @@ export default function HomeScreen() {
               onLongPress={() => onCardLongPress(item.child)}
               onMenu={() => onCardLongPress(item.child)}
               onLog={() => router.push(`/log-food/${item.child.id}`)}
+              onWater={() => addWater(item.child.id)}
             />
           )
         }

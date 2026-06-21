@@ -63,6 +63,7 @@ interface Props {
   onLongPress?: () => void
   onMenu?: () => void
   onLog?: () => void
+  onWater?: () => void
   weightUnit?: WeightUnit
   highlight?: GrowthHighlight
   today?: { calories: number; target: number; water: number; waterTarget: number }
@@ -74,6 +75,7 @@ export default function ChildCard({
   onLongPress,
   onMenu,
   onLog,
+  onWater,
   weightUnit = 'kg',
   highlight,
   today,
@@ -160,9 +162,19 @@ export default function ChildCard({
                   <Text style={styles.todayCal}>
                     {today.calories} / {today.target} cal
                   </Text>
-                  <Text style={[styles.todayWater, today.water >= today.waterTarget && styles.todayWaterDone]}>
-                    💧 {today.water}/{today.waterTarget}
-                  </Text>
+                  <Pressable
+                    onPress={onWater}
+                    hitSlop={8}
+                    disabled={!onWater}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add a cup of water for ${child.name}. ${today.water} of ${today.waterTarget} today.`}
+                    style={styles.waterChip}
+                  >
+                    <Text style={[styles.todayWater, today.water >= today.waterTarget && styles.todayWaterDone]}>
+                      💧 {today.water}/{today.waterTarget}
+                    </Text>
+                    {onWater && <Ionicons name="add" size={13} color={colors.info} />}
+                  </Pressable>
                 </View>
               </View>
               <View style={styles.todayTrack}>
@@ -268,6 +280,7 @@ const styles = StyleSheet.create({
   },
   todayMetrics: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   todayCal: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
+  waterChip: { flexDirection: 'row', alignItems: 'center', gap: 1 },
   todayWater: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
   todayWaterDone: { color: colors.info },
   todayTrack: {
