@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { getChildren } from '../lib/storage'
@@ -197,6 +197,21 @@ export default function CompareScreen() {
     { title: 'Daily limits', icon: 'shield-checkmark-outline', rows: toRows(LIMIT_ROWS) },
   ]
 
+  // A plain-text version of the table for the share sheet.
+  async function shareComparison() {
+    const lines = [`GrowWell — ${children.map((c) => c.name).join(' · ')}`, '']
+    for (const s of sections) {
+      lines.push(s.title.toUpperCase())
+      for (const r of s.rows) lines.push(`  ${r.label}: ${r.values.join('  |  ')}`)
+      lines.push('')
+    }
+    try {
+      await Share.share({ message: lines.join('\n').trim() })
+    } catch {
+      // dismissed — no-op
+    }
+  }
+
   const items: RenderItem[] = []
   let dataIdx = 0
   for (const s of sections) {
@@ -328,6 +343,18 @@ export default function CompareScreen() {
           )}
         </View>
       </View>
+
+      {children.length >= 2 && (
+        <Pressable
+          style={styles.shareBtn}
+          onPress={shareComparison}
+          accessibilityRole="button"
+          accessibilityLabel="Share this comparison"
+        >
+          <Ionicons name="share-outline" size={16} color={colors.primary} />
+          <Text style={styles.shareBtnText}>Share comparison</Text>
+        </Pressable>
+      )}
 
       {children.length >= 2 && (
         <View style={styles.legend}>
@@ -475,6 +502,18 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     overflow: 'hidden',
   },
+  shareBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 16,
+    paddingVertical: 12,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  shareBtnText: { fontSize: 14, fontWeight: '700', color: colors.primary },
   legend: { flexDirection: 'row', gap: 16, marginTop: 14 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   legendDot: { width: 9, height: 9, borderRadius: radius.pill },
