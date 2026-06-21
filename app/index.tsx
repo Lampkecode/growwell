@@ -383,6 +383,7 @@ export default function HomeScreen() {
                       referenceLabel={hero.referenceLabel}
                       onLayoutWidth={heroWidth}
                       interactive
+                      glow
                       onNodePress={(node) =>
                         node.childId && router.push(`/growth/${node.childId}`)
                       }

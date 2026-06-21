@@ -3,9 +3,10 @@ import { AccessibilityInfo, Animated, Pressable, StyleSheet, Text, View } from '
 import Svg, { Circle, Defs, Line, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
 import { Ionicons } from '@expo/vector-icons'
 import Display from './Display'
-import { colors } from '../lib/theme'
+import { colors, sparkGradient } from '../lib/theme'
 
 const AnimatedPath = Animated.createAnimatedComponent(Path)
+const AnimatedCircle = Animated.createAnimatedComponent(Circle)
 
 export interface CurveNode {
   x: number // 0..1 horizontal position (left→right)
@@ -32,6 +33,7 @@ interface Props {
   referenceLabel?: string // small caption at the reference line (e.g. "50th")
   interactive?: boolean // enable tap-to-select dots + detail callouts
   onNodePress?: (node: CurveNode, index: number) => void // callout tapped (caller navigates)
+  glow?: boolean // the signature treatment: coral→amber lit stroke (one per screen)
 }
 
 const PAD = { left: 24, right: 24, top: 30, bottom: 28 }
@@ -97,10 +99,18 @@ export default function GrowthCurveHero({
   referenceLabel,
   interactive = false,
   onNodePress,
+  glow = false,
 }: Props) {
+  const strokePaint = glow ? 'url(#growthStroke)' : lineColor
   const draw = useRef(new Animated.Value(0)).current
   const [reduceMotion, setReduceMotion] = useState(false)
   const [selected, setSelected] = useState<number | null>(null)
+
+  // One entrance driver per dot, so they pop in staggered after the line draws.
+  const dots = useRef<Animated.Value[]>([])
+  if (dots.current.length !== nodes.length) {
+    dots.current = nodes.map((_, i) => dots.current[i] ?? new Animated.Value(0))
+  }
 
   const width = onLayoutWidth
   const plotW = Math.max(1, width - PAD.left - PAD.right)
@@ -129,15 +139,26 @@ export default function GrowthCurveHero({
     AccessibilityInfo.isReduceMotionEnabled().then((on) => {
       if (!active) return
       setReduceMotion(on)
+      const ds = dots.current
       if (on) {
         draw.setValue(1)
+        ds.forEach((v) => v.setValue(1))
       } else {
         draw.setValue(0)
+        ds.forEach((v) => v.setValue(0))
         Animated.timing(draw, {
           toValue: 1,
           duration: 1100,
           useNativeDriver: false,
         }).start()
+        // The dots pop in once the line is mostly drawn, left→right.
+        Animated.sequence([
+          Animated.delay(500),
+          Animated.stagger(
+            70,
+            ds.map((v) => Animated.spring(v, { toValue: 1, useNativeDriver: false, friction: 5, tension: 90 }))
+          ),
+        ]).start()
       }
     })
     return () => {
@@ -161,6 +182,11 @@ export default function GrowthCurveHero({
           <LinearGradient id="growthArea" x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={lineColor} stopOpacity={0.22} />
             <Stop offset="1" stopColor={lineColor} stopOpacity={0} />
+          </LinearGradient>
+          {/* The signature spark: coral warmed toward amber, left→right. */}
+          <LinearGradient id="growthStroke" x1="0" y1="0" x2="1" y2="0">
+            <Stop offset="0" stopColor={sparkGradient[0]} />
+            <Stop offset="1" stopColor={sparkGradient[1]} />
           </LinearGradient>
         </Defs>
 
@@ -195,7 +221,7 @@ export default function GrowthCurveHero({
           <AnimatedPath
             d={pathD}
             fill="none"
-            stroke={lineColor}
+            stroke={strokePaint}
             strokeWidth={3}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -206,12 +232,15 @@ export default function GrowthCurveHero({
 
         {pxNodes.map((p, i) => {
           const isSel = sel === i
+          const targetR = isSel ? 8 : nodes[i].emphasis ? 7 : 5
+          const enter = dots.current[i] ?? draw
           return (
-            <Circle
+            <AnimatedCircle
               key={`dot-${i}`}
               cx={p.x}
               cy={p.y}
-              r={isSel ? 8 : nodes[i].emphasis ? 7 : 5}
+              r={enter.interpolate({ inputRange: [0, 1], outputRange: [0, targetR] })}
+              opacity={enter}
               fill={isSel ? lineColor : dotColor}
               stroke={lineColor}
               strokeWidth={isSel || nodes[i].emphasis ? 3 : 2.5}
