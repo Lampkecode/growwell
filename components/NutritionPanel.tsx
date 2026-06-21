@@ -16,6 +16,23 @@ interface Row {
 interface Section {
   title: string
   rows: Row[]
+  why?: boolean // show a "why does this matter?" explainer (micronutrients)
+}
+
+// Honest, paediatrician-framed explainer for the vitamins & minerals section.
+const MICRO_WHY = {
+  title: 'Why hit your micronutrients?',
+  body:
+    "Vitamins and minerals don't give energy like calories do — but the body can't build " +
+    'bone, carry oxygen, fire the immune system, or grow without them. Children especially ' +
+    "are building a body in real time, so steady daily amounts matter: shortfalls in iron, " +
+    'calcium, vitamin D, or zinc can quietly affect growth, energy, focus, and development.\n\n' +
+    "You don't need to nail every number every day. Aim for variety across the week — a " +
+    'colourful, mixed diet covers most of these targets on its own. Use the numbers as a guide ' +
+    'to spot gaps, not a scorecard.',
+  sources:
+    'National Academies Dietary Reference Intakes · NIH Office of Dietary Supplements. ' +
+    'For specific concerns or any supplement, talk to your paediatrician.',
 }
 
 function buildSections(n: NutritionNeeds): Section[] {
@@ -72,7 +89,7 @@ function buildSections(n: NutritionNeeds): Section[] {
 
   return [
     { title: 'Energy & macronutrients', rows: energy },
-    { title: 'Key vitamins & minerals', rows: micros },
+    { title: 'Key vitamins & minerals', rows: micros, why: true },
     { title: 'Daily limits', rows: limits },
   ]
 }
@@ -84,6 +101,7 @@ interface Props {
 export default function NutritionPanel({ needs }: Props) {
   const sections = buildSections(needs)
   const [selected, setSelected] = useState<string | null>(null)
+  const [whyOpen, setWhyOpen] = useState(false)
   const info = selected ? NUTRIENT_INFO[selected] : null
 
   return (
@@ -94,7 +112,20 @@ export default function NutritionPanel({ needs }: Props) {
 
       {sections.map((section) => (
         <View key={section.title} style={styles.card}>
-          <Text style={styles.sectionTitle}>{section.title}</Text>
+          <View style={styles.sectionHead}>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
+            {section.why && (
+              <Pressable
+                style={styles.whyBtn}
+                onPress={() => setWhyOpen(true)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Why hit your micronutrients?"
+              >
+                <Text style={styles.whyText}>Why?</Text>
+              </Pressable>
+            )}
+          </View>
           {section.rows.map((row, i) => (
             <Pressable
               key={row.label}
@@ -151,6 +182,22 @@ export default function NutritionPanel({ needs }: Props) {
           </Pressable>
         </Pressable>
       </Modal>
+
+      <Modal visible={whyOpen} transparent animationType="fade" onRequestClose={() => setWhyOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setWhyOpen(false)}>
+          <Pressable style={styles.sheet} onPress={() => {}}>
+            <Text style={styles.sheetTitle}>{MICRO_WHY.title}</Text>
+            <Text style={styles.sheetBody}>{MICRO_WHY.body}</Text>
+            <View style={styles.sourcesBox}>
+              <Text style={styles.sourcesLabel}>Sources</Text>
+              <Text style={styles.sourcesText}>{MICRO_WHY.sources}</Text>
+            </View>
+            <Pressable style={styles.closeBtn} onPress={() => setWhyOpen(false)}>
+              <Text style={styles.closeBtnText}>Got it</Text>
+            </Pressable>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </View>
   )
 }
@@ -172,14 +219,28 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     ...shadow,
   },
+  sectionHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
     color: colors.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 6,
   },
+  whyBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.primarySoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  whyText: { fontSize: 12, fontWeight: '800', color: colors.primary },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
