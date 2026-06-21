@@ -90,6 +90,7 @@ function applyPickerChange(key: PickerKey, time: string, r: ReminderSettings): R
 }
 
 const APP_VERSION = Constants.expoConfig?.version ?? '1.0'
+const BUILD_NUMBER = Constants.expoConfig?.ios?.buildNumber ?? null
 const APP_STORE_ID = '6780671839'
 const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`
 const APP_REVIEW_URL = `${APP_STORE_URL}?action=write-review`
@@ -311,6 +312,10 @@ export default function SettingsScreen() {
   const subBadgeLabel = !isPremium
     ? 'Inactive'
     : `Premium${planName ? ` · ${planName}` : ' · Active'}${planPrice ? ` · ${planPrice}${planPeriod}` : ''}`
+  // Plans & pricing, visible without opening the paywall (store prices when known,
+  // else the documented defaults).
+  const monthlyPrice = products.monthly?.displayPrice ?? '$9.99'
+  const annualPrice = products.annual?.displayPrice ?? '$59.99'
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -329,6 +334,11 @@ export default function SettingsScreen() {
             </Text>
           </View>
         </View>
+        {!isPremium && (
+          <Text style={styles.plansLine}>
+            Plans: {monthlyPrice}/mo · {annualPrice}/yr · 7-day free trial
+          </Text>
+        )}
         <Pressable
           style={styles.dataRow}
           onPress={manage}
@@ -840,7 +850,15 @@ export default function SettingsScreen() {
         <Text style={styles.dangerText}>Remove all profiles</Text>
       </Pressable>
 
-      <Text style={styles.version}>GrowWell · v{APP_VERSION}</Text>
+      <Pressable
+        onPress={() => router.push('/about')}
+        accessibilityRole="button"
+        accessibilityLabel="About GrowWell"
+      >
+        <Text style={styles.version}>
+          GrowWell · v{APP_VERSION}{BUILD_NUMBER ? ` (${BUILD_NUMBER})` : ''}
+        </Text>
+      </Pressable>
     </ScrollView>
   )
 }
@@ -909,6 +927,7 @@ const styles = StyleSheet.create({
   subRow: { flexDirection: 'row', marginTop: 8, marginBottom: 4 },
   subBadge: { borderRadius: 8, paddingVertical: 5, paddingHorizontal: 10 },
   subBadgeText: { fontSize: 13, fontWeight: '700' },
+  plansLine: { fontSize: 13, color: colors.textMuted, fontWeight: '600', marginTop: 10 },
   linkRow: {
     flexDirection: 'row',
     alignItems: 'center',
