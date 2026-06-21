@@ -6,6 +6,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import {
   getWaterCups,
   setWaterCups,
+  getWaterForDate,
+  getWeeklyWater,
   getWaterTarget,
   setWaterTarget,
   clearWaterTarget,
@@ -77,5 +79,26 @@ describe('water target override', () => {
     await setWaterTarget('a', 8)
     freeze('2026-06-16')
     expect(await getWaterTarget('a')).toBe(8)
+  })
+})
+
+describe('getWeeklyWater', () => {
+  it('returns 7 days oldest→newest with today last and counts goal-met days', async () => {
+    // Seed cups on two of the last 7 days; goal is 5 cups.
+    freeze('2026-06-13')
+    await setWaterCups('a', 6) // meets goal
+    freeze('2026-06-17')
+    await setWaterCups('a', 3) // below goal (today)
+    freeze('2026-06-19') // "now" — week is 06-13 … 06-19
+    const wk = await getWeeklyWater('a', 5)
+    expect(wk.days).toHaveLength(7)
+    expect(wk.days[0].date).toBe('2026-06-13')
+    expect(wk.days[6].date).toBe('2026-06-19')
+    expect(wk.days[6].isToday).toBe(true)
+    expect(wk.target).toBe(5)
+    expect(wk.daysMet).toBe(1) // only 06-13 hit the goal
+    expect(wk.days[0].met).toBe(true)
+    expect(wk.days[4].cups).toBe(3) // 06-17
+    expect(wk.days[4].met).toBe(false)
   })
 })
