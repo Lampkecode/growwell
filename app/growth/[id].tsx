@@ -15,7 +15,7 @@ import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/dat
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { getChildById, removeMeasurement, addMeasurement } from '../../lib/storage'
-import { getGoal, setGoal as saveGoal, clearGoal, goalPace, WeightGoal } from '../../lib/goals'
+import { getGoal, setGoal as saveGoal, clearGoal, goalProjection, WeightGoal } from '../../lib/goals'
 import { showToast } from '../../lib/toast'
 import { Child } from '../../types'
 import { bmi, formatWeight, lbsToKg, dateToString, timeAgo, MIN_WEIGHT_KG, MAX_WEIGHT_KG } from '../../lib/utils'
@@ -301,7 +301,7 @@ export default function GrowthScreen() {
               const denom = goal.targetWeightKg - goal.startWeightKg
               const progress = denom === 0 ? 1 : Math.min(1, Math.max(0, (child.weight_kg - goal.startWeightKg) / denom))
               const pct = Math.round(progress * 100)
-              const pace = goalPace(goal, child.weight_kg)
+              const proj = goalProjection(goal, child.measurements, child.weight_kg)
               return (
                 <View style={styles.goalPanel}>
                   <View style={styles.statRow}>
@@ -330,28 +330,54 @@ export default function GrowthScreen() {
                     <View style={[styles.goalFill, { width: `${pct}%` }]} />
                   </View>
 
-                  {pace && (
-                    <View
-                      style={[
-                        styles.paceChip,
-                        pace.status === 'behind' ? styles.statusChipWarn : styles.statusChipOk,
-                      ]}
-                    >
-                      <Ionicons
-                        name={pace.status === 'behind' ? 'time-outline' : 'checkmark-circle-outline'}
-                        size={13}
-                        color={pace.status === 'behind' ? colors.warn : colors.success}
-                      />
-                      <Text
-                        style={[
-                          styles.statusChipText,
-                          { color: pace.status === 'behind' ? colors.warn : colors.success },
-                        ]}
-                      >
-                        {pace.text}
-                      </Text>
-                    </View>
-                  )}
+                  {(() => {
+                    const TONE = {
+                      good: { color: colors.success, chip: styles.statusChipOk, icon: 'checkmark-circle-outline' as const },
+                      warn: { color: colors.warn, chip: styles.statusChipWarn, icon: 'time-outline' as const },
+                      bad: { color: colors.danger, chip: styles.statusChipBad, icon: 'warning-outline' as const },
+                      neutral: { color: colors.textMuted, chip: styles.statusChipNeutral, icon: 'add-circle-outline' as const },
+                    }
+                    const t = TONE[proj.tone]
+                    const LABEL: Record<typeof proj.verdict, string> = {
+                      'on-track': 'On track',
+                      slow: 'Behind pace',
+                      stalled: 'Holding steady',
+                      reverse: 'Trending away',
+                      reached: 'Goal reached',
+                      insufficient: 'Add a reading',
+                    }
+                    const targetTxt = formatWeight(goal.targetWeightKg, weightUnit)
+                    const rateAbs = Math.abs(Math.round(proj.ratePerWeekKg * wFactor * 10) / 10)
+                    const rateHint = proj.ratePerWeekKg
+                      ? ` (${proj.ratePerWeekKg < 0 ? 'losing' : 'gaining'} ~${rateAbs} ${wUnit}/wk)`
+                      : ''
+                    let sentence = ''
+                    if (proj.verdict === 'on-track' && proj.projectedKg != null && goal.targetDate)
+                      sentence = `At this pace${rateHint}, about ${formatWeight(proj.projectedKg, weightUnit)} by ${longDate(goal.targetDate)} — on track to reach ${targetTxt}.`
+                    else if (proj.verdict === 'on-track' && proj.etaDate)
+                      sentence = `At this pace${rateHint}, ${child.name} reaches ${targetTxt} around ${longDate(proj.etaDate)}.`
+                    else if (proj.verdict === 'slow' && proj.projectedKg != null)
+                      sentence = `At this pace${rateHint}, about ${formatWeight(proj.projectedKg, weightUnit)} by ${longDate(goal.targetDate!)} — short of the ${targetTxt} goal.`
+                    else if (proj.verdict === 'stalled')
+                      sentence = `${child.name}'s weight has held steady — not heading toward ${targetTxt} yet.`
+                    else if (proj.verdict === 'reverse')
+                      sentence = `Trending away from the goal${rateHint} — at this pace ${child.name} moves further from ${targetTxt}.`
+                    else if (proj.verdict === 'insufficient')
+                      sentence = `Log another measurement to see whether the trend is heading toward ${targetTxt}.`
+                    const showNudge = proj.verdict === 'slow' || proj.verdict === 'stalled' || proj.verdict === 'reverse'
+                    return (
+                      <View style={styles.verdict}>
+                        <View style={[styles.paceChip, t.chip]}>
+                          <Ionicons name={t.icon} size={13} color={t.color} />
+                          <Text style={[styles.statusChipText, { color: t.color }]}>{LABEL[proj.verdict]}</Text>
+                        </View>
+                        {!!sentence && <Text style={styles.verdictText}>{sentence}</Text>}
+                        {showNudge && (
+                          <Text style={styles.verdictNudge}>Worth a check-in with your paediatrician.</Text>
+                        )}
+                      </View>
+                    )
+                  })()}
                 </View>
               )
             })()
@@ -679,7 +705,12 @@ const styles = StyleSheet.create({
   },
   statusChipOk: { backgroundColor: colors.successSoft },
   statusChipWarn: { backgroundColor: colors.warnSoft },
+  statusChipBad: { backgroundColor: colors.dangerSoft },
+  statusChipNeutral: { backgroundColor: colors.surfaceAlt },
   statusChipText: { fontSize: 12, fontWeight: '700' },
+  verdict: { marginTop: 8 },
+  verdictText: { fontSize: 13, color: colors.text, lineHeight: 19, marginTop: 6 },
+  verdictNudge: { fontSize: 12, color: colors.textMuted, fontStyle: 'italic', marginTop: 4 },
   goalRemaining: { color: colors.pop },
   goalReached: { color: colors.accent },
   goalPanel: {
