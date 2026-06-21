@@ -10,6 +10,7 @@ export type ArticleTopic =
   | 'Picky eating & mealtimes'
   | 'Food safety & allergies'
   | 'Growth & weight'
+  | 'Adults & seniors'
 
 export interface Article {
   title: string
@@ -25,6 +26,7 @@ export const ARTICLE_TOPICS: ArticleTopic[] = [
   'Picky eating & mealtimes',
   'Food safety & allergies',
   'Growth & weight',
+  'Adults & seniors',
 ]
 
 export const ARTICLES: Article[] = [
@@ -126,5 +128,31 @@ export const ARTICLES: Article[] = [
     source: 'AAP HealthyChildren',
     url: 'https://www.healthychildren.org/English/health-issues/conditions/obesity/Pages/default.aspx',
     topic: 'Growth & weight',
+  },
+
+  // ── Adults & seniors ───────────────────────────────────────────────────────
+  {
+    title: 'MyPlate for adults',
+    source: 'USDA MyPlate',
+    url: 'https://www.myplate.gov/life-stages/adults',
+    topic: 'Adults & seniors',
+  },
+  {
+    title: 'MyPlate for older adults',
+    source: 'USDA MyPlate',
+    url: 'https://www.myplate.gov/life-stages/older-adults',
+    topic: 'Adults & seniors',
+  },
+  {
+    title: 'Healthy eating as you age',
+    source: 'NIH National Institute on Aging',
+    url: 'https://www.nia.nih.gov/health/healthy-eating-nutrition-and-diet/healthy-eating-aging',
+    topic: 'Adults & seniors',
+  },
+  {
+    title: 'Eat well — a balanced diet',
+    source: 'NHS',
+    url: 'https://www.nhs.uk/live-well/eat-well/',
+    topic: 'Adults & seniors',
   },
 ]

@@ -13,6 +13,7 @@ const TOPIC_STYLE: Record<ArticleTopic, { icon: IconName; tint: string; bg: stri
   'Picky eating & mealtimes': { icon: 'happy-outline', tint: '#F0C04C', bg: '#33280F' },
   'Food safety & allergies': { icon: 'shield-checkmark-outline', tint: '#FF8A6B', bg: '#3A201A' },
   'Growth & weight': { icon: 'trending-up-outline', tint: '#6FB3FF', bg: '#16294A' },
+  'Adults & seniors': { icon: 'people-outline', tint: '#A98BFF', bg: '#241B45' },
 }
 
 // A short, recognisable tag for the publishing body, shown as a round "source
@@ -38,8 +39,8 @@ export default function LearnScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>
-        Trusted reading on children's nutrition, straight from public-health
-        bodies and paediatric experts. Tap any item to open it.
+        Trusted reading on nutrition for every age — straight from public-health
+        bodies and medical experts. Tap any item to open it.
       </Text>
 
       {ARTICLE_TOPICS.map((topic) => {
@@ -86,8 +87,8 @@ export default function LearnScreen() {
 
       <Text style={styles.disclaimer}>
         These links lead to external websites GrowWell doesn't control. They're
-        general guidance — for your child's specific needs, always speak with your
-        paediatrician.
+        general guidance — for specific needs, always speak with your paediatrician
+        or doctor.
       </Text>
     </ScrollView>
   )
