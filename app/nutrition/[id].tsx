@@ -286,6 +286,7 @@ export default function NutritionScreen() {
         end={{ x: 1, y: 1 }}
         style={styles.hero}
       >
+        <TickLabel tone={colors.accent}>Today</TickLabel>
         <View style={styles.heroTopRow}>
           {child.photoUri ? (
             <Image source={{ uri: child.photoUri }} style={styles.heroAvatarPhoto} />

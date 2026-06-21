@@ -28,7 +28,7 @@ import { MEAL_TEMPLATES, MealTemplate } from '../../data/mealTemplates'
 import { Child } from '../../types'
 import { showToast } from '../../lib/toast'
 import ChildNavBar from '../../components/ChildNavBar'
-import Display from '../../components/Display'
+import ScreenHero from '../../components/ScreenHero'
 import PrimaryButton from '../../components/PrimaryButton'
 import { MealPlan } from '../../data/mealPlans'
 import { colors, fabShadow, radius, shadow } from '../../lib/theme'
@@ -280,12 +280,11 @@ export default function MealPlanScreen() {
     return (
       <View style={styles.screen}>
         <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-          <View style={styles.header}>
-            <Display variant="l" weight="bold" color={colors.text}>
-              {child.name}'s day
-            </Display>
-            <Text style={styles.headerSub}>A sample day of meals, sized for this age.</Text>
-          </View>
+          <ScreenHero
+            eyebrow="Meals"
+            title={`${child.name}'s day`}
+            sub="A sample day of meals, sized for this age."
+          />
           <View style={styles.introCard}>
             <Ionicons name="information-circle" size={18} color={colors.accent} />
             <Text style={styles.introText}>{plan.intro}</Text>
@@ -311,12 +310,7 @@ export default function MealPlanScreen() {
   return (
     <View style={styles.screen}>
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <Display variant="l" weight="bold" color={colors.text}>
-            {child.name}'s meals
-          </Display>
-          <Text style={styles.headerSub}>{plan.intro}</Text>
-        </View>
+        <ScreenHero eyebrow="Meals" title={`${child.name}'s meals`} sub={plan.intro} />
 
         {/* Sample day — swap any slot, or shuffle the whole day */}
         {candidates.length > 0 && (

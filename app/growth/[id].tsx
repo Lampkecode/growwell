@@ -31,6 +31,7 @@ import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
 import GrowthLineChart from '../../components/GrowthLineChart'
 import PrimaryButton from '../../components/PrimaryButton'
 import EmptyState from '../../components/EmptyState'
+import ScreenHero from '../../components/ScreenHero'
 import ChildNavBar from '../../components/ChildNavBar'
 import Segmented from '../../components/Segmented'
 import { buildGrowthSeries, metricUnitLabel, GrowthMetric } from '../../lib/growthSeries'
@@ -229,14 +230,16 @@ export default function GrowthScreen() {
   return (
     <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <ScreenHero
+        eyebrow="Growth"
+        title={`${child.name}'s growth`}
+        sub={history[0] ? `Last measured ${timeAgo(history[0].date)}` : 'Log a measurement to begin'}
+      />
       <PrimaryButton
         label="Log a measurement"
         icon="add"
         onPress={() => router.push(`/log-measurement/${id}`)}
       />
-      {history[0] && (
-        <Text style={styles.lastMeasured}>Last measured {timeAgo(history[0].date)}</Text>
-      )}
 
       {/* Weight goal */}
       <View style={styles.goalCard}>
