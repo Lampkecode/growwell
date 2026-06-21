@@ -8,6 +8,7 @@ import {
   setWaterCups,
   getWaterForDate,
   getWeeklyWater,
+  getWaterStreak,
   getWaterTarget,
   setWaterTarget,
   clearWaterTarget,
@@ -79,6 +80,38 @@ describe('water target override', () => {
     await setWaterTarget('a', 8)
     freeze('2026-06-16')
     expect(await getWaterTarget('a')).toBe(8)
+  })
+})
+
+describe('getWaterStreak', () => {
+  const set = (date: string, cups: number) =>
+    AsyncStorage.setItem(`kidnutri_water_a_${date}`, String(cups))
+  const now = new Date('2026-06-19T09:00:00')
+
+  it('is zero with no history', async () => {
+    expect(await getWaterStreak('a', 5, now)).toBe(0)
+  })
+
+  it('counts consecutive met days ending today', async () => {
+    await set('2026-06-19', 6) // met (today)
+    await set('2026-06-18', 5) // met
+    await set('2026-06-17', 2) // miss → breaks
+    await set('2026-06-16', 9)
+    expect(await getWaterStreak('a', 5, now)).toBe(2)
+  })
+
+  it("doesn't break the streak when today isn't complete yet", async () => {
+    await set('2026-06-19', 0) // today incomplete
+    await set('2026-06-18', 6) // met
+    await set('2026-06-17', 5) // met
+    await set('2026-06-16', 1) // miss
+    expect(await getWaterStreak('a', 5, now)).toBe(2)
+  })
+
+  it('is zero when neither today nor yesterday met the goal', async () => {
+    await set('2026-06-19', 1)
+    await set('2026-06-18', 2)
+    expect(await getWaterStreak('a', 5, now)).toBe(0)
   })
 })
 

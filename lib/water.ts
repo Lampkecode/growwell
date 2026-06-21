@@ -47,6 +47,27 @@ export async function clearWaterTarget(childId: string): Promise<void> {
   await AsyncStorage.removeItem(targetKey(childId))
 }
 
+// Current run of consecutive days that hit the goal, ending today (or yesterday
+// if today isn't complete yet — an unfinished today never breaks the streak).
+// Capped look-back so it never scans unbounded history.
+export async function getWaterStreak(
+  childId: string,
+  target: number,
+  now: Date = new Date()
+): Promise<number> {
+  if (target <= 0) return 0
+  let streak = 0
+  for (let i = 0; i < 180; i++) {
+    const d = new Date(now)
+    d.setDate(d.getDate() - i)
+    const met = (await getWaterForDate(childId, dateToString(d))) >= target
+    if (met) streak++
+    else if (i === 0) continue // today not done yet — look back from yesterday
+    else break
+  }
+  return streak
+}
+
 export interface WaterDay {
   date: string // YYYY-MM-DD
   weekday: string // single-letter axis label

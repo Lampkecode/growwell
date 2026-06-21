@@ -8,6 +8,7 @@ import {
   setWaterTarget,
   clearWaterTarget,
   getWeeklyWater,
+  getWaterStreak,
   WaterDay,
 } from '../lib/water'
 import { colors, radius, shadow } from '../lib/theme'
@@ -22,6 +23,7 @@ export default function WaterTracker({ childId, targetCups }: Props) {
   const [override, setOverride] = useState<number | null>(null)
   const [editing, setEditing] = useState(false)
   const [week, setWeek] = useState<WaterDay[]>([])
+  const [streak, setStreak] = useState(0)
 
   useEffect(() => {
     getWaterCups(childId).then(setCups)
@@ -31,9 +33,10 @@ export default function WaterTracker({ childId, targetCups }: Props) {
   // The goal actually used: a custom override if set, else the age default.
   const target = override ?? targetCups
 
-  // Refresh the 7-day strip whenever today's count or the goal changes.
+  // Refresh the 7-day strip and streak whenever today's count or the goal changes.
   useEffect(() => {
     getWeeklyWater(childId, target).then((w) => setWeek(w.days))
+    getWaterStreak(childId, target).then(setStreak)
   }, [childId, cups, target])
 
   const daysMet = week.filter((d) => d.met).length
@@ -162,7 +165,11 @@ export default function WaterTracker({ childId, targetCups }: Props) {
         <View style={styles.week}>
           <View style={styles.weekHead}>
             <Text style={styles.weekTitle}>This week</Text>
-            <Text style={styles.weekMet}>{daysMet}/7 days met</Text>
+            {streak >= 2 ? (
+              <Text style={styles.weekStreak}>🔥 {streak}-day streak</Text>
+            ) : (
+              <Text style={styles.weekMet}>{daysMet}/7 days met</Text>
+            )}
           </View>
           <View style={styles.weekBars}>
             {week.map((d) => {
@@ -266,6 +273,7 @@ const styles = StyleSheet.create({
   weekHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   weekTitle: { fontSize: 12, fontWeight: '800', color: colors.textFaint, textTransform: 'uppercase', letterSpacing: 0.4 },
   weekMet: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
+  weekStreak: { fontSize: 12, fontWeight: '800', color: colors.primary },
   weekBars: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   weekCol: { flex: 1, alignItems: 'center', gap: 5 },
   weekTrack: {
