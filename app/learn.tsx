@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { ARTICLES, ARTICLE_TOPICS, ArticleTopic } from '../data/articles'
@@ -36,6 +37,9 @@ function sourceColor(tag: string): string {
 }
 
 export default function LearnScreen() {
+  const [selected, setSelected] = useState<ArticleTopic | 'all'>('all')
+  const shownTopics = selected === 'all' ? ARTICLE_TOPICS : [selected]
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.intro}>
@@ -43,7 +47,32 @@ export default function LearnScreen() {
         bodies and medical experts. Tap any item to open it.
       </Text>
 
-      {ARTICLE_TOPICS.map((topic) => {
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.filterRow}
+        style={styles.filterScroll}
+      >
+        {(['all', ...ARTICLE_TOPICS] as const).map((t) => {
+          const on = selected === t
+          return (
+            <Pressable
+              key={t}
+              style={[styles.filterChip, on && styles.filterChipOn]}
+              onPress={() => setSelected(t)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={t === 'all' ? 'All topics' : t}
+            >
+              <Text style={[styles.filterText, on && styles.filterTextOn]}>
+                {t === 'all' ? 'All' : t}
+              </Text>
+            </Pressable>
+          )
+        })}
+      </ScrollView>
+
+      {shownTopics.map((topic) => {
         const items = ARTICLES.filter((a) => a.topic === topic)
         if (items.length === 0) return null
         const ts = TOPIC_STYLE[topic]
@@ -97,7 +126,20 @@ export default function LearnScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
-  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 20 },
+  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 16 },
+  filterScroll: { marginHorizontal: -20, marginBottom: 20 },
+  filterRow: { paddingHorizontal: 20, gap: 8 },
+  filterChip: {
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+  },
+  filterChipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  filterText: { fontSize: 13, fontWeight: '700', color: colors.textMuted },
+  filterTextOn: { color: '#FFFFFF' },
   section: { marginBottom: 22 },
   sectionHead: {
     flexDirection: 'row',
