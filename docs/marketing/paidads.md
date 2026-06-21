@@ -98,7 +98,82 @@ instantly.
 
 ---
 
+## 3. Google Ads — advertising the app (the deep dive)
+
+This is the buy-side answer to "how do I run Google ads for GrowWell." For an **app**, the
+product is **Google App campaigns (AC)** — not regular Search campaigns.
+
+### What App campaigns are
+You **don't** hand-build ads or pick keywords. You give Google **assets** (headlines,
+descriptions, images, and **video**) + a **budget** + a **bid goal**, and the system
+auto-assembles ads and runs them across the whole Google estate: **Search, Google Play
+(Android), YouTube, Discover, and the Display/AdMob network.** Machine learning does the
+targeting, placement, and creative mixing; your job is **good assets + a clear goal + clean
+measurement.**
+
+### Bidding & budget
+- **Target CPI (tCPI)** — the entry point: set a target cost per install; the system buys
+  installs near it. Choose **"All users"** (max volume) or **"Users likely to take an in-app
+  action"** (higher-value installs — better for a trial→paid product like GrowWell).
+- **Target CPA (tCPA)** — optimize for an **in-app event** (e.g. trial start) once you can
+  measure it. **Avoid tROAS** for app installs — Google's own guidance says tCPI/tCPA perform
+  better here.
+- **Budget rule of thumb:** daily budget ≥ **50× your target CPI** so the campaign gets enough
+  conversions to exit "learning." (At a $3 CPI target that's ~$150/day — real money; size the
+  test honestly or it never learns.)
+
+### iOS measurement — read this before spending
+iOS is **privacy-throttled**, and it changes the math:
+- Attribution runs on **Apple's SKAdNetwork (SKAN 4.0)** — **aggregated, delayed, coarse**
+  (postbacks at 0–2 days / 3–7 / 8–35; conversion values 0–63 or low/med/high). You will **not**
+  get clean per-user "this ad → this subscriber" data. Apple is moving to **AdAttributionKit
+  (AAK)** (big WWDC 2025 update) as SKAN's successor.
+- **Consolidate to ≤ 8 iOS App campaigns** — SKAN imposes a hard campaign-ID limit; more than
+  that degrades measurement.
+- To optimize for **in-app events** (trial, subscribe) you must add the **Google Analytics for
+  Firebase SDK** + define a **SKAN conversion-value schema**. Install-only optimization can run
+  on SKAN alone.
+
+### The privacy tension (flag, don't bury)
+GrowWell's brand is **no analytics / no tracking**. Two honest options:
+1. **SKAN-only, no SDK** — keep the app exactly as private as it claims; optimize for *installs*
+   only, accept coarse measurement. Cleanest for the brand.
+2. **Add Firebase purely for ad measurement** — lets you optimize for *trial/subscribe*, but it
+   puts a Google measurement SDK in a "we don't track you" app. That's a **measurement/marketing
+   SDK, not user data leaving the device for features** — defensible, but it's a real brand
+   decision, not a default. If you do it, say so plainly in the privacy policy.
+For an indie privacy app, **option 1 (or just not running Google AC on iOS yet)** is the
+honest default.
+
+### Verdict for GrowWell (iOS-first)
+- **Apple Search Ads is still first.** Higher intent (App Store searchers), better iOS targeting
+  and measurement than Google AC on iOS, near-zero setup. Prove payback there first.
+- **Use Google App campaigns when:** (a) you launch **Android** (AC shines on Play, full
+  measurement), or (b) ASA is profitable and you want incremental iOS volume — knowing iOS
+  measurement will be fuzzy.
+- **Creative is the gate:** AC leans hard on **YouTube/video**. No video assets = you're leaving
+  most of the network unused. For a solo dev, a few short vertical app-demo videos (reuse the
+  TikTok cuts — see `shortform-apps.md`) are the unlock.
+
+### Minimal setup
+1. Google Ads account → **New campaign → App promotion → App installs**, pick the iOS app.
+2. Add **assets**: 5+ headlines, 5+ descriptions, several portrait/landscape images, **2–3
+   videos**. More good assets = more surfaces.
+3. Bid **tCPI**, "users likely to act," **one** consolidated campaign to start; daily budget
+   ≥ 50× tCPI.
+4. Measurement: SKAN-only to start (installs), or Firebase + SKAN schema if you opt into event
+   optimization.
+5. Let it run **~2–3 weeks untouched** (SKAN delay + learning); judge on cohort payback, not day-1.
+
+---
+
 ## Sources
+- [Google Ads Help — Best practices for iOS App campaigns](https://support.google.com/google-ads/answer/10384955)
+- [Google Ads Help — SKAdNetwork install & in-app event reporting for iOS App campaigns](https://support.google.com/google-ads/answer/14892597)
+- [Google Ads Help — Set up your SKAdNetwork conversion value schema](https://support.google.com/google-ads/answer/13286653)
+- [Google Ads Help — App campaigns overview](https://support.google.com/google-ads/answer/6247380)
+- [Adapty — Google App Campaigns playbook (setup & optimization)](https://adapty.io/blog/google-app-campaigns-playbook-2025/)
+- [Apple — AdAttributionKit](https://developer.apple.com/adattributionkit/)
 - [Google AdSense Help — Difference between AdSense and Google Ads](https://support.google.com/adsense/answer/76231)
 - [Google AdSense Help — Eligibility requirements](https://support.google.com/adsense/answer/9724)
 - [Google AdSense Help — Program policies](https://support.google.com/adsense/answer/48182)
