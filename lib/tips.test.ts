@@ -1,4 +1,4 @@
-import { getTip } from './tips'
+import { getTip, getTips } from './tips'
 import { TIP_BANDS } from '../data/tips'
 
 beforeAll(() => {
@@ -41,6 +41,18 @@ describe('getTip', () => {
   it('covers adults and seniors, not just children', () => {
     expect(getTip('1990-01-01', 0).length).toBeGreaterThan(0) // ~36y adult
     expect(getTip('1948-01-01', 0).length).toBeGreaterThan(0) // ~78y senior
+  })
+})
+
+describe('getTips', () => {
+  it('returns the full band list (≥5) and includes the tip of the day', () => {
+    const tips = getTips('2021-06-10')
+    expect(tips.length).toBeGreaterThanOrEqual(5)
+    expect(tips).toContain(getTip('2021-06-10'))
+  })
+
+  it('returns the senior band for an older adult', () => {
+    expect(getTips('1948-01-01')).toBe(TIP_BANDS[TIP_BANDS.length - 1].tips)
   })
 })
 

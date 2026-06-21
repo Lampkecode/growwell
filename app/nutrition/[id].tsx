@@ -1,6 +1,7 @@
 import {
   ActivityIndicator,
   Image,
+  Modal,
   Pressable,
   ScrollView,
   Share,
@@ -15,7 +16,7 @@ import { getChildById } from '../../lib/storage'
 import { getNutritionNeeds, ageInMonths, formatCalorieRange, drinkWaterCups } from '../../lib/nutrition'
 import { bmi, formatWeight, formatHeight } from '../../lib/utils'
 import { getSettings, WeightUnit, HeightUnit } from '../../lib/settings'
-import { getTip } from '../../lib/tips'
+import { getTip, getTips } from '../../lib/tips'
 import { dayOfYear } from '../../lib/dayOfYear'
 import { getFocus } from '../../lib/focus'
 import { getAgeInfo } from '../../data/ageInfo'
@@ -154,6 +155,7 @@ export default function NutritionScreen() {
   // tipN advances the tip-of-the-day (index = day-of-year + n) when the parent
   // taps "Another tip", cycling through the band without leaving the screen.
   const [tipN, setTipN] = useState(0)
+  const [tipsOpen, setTipsOpen] = useState(false)
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [progress, setProgress] = useState<ProgressRow[]>([])
@@ -540,19 +542,53 @@ export default function NutritionScreen() {
         {!!tipText && (
           <View style={styles.tipBox}>
             <Text style={styles.tipText}>💡 {tipText}</Text>
-            <Pressable
-              onPress={() => setTipN((n) => n + 1)}
-              hitSlop={8}
-              accessibilityRole="button"
-              accessibilityLabel="Show another tip"
-              style={styles.tipMoreBtn}
-            >
-              <Ionicons name="shuffle" size={13} color={colors.primary} />
-              <Text style={styles.tipMoreText}>Another tip</Text>
-            </Pressable>
+            <View style={styles.tipActions}>
+              <Pressable
+                onPress={() => setTipN((n) => n + 1)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Show another tip"
+                style={styles.tipMoreBtn}
+              >
+                <Ionicons name="shuffle" size={13} color={colors.primary} />
+                <Text style={styles.tipMoreText}>Another tip</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setTipsOpen(true)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="See all tips for this age"
+                style={styles.tipMoreBtn}
+              >
+                <Ionicons name="list-outline" size={13} color={colors.primary} />
+                <Text style={styles.tipMoreText}>See all</Text>
+              </Pressable>
+            </View>
           </View>
         )}
       </View>
+
+      <Modal
+        visible={tipsOpen}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setTipsOpen(false)}
+      >
+        <Pressable style={styles.tipsBackdrop} onPress={() => setTipsOpen(false)}>
+          <Pressable style={styles.tipsSheet} onPress={() => {}}>
+            <View style={styles.tipsHandle} />
+            <Text style={styles.tipsTitle}>Tips for {child.name}'s age</Text>
+            <ScrollView style={styles.tipsScroll}>
+              {getTips(child.birth_date).map((t, i) => (
+                <View key={i} style={styles.tipsRow}>
+                  <Text style={styles.tipsBullet}>💡</Text>
+                  <Text style={styles.tipsItem}>{t}</Text>
+                </View>
+              ))}
+            </ScrollView>
+          </Pressable>
+        </Pressable>
+      </Modal>
 
       {/* Reference (one tap away, out of the way — collapsed by default) */}
       <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" icon="list-outline">
@@ -855,8 +891,32 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   tipText: { fontSize: 13, color: colors.text, lineHeight: 19 },
-  tipMoreBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', marginTop: 8 },
+  tipActions: { flexDirection: 'row', gap: 18, marginTop: 8 },
+  tipMoreBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start' },
   tipMoreText: { fontSize: 12, fontWeight: '800', color: colors.primary },
+  tipsBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
+  tipsSheet: {
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 28,
+    maxHeight: '80%',
+  },
+  tipsHandle: {
+    alignSelf: 'center',
+    width: 40,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: colors.border,
+    marginBottom: 14,
+  },
+  tipsTitle: { fontSize: 19, fontWeight: '800', color: colors.text, marginBottom: 12 },
+  tipsScroll: { flexGrow: 0 },
+  tipsRow: { flexDirection: 'row', gap: 10, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  tipsBullet: { fontSize: 15 },
+  tipsItem: { flex: 1, fontSize: 14, color: colors.text, lineHeight: 20 },
   shareLink: {
     flexDirection: 'row',
     alignSelf: 'center',
