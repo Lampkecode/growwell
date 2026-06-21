@@ -20,6 +20,7 @@ import { getCustomFoods } from '../lib/customFoods'
 import { sumIntake } from '../lib/intakeTotals'
 import { FOODS } from '../data/foodNutrition'
 import { getWaterCups, getWaterTarget, setWaterCups } from '../lib/water'
+import { getLastBackupAt, backupDue } from '../lib/backup'
 import { ageInMonths, getNutritionNeeds, drinkWaterCups } from '../lib/nutrition'
 import { getTip } from '../lib/tips'
 import { dayOfYear } from '../lib/dayOfYear'
@@ -101,6 +102,8 @@ export default function HomeScreen() {
   const [today, setToday] = useState<
     Map<string, { calories: number; target: number; water: number; waterTarget: number }>
   >(new Map())
+  const [lastBackup, setLastBackup] = useState<string | null>(null)
+  const [backupDismissed, setBackupDismissed] = useState(false)
   const router = useRouter()
 
   const load = useCallback(async () => {
@@ -132,6 +135,7 @@ export default function HomeScreen() {
     )
     setAlerts(buildAlerts(data, unlogged))
     setToday(todayMap)
+    setLastBackup(await getLastBackupAt())
   }, [])
 
   useFocusEffect(
@@ -402,6 +406,30 @@ export default function HomeScreen() {
                     <Ionicons name="chevron-forward" size={16} color={colors.textFaint} />
                   </Pressable>
                 ))}
+              </View>
+            )}
+
+            {hasChildren && !backupDismissed && backupDue(lastBackup, true) && (
+              <View style={styles.backupBanner}>
+                <Ionicons name="cloud-upload-outline" size={18} color={colors.warn} />
+                <Pressable
+                  style={styles.backupBannerBody}
+                  onPress={() => router.push('/settings')}
+                  accessibilityRole="button"
+                  accessibilityLabel="Back up your data in Settings"
+                >
+                  <Text style={styles.backupBannerText}>
+                    {lastBackup ? 'Time to back up your data' : 'Back up your data so you never lose it'}
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setBackupDismissed(true)}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel="Dismiss backup reminder"
+                >
+                  <Ionicons name="close" size={18} color={colors.warn} />
+                </Pressable>
               </View>
             )}
 
@@ -717,6 +745,18 @@ const styles = StyleSheet.create({
     marginBottom: space.lg,
     ...shadow,
   },
+  backupBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    backgroundColor: colors.warnSoft,
+    borderRadius: radius.lg,
+    paddingVertical: space.md,
+    paddingHorizontal: space.lg,
+    marginBottom: space.lg,
+  },
+  backupBannerBody: { flex: 1 },
+  backupBannerText: { fontSize: 14, color: colors.warn, fontWeight: '700' },
   tipEmoji: { fontSize: 22 },
   tipBody: { flex: 1 },
   tipKicker: {
