@@ -152,6 +152,32 @@ export default function AboutScreen() {
         </Text>
       </Card>
 
+      <Card title="FAQ" icon="help-circle-outline">
+        {[
+          {
+            q: 'Is this medical advice?',
+            a: 'No. GrowWell gives general estimates from public-health guidance. For medical concerns, allergies, or a tailored plan, speak with your paediatrician or doctor.',
+          },
+          {
+            q: 'Where does my data live?',
+            a: 'Only on this device. There are no accounts and nothing is uploaded — back up to a file to move it or keep it safe.',
+          },
+          {
+            q: 'Does it work offline?',
+            a: 'Yes. Everything except opening external Learn links works without a connection.',
+          },
+          {
+            q: 'Can I track adults too?',
+            a: 'Yes — add a profile of any age. Targets and growth references adjust for children, teens, adults, and seniors.',
+          },
+        ].map((f, i, arr) => (
+          <View key={f.q} style={i < arr.length - 1 ? styles.faqItem : undefined}>
+            <Text style={styles.faqQ}>{f.q}</Text>
+            <Text style={styles.body}>{f.a}</Text>
+          </View>
+        ))}
+      </Card>
+
       <Card title="Important" icon="shield-checkmark-outline">
         <Text style={styles.body}>
           These figures are population estimates for general guidance. Every
@@ -207,6 +233,8 @@ const styles = StyleSheet.create({
   },
   body: { fontSize: 15, color: colors.text, lineHeight: 22 },
   b: { fontWeight: '700', color: colors.primary },
+  faqItem: { marginBottom: 14, borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: 14 },
+  faqQ: { fontSize: 15, fontWeight: '800', color: colors.text, marginBottom: 4 },
   srcRow: {
     flexDirection: 'row',
     alignItems: 'center',
