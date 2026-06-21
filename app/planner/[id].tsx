@@ -21,6 +21,7 @@ import {
   toggleFood,
   addFoodsToDay,
   clearDay,
+  clearPlan,
   copyDay,
   buildShoppingList,
 } from '../../lib/mealPlanner'
@@ -147,6 +148,26 @@ export default function PlannerScreen() {
     ])
   }
 
+  function onClearWeek() {
+    const planned = Object.values(plan).reduce((n, d) => n + (d?.length ?? 0), 0)
+    if (planned === 0) {
+      showToast('Nothing planned yet')
+      return
+    }
+    Alert.alert('Clear the week?', "This removes every day's planned foods.", [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Clear all',
+        style: 'destructive',
+        onPress: async () => {
+          await clearPlan(id)
+          setPlan({})
+          showToast('Cleared the week')
+        },
+      },
+    ])
+  }
+
   function onClearDay() {
     Alert.alert(`Clear ${DAYS[day]}?`, "This removes that day's planned foods.", [
       { text: 'Cancel', style: 'cancel' },
@@ -219,15 +240,26 @@ export default function PlannerScreen() {
       </View>
 
       {mealGroups.length > 0 && (
-        <Pressable
-          style={styles.fillWeekBtn}
-          onPress={fillWeek}
-          accessibilityRole="button"
-          accessibilityLabel="Fill the empty days of the week with balanced meals"
-        >
-          <Ionicons name="sparkles" size={15} color={colors.pop} />
-          <Text style={styles.fillWeekText}>Fill the week with balanced days</Text>
-        </Pressable>
+        <View style={styles.weekActions}>
+          <Pressable
+            style={styles.fillWeekBtn}
+            onPress={fillWeek}
+            accessibilityRole="button"
+            accessibilityLabel="Fill the empty days of the week with balanced meals"
+          >
+            <Ionicons name="sparkles" size={15} color={colors.pop} />
+            <Text style={styles.fillWeekText}>Fill the week</Text>
+          </Pressable>
+          <Pressable
+            style={styles.clearWeekBtn}
+            onPress={onClearWeek}
+            accessibilityRole="button"
+            accessibilityLabel="Clear every planned day this week"
+          >
+            <Ionicons name="trash-outline" size={15} color={colors.danger} />
+            <Text style={styles.clearWeekText}>Clear week</Text>
+          </Pressable>
+        </View>
       )}
 
       {foods.length === 0 ? (
@@ -489,7 +521,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   dayActionText: { fontSize: 13, fontWeight: '700', color: colors.primary },
+  weekActions: { flexDirection: 'row', gap: 10, marginBottom: 16 },
   fillWeekBtn: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -497,9 +531,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.popSoft,
     borderRadius: radius.pill,
     paddingVertical: 11,
-    marginBottom: 16,
   },
   fillWeekText: { fontSize: 14, fontWeight: '800', color: colors.pop },
+  clearWeekBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.pill,
+    paddingVertical: 11,
+    paddingHorizontal: 16,
+  },
+  clearWeekText: { fontSize: 14, fontWeight: '700', color: colors.danger },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     backgroundColor: colors.surface,
