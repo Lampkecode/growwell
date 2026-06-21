@@ -20,7 +20,7 @@ jest.mock('expo-document-picker', () => ({
 }))
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { serializeBackup, parseBackup, exportData, importData, getLastBackupAt } from './backup'
+import { serializeBackup, parseBackup, exportData, importData, getLastBackupAt, backupDue } from './backup'
 
 const child = { id: '1', name: 'Noah', sex: 'male', allergens: ['peanuts'], measurements: [] }
 const fullStorage: Record<string, string> = {
@@ -124,5 +124,23 @@ describe('export / import (IO round-trip)', () => {
   it('does not restore a last-backup marker from a tampered file', () => {
     const tampered = serializeBackup({ ...fullStorage, kidnutri_last_backup_at: '2000-01-01' })
     expect(parseBackup(tampered).storage.kidnutri_last_backup_at).toBeUndefined()
+  })
+})
+
+describe('backupDue', () => {
+  const now = new Date('2026-06-20T12:00:00')
+  it('is false when there is no data, regardless of backup state', () => {
+    expect(backupDue(null, false, now)).toBe(false)
+    expect(backupDue('2020-01-01', false, now)).toBe(false)
+  })
+  it('is true when there is data but no backup ever', () => {
+    expect(backupDue(null, true, now)).toBe(true)
+  })
+  it('is false for a recent backup and true once stale (≥30 days)', () => {
+    expect(backupDue('2026-06-10', true, now)).toBe(false) // 10 days
+    expect(backupDue('2026-05-15', true, now)).toBe(true) // ~36 days
+  })
+  it('treats a malformed date as due', () => {
+    expect(backupDue('not-a-date', true, now)).toBe(true)
   })
 })

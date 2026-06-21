@@ -117,6 +117,24 @@ export async function getLastBackupAt(): Promise<string | null> {
   return AsyncStorage.getItem(LAST_BACKUP_KEY)
 }
 
+// Days after which a backup is considered stale and worth nudging.
+export const BACKUP_STALE_DAYS = 30
+
+// Pure: should we nudge the user to back up? Only when there's data to lose, and
+// either they've never backed up or the last one is older than BACKUP_STALE_DAYS.
+export function backupDue(
+  lastBackupAt: string | null,
+  hasData: boolean,
+  now: Date = new Date()
+): boolean {
+  if (!hasData) return false
+  if (!lastBackupAt) return true
+  const then = new Date(`${lastBackupAt}T00:00:00`)
+  if (isNaN(then.getTime())) return true
+  const days = Math.floor((now.getTime() - then.getTime()) / 86_400_000)
+  return days >= BACKUP_STALE_DAYS
+}
+
 // Picks a backup file and replaces all data. Returns the number of profiles
 // restored, or -1 if the user cancelled. Entitlement keys are left untouched.
 export async function importData(): Promise<number> {

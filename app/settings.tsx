@@ -24,9 +24,9 @@ import {
   ReminderSettings,
 } from '../lib/settings'
 import { syncReminders, sendTestReminder, buildReminderRequests, nextReminder } from '../lib/reminders'
-import { clearAllChildren } from '../lib/storage'
+import { clearAllChildren, getChildren } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
-import { exportData, importData, getLastBackupAt } from '../lib/backup'
+import { exportData, importData, getLastBackupAt, backupDue } from '../lib/backup'
 import { timeAgo } from '../lib/utils'
 import { TERMS_URL, PRIVACY_URL, SUPPORT_EMAIL } from '../lib/legal'
 import { useSubscription } from '../components/SubscriptionProvider'
@@ -100,6 +100,7 @@ export default function SettingsScreen() {
   // won't fire — we surface a one-tap route into system Settings.
   const [notifBlocked, setNotifBlocked] = useState(false)
   const [lastBackup, setLastBackup] = useState<string | null>(null)
+  const [hasData, setHasData] = useState(false)
 
   useFocusEffect(
     useCallback(() => {
@@ -111,6 +112,7 @@ export default function SettingsScreen() {
         setReminders(s.reminders)
       })
       getLastBackupAt().then(setLastBackup)
+      getChildren().then((c) => setHasData(c.length > 0))
     }, [])
   )
 
@@ -563,6 +565,22 @@ export default function SettingsScreen() {
       </View>
 
       <Text style={styles.sectionLabel}>Your data</Text>
+      {backupDue(lastBackup, hasData) && (
+        <Pressable
+          style={styles.backupNudge}
+          onPress={handleBackup}
+          accessibilityRole="button"
+          accessibilityLabel={
+            lastBackup ? `Time to back up. Last backed up ${timeAgo(lastBackup)}.` : 'Time to back up your data.'
+          }
+        >
+          <Ionicons name="cloud-upload-outline" size={18} color={colors.warn} />
+          <Text style={styles.backupNudgeText}>
+            {lastBackup ? `Time to back up — last backed up ${timeAgo(lastBackup)}.` : 'Back up your data so you never lose it.'}
+          </Text>
+          <Ionicons name="chevron-forward" size={16} color={colors.warn} />
+        </Pressable>
+      )}
       <View style={styles.card}>
         <View style={styles.sectionHead}>
           <Ionicons name="server-outline" size={15} color={colors.textMuted} />
@@ -755,6 +773,16 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   remSummaryText: { flex: 1, fontSize: 13, color: colors.text, fontWeight: '600' },
+  backupNudge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: colors.warnSoft,
+    borderRadius: radius.card,
+    padding: 14,
+    marginBottom: 12,
+  },
+  backupNudgeText: { flex: 1, fontSize: 14, color: colors.warn, fontWeight: '700' },
   toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   toggleLabelWrap: { flex: 1 },
   toggleHint: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
