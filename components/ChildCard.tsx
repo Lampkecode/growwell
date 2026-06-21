@@ -66,7 +66,14 @@ interface Props {
   onWater?: () => void
   weightUnit?: WeightUnit
   highlight?: GrowthHighlight
-  today?: { calories: number; target: number; water: number; waterTarget: number }
+  today?: {
+    calories: number
+    target: number
+    protein: number
+    proteinTarget: number
+    water: number
+    waterTarget: number
+  }
 }
 
 export default function ChildCard({
@@ -161,6 +168,9 @@ export default function ChildCard({
                 <View style={styles.todayMetrics}>
                   <Text style={styles.todayCal}>
                     {today.calories} / {today.target} cal
+                  </Text>
+                  <Text style={styles.todayProtein}>
+                    {today.protein}/{today.proteinTarget}g P
                   </Text>
                   <Pressable
                     onPress={onWater}
@@ -280,6 +290,7 @@ const styles = StyleSheet.create({
   },
   todayMetrics: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   todayCal: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
+  todayProtein: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
   waterChip: { flexDirection: 'row', alignItems: 'center', gap: 1 },
   todayWater: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
   todayWaterDone: { color: colors.info },
