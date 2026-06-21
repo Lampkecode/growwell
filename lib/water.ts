@@ -68,6 +68,30 @@ export async function getWaterStreak(
   return streak
 }
 
+// Longest run of consecutive goal-met days within the capped look-back window —
+// a personal best to play against the current streak.
+export async function getWaterBestStreak(
+  childId: string,
+  target: number,
+  now: Date = new Date()
+): Promise<number> {
+  if (target <= 0) return 0
+  let best = 0
+  let run = 0
+  for (let i = 0; i < 180; i++) {
+    const d = new Date(now)
+    d.setDate(d.getDate() - i)
+    const met = (await getWaterForDate(childId, dateToString(d))) >= target
+    if (met) {
+      run++
+      if (run > best) best = run
+    } else {
+      run = 0
+    }
+  }
+  return best
+}
+
 export interface WaterDay {
   date: string // YYYY-MM-DD
   weekday: string // single-letter axis label

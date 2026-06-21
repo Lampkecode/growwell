@@ -9,6 +9,7 @@ import {
   getWaterForDate,
   getWeeklyWater,
   getWaterStreak,
+  getWaterBestStreak,
   getWaterTarget,
   setWaterTarget,
   clearWaterTarget,
@@ -112,6 +113,28 @@ describe('getWaterStreak', () => {
     await set('2026-06-19', 1)
     await set('2026-06-18', 2)
     expect(await getWaterStreak('a', 5, now)).toBe(0)
+  })
+})
+
+describe('getWaterBestStreak', () => {
+  const set = (date: string, cups: number) =>
+    AsyncStorage.setItem(`kidnutri_water_a_${date}`, String(cups))
+  const now = new Date('2026-06-19T09:00:00')
+
+  it('is zero with no history', async () => {
+    expect(await getWaterBestStreak('a', 5, now)).toBe(0)
+  })
+
+  it('finds the longest met-run even if the current streak is shorter', async () => {
+    await set('2026-06-19', 0) // today incomplete
+    await set('2026-06-18', 1) // miss → current streak 0
+    await set('2026-06-17', 6) // run of 3: 15–17
+    await set('2026-06-16', 7)
+    await set('2026-06-15', 5)
+    await set('2026-06-14', 1) // break
+    await set('2026-06-13', 6) // run of 1
+    expect(await getWaterStreak('a', 5, now)).toBe(0)
+    expect(await getWaterBestStreak('a', 5, now)).toBe(3)
   })
 })
 

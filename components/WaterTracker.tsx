@@ -9,6 +9,7 @@ import {
   clearWaterTarget,
   getWeeklyWater,
   getWaterStreak,
+  getWaterBestStreak,
   WaterDay,
 } from '../lib/water'
 import { colors, radius, shadow } from '../lib/theme'
@@ -24,6 +25,7 @@ export default function WaterTracker({ childId, targetCups }: Props) {
   const [editing, setEditing] = useState(false)
   const [week, setWeek] = useState<WaterDay[]>([])
   const [streak, setStreak] = useState(0)
+  const [bestStreak, setBestStreak] = useState(0)
 
   useEffect(() => {
     getWaterCups(childId).then(setCups)
@@ -37,6 +39,7 @@ export default function WaterTracker({ childId, targetCups }: Props) {
   useEffect(() => {
     getWeeklyWater(childId, target).then((w) => setWeek(w.days))
     getWaterStreak(childId, target).then(setStreak)
+    getWaterBestStreak(childId, target).then(setBestStreak)
   }, [childId, cups, target])
 
   const daysMet = week.filter((d) => d.met).length
@@ -165,11 +168,16 @@ export default function WaterTracker({ childId, targetCups }: Props) {
         <View style={styles.week}>
           <View style={styles.weekHead}>
             <Text style={styles.weekTitle}>This week</Text>
-            {streak >= 2 ? (
-              <Text style={styles.weekStreak}>🔥 {streak}-day streak</Text>
-            ) : (
-              <Text style={styles.weekMet}>{daysMet}/7 days met</Text>
-            )}
+            <View style={styles.weekStats}>
+              {streak >= 2 ? (
+                <Text style={styles.weekStreak}>🔥 {streak}-day streak</Text>
+              ) : (
+                <Text style={styles.weekMet}>{daysMet}/7 days met</Text>
+              )}
+              {bestStreak > Math.max(streak, 1) && (
+                <Text style={styles.weekBest}>Best {bestStreak}</Text>
+              )}
+            </View>
           </View>
           <View style={styles.weekBars}>
             {week.map((d) => {
@@ -272,8 +280,10 @@ const styles = StyleSheet.create({
   week: { marginTop: 16, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 14 },
   weekHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   weekTitle: { fontSize: 12, fontWeight: '800', color: colors.textFaint, textTransform: 'uppercase', letterSpacing: 0.4 },
+  weekStats: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   weekMet: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
   weekStreak: { fontSize: 12, fontWeight: '800', color: colors.primary },
+  weekBest: { fontSize: 12, fontWeight: '700', color: colors.textFaint },
   weekBars: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   weekCol: { flex: 1, alignItems: 'center', gap: 5 },
   weekTrack: {
