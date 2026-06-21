@@ -117,6 +117,16 @@ export async function getLastBackupAt(): Promise<string | null> {
   return AsyncStorage.getItem(LAST_BACKUP_KEY)
 }
 
+// What a backup currently contains: profile count + the byte size of all the
+// backed-up keys, so the export feels concrete ("3 profiles · 14 KB").
+export async function getBackupSummary(): Promise<{ profiles: number; bytes: number }> {
+  const keys = (await AsyncStorage.getAllKeys()).filter(backupKey)
+  const pairs = await AsyncStorage.multiGet(keys)
+  let bytes = 0
+  for (const [k, v] of pairs) bytes += k.length + (v?.length ?? 0)
+  return { profiles: countChildren(pairs.find(([k]) => k === CHILDREN_KEY)?.[1] ?? undefined), bytes }
+}
+
 // Days after which a backup is considered stale and worth nudging.
 export const BACKUP_STALE_DAYS = 30
 

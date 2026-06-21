@@ -20,7 +20,7 @@ jest.mock('expo-document-picker', () => ({
 }))
 
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { serializeBackup, parseBackup, exportData, importData, getLastBackupAt, backupDue } from './backup'
+import { serializeBackup, parseBackup, exportData, importData, getLastBackupAt, backupDue, getBackupSummary } from './backup'
 
 const child = { id: '1', name: 'Noah', sex: 'male', allergens: ['peanuts'], measurements: [] }
 const fullStorage: Record<string, string> = {
@@ -124,6 +124,22 @@ describe('export / import (IO round-trip)', () => {
   it('does not restore a last-backup marker from a tampered file', () => {
     const tampered = serializeBackup({ ...fullStorage, kidnutri_last_backup_at: '2000-01-01' })
     expect(parseBackup(tampered).storage.kidnutri_last_backup_at).toBeUndefined()
+  })
+})
+
+describe('getBackupSummary', () => {
+  it('counts profiles and sums the backup byte size, ignoring entitlement keys', async () => {
+    await AsyncStorage.multiSet([
+      ...Object.entries(fullStorage),
+      ['kidnutri_premium', '1'], // excluded from the summary
+    ])
+    const { profiles, bytes } = await getBackupSummary()
+    expect(profiles).toBe(1)
+    expect(bytes).toBeGreaterThan(0)
+  })
+
+  it('reports zero profiles on an empty store', async () => {
+    expect(await getBackupSummary()).toEqual({ profiles: 0, bytes: 0 })
   })
 })
 

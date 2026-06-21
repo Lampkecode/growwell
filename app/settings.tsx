@@ -28,7 +28,7 @@ import { ActivityLevel } from '../types'
 import { syncReminders, sendTestReminder, buildReminderRequests, nextReminder } from '../lib/reminders'
 import { clearAllChildren, getChildren } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
-import { exportData, importData, getLastBackupAt, backupDue } from '../lib/backup'
+import { exportData, importData, getLastBackupAt, backupDue, getBackupSummary } from '../lib/backup'
 import { timeAgo } from '../lib/utils'
 import { TERMS_URL, PRIVACY_URL, SUPPORT_EMAIL } from '../lib/legal'
 import { useSubscription } from '../components/SubscriptionProvider'
@@ -109,6 +109,7 @@ export default function SettingsScreen() {
   const [notifBlocked, setNotifBlocked] = useState(false)
   const [lastBackup, setLastBackup] = useState<string | null>(null)
   const [hasData, setHasData] = useState(false)
+  const [backupInfo, setBackupInfo] = useState<{ profiles: number; bytes: number } | null>(null)
 
   useFocusEffect(
     useCallback(() => {
@@ -122,6 +123,7 @@ export default function SettingsScreen() {
       })
       getLastBackupAt().then(setLastBackup)
       getChildren().then((c) => setHasData(c.length > 0))
+      getBackupSummary().then(setBackupInfo)
     }, [])
   )
 
@@ -701,6 +703,11 @@ export default function SettingsScreen() {
             <Text style={[styles.dataSub, !lastBackup && styles.dataSubWarn]}>
               {lastBackup ? `Last backed up ${timeAgo(lastBackup)}` : 'Never backed up yet'}
             </Text>
+            {backupInfo && backupInfo.profiles > 0 && (
+              <Text style={styles.dataSub}>
+                {backupInfo.profiles} profile{backupInfo.profiles === 1 ? '' : 's'} · {Math.max(1, Math.round(backupInfo.bytes / 1024))} KB
+              </Text>
+            )}
           </View>
         </Pressable>
         <Pressable
