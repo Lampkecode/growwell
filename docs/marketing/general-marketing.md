@@ -575,3 +575,212 @@ concrete, private truth is the engine.
 
 ---
 
+## Historical advertising & marketing canon
+
+The general-advertising canon — the figures, frameworks, and campaigns that still
+govern how persuasion works, independent of channel or era. Read this as the "why"
+under the GrowWell-specific playbooks above. Two through-lines recur and both are
+load-bearing for a privacy-first health app: **test, don't guess** (Hopkins → modern
+attribution) and **specific + true out-persuades clever + vague** (Ogilvy). Book years
+and quotes are checked; disputed attributions are flagged at the end.
+
+### 1. The figures and their durable doctrines
+
+- **Claude C. Hopkins** (1866–1932) — *Scientific Advertising* (1923). The founder of
+  measurable advertising. **Track every ad** (keyed coupons), advertise the **"reason
+  why,"** *"salesmanship in print"* aimed at one reader, **sampling and offers** beat
+  assertion. *"The only purpose of advertising is to make sales."* The intellectual
+  ancestor of A/B testing and attribution.
+- **John Caples** (1900–1990) — *Tested Advertising Methods* (1932). Proved by mail-order
+  response that **the headline is ~80% of the ad**, that you should **test relentlessly**,
+  and that **benefit/news/curiosity headlines** beat clever ones. Wrote the legendary
+  headline *"They Laughed When I Sat Down at the Piano — But When I Started to Play!"*
+  (1925). *"The most important part of any advertisement is the headline."*
+- **Rosser Reeves** (1910–1984) — *Reality in Advertising* (1961). Coined the **USP —
+  Unique Selling Proposition**: (1) every ad makes a **specific benefit proposition** to
+  the buyer, (2) one a **competitor can't or doesn't** offer, (3) strong enough to **move
+  the masses**. Repetition + a single claim. (M&M's "melts in your mouth, not in your
+  hand.")
+- **David Ogilvy** (1911–1999) — *Confessions of an Advertising Man* (1963), *Ogilvy on
+  Advertising* (1983). Research-led brand-building with direct-response rigor: **the
+  headline does most of the work**, **be specific** (facts, numbers, sources), **sell the
+  benefit**, **long copy sells** when the reader is interested, and **brand image** is an
+  asset. *"The consumer isn't a moron; she is your wife."* (often paraphrased "is not a
+  moron"). *"When you advertise fire-extinguishers, open with the fire."*
+- **Bill Bernbach** (1911–1982) — co-founded **DDB** (1949); led the 1960s **Creative
+  Revolution**, marrying art + copy and trusting the audience's intelligence (VW, Avis).
+  *"The most powerful element in advertising is the truth."* Wit and honesty over
+  hard-sell repetition — the counterweight to Reeves.
+- **Leo Burnett** (1891–1971) — built brands around **characters and archetypes** with
+  "inherent drama" (Marlboro Man, Jolly Green Giant, Tony the Tiger, Pillsbury Doughboy).
+  *"When you reach for the stars you may not quite get one, but you won't come up with a
+  handful of mud either."*
+- **Eugene Schwartz** (1927–1995) — *Breakthrough Advertising* (1966). The
+  direct-response strategist's bible. **Stages of awareness** (Unaware → Problem-aware →
+  Solution-aware → Product-aware → Most-aware) — match the copy's directness to where the
+  prospect already is. **Market sophistication** — as a category gets noisier, you must
+  escalate from claim → bigger claim → **mechanism** → identity. *"Copy is not written.
+  Copy is assembled."* (Directly underpins GrowWell's "lead with the problem + privacy
+  reveal" stance — most prospects are problem-aware, and the market is sophisticated, so
+  differentiate on *mechanism* (on-device, official charts), not louder claims.)
+- **Gary Halbert** (1938–2007) — *The Boron Letters*; the "Prince of Print." Master of the
+  emotional direct-mail sales letter: **the offer is everything**, **enter the conversation
+  already in the prospect's head**, and his "starving crowd" parable — **a hungry market
+  beats brilliant copy**. (List/market first, message second.)
+- **Al Ries & Jack Trout** — *Positioning: The Battle for Your Mind* (1981; from 1972
+  *Advertising Age* articles). **Positioning happens in the prospect's mind, not the
+  product.** Be **first** in a category, or **create a category** you can be first in; the
+  mind is limited, so own **one word**. *"Positioning is not what you do to a product.
+  Positioning is what you do to the mind of the prospect."*
+- **Philip Kotler** (b. 1931) — *Marketing Management* (1967→). Formalized the academic
+  discipline: popularized the **4Ps** (McCarthy's framework), **STP**, the marketing
+  concept (start from customer needs), and the marketing funnel. The structured
+  counterpart to the copywriters' craft.
+
+### 2. Core frameworks & models
+
+- **AIDA** — **Attention → Interest → Desire → Action.** Commonly credited to **E. St.
+  Elmo Lewis (~1898–1904)**; the acronym formalized later. The ancestor of every funnel;
+  every asset should move the reader one step.
+- **The 4Ps / marketing mix** — **Product, Price, Place, Promotion** (E. Jerome McCarthy,
+  1960). Extended to **7Ps** for services (+ People, Process, Physical evidence, Booms &
+  Bitner 1981). Reframed customer-side as the **4Cs** — Customer value, Cost, Convenience,
+  Communication (Lauterborn 1990).
+- **STP** — **Segmentation → Targeting → Positioning.** Choose who, concentrate, then own a
+  position in their mind. (Pairs with Godin's "smallest viable audience.")
+- **USP** (Reeves) and **ESP** (Emotional Selling Proposition) — the rational vs emotional
+  poles of the single big claim.
+- **The purchase funnel** — awareness → consideration → conversion → **retention →
+  advocacy** (the modern "flywheel"/loyalty-loop extensions). AIDA stretched across a
+  measurable journey.
+- **Brand equity** — **Aaker** (brand awareness, perceived quality, associations, loyalty)
+  and **Keller's CBBE pyramid** (Salience → Performance/Imagery → Judgments/Feelings →
+  Resonance). Brand as a measurable asset, built bottom-up.
+- **Effective frequency / the "Rule of 7"** — a prospect needs **multiple exposures**
+  (Krugman's "three hits"; the marketing folk-rule of ~7) before a message lands. Drives
+  **reach × frequency** media math: how many people, how many times.
+- **Hierarchy-of-effects** (Lavidge & Steiner 1961) — awareness → knowledge → liking →
+  preference → conviction → purchase; the academic sibling of AIDA.
+
+### 3. Enduring copywriting & creative principles
+
+- **The headline / first line does most of the work** — Caples & Ogilvy both measured it
+  near 80%. In an app: the **subtitle, the screenshot 1 caption, the paywall H1.**
+- **Sell benefits, not features** — "what it does *for you*," not "what it is."
+- **Reason-why vs brand/emotion** — Hopkins/Reeves (argue the claim) vs Bernbach/Ogilvy
+  (build feeling + image). Best work blends: an emotional hook earning a specific reason.
+- **Specificity & credibility** — concrete numbers and named sources beat superlatives
+  ("CDC & WHO charts," "$9.99, 7 days" > "the best").
+- **Social proof** (real reviews) and **authority** (institutional sourcing) — in health/
+  kids verticals these outweigh cleverness; **never fake them.**
+- **The offer and a single clear CTA** — Halbert's "the offer is everything"; one action
+  per asset.
+- **One big idea per asset** (Ogilvy) and **clarity beats cleverness** every time.
+- **Story** — a hero (the customer) with a problem meets a guide with a plan (the
+  StoryBrand spine; the brand is the guide, never the hero).
+
+### 4. Landmark campaigns & the lesson each taught
+
+- **VW "Think Small" / "Lemon"** (DDB, 1959–60) — self-aware honesty + whitespace; candor
+  disarms. Often cited as the best campaign of the 20th century.
+- **Avis "We Try Harder"** (DDB, 1962) — turn the **#2 position** into the benefit;
+  honest-underdog positioning.
+- **De Beers "A Diamond Is Forever"** (N.W. Ayer, 1947; copywriter **Frances Gerety**) —
+  a single line manufactured a tradition and a category norm. Endurance of one big idea.
+- **Marlboro Man** (Leo Burnett, 1954–55) — a **character/archetype** repositioned a brand
+  (from a "women's" cigarette) entirely through imagery.
+- **Apple "1984"** (Chiat/Day, dir. Ridley Scott; aired once, Super Bowl XVIII, Jan 22
+  1984) — the **event ad**; identity and worldview over product specs.
+- **Apple "Think Different"** (TBWA\Chiat\Day, 1997) — brand as a **statement of values**;
+  who you are, not what you sell.
+- **Nike "Just Do It"** (Wieden+Kennedy, 1988) — three words of pure **identity/attitude**;
+  the brand sells the customer's better self.
+- **Absolut Vodka** (TBWA, 1980–2000s) — a rigid template made infinitely variable; the
+  **bottle as hero**, consistency compounding into equity.
+- **Dove "Real Beauty"** (Ogilvy, 2004→) — **values + a social conversation**; purpose
+  marketing that aligned product with audience identity.
+- **Old Spice "The Man Your Man Could Smell Like"** (W+K, 2010) — **wit + response-speed**
+  (real-time video replies) reviving a tired brand; talk to the *buyer* (women) not just
+  the user.
+
+### 5. Evolution of channels & measurement
+
+Handbills/print → **radio** (1920s, the sponsored show) → **TV** (1950s, mass reach +
+the 30-second spot) → **direct mail** (the measurable workhorse; Hopkins/Caples/Halbert's
+lab) → **digital: search, social, mobile/in-app** (1990s→), where Hopkins' keyed coupon
+becomes the click, the pixel, and attribution. The eternal tension is **brand-building
+(slow, broad, emotional, hard to measure) vs direct-response (fast, targeted, rational,
+measurable)** — and the discipline is balancing them, not picking one.
+
+The modern evidence base sharpened the old instincts:
+- **Ehrenberg-Bass / Byron Sharp — *How Brands Grow* (2010).** Growth comes from **mental
+  availability** (being easy to think of) + **physical availability** (being easy to buy),
+  reaching **all category buyers** — especially **light buyers** — and being
+  **distinctive** (recognizable assets) more than differentiated. Loyalty is largely a
+  by-product of size. Empirically challenged parts of classic STP/loyalty dogma.
+- **Les Binet & Peter Field — *The Long and the Short of It* (2013).** Brand-building and
+  sales activation do different jobs on different timescales; the efficiency-optimal split
+  is roughly **60% brand / 40% activation**. Don't starve the long game for short-term
+  conversions. (For a solo app this means: protect a little brand/story effort even while
+  most hours go to trial→paid activation.)
+
+### 6. Distilled principles (the timeless takeaways)
+
+1. **Test, don't guess** — keyed response then, attribution now; opinion is the enemy.
+2. **The headline / first line is ~80% of the job.** Spend there.
+3. **Sell the benefit**, not the feature — "what it does for you."
+4. **Specific + true beats clever + vague** — numbers and named sources persuade.
+5. **One big idea per asset.** Clarity beats cleverness.
+6. **Match directness to awareness** (Schwartz) — meet the prospect where they already are.
+7. **Differentiate on mechanism** as a category gets noisy, not on louder claims.
+8. **Positioning lives in the mind** — own one word; be first or create a category.
+9. **A hungry market beats brilliant copy** (Halbert) — audience/offer before message.
+10. **The offer is everything**, paired with one clear CTA.
+11. **Proof + authority** carry trust verticals; never fabricate them.
+12. **Distinctive brand assets** + **mental & physical availability** drive growth (Sharp).
+13. **Reach all category buyers, including light buyers** — don't over-index on loyalists.
+14. **Balance brand and activation (~60/40)** — protect the long game (Binet & Field).
+15. **Repetition / effective frequency** — one exposure rarely converts.
+16. **Emotion earns attention; reason closes** — blend, don't choose.
+17. **The customer is the hero; the brand is the guide** (StoryBrand).
+18. **Honesty as strategy** (Bernbach) — candor disarms and compounds trust.
+19. **Consistency compounds** — a stable template/asset becomes equity (Absolut, Nike).
+20. **Respect the audience's intelligence** (Ogilvy) — never talk down.
+
+### Disputed / apocryphal — flag these
+
+- *"Half the money I spend on advertising is wasted; the trouble is I don't know which
+  half."* — **attribution unproven.** Variously pinned on **John Wanamaker** (US) and
+  **Lord Leverhulme** (UK); the earliest known match is a **1919** speech and **neither
+  man's archive contains it.** Use it as folklore, never as a real citation.
+- *"The consumer is not a moron…"* — real (Ogilvy, 1963) but the exact wording varies in
+  the wild ("isn't a moron; she is your wife"); quote the book wording.
+- **AIDA's exact origin/date** is fuzzy — credited to E. St. Elmo Lewis (~1898–1904) but
+  the acronym and tidy four-step form were formalized by later writers.
+
+### Sources (historical canon)
+- [Quote Investigator — "One-half the money I spend for advertising is wasted…" (attribution unproven)](https://quoteinvestigator.com/2022/04/11/advertising/)
+- [Conversable Economist — "Half the money I spend on advertising is wasted" (Wanamaker/Leverhulme)](https://conversableeconomist.com/2018/07/25/half-the-money-i-spend-on-advertising-is-wasted-and-the-trouble-is-i-dont-know-which-half/)
+- [Wikipedia — Claude C. Hopkins / *Scientific Advertising*](https://en.wikipedia.org/wiki/Claude_C._Hopkins)
+- [Wikipedia — John Caples](https://en.wikipedia.org/wiki/John_Caples)
+- [Wikipedia — Rosser Reeves / Unique selling proposition](https://en.wikipedia.org/wiki/Unique_selling_proposition)
+- [Wikipedia — David Ogilvy (businessman)](https://en.wikipedia.org/wiki/David_Ogilvy_(businessman))
+- [Wikipedia — William Bernbach / DDB](https://en.wikipedia.org/wiki/William_Bernbach)
+- [Wikipedia — Leo Burnett](https://en.wikipedia.org/wiki/Leo_Burnett)
+- [Wikipedia — Eugene Schwartz / *Breakthrough Advertising*](https://en.wikipedia.org/wiki/Eugene_M._Schwartz)
+- [Wikipedia — Positioning (marketing) / Ries & Trout](https://en.wikipedia.org/wiki/Positioning_(marketing))
+- [Wikipedia — AIDA (marketing)](https://en.wikipedia.org/wiki/AIDA_(marketing))
+- [Wikipedia — Marketing mix (4Ps / 7Ps / 4Cs)](https://en.wikipedia.org/wiki/Marketing_mix)
+- [Wikipedia — *How Brands Grow* / Byron Sharp](https://en.wikipedia.org/wiki/How_Brands_Grow)
+- [IPA — Binet & Field, *The Long and the Short of It* (60/40)](https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it/)
+- [Wikipedia — "A Diamond Is Forever" / Frances Gerety](https://en.wikipedia.org/wiki/A_Diamond_Is_Forever)
+- [Wikipedia — "1984" (advertisement)](https://en.wikipedia.org/wiki/1984_(advertisement))
+
+> **Highest-leverage next action for GrowWell:** run the **store page + paywall through
+> Schwartz's awareness ladder and Ogilvy's specificity test** — the prospect is
+> *problem-aware*, so the subtitle/first screenshot should name the problem and reveal the
+> private, on-device mechanism with a concrete, source-backed line (CDC/WHO, "nothing leaves
+> your phone"), not a feature list. That single rewrite is where this canon pays off first.
+
+---
+

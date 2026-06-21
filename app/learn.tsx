@@ -1,10 +1,16 @@
-import { useState } from 'react'
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { useCallback, useState } from 'react'
+import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import { useFocusEffect } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { ARTICLES, ARTICLE_TOPICS, ArticleTopic } from '../data/articles'
+import { getChildren } from '../lib/storage'
+import { topicsForAges } from '../lib/learnSuggest'
+import { getSaved, toggleSaved } from '../lib/savedArticles'
+import EmptyState from '../components/EmptyState'
 import { colors, radius, shadow, space } from '../lib/theme'
 
 type IconName = keyof typeof Ionicons.glyphMap
+type Filter = ArticleTopic | 'all' | 'saved'
 
 // Each topic gets its own colour + glyph so the sections read as distinct
 // "shelves" you can scan, the way a browse screen separates categories.
@@ -37,24 +43,89 @@ function sourceColor(tag: string): string {
 }
 
 export default function LearnScreen() {
-  const [selected, setSelected] = useState<ArticleTopic | 'all'>('all')
-  const shownTopics = selected === 'all' ? ARTICLE_TOPICS : [selected]
+  const [selected, setSelected] = useState<Filter>('all')
+  const [query, setQuery] = useState('')
+  const [saved, setSaved] = useState<string[]>([])
+  const [familyTopics, setFamilyTopics] = useState<ArticleTopic[]>([])
+
+  useFocusEffect(
+    useCallback(() => {
+      getSaved().then(setSaved)
+      getChildren().then((kids) => setFamilyTopics(topicsForAges(kids.map((c) => c.birth_date))))
+    }, [])
+  )
+
+  async function onToggleSave(url: string) {
+    setSaved(await toggleSaved(url))
+  }
+
+  const q = query.trim().toLowerCase()
+  const inScope = (topic: ArticleTopic, url: string) =>
+    selected === 'saved' ? saved.includes(url) : selected === 'all' || selected === topic
+  const matches = (title: string, source: string) =>
+    !q || title.toLowerCase().includes(q) || source.toLowerCase().includes(q)
+  const visible = ARTICLES.filter((a) => inScope(a.topic, a.url) && matches(a.title, a.source))
+  const shownTopics = ARTICLE_TOPICS.filter((t) => visible.some((a) => a.topic === t))
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Text style={styles.intro}>
         Trusted reading on nutrition for every age — straight from public-health
         bodies and medical experts. Tap any item to open it.
       </Text>
+
+      <View style={styles.search}>
+        <Ionicons name="search" size={18} color={colors.textMuted} />
+        <TextInput
+          style={styles.searchInput}
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Search reading"
+          placeholderTextColor={colors.placeholder}
+          autoCorrect={false}
+          returnKeyType="search"
+          accessibilityLabel="Search reading"
+        />
+        {query.length > 0 && (
+          <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityRole="button" accessibilityLabel="Clear search">
+            <Ionicons name="close-circle" size={18} color={colors.textMuted} />
+          </Pressable>
+        )}
+      </View>
+
+      {familyTopics.length > 0 && !q && (
+        <View style={styles.family}>
+          <Text style={styles.familyLabel}>Suggested for your family</Text>
+          <View style={styles.familyRow}>
+            {familyTopics.map((t) => {
+              const ts = TOPIC_STYLE[t]
+              return (
+                <Pressable
+                  key={t}
+                  style={styles.familyChip}
+                  onPress={() => setSelected(selected === t ? 'all' : t)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Show ${t}`}
+                >
+                  <Ionicons name={ts.icon} size={14} color={ts.tint} />
+                  <Text style={styles.familyChipText}>{t}</Text>
+                </Pressable>
+              )
+            })}
+          </View>
+        </View>
+      )}
 
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.filterRow}
         style={styles.filterScroll}
+        keyboardShouldPersistTaps="handled"
       >
-        {(['all', ...ARTICLE_TOPICS] as const).map((t) => {
+        {(['all', 'saved', ...ARTICLE_TOPICS] as const).map((t) => {
           const on = selected === t
+          const label = t === 'all' ? 'All' : t === 'saved' ? `Saved${saved.length ? ` (${saved.length})` : ''}` : t
           return (
             <Pressable
               key={t}
@@ -62,57 +133,79 @@ export default function LearnScreen() {
               onPress={() => setSelected(t)}
               accessibilityRole="button"
               accessibilityState={{ selected: on }}
-              accessibilityLabel={t === 'all' ? 'All topics' : t}
+              accessibilityLabel={t === 'all' ? 'All topics' : t === 'saved' ? 'Saved articles' : t}
             >
-              <Text style={[styles.filterText, on && styles.filterTextOn]}>
-                {t === 'all' ? 'All' : t}
-              </Text>
+              <Text style={[styles.filterText, on && styles.filterTextOn]}>{label}</Text>
             </Pressable>
           )
         })}
       </ScrollView>
 
-      {shownTopics.map((topic) => {
-        const items = ARTICLES.filter((a) => a.topic === topic)
-        if (items.length === 0) return null
-        const ts = TOPIC_STYLE[topic]
-        return (
-          <View key={topic} style={styles.section}>
-            <View style={styles.sectionHead}>
-              <View style={[styles.topicChip, { backgroundColor: ts.bg }]}>
-                <Ionicons name={ts.icon} size={18} color={ts.tint} />
+      {visible.length === 0 ? (
+        <EmptyState
+          icon={selected === 'saved' ? 'bookmark-outline' : 'search-outline'}
+          title={selected === 'saved' ? 'No saved reading yet' : 'Nothing matches'}
+          subtitle={
+            selected === 'saved'
+              ? 'Tap the bookmark on any article to keep it here for later.'
+              : 'Try a different word, or clear the search to browse everything.'
+          }
+          cta={q ? { label: 'Clear search', icon: 'close', onPress: () => setQuery('') } : undefined}
+        />
+      ) : (
+        shownTopics.map((topic) => {
+          const items = visible.filter((a) => a.topic === topic)
+          const ts = TOPIC_STYLE[topic]
+          return (
+            <View key={topic} style={styles.section}>
+              <View style={styles.sectionHead}>
+                <View style={[styles.topicChip, { backgroundColor: ts.bg }]}>
+                  <Ionicons name={ts.icon} size={18} color={ts.tint} />
+                </View>
+                <Text style={styles.sectionTitle}>{topic}</Text>
+                <Text style={styles.sectionCount}>{items.length}</Text>
               </View>
-              <Text style={styles.sectionTitle}>{topic}</Text>
-              <Text style={styles.sectionCount}>{items.length}</Text>
-            </View>
 
-            <View style={styles.card}>
-              {items.map((a, i) => {
-                const tag = sourceTag(a.source)
-                const c = sourceColor(tag)
-                return (
-                  <Pressable
-                    key={a.url}
-                    style={[styles.row, i === items.length - 1 && styles.rowLast]}
-                    onPress={() => Linking.openURL(a.url)}
-                    accessibilityRole="link"
-                    accessibilityLabel={`${a.title}, ${a.source}. Opens in your browser.`}
-                  >
-                    <View style={[styles.sourceAvatar, { backgroundColor: c + '22' }]}>
-                      <Text style={[styles.sourceAvatarText, { color: c }]}>{tag}</Text>
-                    </View>
-                    <View style={styles.rowText}>
-                      <Text style={styles.rowTitle}>{a.title}</Text>
-                      <Text style={styles.rowSource}>{a.source}</Text>
-                    </View>
-                    <Ionicons name="open-outline" size={18} color={colors.textMuted} />
-                  </Pressable>
-                )
-              })}
+              <View style={styles.card}>
+                {items.map((a, i) => {
+                  const tag = sourceTag(a.source)
+                  const c = sourceColor(tag)
+                  const isSaved = saved.includes(a.url)
+                  return (
+                    <Pressable
+                      key={a.url}
+                      style={[styles.row, i === items.length - 1 && styles.rowLast]}
+                      onPress={() => Linking.openURL(a.url)}
+                      accessibilityRole="link"
+                      accessibilityLabel={`${a.title}, ${a.source}. Opens in your browser.`}
+                    >
+                      <View style={[styles.sourceAvatar, { backgroundColor: c + '22' }]}>
+                        <Text style={[styles.sourceAvatarText, { color: c }]}>{tag}</Text>
+                      </View>
+                      <View style={styles.rowText}>
+                        <Text style={styles.rowTitle}>{a.title}</Text>
+                        <Text style={styles.rowSource}>{a.source}</Text>
+                      </View>
+                      <Pressable
+                        onPress={() => onToggleSave(a.url)}
+                        hitSlop={10}
+                        accessibilityRole="button"
+                        accessibilityLabel={isSaved ? `Remove ${a.title} from saved` : `Save ${a.title} for later`}
+                      >
+                        <Ionicons
+                          name={isSaved ? 'bookmark' : 'bookmark-outline'}
+                          size={20}
+                          color={isSaved ? colors.pop : colors.textMuted}
+                        />
+                      </Pressable>
+                    </Pressable>
+                  )
+                })}
+              </View>
             </View>
-          </View>
-        )
-      })}
+          )
+        })
+      )}
 
       <Text style={styles.disclaimer}>
         These links lead to external websites GrowWell doesn't control. They're
@@ -126,7 +219,40 @@ export default function LearnScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 20, paddingBottom: 48 },
-  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 16 },
+  intro: { fontSize: 15, color: colors.textMuted, lineHeight: 22, marginBottom: 14 },
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.md,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 14,
+  },
+  searchInput: { flex: 1, fontSize: 15, color: colors.text, padding: 0 },
+  family: { marginBottom: 16 },
+  familyLabel: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.textFaint,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 8,
+  },
+  familyRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  familyChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+  },
+  familyChipText: { fontSize: 13, fontWeight: '700', color: colors.text },
   filterScroll: { marginHorizontal: -20, marginBottom: 20 },
   filterRow: { paddingHorizontal: 20, gap: 8 },
   filterChip: {

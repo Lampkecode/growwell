@@ -23,8 +23,10 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
 - **[general-marketing.md](general-marketing.md)** — transferable theory applied
   to GrowWell: the **B2C** subscription funnel (acquisition → conversion →
   retention), **direct-response** discipline (the paywall + store page as sales
-  pages, copy formulas, honest risk reversal), and **the language of persuasive
-  ad copy** (power words, rhetorical devices, sentence-level craft).
+  pages, copy formulas, honest risk reversal), **the language of persuasive
+  ad copy** (power words, rhetorical devices, sentence-level craft), and the
+  **historical advertising/marketing canon** (Hopkins → Ogilvy → Sharp; AIDA /
+  USP / STP; landmark campaigns; distilled principles).
 - **[profile-setup.md](profile-setup.md)** — practical setup of the social
   accounts: account types (Creator vs Business), creation steps, profile
   optimization, ready-to-paste bios, and the pre-launch plan.

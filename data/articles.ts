@@ -75,6 +75,12 @@ export const ARTICLES: Article[] = [
     url: 'https://ods.od.nih.gov/HealthInformation/nutrientrecommendations.aspx',
     topic: 'Healthy eating',
   },
+  {
+    title: 'Tips to support healthy routines for kids & teens',
+    source: 'CDC',
+    url: 'https://www.cdc.gov/healthy-weight-growth/tips-parents-caregivers/',
+    topic: 'Healthy eating',
+  },
 
   // ── Picky eating & mealtimes ───────────────────────────────────────────────
   {
@@ -89,12 +95,24 @@ export const ARTICLES: Article[] = [
     url: 'https://www.nhs.uk/conditions/baby/weaning-and-feeding/fussy-eaters/',
     topic: 'Picky eating & mealtimes',
   },
+  {
+    title: 'Helping a picky eater try more foods',
+    source: 'AAP HealthyChildren',
+    url: 'https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-Do-I-Help-My-Picky-Eater-Try-More-Foods.aspx',
+    topic: 'Picky eating & mealtimes',
+  },
+  {
+    title: 'Toddler food & feeding',
+    source: 'AAP HealthyChildren',
+    url: 'https://www.healthychildren.org/English/healthy-living/growing-healthy/Pages/toddler-food-and-feeding.aspx',
+    topic: 'Picky eating & mealtimes',
+  },
 
   // ── Food safety & allergies ────────────────────────────────────────────────
   {
     title: 'Food allergies in children',
     source: 'AAP HealthyChildren',
-    url: 'https://www.healthychildren.org/English/healthy-living/nutrition/Pages/food-allergies-in-children.aspx',
+    url: 'https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Food-Allergies-in-Children.aspx',
     topic: 'Food safety & allergies',
   },
   {
@@ -107,6 +125,12 @@ export const ARTICLES: Article[] = [
     title: 'Choking prevention for babies & children',
     source: 'AAP HealthyChildren',
     url: 'https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx',
+    topic: 'Food safety & allergies',
+  },
+  {
+    title: 'Managing food allergies at school',
+    source: 'AAP HealthyChildren',
+    url: 'https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/managing-food-allergies-at-school-information-for-families.aspx',
     topic: 'Food safety & allergies',
   },
 
@@ -127,6 +151,12 @@ export const ARTICLES: Article[] = [
     title: 'Childhood obesity & healthy weight',
     source: 'AAP HealthyChildren',
     url: 'https://www.healthychildren.org/English/health-issues/conditions/obesity/Pages/default.aspx',
+    topic: 'Growth & weight',
+  },
+  {
+    title: 'Child & teen BMI calculator',
+    source: 'CDC',
+    url: 'https://www.cdc.gov/bmi/child-teen-calculator/index.html',
     topic: 'Growth & weight',
   },
 
