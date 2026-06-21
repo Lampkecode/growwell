@@ -1,11 +1,13 @@
 # GrowWell 🥦
 
-A mobile app that helps parents track and support their child's nutrition and growth — daily
+A mobile app that helps you track and support your family's nutrition and growth — daily
 nutrition targets, food logging, growth percentiles, meal ideas, and a shopping list, all in one
-place. Everything runs **on your device**: no account, no servers, no analytics, no ads.
+place. Add a profile of **any age** (children, teens, adults, and seniors); targets and growth
+references adjust accordingly. Everything runs **on your device**: no account, no servers, no
+analytics, no ads.
 
 Built with **React Native (Expo SDK 54)** and **TypeScript**, with a dark "Garden after dark"
-interface.
+interface (Bricolage Grotesque display + Hanken Grotesk body).
 
 > ⚠️ GrowWell's figures are population estimates for general guidance. Always consult a
 > paediatrician for personalised advice.
@@ -14,17 +16,20 @@ interface.
 
 ## Features
 
-### 👶 Child profiles
-Manage one or several children at once.
-- Add / edit / remove a child: name, date of birth, sex, weight, optional height, activity level,
-  allergies, and an optional photo.
-- **Home dashboard** — each child is a tile with a colour-coded avatar, a weight sparkline, their
-  current **weight-for-age percentile**, and a **trend chip** (rising / steady / easing).
-- **"Growing well" hero** — an interactive summary of your children on the percentile scale (or a
-  single child's trajectory over time). Tap a point for a detail callout; tap it to open that
-  child's full growth chart.
-- Long-press a card for quick edit / remove. First time? Tap **Add example profiles** to explore
-  instantly.
+### 👶 Profiles (any age)
+Manage one or several profiles at once — grouped by life stage (kids · adults · seniors).
+- Add / edit / remove a profile: name, date of birth, sex, weight, optional height, activity level,
+  allergies, and an optional photo. A **default activity level** preset speeds up adding new ones.
+- **Home dashboard** — each profile is a tile with a colour-coded avatar, a weight sparkline, the
+  current **weight-for-age percentile**, a **trend chip** (rising / steady / easing), and a
+  **today glance**: calories vs target, protein, and water — with a one-tap **Log** shortcut and a
+  **tap-to-add a cup of water** right on the card.
+- **"Growing well" hero** — an interactive summary of everyone on the percentile scale (or a single
+  profile's trajectory over time), with an orchestrated growth-line reveal. Tap a point for a detail
+  callout; tap it to open that profile's full growth chart.
+- A **Tip of the day** card and a gentle **back-up reminder** when your data hasn't been saved in a
+  while. Long-press a card for quick edit / remove. First time? Tap **Add example profiles** to
+  explore instantly.
 
 ### 🎯 Daily nutrition targets
 Personalised, evidence-based targets for each child.
@@ -32,7 +37,8 @@ Personalised, evidence-based targets for each child.
   plus daily **limits** for saturated fat, added sugars, and sodium.
 - Tailored to **age × sex × activity level**; protein is scaled to body weight (g/kg); under-3s use a
   weight-based energy equation.
-- Tap any nutrient to **learn what it does**, and see an age-specific **focus nutrient** and tip.
+- Tap any nutrient to **learn what it does**, and see an age-specific **focus nutrient** and a
+  **tip of the day** — shuffle to another, or browse every tip for that age.
 
 ### 🍽️ Food logging & daily progress
 Log what your child eats and watch the day fill in.
@@ -69,9 +75,11 @@ Track how your child grows over time, against the official charts.
   reading) in the history list.
 
 ### 🍴 Meal ideas, weekly planner & "what to make next"
-- An age-banded **sample day** of meals (breakfast / lunch / dinner / snacks) with a portion guide.
-- A **weekly meal planner** — tap age-appropriate foods onto each day, then turn the week into a
-  shopping list.
+- An age-banded **sample day** of meals (breakfast / lunch / dinner / snacks) with a portion guide;
+  swap any slot or shuffle the whole day, and **like / hide** meals to tune suggestions.
+- A **weekly meal planner** — tap age-appropriate foods onto each day, **add a whole meal** from the
+  library (its ingredients drop in), **fill a balanced day** or the **whole week** in one tap, and
+  **clear a day or the week**; then turn it all into a shopping list.
 - **"What to make next?"** — meal suggestions based on what's already been logged today; log a whole
   meal in one tap.
 
@@ -81,32 +89,44 @@ Track how your child grows over time, against the official charts.
   ingredients** from the meal suggestions; **copy or share** the list.
 
 ### 💧 Water tracking
-- A daily cups-of-water tally toward the hydration target, shown as a segmented progress bar.
+- A daily cups-of-water tally toward the hydration target (with an optional **custom per-profile
+  goal**), shown as a segmented bar, plus a **this-week 7-day strip** and a **current + best
+  streak**.
 
 ### 🔔 Reminders
-- Optional local notifications: **water, vitamin D, monthly weigh-in, and meal times**, each with a
-  configurable time. A **"Send a test reminder"** button confirms notifications reach your device.
+- Optional local notifications: **water, an afternoon water top-up, vitamin D, meal times, an
+  evening wind-down, a weekly review, and a monthly weigh-in** — each configurable, with copy that
+  rotates so it doesn't feel canned. A **Pause all** master switch silences them without losing your
+  choices, a summary shows what's on and what's next, and **"Send a test reminder"** confirms they
+  reach your device.
 
 ### ↔️ Compare
-- See every child's **daily targets side by side**, in your preferred units.
+- See every profile **side by side** — growth (weight, height, BMI, percentile), **daily targets**,
+  **daily limits** (saturated fat / added sugar / sodium), and **what's logged today** (calories +
+  water). The highest / lowest in each row is tinted; tap a column to open that profile, or **share**
+  the comparison as text.
 
 ### 📚 Learn
-- Curated, hand-vetted links to trusted public-health guidance (**NHS, CDC, AAP, WHO, NIH, USDA**),
-  grouped by topic.
+- Curated, hand-vetted links to trusted public-health guidance (**NHS, CDC, AAP, WHO, NIH, USDA**) for
+  every age — including an **Adults & seniors** shelf — grouped by topic with quick filter chips.
 
 ### 💎 Premium
-- GrowWell is offered as an **auto-renewing subscription with a free trial**, handled entirely by the
-  **App Store / Google Play**. A paywall gates the app; a promo code can unlock it.
+- GrowWell is offered as an **auto-renewing subscription with a 7-day free trial** — **monthly or
+  annual** — handled entirely by the **App Store / Google Play**. A paywall gates the app; a promo
+  code can unlock it.
 
 ### 🔒 Privacy & data — local-only
 - Everything is stored **on your device**. No account, no backend, no analytics, no advertising.
-- **Back up / restore** all your data to a file, and **share a plain-text summary** of a child's
+- **Back up / restore** all your data to a file (it remembers when you last backed up and what the
+  backup holds, and nudges you when it's stale), and **share a plain-text summary** of a profile's
   targets (e.g. with a paediatrician). Deleting the app removes its data.
 
 ### 🎨 Design
-- A dark **"Garden after dark"** theme (Spotify / Discord-inspired) with the **Bricolage Grotesque**
-  display face, colour-coded child identities, and consistent pill progress bars + tinted chips
-  throughout. Respects reduced-motion and your device's units.
+- A dark **"Garden after dark"** theme (Spotify / Discord-inspired): a deep green-ink field, a single
+  **coral spark** per screen, and **mint** growth data, with the **Bricolage Grotesque** display face
+  over **Hanken Grotesk** body. A unified "now-playing" hero across the main screens, ruler-tick
+  section eyebrows, an orchestrated growth-line reveal, tabular-aligned figures, and shimmer loaders.
+  Respects reduced-motion and your device's units.
 
 ---
 
@@ -174,11 +194,11 @@ app/                          Expo Router screens (file-based routing)
   compare.tsx                 Side-by-side targets across children
   learn.tsx                   Trusted reading
   custom-foods.tsx            Manage custom foods
-  settings.tsx                Units, reminders, data, test reminder
-  about.tsx                   About & data sources
+  settings.tsx                Units, default activity, reminders, data & backup, subscription, support
+  about.tsx                   About, FAQ & data sources
 components/                   ChildCard, GrowthCurveHero (interactive hero), GrowthLineChart,
                               NutrientProgress, WaterTracker, ChildNavBar, Collapsible, Paywall,
-                              Display, Segmented, ChipToggleGroup, Fab, …
+                              ScreenHero, Card, Skeleton, Display, Segmented, Fab, …
 data/                         foodNutrition.ts (USDA foods), mealTemplates.ts, mealPlans.ts,
                               articles.ts, allergens.ts
 lib/                          nutrition.ts (target calculator), growthStandards.ts (CDC percentiles),
