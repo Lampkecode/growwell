@@ -5,6 +5,7 @@ export type HeightUnit = 'cm' | 'in'
 export type SortBy = 'recent' | 'name' | 'age'
 
 export interface ReminderSettings {
+  paused: boolean // master switch — silences all reminders, keeping the toggles
   water: boolean
   waterTime: string // 'HH:MM'
   waterTopUp: boolean // afternoon water nudge
@@ -37,6 +38,7 @@ const DEFAULTS: Settings = {
   seenWelcome: false,
   showHomeReminders: true,
   reminders: {
+    paused: false,
     water: false,
     waterTime: '10:00',
     waterTopUp: false,

@@ -34,6 +34,7 @@ import { useSubscription } from '../components/SubscriptionProvider'
 import { colors, radius, shadow } from '../lib/theme'
 
 const DEFAULT_REMINDERS: ReminderSettings = {
+  paused: false,
   water: false,
   waterTime: '10:00',
   waterTopUp: false,
@@ -419,10 +420,27 @@ export default function SettingsScreen() {
             color={reminderSpecs.length > 0 ? colors.primary : colors.textFaint}
           />
           <Text style={styles.remSummaryText}>
-            {reminderSpecs.length === 0
-              ? 'None on yet'
-              : `${reminderSpecs.length} on${upcomingReminder ? ` · next: ${upcomingReminder.label} at ${displayTime(upcomingReminder.time)}` : ''}`}
+            {reminders.paused
+              ? 'Paused'
+              : reminderSpecs.length === 0
+                ? 'None on yet'
+                : `${reminderSpecs.length} on${upcomingReminder ? ` · next: ${upcomingReminder.label} at ${displayTime(upcomingReminder.time)}` : ''}`}
           </Text>
+        </View>
+
+        <View style={styles.remRow}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="pause-circle-outline" size={18} color={colors.primary} />
+          </View>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Pause all reminders</Text>
+            <Text style={styles.remSubLabel}>Silence them without losing your choices</Text>
+          </View>
+          <Switch
+            value={reminders.paused}
+            onValueChange={(v) => applyReminders({ ...reminders, paused: v })}
+            trackColor={{ true: colors.accent }}
+          />
         </View>
 
         {notifBlocked && (

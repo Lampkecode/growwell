@@ -10,6 +10,7 @@ import { buildReminderRequests, nextReminder, sendTestReminder } from './reminde
 import { ReminderSettings } from './settings'
 
 const off: ReminderSettings = {
+  paused: false,
   water: false,
   waterTime: '10:00',
   waterTopUp: false,
@@ -28,6 +29,11 @@ const off: ReminderSettings = {
 describe('buildReminderRequests', () => {
   it('returns nothing when all reminders are off', () => {
     expect(buildReminderRequests(off)).toEqual([])
+  })
+
+  it('returns nothing when paused, even with reminders on', () => {
+    const specs = buildReminderRequests({ ...off, paused: true, water: true, vitaminD: true, mealtime: true })
+    expect(specs).toEqual([])
   })
 
   it('schedules a daily water reminder at the chosen time', () => {

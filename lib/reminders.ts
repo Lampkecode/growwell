@@ -61,6 +61,7 @@ function parseTime(hhmm: string): { hour: number; minute: number } {
 // Pure: maps reminder settings to notification specs (tested). `now` seeds the
 // daily copy rotation; it defaults to today so callers needn't pass it.
 export function buildReminderRequests(r: ReminderSettings, now: Date = new Date()): ReminderSpec[] {
+  if (r.paused) return [] // master pause — silence everything, keep the toggles
   const specs: ReminderSpec[] = []
   const body = (key: string) => pickByDay(COPY[key], now)
 
