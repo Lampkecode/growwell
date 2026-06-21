@@ -30,6 +30,14 @@ const NUTRITION_ROWS: MetricRow[] = [
   { label: 'Water', icon: 'water-outline', get: (n) => `${n.water.toFixed(1)} L` },
 ]
 
+// Upper-guidance daily limits. Null under the age cutoffs (no added sugar advice
+// under 2; no sodium limit under 1) → shown as "—".
+const LIMIT_ROWS: MetricRow[] = [
+  { label: 'Sat. fat', icon: 'alert-circle-outline', get: (n) => (n.saturatedFatMax != null ? `${n.saturatedFatMax} g` : '—') },
+  { label: 'Added sugar', icon: 'cube-outline', get: (n) => (n.addedSugarMax != null ? `${n.addedSugarMax} g` : '—') },
+  { label: 'Sodium', icon: 'flask-outline', get: (n) => (n.sodiumLimit != null ? `${n.sodiumLimit} mg` : '—') },
+]
+
 // Fixed heights so the pinned label column lines up cell-for-cell with the
 // values beside it. Up to 3 children the value columns flex to fill the width
 // (no awkward sideways scroll); beyond that they take a fixed width and scroll.
@@ -180,16 +188,13 @@ export default function CompareScreen() {
       muted: true,
     },
   ]
-  const nutritionRows: Omit<RenderRow, 'alt'>[] = NUTRITION_ROWS.map((r) => ({
-    label: r.label,
-    icon: r.icon,
-    values: needs.map(r.get),
-    strong: r.strong,
-  }))
+  const toRows = (defs: MetricRow[]): Omit<RenderRow, 'alt'>[] =>
+    defs.map((r) => ({ label: r.label, icon: r.icon, values: needs.map(r.get), strong: r.strong }))
 
   const sections: { title: string; icon: IconName; rows: Omit<RenderRow, 'alt'>[] }[] = [
     { title: 'Growth', icon: 'trending-up-outline', rows: growthRows },
-    { title: 'Daily targets', icon: 'restaurant-outline', rows: nutritionRows },
+    { title: 'Daily targets', icon: 'restaurant-outline', rows: toRows(NUTRITION_ROWS) },
+    { title: 'Daily limits', icon: 'shield-checkmark-outline', rows: toRows(LIMIT_ROWS) },
   ]
 
   const items: RenderItem[] = []
@@ -209,7 +214,13 @@ export default function CompareScreen() {
         {children.map((c) => {
           const av = avatarColors(c.name)
           return (
-            <View key={c.id} style={[styles.headCell, cellStyle]}>
+            <Pressable
+              key={c.id}
+              style={[styles.headCell, cellStyle]}
+              onPress={() => router.push(`/nutrition/${c.id}`)}
+              accessibilityRole="button"
+              accessibilityLabel={`Open ${c.name}'s nutrition targets`}
+            >
               <View style={[styles.headAvatar, { backgroundColor: av.bg, borderColor: av.fg }]}>
                 <Text style={[styles.headAvatarText, { color: av.fg }]}>
                   {c.name.charAt(0).toUpperCase()}
@@ -219,7 +230,7 @@ export default function CompareScreen() {
                 {c.name}
               </Text>
               <Text style={styles.headAge}>{shortAge(c.birth_date)}</Text>
-            </View>
+            </Pressable>
           )
         })}
       </View>
