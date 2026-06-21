@@ -21,6 +21,8 @@ import { sumIntake } from '../lib/intakeTotals'
 import { FOODS } from '../data/foodNutrition'
 import { getWaterCups, getWaterTarget, setWaterCups } from '../lib/water'
 import { ageInMonths, getNutritionNeeds, drinkWaterCups } from '../lib/nutrition'
+import { getTip } from '../lib/tips'
+import { dayOfYear } from '../lib/dayOfYear'
 import { addSampleChildren } from '../lib/sampleData'
 import { getSettings, updateSettings, SortBy, WeightUnit } from '../lib/settings'
 import {
@@ -267,6 +269,12 @@ export default function HomeScreen() {
   const highlightById = new Map(highlights.map((h) => [h.childId, h]))
   const hero = buildHero(children, highlightById)
   const showHero = hasChildren && hero.nodes.length > 0
+  // Tip of the day, anchored to the youngest profile (tips skew younger), so the
+  // home screen carries a little guidance even before opening a profile.
+  const tipChild = hasChildren
+    ? staged.reduce((a, b) => (ageInMonths(a.birth_date) <= ageInMonths(b.birth_date) ? a : b))
+    : null
+  const homeTip = tipChild ? getTip(tipChild.birth_date, dayOfYear()) : ''
   const onHeroLayout = (e: LayoutChangeEvent) => setHeroWidth(e.nativeEvent.layout.width)
 
   return (
@@ -395,6 +403,21 @@ export default function HomeScreen() {
                   </Pressable>
                 ))}
               </View>
+            )}
+
+            {hasChildren && !!homeTip && tipChild && (
+              <Pressable
+                style={styles.tipCard}
+                onPress={() => router.push(`/nutrition/${tipChild.id}`)}
+                accessibilityRole="button"
+                accessibilityLabel={`Tip of the day: ${homeTip}`}
+              >
+                <Text style={styles.tipEmoji}>💡</Text>
+                <View style={styles.tipBody}>
+                  <Text style={styles.tipKicker}>Tip of the day</Text>
+                  <Text style={styles.tipText}>{homeTip}</Text>
+                </View>
+              </Pressable>
             )}
 
             {hasChildren && (
@@ -685,6 +708,26 @@ const styles = StyleSheet.create({
   },
   attnDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.primarySoft, borderWidth: 1.5, borderColor: colors.primary },
   attnText: { flex: 1, fontSize: 14, color: colors.text, fontWeight: '600' },
+  tipCard: {
+    flexDirection: 'row',
+    gap: space.md,
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    padding: space.lg,
+    marginBottom: space.lg,
+    ...shadow,
+  },
+  tipEmoji: { fontSize: 22 },
+  tipBody: { flex: 1 },
+  tipKicker: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.textFaint,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    marginBottom: 3,
+  },
+  tipText: { fontSize: 14, color: colors.text, lineHeight: 20 },
   emptyWrap: {
     flex: 1,
     justifyContent: 'center',
