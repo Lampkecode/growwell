@@ -120,6 +120,33 @@ export default function PlannerScreen() {
     showToast(`Filled ${DAYS[day]} with a balanced day`)
   }
 
+  // Fill every *empty* weekday with a varied balanced day, leaving days that
+  // already have foods untouched.
+  function fillWeek() {
+    if (!child) return
+    const empty = DAYS.map((_, i) => i).filter((i) => (plan[i]?.length ?? 0) === 0)
+    if (empty.length === 0) {
+      showToast('Every day already has foods')
+      return
+    }
+    Alert.alert('Fill the week?', `Adds a balanced day to the ${empty.length} empty day${empty.length === 1 ? '' : 's'}.`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Fill',
+        onPress: async () => {
+          let next = plan
+          for (const i of empty) {
+            const { meals } = buildSampleDay(child.birth_date, child.allergens, i + 1)
+            if (meals.length === 0) continue
+            next = await addFoodsToDay(id, i, meals.flatMap(mealFoodNames))
+          }
+          setPlan(next)
+          showToast('Filled the week with balanced days')
+        },
+      },
+    ])
+  }
+
   function onClearDay() {
     Alert.alert(`Clear ${DAYS[day]}?`, "This removes that day's planned foods.", [
       { text: 'Cancel', style: 'cancel' },
@@ -190,6 +217,18 @@ export default function PlannerScreen() {
           )
         })}
       </View>
+
+      {mealGroups.length > 0 && (
+        <Pressable
+          style={styles.fillWeekBtn}
+          onPress={fillWeek}
+          accessibilityRole="button"
+          accessibilityLabel="Fill the empty days of the week with balanced meals"
+        >
+          <Ionicons name="sparkles" size={15} color={colors.pop} />
+          <Text style={styles.fillWeekText}>Fill the week with balanced days</Text>
+        </Pressable>
+      )}
 
       {foods.length === 0 ? (
         <View style={styles.card}>
@@ -450,6 +489,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   dayActionText: { fontSize: 13, fontWeight: '700', color: colors.primary },
+  fillWeekBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    backgroundColor: colors.popSoft,
+    borderRadius: radius.pill,
+    paddingVertical: 11,
+    marginBottom: 16,
+  },
+  fillWeekText: { fontSize: 14, fontWeight: '800', color: colors.pop },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     backgroundColor: colors.surface,
