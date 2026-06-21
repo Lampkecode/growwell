@@ -9,6 +9,8 @@ interface Props {
   variant?: Variant
   /** Use lining tabular figures — for numerals that should align in columns. */
   tabular?: boolean
+  /** Shave tracking — for big hero numerals so they read set, not spaced. */
+  tight?: boolean
   color?: string
   weight?: 'regular' | 'semibold' | 'bold' | 'black'
   style?: StyleProp<TextStyle>
@@ -29,13 +31,16 @@ const FAMILY = {
   black: FONT_FAMILY.displayBlack,
 }
 
-// Fraunces display text — the serif counterpoint to Hanken body. Reserved for
-// hero headlines and big numerals; never sets body copy. The global Hanken
-// patch (applyGlobalFont) is bypassed because we set fontFamily explicitly.
+// Bricolage Grotesque display text — the characterful counterpoint to Hanken
+// body. Reserved for hero headlines and big numerals; never sets body copy. The
+// global Hanken patch (applyGlobalFont) is bypassed because we set fontFamily
+// explicitly. `tight` shaves tracking on the big numerals so they feel set, not
+// spaced.
 export default function Display({
   children,
   variant = 'headline',
   tabular = false,
+  tight = false,
   color,
   weight = 'semibold',
   style,
@@ -51,6 +56,7 @@ export default function Display({
         { fontFamily: FAMILY[weight] },
         color ? { color } : null,
         tabular ? { fontVariant: ['tabular-nums'] } : null,
+        tight ? { letterSpacing: -0.5 } : null,
         style,
       ]}
     >

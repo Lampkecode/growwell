@@ -76,6 +76,20 @@ export const chartPalette = [
 // Hero gradient (verdant glow → ink) for the dark "now playing"-style headers.
 export const brandGradient = ['#1A4631', '#0B1711'] as const
 
+// The signature spark — coral warmed toward amber, reserved for the ONE hero
+// element per screen (the Growth Line stroke, a hero numeral) so it reads lit
+// rather than flat-filled. Use sparingly; coral stays rationed.
+export const sparkGradient = ['#F4572E', '#F0B23C'] as const
+
+// A warm halo for that single spark (the growth line / hero numeral glow).
+export const sparkGlow = {
+  shadowColor: '#F4572E',
+  shadowOffset: { width: 0, height: 0 },
+  shadowOpacity: 0.55,
+  shadowRadius: 12,
+  elevation: 6,
+} as const
+
 // Soft lift — barely visible on dark, but kept for elevation on lighter overlays.
 export const shadow = {
   shadowColor: '#000000',
