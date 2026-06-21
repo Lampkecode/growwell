@@ -3,6 +3,11 @@ import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, View
 import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { getChildren } from '../lib/storage'
+import { getIntake } from '../lib/intake'
+import { getCustomFoods } from '../lib/customFoods'
+import { sumIntake } from '../lib/intakeTotals'
+import { getWaterCups } from '../lib/water'
+import { FOODS } from '../data/foodNutrition'
 import { getNutritionNeeds, ageInMonths } from '../lib/nutrition'
 import { getSettings, WeightUnit, HeightUnit } from '../lib/settings'
 import { formatWeight, formatHeight, bmi } from '../lib/utils'
@@ -98,6 +103,7 @@ export default function CompareScreen() {
   const [children, setChildren] = useState<Child[]>([])
   const [weightUnit, setWeightUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
+  const [todayById, setTodayById] = useState<Map<string, { calories: number; water: number }>>(new Map())
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -105,19 +111,29 @@ export default function CompareScreen() {
       setWeightUnit(s.weightUnit)
       setHeightUnit(s.heightUnit)
     })
-    getChildren().then((data) => {
+    ;(async () => {
+      const data = await getChildren()
       // Order kids → adults → seniors (like the home screen), then by age.
       const stage = (bd: string) => {
         const m = ageInMonths(bd)
         return m < 216 ? 0 : m < 780 ? 1 : 2
       }
-      setChildren(
-        [...data].sort(
-          (a, b) => stage(a.birth_date) - stage(b.birth_date) || a.birth_date.localeCompare(b.birth_date)
-        )
+      const sorted = [...data].sort(
+        (a, b) => stage(a.birth_date) - stage(b.birth_date) || a.birth_date.localeCompare(b.birth_date)
       )
+      setChildren(sorted)
       setLoading(false)
-    })
+      // Today's logged actuals (calories + water) per child.
+      const allFoods = [...FOODS, ...(await getCustomFoods())]
+      const m = new Map<string, { calories: number; water: number }>()
+      await Promise.all(
+        sorted.map(async (c) => {
+          const [entries, water] = await Promise.all([getIntake(c.id), getWaterCups(c.id)])
+          m.set(c.id, { calories: Math.round(sumIntake(entries, allFoods).calories), water })
+        })
+      )
+      setTodayById(m)
+    })()
   }, [])
 
   if (loading) {
@@ -191,7 +207,24 @@ export default function CompareScreen() {
   const toRows = (defs: MetricRow[]): Omit<RenderRow, 'alt'>[] =>
     defs.map((r) => ({ label: r.label, icon: r.icon, values: needs.map(r.get), strong: r.strong }))
 
+  // Today's logged actuals (live data, not targets).
+  const todayRows: Omit<RenderRow, 'alt'>[] = [
+    {
+      label: 'Calories',
+      icon: 'flame-outline',
+      values: children.map((c) => `${todayById.get(c.id)?.calories ?? 0}`),
+      muted: true,
+    },
+    {
+      label: 'Water',
+      icon: 'water-outline',
+      values: children.map((c) => `${todayById.get(c.id)?.water ?? 0} cups`),
+      muted: true,
+    },
+  ]
+
   const sections: { title: string; icon: IconName; rows: Omit<RenderRow, 'alt'>[] }[] = [
+    { title: 'Logged today', icon: 'today-outline', rows: todayRows },
     { title: 'Growth', icon: 'trending-up-outline', rows: growthRows },
     { title: 'Daily targets', icon: 'restaurant-outline', rows: toRows(NUTRITION_ROWS) },
     { title: 'Daily limits', icon: 'shield-checkmark-outline', rows: toRows(LIMIT_ROWS) },
