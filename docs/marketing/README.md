@@ -35,6 +35,11 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
   ranked low-cost tactics (free local-founder PR, seeding for first reviews,
   parent-business partnerships, print/QR), the **medical/childcare-setting
   LANDMINE**, and the local→online flywheel.
+- **[paidads.md](paidads.md)** — **paid advertising & ad monetization**: a deep
+  dive on **Google AdSense** (per-impression model, eligibility, payout, and the
+  honest "don't run it — it breaks the privacy wedge" verdict for the marketing
+  site), plus the **buy-side** that actually grows the app (Apple Search Ads first,
+  then Google Ads / paid social).
 
 > **For marketbot / agents:** read this index first, then open only the file(s)
 > relevant to the task. Don't load every file unless you must — keep token use low.
