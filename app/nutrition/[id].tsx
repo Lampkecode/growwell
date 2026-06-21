@@ -592,11 +592,11 @@ export default function NutritionScreen() {
       </Modal>
 
       {/* Reference (one tap away, out of the way — collapsed by default) */}
-      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" icon="list-outline">
+      <Collapsible title="Daily nutrition targets" subtitle="Calories, protein, vitamins & limits" icon="list-outline" defaultOpen>
         <NutritionPanel needs={needs} />
       </Collapsible>
 
-      <Collapsible title="Suggested foods" subtitle={foodsSubtitle} icon="restaurant-outline">
+      <Collapsible title="Suggested foods" subtitle={foodsSubtitle} icon="restaurant-outline" defaultOpen>
         <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} hideHeading />
       </Collapsible>
 

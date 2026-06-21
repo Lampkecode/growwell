@@ -227,6 +227,127 @@ export default function GrowthScreen() {
   const wUnit = weightUnit === 'lbs' ? 'lbs' : 'kg'
   const toDisp = (kg: number) => Math.round(kg * wFactor * 10) / 10
 
+  // The chart (or its empty state) — rendered above the weight goal.
+  const growthSection = child.measurements.length > 1 ? (
+        <View style={styles.card}>
+          <Segmented<GrowthMetric>
+            value={metric}
+            onChange={setMetric}
+            options={[
+              { label: 'Weight', value: 'weight' as GrowthMetric },
+              { label: 'Height', value: 'height' as GrowthMetric },
+              { label: 'BMI', value: 'bmi' as GrowthMetric },
+              ...(showHead ? [{ label: 'Head', value: 'headCirc' as GrowthMetric }] : []),
+            ]}
+          />
+          <View style={styles.chartHead}>
+            <Text style={styles.metricEyebrow}>{metricTitle}</Text>
+            {series.length > 0 &&
+              (() => {
+                const firstP = series[0]
+                const lastP = series[series.length - 1]
+                const lastV = Math.round(lastP.value * 10) / 10
+                const delta = Math.round((lastP.value - firstP.value) * 10) / 10
+                const up = delta >= 0
+                return (
+                  <View style={styles.latestRow}>
+                    <Text style={[styles.latestBig, { color: METRIC_COLOR[metric] }]}>{lastV}</Text>
+                    <Text style={styles.latestUnit}>{unitLabel}</Text>
+                    {series.length > 1 && (
+                      <View style={[styles.deltaChip, up ? styles.deltaUp : styles.deltaDown]}>
+                        <Text style={[styles.deltaText, { color: up ? colors.accent : colors.info }]}>
+                          {up ? '▲' : '▼'} {Math.abs(delta)} {unitLabel} since {shortDate(firstP.date)}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                )
+              })()}
+          </View>
+          {metric === 'bmi' &&
+            child.height_cm != null &&
+            (() => {
+              const m = ageInMonths(child.birth_date)
+              const bmiV = bmi(child.weight_kg, child.height_cm)
+              const bmiPct = bmiForAgePercentile(m, child.sex, bmiV)
+              // Youth (2–20): BMI-for-age percentile against the CDC charts.
+              if (bmiPct != null) {
+                return (
+                  <>
+                    <View style={styles.bmiBadge}>
+                      <Text style={styles.bmiBadgeText}>
+                        {classifyBmiPercentile(bmiPct)} · {ordinal(bmiPct)} percentile
+                      </Text>
+                    </View>
+                    <Text style={styles.bmiCaveat}>
+                      A screening estimate from CDC charts — not a diagnosis. Only a
+                      paediatrician can assess your child's weight.
+                    </Text>
+                  </>
+                )
+              }
+              // Adults (20+): the age charts no longer apply — use adult BMI bands.
+              if (m > 240) {
+                return (
+                  <>
+                    <View style={styles.bmiBadge}>
+                      <Text style={styles.bmiBadgeText}>
+                        {classifyAdultBmi(bmiV)} · BMI {Math.round(bmiV * 10) / 10}
+                      </Text>
+                    </View>
+                    <Text style={styles.bmiCaveat}>
+                      A general adult BMI range — not a diagnosis. BMI doesn't capture
+                      muscle or body composition; a clinician reads it with the full picture.
+                    </Text>
+                  </>
+                )
+              }
+              return null
+            })()}
+          <GrowthLineChart
+            points={series}
+            unitLabel={unitLabel}
+            color={METRIC_COLOR[metric]}
+            bands={bands}
+            target={metric === 'weight' && goal ? toDisp(goal.targetWeightKg) : undefined}
+          />
+          {series.length > 1 && (
+            <View style={styles.trendBadge}>
+              <Ionicons
+                name={gain >= 0 ? 'trending-up' : 'trending-down'}
+                size={13}
+                color={colors.accent}
+              />
+              <Text style={styles.trendBadgeText}>
+                {gain >= 0 ? '+' : ''}
+                {gain} {unitLabel} since first recorded
+              </Text>
+            </View>
+          )}
+          {trendNote && (
+            <View style={styles.insight}>
+              <Ionicons name="pulse" size={16} color={colors.accent} />
+              <Text style={styles.insightText}>{trendNote}</Text>
+            </View>
+          )}
+        </View>
+      ) : (
+        <EmptyState
+          icon="trending-up"
+          title={`Track ${child.name}'s growth`}
+          subtitle={
+            history.length === 0
+              ? `Log a height & weight to see ${child.name}'s percentiles and trend.`
+              : `Log another measurement on a later date to see the growth trend here.`
+          }
+          cta={{
+            label: 'Log a measurement',
+            icon: 'add',
+            onPress: () => router.push(`/log-measurement/${id}`),
+          }}
+        />
+      )
+
   return (
     <View style={styles.screen}>
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -240,6 +361,8 @@ export default function GrowthScreen() {
         icon="add"
         onPress={() => router.push(`/log-measurement/${id}`)}
       />
+
+      {growthSection}
 
       {/* Weight goal */}
       <View style={styles.goalCard}>
@@ -285,7 +408,9 @@ export default function GrowthScreen() {
                 </View>
                 <View style={styles.statRow}>
                   <Text style={styles.statLabel}>{child.name} now</Text>
-                  <Text style={styles.statValue}>{formatWeight(child.weight_kg, weightUnit)}</Text>
+                  <Text style={[styles.statValue, styles.nowValue, { color: inRange ? colors.success : colors.warn }]}>
+                    {formatWeight(child.weight_kg, weightUnit)}
+                  </Text>
                 </View>
               </View>
             )
@@ -472,126 +597,6 @@ export default function GrowthScreen() {
         </Text>
       </View>
 
-      {child.measurements.length > 1 ? (
-        <View style={styles.card}>
-          <Segmented<GrowthMetric>
-            value={metric}
-            onChange={setMetric}
-            options={[
-              { label: 'Weight', value: 'weight' as GrowthMetric },
-              { label: 'Height', value: 'height' as GrowthMetric },
-              { label: 'BMI', value: 'bmi' as GrowthMetric },
-              ...(showHead ? [{ label: 'Head', value: 'headCirc' as GrowthMetric }] : []),
-            ]}
-          />
-          <View style={styles.chartHead}>
-            <Text style={styles.metricEyebrow}>{metricTitle}</Text>
-            {series.length > 0 &&
-              (() => {
-                const firstP = series[0]
-                const lastP = series[series.length - 1]
-                const lastV = Math.round(lastP.value * 10) / 10
-                const delta = Math.round((lastP.value - firstP.value) * 10) / 10
-                const up = delta >= 0
-                return (
-                  <View style={styles.latestRow}>
-                    <Text style={[styles.latestBig, { color: METRIC_COLOR[metric] }]}>{lastV}</Text>
-                    <Text style={styles.latestUnit}>{unitLabel}</Text>
-                    {series.length > 1 && (
-                      <View style={[styles.deltaChip, up ? styles.deltaUp : styles.deltaDown]}>
-                        <Text style={[styles.deltaText, { color: up ? colors.accent : colors.info }]}>
-                          {up ? '▲' : '▼'} {Math.abs(delta)} {unitLabel} since {shortDate(firstP.date)}
-                        </Text>
-                      </View>
-                    )}
-                  </View>
-                )
-              })()}
-          </View>
-          {metric === 'bmi' &&
-            child.height_cm != null &&
-            (() => {
-              const m = ageInMonths(child.birth_date)
-              const bmiV = bmi(child.weight_kg, child.height_cm)
-              const bmiPct = bmiForAgePercentile(m, child.sex, bmiV)
-              // Youth (2–20): BMI-for-age percentile against the CDC charts.
-              if (bmiPct != null) {
-                return (
-                  <>
-                    <View style={styles.bmiBadge}>
-                      <Text style={styles.bmiBadgeText}>
-                        {classifyBmiPercentile(bmiPct)} · {ordinal(bmiPct)} percentile
-                      </Text>
-                    </View>
-                    <Text style={styles.bmiCaveat}>
-                      A screening estimate from CDC charts — not a diagnosis. Only a
-                      paediatrician can assess your child's weight.
-                    </Text>
-                  </>
-                )
-              }
-              // Adults (20+): the age charts no longer apply — use adult BMI bands.
-              if (m > 240) {
-                return (
-                  <>
-                    <View style={styles.bmiBadge}>
-                      <Text style={styles.bmiBadgeText}>
-                        {classifyAdultBmi(bmiV)} · BMI {Math.round(bmiV * 10) / 10}
-                      </Text>
-                    </View>
-                    <Text style={styles.bmiCaveat}>
-                      A general adult BMI range — not a diagnosis. BMI doesn't capture
-                      muscle or body composition; a clinician reads it with the full picture.
-                    </Text>
-                  </>
-                )
-              }
-              return null
-            })()}
-          <GrowthLineChart
-            points={series}
-            unitLabel={unitLabel}
-            color={METRIC_COLOR[metric]}
-            bands={bands}
-            target={metric === 'weight' && goal ? toDisp(goal.targetWeightKg) : undefined}
-          />
-          {series.length > 1 && (
-            <View style={styles.trendBadge}>
-              <Ionicons
-                name={gain >= 0 ? 'trending-up' : 'trending-down'}
-                size={13}
-                color={colors.accent}
-              />
-              <Text style={styles.trendBadgeText}>
-                {gain >= 0 ? '+' : ''}
-                {gain} {unitLabel} since first recorded
-              </Text>
-            </View>
-          )}
-          {trendNote && (
-            <View style={styles.insight}>
-              <Ionicons name="pulse" size={16} color={colors.accent} />
-              <Text style={styles.insightText}>{trendNote}</Text>
-            </View>
-          )}
-        </View>
-      ) : (
-        <EmptyState
-          icon="trending-up"
-          title={`Track ${child.name}'s growth`}
-          subtitle={
-            history.length === 0
-              ? `Log a height & weight to see ${child.name}'s percentiles and trend.`
-              : `Log another measurement on a later date to see the growth trend here.`
-          }
-          cta={{
-            label: 'Log a measurement',
-            icon: 'add',
-            onPress: () => router.push(`/log-measurement/${id}`),
-          }}
-        />
-      )}
-
       {history.length > 0 && (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>
@@ -696,6 +701,7 @@ const styles = StyleSheet.create({
   statRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   statLabel: { fontSize: 13, color: colors.textMuted },
   statValue: { fontSize: 14, fontWeight: '700', color: colors.text },
+  nowValue: { fontSize: 16, fontWeight: '900' },
   statusChip: {
     alignSelf: 'flex-start',
     borderRadius: radius.pill,
