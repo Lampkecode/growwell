@@ -49,6 +49,7 @@ const DEFAULT_REMINDERS: ReminderSettings = {
   dinnerTime: '18:00',
   windDown: false,
   windDownTime: '19:30',
+  weeklyReview: false,
 }
 
 type PickerKey = 'water' | 'waterTopUp' | 'vitaminD' | 'breakfast' | 'lunch' | 'dinner' | 'windDown'
@@ -148,7 +149,8 @@ export default function SettingsScreen() {
       next.vitaminD ||
       next.weighIn ||
       next.mealtime ||
-      next.windDown
+      next.windDown ||
+      next.weeklyReview
     const ok = await syncReminders(next)
     if (!ok && anyOn) {
       notificationsBlockedAlert('Notifications are off')
@@ -589,7 +591,7 @@ export default function SettingsScreen() {
           </View>
         )}
 
-        <View style={[styles.remRow, styles.remRowLast]}>
+        <View style={styles.remRow}>
           <View style={styles.rowIcon}>
             <Ionicons name="moon-outline" size={18} color={colors.primary} />
           </View>
@@ -605,6 +607,21 @@ export default function SettingsScreen() {
           <Switch
             value={reminders.windDown}
             onValueChange={(v) => applyReminders({ ...reminders, windDown: v })}
+            trackColor={{ true: colors.accent }}
+          />
+        </View>
+
+        <View style={[styles.remRow, styles.remRowLast]}>
+          <View style={styles.rowIcon}>
+            <Ionicons name="calendar-outline" size={18} color={colors.primary} />
+          </View>
+          <View style={styles.remLabelWrap}>
+            <Text style={styles.remLabel}>Weekly review</Text>
+            <Text style={styles.remSubLabel}>A Sunday-evening look back on the week</Text>
+          </View>
+          <Switch
+            value={reminders.weeklyReview}
+            onValueChange={(v) => applyReminders({ ...reminders, weeklyReview: v })}
             trackColor={{ true: colors.accent }}
           />
         </View>

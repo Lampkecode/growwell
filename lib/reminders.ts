@@ -9,6 +9,7 @@ export interface ReminderSpec {
   trigger:
     | { kind: 'daily'; hour: number; minute: number }
     | { kind: 'monthly'; day: number; hour: number; minute: number }
+    | { kind: 'weekly'; weekday: number; hour: number; minute: number } // weekday 1=Sun
 }
 
 // A few bodies per reminder so the copy rotates daily and doesn't feel canned.
@@ -138,6 +139,15 @@ export function buildReminderRequests(r: ReminderSettings, now: Date = new Date(
     })
   }
 
+  if (r.weeklyReview) {
+    specs.push({
+      key: 'weeklyReview',
+      title: 'Your week in review 📅',
+      body: 'Take a moment to look back on the week and plan the next one.',
+      trigger: { kind: 'weekly', weekday: 1, hour: 18, minute: 0 }, // Sunday 6pm
+    })
+  }
+
   return specs
 }
 
@@ -151,6 +161,7 @@ const REMINDER_LABEL: Record<string, string> = {
   'meal-lunch': 'Lunch',
   'meal-dinner': 'Dinner',
   windDown: 'Wind-down',
+  weeklyReview: 'Weekly review',
 }
 
 // Pure: the soonest upcoming reminder from now, as a friendly label + time
@@ -186,19 +197,27 @@ export async function syncReminders(r: ReminderSettings): Promise<boolean> {
   if (status !== 'granted') return false
 
   for (const spec of specs) {
+    const t = spec.trigger
     const trigger =
-      spec.trigger.kind === 'daily'
+      t.kind === 'daily'
         ? {
             type: Notifications.SchedulableTriggerInputTypes.DAILY,
-            hour: spec.trigger.hour,
-            minute: spec.trigger.minute,
+            hour: t.hour,
+            minute: t.minute,
           }
-        : {
-            type: Notifications.SchedulableTriggerInputTypes.MONTHLY,
-            day: spec.trigger.day,
-            hour: spec.trigger.hour,
-            minute: spec.trigger.minute,
-          }
+        : t.kind === 'weekly'
+          ? {
+              type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
+              weekday: t.weekday,
+              hour: t.hour,
+              minute: t.minute,
+            }
+          : {
+              type: Notifications.SchedulableTriggerInputTypes.MONTHLY,
+              day: t.day,
+              hour: t.hour,
+              minute: t.minute,
+            }
     await Notifications.scheduleNotificationAsync({
       content: { title: spec.title, body: spec.body },
       trigger: trigger as Notifications.NotificationTriggerInput,

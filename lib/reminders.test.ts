@@ -1,5 +1,5 @@
 jest.mock('expo-notifications', () => ({
-  SchedulableTriggerInputTypes: { DAILY: 'daily', MONTHLY: 'monthly', TIME_INTERVAL: 'timeInterval' },
+  SchedulableTriggerInputTypes: { DAILY: 'daily', WEEKLY: 'weekly', MONTHLY: 'monthly', TIME_INTERVAL: 'timeInterval' },
   requestPermissionsAsync: jest.fn(),
   scheduleNotificationAsync: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(),
@@ -24,6 +24,7 @@ const off: ReminderSettings = {
   dinnerTime: '18:00',
   windDown: false,
   windDownTime: '19:30',
+  weeklyReview: false,
 }
 
 describe('buildReminderRequests', () => {
@@ -72,6 +73,13 @@ describe('buildReminderRequests', () => {
     expect(specs).toHaveLength(1)
     expect(specs[0].key).toBe('waterTopUp')
     expect(specs[0].trigger).toEqual({ kind: 'daily', hour: 15, minute: 30 })
+  })
+
+  it('schedules a weekly review on Sunday evening', () => {
+    const specs = buildReminderRequests({ ...off, weeklyReview: true })
+    expect(specs).toHaveLength(1)
+    expect(specs[0].key).toBe('weeklyReview')
+    expect(specs[0].trigger).toEqual({ kind: 'weekly', weekday: 1, hour: 18, minute: 0 })
   })
 
   it('schedules an evening wind-down at the chosen time', () => {

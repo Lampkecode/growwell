@@ -20,6 +20,7 @@ export interface ReminderSettings {
   dinnerTime: string // 'HH:MM'
   windDown: boolean // evening wind-down / added-sugar check
   windDownTime: string // 'HH:MM'
+  weeklyReview: boolean // Sunday-evening "review your week" nudge
 }
 
 export interface Settings {
@@ -55,6 +56,7 @@ const DEFAULTS: Settings = {
     dinnerTime: '18:00',
     windDown: false,
     windDownTime: '19:30',
+    weeklyReview: false,
   },
 }
 
