@@ -23,7 +23,7 @@ import {
   SortBy,
   ReminderSettings,
 } from '../lib/settings'
-import { syncReminders, sendTestReminder } from '../lib/reminders'
+import { syncReminders, sendTestReminder, buildReminderRequests, nextReminder } from '../lib/reminders'
 import { clearAllChildren } from '../lib/storage'
 import { addSampleChildren } from '../lib/sampleData'
 import { exportData, importData, getLastBackupAt } from '../lib/backup'
@@ -267,6 +267,9 @@ export default function SettingsScreen() {
     )
   }
 
+  const reminderSpecs = buildReminderRequests(reminders)
+  const upcomingReminder = nextReminder(reminderSpecs)
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={[styles.sectionLabel, styles.sectionLabelFirst]}>Subscription</Text>
@@ -381,6 +384,19 @@ export default function SettingsScreen() {
           <Text style={styles.cardTitle}>Reminders</Text>
         </View>
         <Text style={styles.cardHint}>Gentle reminders for water, vitamin D, meals, an evening wind-down, and monthly weigh-ins. Turn on any you'd like.</Text>
+
+        <View style={styles.remSummary}>
+          <Ionicons
+            name={reminderSpecs.length > 0 ? 'notifications' : 'notifications-off-outline'}
+            size={14}
+            color={reminderSpecs.length > 0 ? colors.primary : colors.textFaint}
+          />
+          <Text style={styles.remSummaryText}>
+            {reminderSpecs.length === 0
+              ? 'None on yet'
+              : `${reminderSpecs.length} on${upcomingReminder ? ` · next: ${upcomingReminder.label} at ${displayTime(upcomingReminder.time)}` : ''}`}
+          </Text>
+        </View>
 
         {notifBlocked && (
           <Pressable
@@ -727,6 +743,18 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   blockedText: { flex: 1, fontSize: 13, color: colors.warn, fontWeight: '600' },
+  remSummary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    backgroundColor: colors.primarySofter,
+    borderRadius: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 12,
+    marginTop: -4,
+    marginBottom: 12,
+  },
+  remSummaryText: { flex: 1, fontSize: 13, color: colors.text, fontWeight: '600' },
   toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   toggleLabelWrap: { flex: 1 },
   toggleHint: { fontSize: 13, color: colors.textMuted, marginTop: 2 },

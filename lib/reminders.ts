@@ -140,6 +140,40 @@ export function buildReminderRequests(r: ReminderSettings, now: Date = new Date(
   return specs
 }
 
+// A short label per reminder key for the Settings summary line.
+const REMINDER_LABEL: Record<string, string> = {
+  water: 'Water',
+  waterTopUp: 'Water top-up',
+  vitaminD: 'Vitamin D',
+  weighIn: 'Weigh-in',
+  'meal-breakfast': 'Breakfast',
+  'meal-lunch': 'Lunch',
+  'meal-dinner': 'Dinner',
+  windDown: 'Wind-down',
+}
+
+// Pure: the soonest upcoming reminder from now, as a friendly label + time
+// ("Lunch", "12:00"). Daily specs roll to tomorrow if already past today; the
+// monthly weigh-in is treated as a daily-time candidate (good enough to preview
+// the next nudge). Returns null when nothing is scheduled.
+export function nextReminder(
+  specs: ReminderSpec[],
+  now: Date = new Date()
+): { label: string; time: string } | null {
+  if (specs.length === 0) return null
+  const nowMins = now.getHours() * 60 + now.getMinutes()
+  let best: { spec: ReminderSpec; wait: number } | null = null
+  for (const spec of specs) {
+    const mins = spec.trigger.hour * 60 + spec.trigger.minute
+    const wait = mins >= nowMins ? mins - nowMins : mins + 1440 - nowMins // wrap to tomorrow
+    if (!best || wait < best.wait) best = { spec, wait }
+  }
+  if (!best) return null
+  const { hour, minute } = best.spec.trigger
+  const time = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
+  return { label: REMINDER_LABEL[best.spec.key] ?? best.spec.key, time }
+}
+
 // IO: reschedules all local notifications to match the current settings.
 // Returns false if notification permission was denied.
 export async function syncReminders(r: ReminderSettings): Promise<boolean> {

@@ -6,7 +6,7 @@ jest.mock('expo-notifications', () => ({
 }))
 
 import * as Notifications from 'expo-notifications'
-import { buildReminderRequests, sendTestReminder } from './reminders'
+import { buildReminderRequests, nextReminder, sendTestReminder } from './reminders'
 import { ReminderSettings } from './settings'
 
 const off: ReminderSettings = {
@@ -84,6 +84,36 @@ describe('buildReminderRequests', () => {
       Array.from({ length: 6 }, (_, k) => buildReminderRequests(on, new Date(2026, 0, 1 + k))[0].body)
     )
     expect(bodies.size).toBeGreaterThan(1)
+  })
+})
+
+describe('nextReminder', () => {
+  const at = (h: number, m = 0) => new Date(2026, 5, 15, h, m)
+
+  it('returns null when nothing is scheduled', () => {
+    expect(nextReminder([], at(8))).toBeNull()
+  })
+
+  it('picks the soonest still-upcoming reminder today', () => {
+    const specs = buildReminderRequests({
+      ...off,
+      mealtime: true,
+      breakfastTime: '08:00',
+      lunchTime: '12:00',
+      dinnerTime: '18:00',
+    })
+    expect(nextReminder(specs, at(10))).toEqual({ label: 'Lunch', time: '12:00' })
+  })
+
+  it('wraps to the earliest tomorrow when all are past', () => {
+    const specs = buildReminderRequests({
+      ...off,
+      mealtime: true,
+      breakfastTime: '08:00',
+      lunchTime: '12:00',
+      dinnerTime: '18:00',
+    })
+    expect(nextReminder(specs, at(20))).toEqual({ label: 'Breakfast', time: '08:00' })
   })
 })
 
