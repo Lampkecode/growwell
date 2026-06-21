@@ -5,6 +5,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Switch,
   Text,
@@ -86,6 +87,9 @@ function applyPickerChange(key: PickerKey, time: string, r: ReminderSettings): R
 }
 
 const APP_VERSION = Constants.expoConfig?.version ?? '1.0'
+const APP_STORE_ID = '6780671839'
+const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`
+const APP_REVIEW_URL = `${APP_STORE_URL}?action=write-review`
 
 export default function SettingsScreen() {
   const router = useRouter()
@@ -208,6 +212,21 @@ export default function SettingsScreen() {
         'No mail app found',
         `Email us at ${SUPPORT_EMAIL} and we'll get back to you.`
       )
+    }
+  }
+
+  async function rateApp() {
+    const ok = await Linking.canOpenURL(APP_REVIEW_URL)
+    await Linking.openURL(ok ? APP_REVIEW_URL : APP_STORE_URL)
+  }
+
+  async function shareApp() {
+    try {
+      await Share.share({
+        message: `GrowWell — daily nutrition targets and growth tracking for your whole family. ${APP_STORE_URL}`,
+      })
+    } catch {
+      // user dismissed the share sheet — no-op
     }
   }
 
@@ -672,6 +691,32 @@ export default function SettingsScreen() {
           <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
         </View>
         <Text style={styles.linkText}>About & data sources</Text>
+        <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+      </Pressable>
+
+      <Pressable
+        style={styles.linkRow}
+        onPress={rateApp}
+        accessibilityRole="button"
+        accessibilityLabel="Rate GrowWell on the App Store"
+      >
+        <View style={styles.rowIcon}>
+          <Ionicons name="star-outline" size={18} color={colors.primary} />
+        </View>
+        <Text style={styles.linkText}>Rate GrowWell</Text>
+        <Ionicons name="open-outline" size={18} color={colors.textFaint} />
+      </Pressable>
+
+      <Pressable
+        style={styles.linkRow}
+        onPress={shareApp}
+        accessibilityRole="button"
+        accessibilityLabel="Share GrowWell"
+      >
+        <View style={styles.rowIcon}>
+          <Ionicons name="share-social-outline" size={18} color={colors.primary} />
+        </View>
+        <Text style={styles.linkText}>Share GrowWell</Text>
         <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
       </Pressable>
 
