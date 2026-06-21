@@ -13,6 +13,7 @@ import {
   completePurchase,
   openManageSubscriptions,
   addPurchaseListeners,
+  getActivePlan,
   SKU_FOR_PLAN,
   type PlanId,
 } from '../lib/subscription'
@@ -23,6 +24,7 @@ const CACHE_KEY = 'kidnutri_premium'
 
 interface SubscriptionContextValue {
   isPremium: boolean
+  activePlan: PlanId | null // 'monthly' | 'annual' when known (real builds only)
   loading: boolean // true until the first entitlement check resolves
   purchasing: boolean
   // Live store products keyed by plan; null until fetched (Expo Go/offline) or
@@ -44,6 +46,7 @@ export function useSubscription(): SubscriptionContextValue {
 
 export default function SubscriptionProvider({ children }: { children: React.ReactNode }) {
   const [isPremium, setIsPremium] = useState(false)
+  const [activePlan, setActivePlan] = useState<PlanId | null>(null)
   const [loading, setLoading] = useState(true)
   const [purchasing, setPurchasing] = useState(false)
   const [products, setProducts] = useState<Record<PlanId, ProductSubscription | null>>({
@@ -58,11 +61,13 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
     // A redeemed free-access code always wins, even over the store result.
     if (await hasCompAccess()) {
       setIsPremium(true)
+      setActivePlan(null) // comp access isn't a store plan
       return true
     }
     try {
       const active = await isPremiumActive()
       setIsPremium(active)
+      setActivePlan(active ? await getActivePlan() : null)
       await AsyncStorage.setItem(CACHE_KEY, active ? '1' : '0')
       return active
     } catch {
@@ -190,7 +195,7 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
 
   return (
     <SubscriptionContext.Provider
-      value={{ isPremium, loading, purchasing, products, purchase, restore, manage, redeem }}
+      value={{ isPremium, activePlan, loading, purchasing, products, purchase, restore, manage, redeem }}
     >
       {children}
     </SubscriptionContext.Provider>

@@ -16,6 +16,15 @@ export const SKU_FOR_PLAN: Record<PlanId, string> = {
   annual: PREMIUM_ANNUAL_SKU,
 }
 
+// Pure: which plan a store product id belongs to, or null if it's neither of
+// ours. Used to label the active subscription in Settings.
+export function planFromSku(sku: string | null | undefined): PlanId | null {
+  if (!sku) return null
+  if (sku === PREMIUM_SKU) return 'monthly'
+  if (sku === PREMIUM_ANNUAL_SKU) return 'annual'
+  return null
+}
+
 // react-native-iap is a native (Nitro) module that Expo Go can't load. Detect
 // Expo Go so we only ever lazy-load the module inside real dev/production builds.
 export const storeAvailable =
@@ -57,6 +66,21 @@ export async function isPremiumActive(): Promise<boolean> {
   const { getActiveSubscriptions } = await iap()
   const active = await getActiveSubscriptions(PREMIUM_SKUS)
   return active.some((s) => s.isActive)
+}
+
+// Which plan is currently active ('monthly' | 'annual'), or null when none is
+// active or the store can't say (Expo Go, offline, comp access). Lets Settings
+// label the subscription precisely without changing the entitlement logic.
+export async function getActivePlan(): Promise<PlanId | null> {
+  if (!storeAvailable) return null
+  try {
+    const { getActiveSubscriptions } = await iap()
+    const active = await getActiveSubscriptions(PREMIUM_SKUS)
+    const sub = active.find((s) => s.isActive)
+    return planFromSku((sub as { productId?: string } | undefined)?.productId)
+  } catch {
+    return null
+  }
 }
 
 // Kicks off the purchase of a specific plan's SKU. The result arrives

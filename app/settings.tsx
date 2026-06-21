@@ -89,7 +89,7 @@ const APP_VERSION = Constants.expoConfig?.version ?? '1.0'
 
 export default function SettingsScreen() {
   const router = useRouter()
-  const { isPremium, manage, restore } = useSubscription()
+  const { isPremium, activePlan, manage, restore } = useSubscription()
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
   const [sortBy, setSortBy] = useState<SortBy>('recent')
@@ -285,7 +285,13 @@ export default function SettingsScreen() {
             style={[styles.subBadge, { backgroundColor: isPremium ? colors.primarySoft : colors.dangerSoft }]}
           >
             <Text style={[styles.subBadgeText, { color: isPremium ? colors.primary : colors.danger }]}>
-              {isPremium ? 'Premium · Active' : 'Inactive'}
+              {isPremium
+                ? activePlan === 'annual'
+                  ? 'Premium · Annual'
+                  : activePlan === 'monthly'
+                    ? 'Premium · Monthly'
+                    : 'Premium · Active'
+                : 'Inactive'}
             </Text>
           </View>
         </View>
