@@ -289,10 +289,10 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
   todayMetrics: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  todayCal: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
-  todayProtein: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
+  todayCal: { fontSize: 13, color: colors.textMuted, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  todayProtein: { fontSize: 13, color: colors.textMuted, fontWeight: '700', fontVariant: ['tabular-nums'] },
   waterChip: { flexDirection: 'row', alignItems: 'center', gap: 1 },
-  todayWater: { fontSize: 13, color: colors.textMuted, fontWeight: '700' },
+  todayWater: { fontSize: 13, color: colors.textMuted, fontWeight: '700', fontVariant: ['tabular-nums'] },
   todayWaterDone: { color: colors.info },
   todayTrack: {
     height: 6,

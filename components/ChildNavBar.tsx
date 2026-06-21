@@ -61,6 +61,7 @@ export default function ChildNavBar({ childId }: { childId: string }) {
               />
             </View>
             <Text style={[styles.label, active && styles.labelActive]}>{item.label}</Text>
+            <View style={[styles.tick, active && styles.tickActive]} />
           </Pressable>
         )
       })}
@@ -88,4 +89,7 @@ const styles = StyleSheet.create({
   iconWrapActive: { backgroundColor: colors.popSoft },
   label: { fontSize: 11, fontWeight: '600', color: colors.textMuted },
   labelActive: { color: colors.pop, fontWeight: '700' },
+  // A short ruler-tick under the active tab — echoes the TickLabel eyebrow motif.
+  tick: { width: 14, height: 2, borderRadius: 1, marginTop: 3, backgroundColor: 'transparent' },
+  tickActive: { backgroundColor: colors.pop },
 })

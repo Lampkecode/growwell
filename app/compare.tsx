@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
   headAge: { fontSize: 12, color: colors.textMuted, marginTop: -2 },
   valueRow: { flexDirection: 'row', alignItems: 'center' },
   valueCell: { alignItems: 'center', justifyContent: 'center' },
-  valueText: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  valueText: { fontSize: 15, fontWeight: '700', color: colors.primary, fontVariant: ['tabular-nums'] },
   valueStrong: { fontSize: 17, fontWeight: '900' },
   valueMuted: { fontSize: 14, fontWeight: '600', color: colors.textMuted },
   // The highest / lowest cell in a row get a soft tinted chip so the standout

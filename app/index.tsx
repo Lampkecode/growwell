@@ -40,6 +40,7 @@ import Segmented from '../components/Segmented'
 import Display from '../components/Display'
 import TickLabel from '../components/TickLabel'
 import GrowthCurveHero from '../components/GrowthCurveHero'
+import Skeleton from '../components/Skeleton'
 import { LinearGradient } from 'expo-linear-gradient'
 import { brandGradient, colors, fabShadow, radius, shadow, space } from '../lib/theme'
 
@@ -275,8 +276,11 @@ export default function HomeScreen() {
 
   if (loading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
+      <View style={styles.skeletonWrap}>
+        <Skeleton height={150} radius={radius.xl} style={{ marginBottom: space.lg }} />
+        {[0, 1, 2].map((i) => (
+          <Skeleton key={i} height={132} radius={radius.xl} style={{ marginBottom: space.md }} />
+        ))}
       </View>
     )
   }
@@ -601,6 +605,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.bg,
   },
+  skeletonWrap: { flex: 1, backgroundColor: colors.bg, padding: space.xl, paddingTop: space.xxxl },
   list: {
     padding: space.xl,
     paddingBottom: 110,
