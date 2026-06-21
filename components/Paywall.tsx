@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Ionicons } from '@expo/vector-icons'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useSubscription } from './SubscriptionProvider'
+import type { PlanId } from '../lib/subscription'
 import Logo from './Logo'
 import Display from './Display'
 import { TERMS_URL, PRIVACY_URL } from '../lib/legal'
@@ -31,8 +32,6 @@ const PROOF = [
   { icon: 'lock-closed-outline', text: 'Private — stays on your device' },
   { icon: 'ban-outline', text: 'No ads, ever' },
 ] as const
-
-type PlanId = 'monthly' | 'annual'
 
 // Pull the leading currency symbol off a localized price string ("$59.99" → "$",
 // "59,99 €" → "" then fall back). Best-effort; only used for the derived
@@ -57,6 +56,7 @@ export default function Paywall() {
   // App Store Connect / Play product — these fallbacks only show before the live
   // products load (Expo Go, offline) or before the annual SKU is configured.
   const monthlyPrice = products.monthly?.displayPrice ?? '$9.99'
+  const sixmonthPrice = products.sixmonth?.displayPrice ?? '$47.99'
   const annualPrice = products.annual?.displayPrice ?? '$59.99'
 
   // Numeric prices (when the store exposes them) drive the "~$X/mo" and savings
@@ -66,11 +66,25 @@ export default function Paywall() {
     return typeof v === 'number' ? v : null
   }
   const monthlyNum = numPrice(products.monthly) ?? 9.99
+  const sixmonthNum = numPrice(products.sixmonth) ?? 47.99
   const annualNum = numPrice(products.annual) ?? 59.99
-  const perMonth = annualNum / 12
-  const savingsPct = Math.max(0, Math.round((1 - perMonth / monthlyNum) * 100))
   const sym = currencySymbol(annualPrice)
-  const perMonthLabel = `${sym}${perMonth.toFixed(2)}/mo`
+
+  // Per-month equivalent + % saved vs paying monthly, per plan.
+  const perMonthAnnual = annualNum / 12
+  const perMonthSix = sixmonthNum / 6
+  const savingsAnnual = Math.max(0, Math.round((1 - perMonthAnnual / monthlyNum) * 100))
+  const savingsSix = Math.max(0, Math.round((1 - perMonthSix / monthlyNum) * 100))
+  const perMonthLabel = `${sym}${perMonthAnnual.toFixed(2)}/mo`
+  const perMonthSixLabel = `${sym}${perMonthSix.toFixed(2)}/mo`
+
+  // The full renewal phrase for the trial line, per selected plan.
+  const renewLabel =
+    plan === 'annual'
+      ? `${annualPrice}/year`
+      : plan === 'sixmonth'
+        ? `${sixmonthPrice}/6 months`
+        : `${monthlyPrice}/month`
 
   async function applyCode() {
     setCodeError(null)
@@ -138,9 +152,9 @@ export default function Paywall() {
             accessibilityState={{ selected: plan === 'annual' }}
             accessibilityLabel={`Annual plan, ${annualPrice} per year, about ${perMonthLabel}`}
           >
-            {savingsPct > 0 && (
+            {savingsAnnual > 0 && (
               <View style={styles.bestBadge}>
-                <Text style={styles.bestBadgeText}>BEST VALUE · SAVE {savingsPct}%</Text>
+                <Text style={styles.bestBadgeText}>BEST VALUE · SAVE {savingsAnnual}%</Text>
               </View>
             )}
             <View style={styles.planMain}>
@@ -150,6 +164,29 @@ export default function Paywall() {
               <View style={styles.planText}>
                 <Text style={styles.planName}>Annual</Text>
                 <Text style={styles.planSub}>{annualPrice} / year · just {perMonthLabel}</Text>
+              </View>
+            </View>
+          </Pressable>
+
+          <Pressable
+            style={[styles.planCard, plan === 'sixmonth' && styles.planCardActive]}
+            onPress={() => setPlan('sixmonth')}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: plan === 'sixmonth' }}
+            accessibilityLabel={`6 month plan, ${sixmonthPrice} for 6 months, about ${perMonthSixLabel}`}
+          >
+            {savingsSix > 0 && (
+              <View style={styles.saveBadge}>
+                <Text style={styles.saveBadgeText}>SAVE {savingsSix}%</Text>
+              </View>
+            )}
+            <View style={styles.planMain}>
+              <View style={styles.radio}>
+                {plan === 'sixmonth' && <View style={styles.radioDot} />}
+              </View>
+              <View style={styles.planText}>
+                <Text style={styles.planName}>6 months</Text>
+                <Text style={styles.planSub}>{sixmonthPrice} / 6 months · {perMonthSixLabel}</Text>
               </View>
             </View>
           </Pressable>
@@ -174,7 +211,7 @@ export default function Paywall() {
         </View>
 
         <Text style={styles.trialLine}>
-          7 days free, then {plan === 'annual' ? `${annualPrice}/year` : `${monthlyPrice}/month`}
+          7 days free, then {renewLabel}
         </Text>
         <Text style={styles.priceSub}>Cancel anytime before the trial ends and you won't be charged.</Text>
 
@@ -339,6 +376,18 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
   },
   bestBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
+  // The mid-tier 6-month badge — mint, so it reads as a saving without competing
+  // with the coral "best value" on annual.
+  saveBadge: {
+    position: 'absolute',
+    top: -10,
+    right: 14,
+    backgroundColor: colors.accent,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  saveBadgeText: { color: colors.bg, fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
   planMain: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   radio: {
     width: 22,

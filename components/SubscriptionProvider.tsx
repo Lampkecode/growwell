@@ -51,6 +51,7 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
   const [purchasing, setPurchasing] = useState(false)
   const [products, setProducts] = useState<Record<PlanId, ProductSubscription | null>>({
     monthly: null,
+    sixmonth: null,
     annual: null,
   })
   const connected = useRef(false)
@@ -127,6 +128,7 @@ export default function SubscriptionProvider({ children }: { children: React.Rea
             const byId = (id: string) => list.find((p) => p.id === id) ?? null
             setProducts({
               monthly: byId(SKU_FOR_PLAN.monthly),
+              sixmonth: byId(SKU_FOR_PLAN.sixmonth),
               annual: byId(SKU_FOR_PLAN.annual),
             })
           })

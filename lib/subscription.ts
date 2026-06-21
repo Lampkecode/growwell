@@ -7,12 +7,14 @@ import type { ProductSubscription, Purchase } from 'react-native-iap'
 // subscription group; the same product IDs are configured in App Store Connect
 // and Google Play Console. Monthly ships in 1.0.0; annual is added in 1.1.0.
 export const PREMIUM_SKU = 'growwell_premium_monthly'
+export const PREMIUM_SIXMONTH_SKU = 'growwell_premium_6month'
 export const PREMIUM_ANNUAL_SKU = 'growwell_premium_annual'
-export const PREMIUM_SKUS = [PREMIUM_SKU, PREMIUM_ANNUAL_SKU]
+export const PREMIUM_SKUS = [PREMIUM_SKU, PREMIUM_SIXMONTH_SKU, PREMIUM_ANNUAL_SKU]
 
-export type PlanId = 'monthly' | 'annual'
+export type PlanId = 'monthly' | 'sixmonth' | 'annual'
 export const SKU_FOR_PLAN: Record<PlanId, string> = {
   monthly: PREMIUM_SKU,
+  sixmonth: PREMIUM_SIXMONTH_SKU,
   annual: PREMIUM_ANNUAL_SKU,
 }
 
@@ -21,6 +23,7 @@ export const SKU_FOR_PLAN: Record<PlanId, string> = {
 export function planFromSku(sku: string | null | undefined): PlanId | null {
   if (!sku) return null
   if (sku === PREMIUM_SKU) return 'monthly'
+  if (sku === PREMIUM_SIXMONTH_SKU) return 'sixmonth'
   if (sku === PREMIUM_ANNUAL_SKU) return 'annual'
   return null
 }

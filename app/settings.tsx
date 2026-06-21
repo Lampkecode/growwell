@@ -306,15 +306,24 @@ export default function SettingsScreen() {
   const upcomingReminder = nextReminder(reminderSpecs)
 
   // Subscription badge: plan name + live price when the store knows it.
-  const planName = activePlan === 'annual' ? 'Annual' : activePlan === 'monthly' ? 'Monthly' : null
+  const planName =
+    activePlan === 'annual'
+      ? 'Annual'
+      : activePlan === 'sixmonth'
+        ? '6-month'
+        : activePlan === 'monthly'
+          ? 'Monthly'
+          : null
   const planPrice = activePlan ? products[activePlan]?.displayPrice ?? null : null
-  const planPeriod = activePlan === 'annual' ? '/yr' : activePlan === 'monthly' ? '/mo' : ''
+  const planPeriod =
+    activePlan === 'annual' ? '/yr' : activePlan === 'sixmonth' ? '/6mo' : activePlan === 'monthly' ? '/mo' : ''
   const subBadgeLabel = !isPremium
     ? 'Inactive'
     : `Premium${planName ? ` · ${planName}` : ' · Active'}${planPrice ? ` · ${planPrice}${planPeriod}` : ''}`
   // Plans & pricing, visible without opening the paywall (store prices when known,
   // else the documented defaults).
   const monthlyPrice = products.monthly?.displayPrice ?? '$9.99'
+  const sixmonthPrice = products.sixmonth?.displayPrice ?? '$47.99'
   const annualPrice = products.annual?.displayPrice ?? '$59.99'
 
   return (
@@ -336,7 +345,7 @@ export default function SettingsScreen() {
         </View>
         {!isPremium && (
           <Text style={styles.plansLine}>
-            Plans: {monthlyPrice}/mo · {annualPrice}/yr · 7-day free trial
+            Plans: {monthlyPrice}/mo · {sixmonthPrice}/6mo · {annualPrice}/yr · 7-day free trial
           </Text>
         )}
         <Pressable

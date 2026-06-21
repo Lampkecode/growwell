@@ -1,8 +1,9 @@
-import { planFromSku, PREMIUM_SKU, PREMIUM_ANNUAL_SKU } from './subscription'
+import { planFromSku, PREMIUM_SKU, PREMIUM_SIXMONTH_SKU, PREMIUM_ANNUAL_SKU } from './subscription'
 
 describe('planFromSku', () => {
   it('maps the known product ids to their plan', () => {
     expect(planFromSku(PREMIUM_SKU)).toBe('monthly')
+    expect(planFromSku(PREMIUM_SIXMONTH_SKU)).toBe('sixmonth')
     expect(planFromSku(PREMIUM_ANNUAL_SKU)).toBe('annual')
   })
 
