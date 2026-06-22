@@ -167,7 +167,77 @@ honest default.
 
 ---
 
+## 4. Awareness ads (top of funnel — buy *attention*, not installs)
+
+**What they are.** You pay for **eyeballs and recall**, not clicks or installs. The goal is to
+move people from *not knowing GrowWell exists* toward *knowing what it's for*. Success is
+measured in **reach, frequency, CPM, video-view rate, and brand/search lift** — never CPI.
+
+**Where they run.**
+- **Google: Demand Gen campaigns** (the modern awareness/consideration product — it **replaced
+  Discovery**, and in 2025 Google **upgraded Video Action campaigns into Demand Gen**). One
+  campaign spans **YouTube + Shorts, Discover, and Gmail** (~3B monthly users) from image/video
+  assets. **Video reach** campaigns on YouTube are the purest awareness buy.
+- **Meta / TikTok:** "Awareness" / "Reach" / "Video views" objectives — cheap impressions and
+  view-throughs.
+
+**How you measure it.** Not by last-click ROI. Use **Brand Lift** and **Search Lift** studies
+(available for YouTube Video + Demand Gen) — surveyed recall/consideration, and whether your
+branded searches rise after the campaign. Expect **fuzzy, lagged, compounding** results.
+
+**Canon tie-in** (see `general-marketing.md`): this is the **brand-building** half of Binet &
+Field's ~60/40, and it does Schwartz's *Unaware → Problem-aware → Solution-aware* job. It builds
+slowly and is hard to attribute — the opposite of Apple Search Ads' instant intent.
+
+**Verdict for GrowWell.** **Not your first paid dollar.** A solo indie can't outspend anyone on
+reach, and awareness ROI is the hardest to prove. Two honest caveats:
+1. **Get awareness for free first.** Organic **short-form video** (TikTok/Reels/Shorts — see
+   `shortform-apps.md`) *is* awareness, at $0. Exhaust that before paying for impressions.
+2. **When to pay:** only once Apple Search Ads is **profitable** and you want to widen the top of
+   funnel — then run cheap **video-view** campaigns whose real job is to (a) make the *problem +
+   privacy reveal* land and (b) **seed a warm, on-platform audience** you can re-engage (§5).
+
+## 5. Retargeting ads (re-engage people who already showed interest)
+
+**What they are.** Show ads to people who already touched you — visited the site, watched a
+video, engaged on social, or **installed but never subscribed**. Normally the **cheapest, highest-
+ROI** spend, because the audience is warm.
+
+**How it normally works — and why GrowWell hits a wall.** Classic retargeting runs on **cookies,
+site pixels, email lists, or device IDs (IDFA)**. GrowWell deliberately has **none of those**:
+- **No site pixel / no analytics.** Web retargeting needs a Meta/Google **pixel on the landing
+  page** — the exact tracking the brand promises it doesn't do. Putting one there contradicts the
+  wedge.
+- **No accounts / no email list.** There's no signup, so there's **no CRM audience** to retarget.
+- **iOS ATT + SKAN.** Even *app* retargeting needs **IDFA** (ATT opt-in only **~15–25%**) plus a
+  mobile measurement partner; post-ATT, precision, reporting, and CPA all get **worse**.
+
+So **pixel/list/IDFA retargeting is off the table by design** — a *consequence of the privacy
+wedge, not a gap to fix.* Don't bolt tracking onto a "we don't track you" app to chase it.
+
+**Privacy-preserving alternatives that need no pixel or IDFA:**
+- **On-platform engaged audiences.** YouTube/TikTok/Meta let you re-show ads to people who
+  **watched your videos or engaged with your profile** — that audience lives *inside the platform*,
+  built from their own behavior, **no tag on your site**. This is the cleanest "retargeting"
+  GrowWell can run: pay a little to *remind your video-viewers* to download.
+- **Organic re-engagement.** A steady posting cadence keeps you in front of the same followers
+  for free — the indie's real retargeting.
+- **App Store mechanics.** Custom product pages, store re-engagement, and well-timed **in-app
+  ratings prompts** (local, no tracking) recover warm users without any ad pixel.
+
+**Verdict for GrowWell.** **Skip pixel/list retargeting** — brand and infra both say no, and it's
+fine. If you ever want a paid "remind" layer, use **on-platform video-viewer audiences** (built
+in §4's awareness views) as a small, warm bottom-of-funnel nudge — not a core channel.
+
+---
+
 ## Sources
+- [Google Ads Help — About Demand Gen campaigns](https://support.google.com/google-ads/answer/13695777)
+- [Google Ads Help — Video Action Campaigns upgrading to Demand Gen](https://support.google.com/google-ads/answer/15110871)
+- [Google Ads Help — Set up Brand Lift](https://support.google.com/google-ads/answer/9049373)
+- [AdExchanger — Reprioritizing iOS retargeting in a post-ATT landscape](https://www.adexchanger.com/content-studio/how-to-reprioritize-ios-retargeting-in-a-post-att-landscape/)
+- [Remerge — App retargeting in the privacy-first era](https://www.remerge.io/findings/blog-post/app-retargeting-in-the-privacy-first-era)
+- [Credo — Remarketing, retargeting & privacy as cookies crumble](https://getcredo.com/remarketing-retargeting-privacy-and-cookies/)
 - [Google Ads Help — Best practices for iOS App campaigns](https://support.google.com/google-ads/answer/10384955)
 - [Google Ads Help — SKAdNetwork install & in-app event reporting for iOS App campaigns](https://support.google.com/google-ads/answer/14892597)
 - [Google Ads Help — Set up your SKAdNetwork conversion value schema](https://support.google.com/google-ads/answer/13286653)
