@@ -31,7 +31,9 @@ import {
   buildGrowthHighlights,
   OverviewAlert,
   GrowthHighlight,
+  TodayStatus,
 } from '../lib/overview'
+import { getSugarGrams } from '../lib/sugar'
 import { Child } from '../types'
 import { buildHero } from '../lib/growthHero'
 import ChildCard from '../components/ChildCard'
@@ -125,12 +127,14 @@ export default function HomeScreen() {
     // and each child's calories-logged-vs-target for the home card's today row.
     const unlogged = new Set<string>()
     const todayMap = new Map<string, TodayGlance>()
+    const statusMap = new Map<string, TodayStatus>()
     await Promise.all(
       data.map(async (c) => {
-        const [entries, water, waterOverride] = await Promise.all([
+        const [entries, water, waterOverride, sugarGrams] = await Promise.all([
           getIntake(c.id),
           getWaterCups(c.id),
           getWaterTarget(c.id),
+          getSugarGrams(c.id),
         ])
         if (entries.length === 0) unlogged.add(c.id)
         const totals = sumIntake(entries, allFoods)
@@ -144,9 +148,16 @@ export default function HomeScreen() {
           water,
           waterTarget,
         })
+        statusMap.set(c.id, {
+          logged: entries.length > 0,
+          water,
+          waterTarget,
+          sugarGrams,
+          sugarLimit: needs.addedSugarMax,
+        })
       })
     )
-    setAlerts(buildAlerts(data, unlogged))
+    setAlerts(buildAlerts(data, unlogged, new Date(), statusMap))
     setToday(todayMap)
     setLastBackup(await getLastBackupAt())
   }, [])

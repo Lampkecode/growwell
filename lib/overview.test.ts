@@ -52,13 +52,50 @@ describe('buildAlerts', () => {
     expect(alerts.some((a) => a.id === `bmi-${heavy.id}`)).toBe(true)
   })
 
-  it('sorts warnings ahead of informational nudges', () => {
+  it('sorts warnings ahead of informational nudges, positives last', () => {
     const c = makeChild({
       name: 'Both',
       measurements: [{ date: '2026-01-01', weight_kg: 18, height_cm: 110 }], // stale → warn
     })
     const alerts = buildAlerts([c], new Set([c.id]), NOW) // also unlogged → info
     expect(alerts[0].severity).toBe('warn')
+  })
+
+  describe('today-status nudges', () => {
+    const recent = (over: { name: string } & Partial<Child>) =>
+      makeChild({ measurements: [{ date: '2026-06-10', weight_kg: 18, height_cm: 110 }], ...over })
+    const status = (over: Partial<import('./overview').TodayStatus> = {}) =>
+      new Map([['mia', { logged: true, water: 6, waterTarget: 6, sugarGrams: 0, sugarLimit: 25, ...over }]])
+
+    it('flags being over the added-sugar limit', () => {
+      const c = recent({ name: 'Mia' })
+      const alerts = buildAlerts([c], new Set(), NOW, status({ sugarGrams: 40, sugarLimit: 25 }))
+      expect(alerts.some((a) => a.id === 'sugar-mia' && a.severity === 'warn')).toBe(true)
+    })
+
+    it('nudges about no water only in the evening', () => {
+      const c = recent({ name: 'Mia' })
+      const noon = new Date('2026-06-14T11:00:00')
+      const evening = new Date('2026-06-14T19:00:00')
+      const s = () => status({ water: 0, waterTarget: 6 })
+      expect(buildAlerts([c], new Set(), noon, s()).some((a) => a.id === 'water-mia')).toBe(false)
+      expect(buildAlerts([c], new Set(), evening, s()).some((a) => a.id === 'water-mia')).toBe(true)
+    })
+
+    it('adds a positive note when the day is fully on track and nothing else flags', () => {
+      const c = recent({ name: 'Mia' })
+      const alerts = buildAlerts([c], new Set(), NOW, status())
+      const good = alerts.find((a) => a.id === 'good-mia')
+      expect(good?.severity).toBe('good')
+      expect(alerts[alerts.length - 1].id).toBe('good-mia') // positives sort last
+    })
+
+    it('suppresses the positive note when something else needs attention', () => {
+      const stale = recent({ name: 'Mia', measurements: [{ date: '2026-01-01', weight_kg: 18, height_cm: 110 }] })
+      const alerts = buildAlerts([stale], new Set(), NOW, status())
+      expect(alerts.some((a) => a.id === 'good-mia')).toBe(false)
+      expect(alerts.some((a) => a.id === 'weigh-mia')).toBe(true)
+    })
   })
 })
 

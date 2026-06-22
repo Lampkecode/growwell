@@ -15,8 +15,10 @@ const TREND_THRESHOLD = 3
 // Don't nudge about unlogged food until the afternoon — first thing in the
 // morning there's simply nothing logged yet, and flagging that is just nagging.
 export const FOOD_NUDGE_AFTER_HOUR = 14
+// Water is a day-long thing — only nudge about an empty cup in the evening.
+export const WATER_NUDGE_AFTER_HOUR = 17
 
-export type AlertSeverity = 'info' | 'warn'
+export type AlertSeverity = 'good' | 'info' | 'warn'
 
 export interface OverviewAlert {
   id: string
@@ -24,6 +26,16 @@ export interface OverviewAlert {
   childName: string
   message: string
   severity: AlertSeverity
+}
+
+// Per-child snapshot of today, passed from the home screen so alerts can speak to
+// hydration, sugar, and an all-good day — not just food/weigh-in.
+export interface TodayStatus {
+  logged: boolean
+  water: number
+  waterTarget: number
+  sugarGrams: number
+  sugarLimit: number | null
 }
 
 export interface GrowthHighlight {
@@ -56,7 +68,8 @@ function monthsAt(birth: string, dateStr: string): number {
 export function buildAlerts(
   children: Child[],
   unloggedChildIds: Set<string>,
-  now: Date = new Date()
+  now: Date = new Date(),
+  todayById?: Map<string, TodayStatus>
 ): OverviewAlert[] {
   const alerts: OverviewAlert[] = []
 
@@ -98,12 +111,54 @@ export function buildAlerts(
         })
       }
     }
+
+    // Today-status nudges (only when the home screen supplies the snapshot).
+    const t = todayById?.get(c.id)
+    if (t) {
+      if (t.sugarLimit != null && t.sugarGrams > t.sugarLimit) {
+        alerts.push({
+          id: `sugar-${c.id}`,
+          childId: c.id,
+          childName: c.name,
+          message: `${c.name} is over today's added-sugar limit`,
+          severity: 'warn',
+        })
+      }
+      if (t.waterTarget > 0 && t.water === 0 && now.getHours() >= WATER_NUDGE_AFTER_HOUR) {
+        alerts.push({
+          id: `water-${c.id}`,
+          childId: c.id,
+          childName: c.name,
+          message: `No water logged for ${c.name} yet today`,
+          severity: 'info',
+        })
+      }
+    }
   }
 
-  // Warnings first, then informational nudges.
-  return alerts.sort((a, b) =>
-    a.severity === b.severity ? 0 : a.severity === 'warn' ? -1 : 1
-  )
+  // A positive note when a child's day is fully on track — but only if nothing
+  // else about them needs attention (so it never contradicts a warning).
+  if (todayById) {
+    const flagged = new Set(alerts.map((a) => a.childId))
+    for (const c of children) {
+      const t = todayById.get(c.id)
+      if (!t || flagged.has(c.id)) continue
+      const sugarOk = t.sugarLimit == null || t.sugarGrams <= t.sugarLimit
+      if (t.logged && t.waterTarget > 0 && t.water >= t.waterTarget && sugarOk) {
+        alerts.push({
+          id: `good-${c.id}`,
+          childId: c.id,
+          childName: c.name,
+          message: `${c.name} is all set for today 🎉`,
+          severity: 'good',
+        })
+      }
+    }
+  }
+
+  // Warnings first, then informational nudges, then the positive notes.
+  const rank = { warn: 0, info: 1, good: 2 } as const
+  return alerts.sort((a, b) => rank[a.severity] - rank[b.severity])
 }
 
 // Weight-for-age percentile per child, with a trend arrow derived from the two
