@@ -1,15 +1,23 @@
 import { useCallback, useState } from 'react'
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
-import { getCustomFoods, removeCustomFood } from '../lib/customFoods'
+import { getCustomFoods, removeCustomFood, updateCustomFood } from '../lib/customFoods'
 import { FoodNutrition } from '../data/foodNutrition'
+import { showToast } from '../lib/toast'
 import { colors, radius, shadow } from '../lib/theme'
 
 export default function CustomFoodsScreen() {
   const router = useRouter()
   const [foods, setFoods] = useState<FoodNutrition[]>([])
   const [loaded, setLoaded] = useState(false)
+  // Edit-in-place: tap a food to open this form, prefilled.
+  const [editing, setEditing] = useState<FoodNutrition | null>(null)
+  const [name, setName] = useState('')
+  const [calories, setCalories] = useState('')
+  const [protein, setProtein] = useState('')
+  const [serving, setServing] = useState('')
+  const [editError, setEditError] = useState<string | null>(null)
 
   useFocusEffect(
     useCallback(() => {
@@ -19,6 +27,31 @@ export default function CustomFoodsScreen() {
       })
     }, [])
   )
+
+  function openEdit(f: FoodNutrition) {
+    setEditing(f)
+    setName(f.name)
+    setCalories(String(f.calories))
+    setProtein(f.protein > 0 ? String(f.protein) : '')
+    setServing(f.serving)
+    setEditError(null)
+  }
+
+  async function saveEdit() {
+    if (!editing) return
+    const cal = parseInt(calories.replace(/[^0-9]/g, ''), 10)
+    if (!name.trim()) return setEditError('Give the food a name.')
+    if (!Number.isFinite(cal) || cal <= 0) return setEditError('Enter the calories.')
+    const updated = await updateCustomFood(editing.id, {
+      name,
+      calories: cal,
+      protein: protein ? parseFloat(protein) : undefined,
+      serving: serving.trim() || undefined,
+    })
+    setFoods(updated)
+    setEditing(null)
+    showToast('Food updated')
+  }
 
   function confirmRemove(food: FoodNutrition) {
     Alert.alert('Remove food', `Remove "${food.name}" from your custom foods?`, [
@@ -58,7 +91,12 @@ export default function CustomFoodsScreen() {
                 <View style={styles.starChip}>
                   <Ionicons name="star" size={15} color={colors.warn} />
                 </View>
-                <View style={styles.info}>
+                <Pressable
+                  style={styles.info}
+                  onPress={() => openEdit(f)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Edit ${f.name}`}
+                >
                   <Text style={styles.name}>{f.name}</Text>
                   <View style={styles.macroRow}>
                     <View style={styles.macroPill}>
@@ -77,7 +115,7 @@ export default function CustomFoodsScreen() {
                       </View>
                     )}
                   </View>
-                </View>
+                </Pressable>
                 <Pressable
                   onPress={() => confirmRemove(f)}
                   hitSlop={10}
@@ -103,6 +141,38 @@ export default function CustomFoodsScreen() {
         <Text style={styles.helperText}>Add a food from a profile's food log</Text>
         <Ionicons name="chevron-forward" size={16} color={colors.textFaint} />
       </Pressable>
+
+      <Modal visible={editing != null} transparent animationType="slide" onRequestClose={() => setEditing(null)}>
+        <Pressable style={styles.backdrop} onPress={() => setEditing(null)}>
+          <Pressable style={styles.sheet} onPress={() => {}}>
+            <View style={styles.sheetHandle} />
+            <Text style={styles.sheetTitle}>Edit food</Text>
+            {editError && <Text style={styles.errText}>{editError}</Text>}
+            <Text style={styles.fieldLabel}>Name</Text>
+            <TextInput style={styles.field} value={name} onChangeText={setName} placeholder="Food name" placeholderTextColor={colors.placeholder} />
+            <View style={styles.fieldRow}>
+              <View style={styles.fieldHalf}>
+                <Text style={styles.fieldLabel}>Calories</Text>
+                <TextInput style={styles.field} value={calories} onChangeText={setCalories} keyboardType="number-pad" placeholder="0" placeholderTextColor={colors.placeholder} />
+              </View>
+              <View style={styles.fieldHalf}>
+                <Text style={styles.fieldLabel}>Protein (g, optional)</Text>
+                <TextInput style={styles.field} value={protein} onChangeText={setProtein} keyboardType="decimal-pad" placeholder="—" placeholderTextColor={colors.placeholder} />
+              </View>
+            </View>
+            <Text style={styles.fieldLabel}>Serving</Text>
+            <TextInput style={styles.field} value={serving} onChangeText={setServing} placeholder="1 serving" placeholderTextColor={colors.placeholder} />
+            <View style={styles.sheetBtns}>
+              <Pressable style={styles.cancelBtn} onPress={() => setEditing(null)}>
+                <Text style={styles.cancelText}>Cancel</Text>
+              </Pressable>
+              <Pressable style={styles.saveBtn} onPress={saveEdit} accessibilityRole="button">
+                <Text style={styles.saveText}>Save changes</Text>
+              </Pressable>
+            </View>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </ScrollView>
   )
 }
@@ -185,4 +255,34 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   helperText: { flex: 1, fontSize: 14, fontWeight: '700', color: colors.primary },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
+  sheet: {
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 28,
+  },
+  sheetHandle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, marginBottom: 14 },
+  sheetTitle: { fontSize: 19, fontWeight: '800', color: colors.text, marginBottom: 12 },
+  errText: { fontSize: 13, color: colors.danger, marginBottom: 8 },
+  fieldLabel: { fontSize: 12, fontWeight: '700', color: colors.textMuted, marginBottom: 5, marginTop: 10 },
+  field: {
+    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    fontSize: 15,
+    color: colors.text,
+  },
+  fieldRow: { flexDirection: 'row', gap: 12 },
+  fieldHalf: { flex: 1 },
+  sheetBtns: { flexDirection: 'row', gap: 10, marginTop: 20 },
+  cancelBtn: { flex: 1, alignItems: 'center', paddingVertical: 13, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
+  cancelText: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
+  saveBtn: { flex: 1, alignItems: 'center', paddingVertical: 13, borderRadius: radius.pill, backgroundColor: colors.primary },
+  saveText: { fontSize: 15, fontWeight: '800', color: '#FFFFFF' },
 })
