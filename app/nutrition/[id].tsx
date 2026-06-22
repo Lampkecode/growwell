@@ -597,7 +597,7 @@ export default function NutritionScreen() {
       </Collapsible>
 
       <Collapsible title="Suggested foods" subtitle={foodsSubtitle} icon="restaurant-outline" defaultOpen>
-        <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} hideHeading />
+        <FoodSuggestions birthDate={child.birth_date} allergens={child.allergens} childId={child.id} hideHeading />
       </Collapsible>
 
       {months >= 12 && recos.length > 0 && (

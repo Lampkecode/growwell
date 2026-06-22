@@ -1,6 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
+import { useRouter } from 'expo-router'
 import { Allergen } from '../types'
 import { getFoodGuide } from '../lib/foods'
+import { addCustomItem, categorizeByName } from '../lib/shopping'
+import { showToast } from '../lib/toast'
 import { ALLERGEN_OPTIONS } from '../data/allergens'
 import { colors, radius, shadow } from '../lib/theme'
 import Chip from './Chip'
@@ -12,11 +16,24 @@ function allergenLabel(a: Allergen): string {
 interface Props {
   birthDate: string
   allergens: Allergen[]
+  childId?: string // enables the per-food actions (add to shopping / find in log)
   hideHeading?: boolean
 }
 
-export default function FoodSuggestions({ birthDate, allergens, hideHeading }: Props) {
+export default function FoodSuggestions({ birthDate, allergens, childId, hideHeading }: Props) {
   const guide = getFoodGuide(birthDate, allergens)
+  const router = useRouter()
+
+  async function addToShopping(name: string) {
+    if (!childId) return
+    await addCustomItem(childId, name, categorizeByName(name))
+    showToast(`Added ${name} to shopping`)
+  }
+
+  function findInLog(name: string) {
+    if (!childId) return
+    router.push(`/log-food/${childId}?q=${encodeURIComponent(name)}`)
+  }
 
   return (
     <View style={styles.wrap}>
@@ -66,6 +83,28 @@ export default function FoodSuggestions({ birthDate, allergens, hideHeading }: P
                   ))}
                 </View>
               </View>
+              {childId && (
+                <View style={styles.actions}>
+                  <Pressable
+                    onPress={() => findInLog(food.name)}
+                    hitSlop={8}
+                    style={styles.actionBtn}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Find ${food.name} in the food log`}
+                  >
+                    <Ionicons name="search" size={16} color={colors.primary} />
+                  </Pressable>
+                  <Pressable
+                    onPress={() => addToShopping(food.name)}
+                    hitSlop={8}
+                    style={styles.actionBtn}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add ${food.name} to the shopping list`}
+                  >
+                    <Ionicons name="cart-outline" size={16} color={colors.primary} />
+                  </Pressable>
+                </View>
+              )}
             </View>
           ))}
         </View>
@@ -148,6 +187,7 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+    alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
@@ -155,6 +195,15 @@ const styles = StyleSheet.create({
   rowLast: { borderBottomWidth: 0, paddingBottom: 2 },
   foodEmoji: { fontSize: 24, width: 36 },
   foodInfo: { flex: 1 },
+  actions: { flexDirection: 'row', gap: 6, marginLeft: 8 },
+  actionBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   foodName: { fontSize: 15, fontWeight: '600', color: colors.text },
   foodNote: {
     fontSize: 13,

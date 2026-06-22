@@ -60,7 +60,7 @@ const CATEGORY_TINT: Record<ShoppingCategory, string> = {
 }
 
 export default function LogFoodScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>()
+  const { id, q } = useLocalSearchParams<{ id: string; q?: string }>()
   const router = useRouter()
   const [entries, setEntries] = useState<IntakeEntry[]>([])
   const [recent, setRecent] = useState<string[]>([])
@@ -68,7 +68,8 @@ export default function LogFoodScreen() {
   const [calorieTarget, setCalorieTarget] = useState<number | null>(null)
   const [proteinTarget, setProteinTarget] = useState<number | null>(null)
   const [customFoods, setCustomFoods] = useState<FoodNutrition[]>([])
-  const [query, setQuery] = useState('')
+  // Pre-seed the search when arriving from a "find in log" deep link (q param).
+  const [query, setQuery] = useState(typeof q === 'string' ? q : '')
   // Inline "add a custom food" form.
   const [adding, setAdding] = useState(false)
   const [newName, setNewName] = useState('')
