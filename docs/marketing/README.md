@@ -49,8 +49,11 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
   (consumer/producer surplus, deadweight loss), **tiered pricing as 2nd-degree price
   discrimination** (monthly/6-mo/annual self-selection, the annual anchor + per-month
   framing), **finding the price in practice** (store A/B + Van Westendorp + competitor
-  bands + value anchors), and the **GrowWell verdict** — $9.99/mo likely under-priced;
-  test the annual up.
+  bands + value anchors), the **price↔conversion-rate tradeoff** (§7 — net revenue =
+  price × conversion × traffic; higher-priced apps often convert install→paid *better*,
+  not worse; charm pricing is modest, the annual per-month reframe is the real lever;
+  fix the paywall before chasing price), and the **GrowWell verdict** — $9.99/mo likely
+  under-priced; test the annual up.
 
 > **For marketbot / agents:** read this index first, then open only the file(s)
 > relevant to the task. Don't load every file unless you must — keep token use low.
