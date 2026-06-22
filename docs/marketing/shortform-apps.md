@@ -1749,7 +1749,41 @@ cannot replicate, it anchors the trust the whole channel borrows from, and it pa
 screen-record demo (real voice, example profiles) so you ship one face-forward trust piece + one
 camera-shy-friendly demo from a single sitting — proving the hybrid before you scale it.
 
+### 6. The AI production pipeline — your weekly "crew," step by step (operational)
+
+The strategy above answers *whether*; this answers *how*, with current tools. It's the "AI as
+crew" column (§2) and Lanes B/C (§5) turned into a repeatable one-person line. Every step here is
+**disclosure-exempt** (§3) because none of it *depicts a person* — that's the whole point.
+
+1. **Ideate & script — Claude / ChatGPT.** Paste the hooks library (hooks §3) → get 5 opener
+   variants + a 3-beat script for one idea. Human edits for voice and truth. *(crew, no label)*
+2. **Capture — real, always.** Lane A: founder face for story/privacy/reassurance. Lane C: phone
+   **screen-record** of the app (example profiles) + hands/B-roll. This is the one step AI never
+   touches.
+3. **Clip & assemble — OpusClip (~$15/mo) or CapCut.** If you filmed a longer take, OpusClip picks
+   the strong 20–35s moments (virality scoring); CapCut for hands-on trims and templates.
+4. **Captions — Submagic (or CapCut auto-captions).** Animated, high-accuracy subtitles for the
+   mute majority (dual-coding win, hooks §2). On-brand styling, readable, fast. *(crew, no label)*
+5. **Voiceover (faceless only) — founder's real voice first.** ElevenLabs TTS *only* for neutral
+   demo narration, **clearly disclosed** — never a first-person claim or testimonial (§4).
+6. **B-roll / illustration — stock first (quso.ai library).** Generative video (**Veo 3.1, Sora 2**)
+   is fine *only* for generic illustrative B-roll (a plate, abstract motion) and **disclosed**. The
+   instant it renders a "person/parent/scene," it's both label-required (§3) **and** a trust breach
+   (§4) — don't.
+7. **Repurpose — one shoot → TikTok + Reel + Short.** CapCut/OpusClip handle resizing + safe zones;
+   re-caption per platform (the moms "film-once, post-three" flow).
+8. **Schedule — native planners / Metricool / Later.** Batch a week; protect cadence (cadence §).
+
+**The discipline that makes this work:** AI here exists to ship **more of the real thing**, not more
+slop. The algorithm now *demotes* mass low-effort AI output (§3: 59% of a new TikTok feed is slop) —
+so cap volume at what stays genuinely good, and spend the time AI saved on **step 2** (the real
+capture), which is the only part that builds the moat. Frontier video-gen (Veo/Sora) is a B-roll
+tool for GrowWell, never a cast member.
+
 ### Sources (AI vs personal)
+- [OpusClip — AI video clipping for short-form](https://www.opus.pro/)
+- [Reap — best AI clipping/repurposing tools for TikTok, Reels & Shorts (2025)](https://reap.video/blog/best-ai-clipping-tools-for-short-form-content-tiktok-reels-shorts)
+- [posteverywhere — 20 best AI short-form video tools (Submagic, CapCut, OpusClip, quso.ai)](https://posteverywhere.ai/blog/20-best-ai-short-form-video-tools)
 - [storrito — TikTok's 2026 AI labeling rules and what they signal](https://storrito.com/resources/tiktoks-2026-ai-labeling-rules-and-what-they-signal-for-platform-governance/)
 - [AuditSocials — TikTok AI content policy 2026: 4-tier labels & penalties](https://www.auditsocials.com/blog/tiktok-ai-content-disclosure-rules-2026)
 - [virvid — AI video ad disclosure requirements 2026: Meta, YouTube, TikTok](https://virvid.ai/blog/ai-video-ad-disclosure-requirements-2026-meta-youtube-tiktok)
