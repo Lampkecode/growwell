@@ -8,6 +8,7 @@ import {
   getCustomFoods,
   addCustomFood,
   removeCustomFood,
+  updateCustomFood,
   isCustomFood,
 } from './customFoods'
 import { sumIntake } from './intakeTotals'
@@ -67,6 +68,19 @@ describe('storage', () => {
     const after = await removeCustomFood(a.id)
     expect(after).toHaveLength(1)
     expect(after[0].name).toBe('B')
+  })
+
+  it('updates values in place, keeping the id', async () => {
+    const a = await addCustomFood({ name: 'Stew', calories: 200, protein: 5 })
+    const b = await addCustomFood({ name: 'Other', calories: 50 })
+    const after = await updateCustomFood(a.id, { name: 'Beef stew', calories: 240, protein: 9 })
+    const edited = after.find((f) => f.id === a.id)!
+    expect(edited.id).toBe(a.id) // id preserved
+    expect(edited.name).toBe('Beef stew')
+    expect(edited.calories).toBe(240)
+    expect(edited.protein).toBe(9)
+    expect(after.find((f) => f.id === b.id)?.name).toBe('Other') // others untouched
+    expect(after).toHaveLength(2)
   })
 })
 

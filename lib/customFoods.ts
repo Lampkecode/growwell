@@ -81,3 +81,12 @@ export async function removeCustomFood(id: string): Promise<FoodNutrition[]> {
   await AsyncStorage.setItem(KEY, JSON.stringify(list))
   return list
 }
+
+// Replaces an existing custom food's values in place, keeping its id so anything
+// referencing it (recent foods, a logged entry) still resolves.
+export async function updateCustomFood(id: string, input: CustomFoodInput): Promise<FoodNutrition[]> {
+  const list = await getCustomFoods()
+  const next = list.map((f) => (f.id === id ? { ...buildCustomFood(input), id } : f))
+  await AsyncStorage.setItem(KEY, JSON.stringify(next))
+  return next
+}

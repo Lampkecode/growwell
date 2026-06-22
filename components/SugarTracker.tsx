@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
-import { getSugarGrams, setSugarGrams, TSP_GRAMS } from '../lib/sugar'
+import { getSugarGrams, setSugarGrams, getWeeklySugar, SugarDay, TSP_GRAMS } from '../lib/sugar'
 import { colors, radius, shadow } from '../lib/theme'
 
 interface Props {
@@ -35,6 +35,7 @@ function UnderTwoWarning() {
 export default function SugarTracker({ childId, addedSugarMax, loggedAddedSugar = 0 }: Props) {
   const [grams, setGrams] = useState(0) // manual "added by you" grams
   const [text, setText] = useState('0') // editable mirror, so the field can be typed
+  const [week, setWeek] = useState<SugarDay[]>([])
 
   useEffect(() => {
     getSugarGrams(childId).then((g) => {
@@ -42,6 +43,12 @@ export default function SugarTracker({ childId, addedSugarMax, loggedAddedSugar 
       setText(String(g))
     })
   }, [childId])
+
+  // Refresh the 7-day strip whenever today's amount or the limit changes.
+  useEffect(() => {
+    if (addedSugarMax == null) return
+    getWeeklySugar(childId, addedSugarMax).then((w) => setWeek(w.days))
+  }, [childId, grams, addedSugarMax])
 
   if (addedSugarMax == null) return <UnderTwoWarning />
 
@@ -131,6 +138,34 @@ export default function SugarTracker({ childId, addedSugarMax, loggedAddedSugar 
           <Text style={styles.overText}>Over today's added-sugar limit</Text>
         </View>
       )}
+
+      {week.length > 0 && (
+        <View style={styles.week}>
+          <View style={styles.weekHead}>
+            <Text style={styles.weekTitle}>This week</Text>
+            <Text style={styles.weekMet}>{week.filter((d) => d.under).length}/7 under the limit</Text>
+          </View>
+          <View style={styles.weekBars}>
+            {week.map((d) => {
+              const ratio = limit > 0 ? Math.min(1, d.grams / limit) : 0
+              return (
+                <View key={d.date} style={styles.weekCol}>
+                  <View style={styles.weekTrack}>
+                    <View
+                      style={[
+                        styles.weekFill,
+                        { height: `${Math.max(ratio * 100, d.grams > 0 ? 8 : 0)}%` },
+                        !d.under && styles.weekFillOver,
+                      ]}
+                    />
+                  </View>
+                  <Text style={[styles.weekDay, d.isToday && styles.weekDayToday]}>{d.weekday}</Text>
+                </View>
+              )
+            })}
+          </View>
+        </View>
+      )}
     </View>
   )
 }
@@ -211,6 +246,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   overText: { fontSize: 13, fontWeight: '700', color: colors.pop },
+  week: { marginTop: 16, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 14 },
+  weekHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
+  weekTitle: { fontSize: 12, fontWeight: '800', color: colors.textFaint, textTransform: 'uppercase', letterSpacing: 0.4 },
+  weekMet: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
+  weekBars: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
+  weekCol: { flex: 1, alignItems: 'center', gap: 5 },
+  weekTrack: {
+    width: 14,
+    height: 40,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surfaceAlt,
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
+  },
+  weekFill: { width: '100%', borderRadius: radius.pill, backgroundColor: colors.info + '99' },
+  weekFillOver: { backgroundColor: colors.pop },
+  weekDay: { fontSize: 11, color: colors.textMuted, fontWeight: '600' },
+  weekDayToday: { color: colors.primary, fontWeight: '800' },
   // Under-2 warning
   warnCard: {
     flexDirection: 'row',
