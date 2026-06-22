@@ -43,6 +43,7 @@ export default function ScanFoodScreen() {
   const [servings, setServings] = useState(1)
   const [childAllergens, setChildAllergens] = useState<Allergen[]>([])
   const [childName, setChildName] = useState('')
+  const [manual, setManual] = useState(false) // not-found → enter it by hand
   const handled = useRef(false)
 
   // Load the profile's allergens so a scanned product can be flagged.
@@ -75,7 +76,32 @@ export default function ScanFoodScreen() {
   function resetToScanning() {
     handled.current = false
     setProduct(null)
+    setManual(false)
     setPhase('scanning')
+  }
+
+  // A barcode miss shouldn't dead-end: open the same confirm form as a blank
+  // manual entry so the parent can type the food in and log it.
+  function startManual() {
+    setProduct({
+      name: '',
+      serving: '1 serving',
+      calories: 0,
+      protein: 0,
+      fat: 0,
+      saturatedFat: 0,
+      carbs: 0,
+      sugar: 0,
+      fiber: 0,
+      sodium: 0,
+      allergens: [],
+    })
+    setName('')
+    setCalories('')
+    setProtein('')
+    setServings(1)
+    setManual(true)
+    setPhase('found')
   }
 
   async function onBarcode({ data }: { data: string }) {
@@ -172,9 +198,9 @@ export default function ScanFoodScreen() {
         >
           <View style={styles.foundHead}>
             <View style={styles.foundIcon}>
-              <Ionicons name="checkmark-circle" size={20} color={colors.accent} />
+              <Ionicons name={manual ? 'create-outline' : 'checkmark-circle'} size={20} color={colors.accent} />
             </View>
-            <Text style={styles.sheetTitle}>Found it</Text>
+            <Text style={styles.sheetTitle}>{manual ? 'Add it by hand' : 'Found it'}</Text>
           </View>
 
           {conflicts.length > 0 && (
@@ -281,7 +307,7 @@ export default function ScanFoodScreen() {
         >
           <Text style={styles.ctaPillText}>Scan again</Text>
         </Pressable>
-        <Pressable style={styles.secondaryBtn} onPress={() => router.back()} accessibilityRole="button">
+        <Pressable style={styles.secondaryBtn} onPress={startManual} accessibilityRole="button">
           <Text style={styles.secondaryBtnText}>Add it by hand</Text>
         </Pressable>
       </View>
