@@ -41,6 +41,16 @@ persona + frameworks live in [`.claude/agents/marketbot.md`](../../.claude/agent
   bidding, the measurement-SDK privacy tension), **awareness** ads (Demand Gen / video,
   why organic comes first), and **retargeting** (why pixel/list/IDFA retargeting is off
   the table by design, and the on-platform alternatives). Apple Search Ads stays first.
+- **[econ.md](econ.md)** — **pricing economics: market equilibrium & willingness to
+  pay** — the economics *underneath* the price (complements the funnel tactics in
+  general-marketing.md §5): why software breaks supply/demand (**marginal cost ≈ $0** →
+  price = WTP, not cost), **price elasticity** (the privacy+evidence moat makes GrowWell
+  *less* elastic → room to charge more), the **demand curve as a WTP distribution**
+  (consumer/producer surplus, deadweight loss), **tiered pricing as 2nd-degree price
+  discrimination** (monthly/6-mo/annual self-selection, the annual anchor + per-month
+  framing), **finding the price in practice** (store A/B + Van Westendorp + competitor
+  bands + value anchors), and the **GrowWell verdict** — $9.99/mo likely under-priced;
+  test the annual up.
 
 > **For marketbot / agents:** read this index first, then open only the file(s)
 > relevant to the task. Don't load every file unless you must — keep token use low.
