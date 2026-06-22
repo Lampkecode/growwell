@@ -101,6 +101,90 @@ retention, make 3 more in the winner's vein.
 ---
 
 
+## Content strategy — what to actually make (the idea engine & format menu)
+
+The rest of this file covers the *parts* of a video — the **pillars** (§C, the themes), the
+**hooks** (the open), the **CTAs** (the close), **production** (the filming). This section is the
+connective layer everyone skips: **what whole videos to make, and how to never run out of ideas.**
+
+### 1. The reframe: you're not making ads, you're making content that sells underneath
+
+Short-form doesn't reward ads; it rewards **content people choose to watch.** So the job isn't
+"advertise GrowWell" — it's *teach or entertain a parent so well they follow, trust, and download.*
+StoryBrand applies: **the parent is the hero, GrowWell is the guide.** Lead with their problem and a
+useful answer; the app shows up as the *natural tool*, not the subject. Most prospects are
+**problem-aware** (Schwartz) — "am I feeding them right?" — not aware a private tool exists, so the
+content does the *problem → solution → privacy reveal* work, and the product is the supporting actor.
+
+### 2. The video equation
+
+Every post = **Pillar × Format × Hook × CTA.**
+- **Pillar** = the *why/theme* (§C's five). **Format** = the *shape* (the menu below). **Hook** =
+  the *first 3s* (hooks §). **CTA** = the *ask* (CTAs §).
+- One pillar can be filmed as ten formats; one format can carry any pillar. That product is your
+  **idea space** — you will run out of *time* long before *ideas.*
+
+### 3. The format menu (the whole-video templates — distinct from hooks)
+
+| Format | What it is / why it works | GrowWell example | Pillar |
+|---|---|---|---|
+| **Screen-record demo** | Show the product doing the thing in 15s; highest intent | "Logging a full day for a toddler" (example profiles) | 3 |
+| **Micro-lesson** | Teach one specific, useful thing; saves + authority | "What a 2-year-old actually needs in a day" | 2 |
+| **Myth-bust** | "You don't need X" — pattern-interrupt + value | "Juice isn't how toddlers get vitamin C — here's what is" | 2/4 |
+| **Listicle** | "3 ___ that ___"; skimmable, saveable | "3 lunches that hit a toddler's iron" | 2 |
+| **Problem→agitate→reveal (PAS)** | Name the worry, sit in it, reveal the fix | "Scared they're not eating enough? Here's how I actually check" | 4→3 |
+| **Founder story / build-in-public** | The trust-dense one; only works as a real face | "A parent — not a startup — built this, and why" | 5 |
+| **POV / relatable skit** | Mirror the messy-real moment; shares + liking | "POV: it's 6pm and they've eaten three crackers" | 4 |
+| **Reply-to-comment / Q&A** | Answer a real parent question on camera; free ideas + reach | reply to "how much protein does a 3yo need?" | 2/4 |
+| **Trend-jack (duet/stitch/sound)** | A trending format with a nutrition-parenting spin | a trending sound over "things I stopped worrying about" | 4 |
+| **Green flags / red flags** | Reassurance framing, screening-not-diagnosis | "Green flags your toddler's eating is fine" | 2/4 |
+| **"What the label says vs reality"** | Comparison; specificity persuades | added-sugar on a 'healthy' kids snack | 2 |
+| **Behind-the-scenes** | Authentic, raw; the privacy/indie story | building the app, the on-device promise | 1/5 |
+
+Run them through the **guardrails** (§C): example profiles never a real child, general-guidance not
+diagnosis, no fear/guilt. (And keep AI in the **crew**, never the cast — see "AI vs. personal video.")
+
+### 4. The idea engine — how a solo founder never runs dry
+
+1. **Mine your own surfaces.** App Store reviews, comments, DMs, the support inbox — **every parent
+   question is a video** (and a reply-to-comment format with built-in reach).
+2. **One feature → ten videos.** Take a single feature (water goal, growth percentile, the planner→
+   shopping-list tap) and angle it across the format menu: demo, problem, myth, listicle, POV…
+3. **Search-mine the demand.** TikTok/IG **search-bar autocomplete**, **Google Trends**, and
+   AnswerThePublic for "toddler nutrition / picky eater" — make the *literal searched question* the
+   on-screen title; you're answering a query people already type.
+4. **Competitor/category gap.** Watch the parenting-nutrition creators and make the video they
+   can't — the **privacy** one. Their blind spot is your wedge.
+5. **Recycle winners.** Any video that hit → remake in 3 new formats; any evergreen → repost
+   seasonally (new-year health, back-to-school).
+
+### 5. Value-first, and the give-vs-ask balance
+
+No rigid ratio, one rule: **most videos give before they ask.** Teach or entertain in the *middle*
+(the value that earns the follow and the authority), let the product appear as the demonstrated
+answer, and keep overt "download" videos the minority — soft CTAs do the rest (CTAs §). Rotate
+pillars and formats weekly so the feed feels like a *person*, not a billboard.
+
+### 6. Operate it: the content matrix
+
+Make a grid — **5 pillars (rows) × your top 3 formats (cols) = 15 cells.** Each cell is a video
+idea; fill the calendar by picking cells, never repeating until the grid's done. Pair it with the
+**production & batching loop** and **posting cadence** sections so ideas → filmed → scheduled
+without a daily scramble.
+
+**Highest-leverage next action:** build the 15-cell matrix, then batch-film the **three
+highest-trust cells first** — founder story (pillar 5 × story), privacy screen-demo (pillar 1 ×
+demo), and "a day of toddler nutrition" (pillar 2 × micro-lesson). That's one trust piece, one
+product piece, one value piece from a single sitting — the spine of the whole channel.
+
+### Sources (content strategy)
+- [HubSpot — short-form video trends marketers should watch (value-first, formats)](https://blog.hubspot.com/marketing/short-form-video-trends)
+- [Outbrain — short-form video marketing tips & trends](https://www.outbrain.com/blog/short-form-video/)
+- [Performance Digital — the state of short-form video: a business guide to growth](https://www.performancedigital.com/the-state-of-short-form-video-in-2025-a-business-guide-to-growth)
+- [Popular Pays — short-form video marketing & content (format mix, repurposing)](https://popularpays.com/blog/short-form-video-marketing)
+
+---
+
 ## Short-form hooks (first 3 seconds)
 
 The first frame and first ~3 seconds across **TikTok, Reels, and Shorts** — the surfaces
