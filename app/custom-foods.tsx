@@ -133,7 +133,7 @@ export default function CustomFoodsScreen() {
 
       <Pressable
         style={styles.helperBtn}
-        onPress={() => router.push('/')}
+        onPress={() => (router.canDismiss() ? router.dismissAll() : router.replace('/'))}
         accessibilityRole="button"
         accessibilityLabel="Open a profile's food log to add a custom food"
       >

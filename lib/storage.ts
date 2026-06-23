@@ -46,7 +46,10 @@ export async function addChild(data: ChildInput): Promise<Child> {
   const children = await getChildren()
   const child: Child = {
     ...data,
-    id: Date.now().toString(),
+    // Timestamp + random suffix so two children created in the same millisecond
+    // (e.g. fast seeding) can never collide on id — a collision would duplicate
+    // React list keys on the home screen.
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     parent_id: 'local',
     measurements: [
       {

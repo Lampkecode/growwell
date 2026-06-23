@@ -242,6 +242,11 @@ export default function HomeScreen() {
     try {
       await addSampleChildren()
       await load()
+    } catch (e) {
+      // Surface the failure instead of letting it bubble to the router error
+      // screen, and still refresh so any profiles that did seed appear.
+      await load().catch(() => {})
+      Alert.alert('Could not add example profiles', e instanceof Error ? e.message : String(e))
     } finally {
       seedingRef.current = false
       setSeeding(false)

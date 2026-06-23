@@ -97,6 +97,10 @@ const APP_REVIEW_URL = `${APP_STORE_URL}?action=write-review`
 
 export default function SettingsScreen() {
   const router = useRouter()
+  // Return to the existing Home screen. Settings is pushed on top of index, so
+  // dismiss back to it instead of router.replace('/') — replacing would stack a
+  // SECOND index and leave a phantom "index" back button in the header.
+  const goHome = () => (router.canDismiss() ? router.dismissAll() : router.replace('/'))
   const { isPremium, activePlan, products, manage, restore } = useSubscription()
   const [unit, setUnit] = useState<WeightUnit>('kg')
   const [heightUnit, setHeightUnit] = useState<HeightUnit>('cm')
@@ -248,7 +252,7 @@ export default function SettingsScreen() {
     if (seedingRef.current) return
     seedingRef.current = true
     await addSampleChildren()
-    router.replace('/')
+    goHome()
   }
 
   async function handleBackup() {
@@ -273,7 +277,7 @@ export default function SettingsScreen() {
               const count = await importData()
               if (count >= 0) {
                 Alert.alert('Restored', `${count} profile${count === 1 ? '' : 's'} restored.`)
-                router.replace('/')
+                goHome()
               }
             } catch {
               Alert.alert('Restore failed', "That file isn't a valid GrowWell backup.")
@@ -295,7 +299,7 @@ export default function SettingsScreen() {
           style: 'destructive',
           onPress: async () => {
             await clearAllChildren()
-            router.replace('/')
+            goHome()
           },
         },
       ]
