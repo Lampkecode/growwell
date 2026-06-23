@@ -53,7 +53,7 @@ export default function Paywall() {
   // App Store Connect / Play product — these fallbacks only show before the live
   // products load (Expo Go, offline) or before the annual SKU is configured.
   const monthlyPrice = products.monthly?.displayPrice ?? '$9.99'
-  const sixmonthPrice = products.sixmonth?.displayPrice ?? '$47.99'
+  const sixmonthPrice = products.sixmonth?.displayPrice ?? '$49.99'
   const annualPrice = products.annual?.displayPrice ?? '$59.99'
 
   // Numeric prices (when the store exposes them) drive the "~$X/mo" and savings
@@ -63,7 +63,7 @@ export default function Paywall() {
     return typeof v === 'number' ? v : null
   }
   const monthlyNum = numPrice(products.monthly) ?? 9.99
-  const sixmonthNum = numPrice(products.sixmonth) ?? 47.99
+  const sixmonthNum = numPrice(products.sixmonth) ?? 49.99
   const annualNum = numPrice(products.annual) ?? 59.99
   const sym = currencySymbol(annualPrice)
 
