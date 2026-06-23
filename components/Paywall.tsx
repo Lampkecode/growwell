@@ -2,11 +2,11 @@ import { useState } from 'react'
 import {
   ActivityIndicator,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -43,12 +43,9 @@ function currencySymbol(displayPrice: string): string {
 
 export default function Paywall() {
   const insets = useSafeAreaInsets()
-  const { products, purchase, restore, purchasing, redeem } = useSubscription()
+  const { products, purchase, restore, purchasing } = useSubscription()
 
   const [plan, setPlan] = useState<PlanId>('annual') // annual recommended by default
-  const [showCode, setShowCode] = useState(false)
-  const [code, setCode] = useState('')
-  const [codeError, setCodeError] = useState<string | null>(null)
 
   // displayPrice is the localized amount only (e.g. "$9.99"); pair it with the
   // billing period so the renewal terms are always shown — Apple 3.1.2 requires
@@ -86,12 +83,9 @@ export default function Paywall() {
         ? `${sixmonthPrice}/6 months`
         : `${monthlyPrice}/month`
 
-  async function applyCode() {
-    setCodeError(null)
-    const ok = await redeem(code)
-    // On success the gate swaps to the app immediately; nothing more to do here.
-    if (!ok) setCodeError("That code isn't valid.")
-  }
+  // Apple requires the store name to match the platform's store in subscription
+  // disclosures (Guideline 2.3.10).
+  const storeName = Platform.OS === 'ios' ? 'App Store' : 'Google Play'
 
   return (
     <ScrollView
@@ -238,48 +232,8 @@ export default function Paywall() {
         <Text style={styles.restoreText}>Restore purchases</Text>
       </Pressable>
 
-      {showCode ? (
-        <View style={styles.codeWrap}>
-          <View style={styles.codeRow}>
-            <TextInput
-              style={styles.codeInput}
-              placeholder="Enter code"
-              placeholderTextColor={colors.placeholder}
-              value={code}
-              onChangeText={(t) => {
-                setCode(t)
-                if (codeError) setCodeError(null)
-              }}
-              autoCapitalize="none"
-              autoCorrect={false}
-              returnKeyType="done"
-              onSubmitEditing={applyCode}
-              accessibilityLabel="Promo code"
-            />
-            <Pressable
-              style={styles.codeBtn}
-              onPress={applyCode}
-              accessibilityRole="button"
-              accessibilityLabel="Redeem code"
-            >
-              <Text style={styles.codeBtnText}>Redeem</Text>
-            </Pressable>
-          </View>
-          {codeError && <Text style={styles.codeError}>{codeError}</Text>}
-        </View>
-      ) : (
-        <Pressable
-          style={styles.codeLinkBtn}
-          onPress={() => setShowCode(true)}
-          accessibilityRole="button"
-          accessibilityLabel="Have a code?"
-        >
-          <Text style={styles.codeLinkText}>Have a code?</Text>
-        </Pressable>
-      )}
-
       <Text style={styles.disclosure}>
-        Payment is charged to your App Store or Google Play account at confirmation of purchase.
+        Payment is charged to your {storeName} account at confirmation of purchase.
         The subscription renews automatically unless cancelled at least 24 hours before the end of
         the current period. Manage or cancel anytime in your store account settings.
       </Text>
@@ -435,30 +389,6 @@ const styles = StyleSheet.create({
   ctaText: { color: '#FFFFFF', fontSize: 17, fontWeight: '800' },
   restoreBtn: { paddingVertical: 14 },
   restoreText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
-  codeLinkBtn: { paddingVertical: 8 },
-  codeLinkText: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
-  codeWrap: { alignSelf: 'stretch', marginTop: 8 },
-  codeRow: { flexDirection: 'row', gap: 10 },
-  codeInput: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: colors.text,
-  },
-  codeBtn: {
-    backgroundColor: colors.primarySoft,
-    borderRadius: 12,
-    paddingHorizontal: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  codeBtnText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
-  codeError: { color: colors.danger, fontSize: 13, marginTop: 8, textAlign: 'center' },
   disclosure: {
     fontSize: 11,
     color: colors.textFaint,
