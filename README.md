@@ -12,6 +12,33 @@ interface (Bricolage Grotesque display + Hanken Grotesk body).
 > ⚠️ GrowWell's figures are population estimates for general guidance. Always consult a
 > paediatrician for personalised advice.
 
+<p>
+  <img src="screenshots-store/1-home.png" width="200">
+  <img src="screenshots-store/2-nutrition.png" width="200">
+  <img src="screenshots-store/3-growth.png" width="200">
+  <img src="screenshots-store/4-log.png" width="200">
+</p>
+
+## How I built this with Claude Code
+
+GrowWell is 19 screens, 385 commits and 380+ automated tests, built by directing
+Claude Code over about three and a half weeks in June and July 2026.
+
+- **A rulebook for the AI.** The repo's [CLAUDE.md](CLAUDE.md) tells Claude how to work here:
+  run type checks, tests and a build before every commit; one feature per commit; never
+  hard-code colours.
+- **Accuracy rules for health data.** Claude is never allowed to invent medical numbers.
+  Every nutrition target comes from the National Academies, NIH or Dietary Guidelines, and
+  growth percentiles come from the official WHO and CDC tables.
+- **Tests that guard the data, not just the code.** Content-integrity tests check the bundled
+  food, meal and article data, so a bad value can't ship quietly.
+- **Self-maintaining demo data.** A standing rule makes Claude update the example family
+  whenever a feature changes. That data doubles as the App Store screenshots and as a
+  manual smoke test.
+- **A custom AI subagent.** I wrote a marketing and app-store specialist agent
+  ([.claude/agents/marketbot.md](.claude/agents/marketbot.md)) for launch copy and keywords.
+- **Privacy by design.** Everything stays on the device: no accounts, servers, analytics or ads.
+
 ---
 
 ## Features
