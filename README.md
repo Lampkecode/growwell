@@ -13,10 +13,10 @@ interface (Bricolage Grotesque display + Hanken Grotesk body).
 > paediatrician for personalised advice.
 
 <p>
-  <img src="screenshots-store/1-home.png" width="200">
-  <img src="screenshots-store/2-nutrition.png" width="200">
-  <img src="screenshots-store/3-growth.png" width="200">
-  <img src="screenshots-store/4-log.png" width="200">
+  <img src="docs/screenshots/1-home.png" width="200">
+  <img src="docs/screenshots/2-nutrition.png" width="200">
+  <img src="docs/screenshots/3-growth.png" width="200">
+  <img src="docs/screenshots/4-log.png" width="200">
 </p>
 
 ## How I built this with Claude Code
